@@ -106,14 +106,14 @@ console.log('--- TEST 1: Open /blog ---');
   console.log('Is Waseeullah in Grid?', isWaseeInGrid ? 'FAIL (Duplicated)' : 'PASS (Excluded from grid)');
 }
 
-// TEST 2: Add Future Blog (publishedAt: 2026-08-20)
+// TEST 2: Add Future Blog (publishedAt: 2027-01-01)
 console.log('\n--- TEST 2: Future Blog Automatic Top Position ---');
 {
   const futureBlog = {
     id: 'test-new-blog',
     slug: 'test-new-blog',
     title: 'Test New Blog',
-    publishedAt: '2026-11-01T10:00:00+05:30',
+    publishedAt: '2027-01-01T10:00:00+05:30',
     status: 'published',
     category: 'AI & Technology',
     author: 'AI Expert'
@@ -150,11 +150,15 @@ console.log('\n--- TEST 3: Older Test Blog Moves Down ---');
   console.log('Position 2:', grid[1].slug);
   console.log('Position 3:', grid[2].slug);
   console.log('Position 4:', grid[3].slug);
+  console.log('Position 5:', grid[4].slug);
+  console.log('Position 6:', grid[5].slug);
   const isSorted = (
-    grid[0].slug === 'ai-skills-future-careers-2027-2030' &&
-    grid[1].slug === 'high-demand-courses-2027-ai-skills-careers' &&
-    grid[2].slug === 'ai-seo-geo-digital-marketing-2026' &&
-    grid[3].slug === 'test-older-blog'
+    grid[0].slug === 'ai-video-editing-reel-opening' &&
+    grid[1].slug === 'ai-skills-future-careers-2027-2030' &&
+    grid[2].slug === 'high-demand-courses-2027-ai-skills-careers' &&
+    grid[3].slug === 'ai-seo-geo-digital-marketing-2026' &&
+    grid[4].slug === 'n8n-ai-automation-beginners' &&
+    grid[5].slug === 'test-older-blog'
   );
   console.log('Is sorting correct?', isSorted ? 'PASS' : 'FAIL');
 }

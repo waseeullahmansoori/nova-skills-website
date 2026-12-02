@@ -16,13 +16,27 @@ const courseDataLayer = require(path.join(ROOT, 'js', 'course-data.js'));
 
 const canonicalMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'courses.json'), 'utf8'));
 const academiesJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'academies.json'), 'utf8'));
+const blogPostsPath = path.join(ROOT, 'data', 'blog-posts.json');
+const blogPostsRaw = fs.existsSync(blogPostsPath)
+  ? (JSON.parse(fs.readFileSync(blogPostsPath, 'utf8')).posts || [])
+  : [];
+
+const seenBlogSlugs = new Set();
+const blogPostsList = [];
+for (const post of blogPostsRaw) {
+  const key = (post && (post.slug || post.id) || '').toString();
+  if (key && !seenBlogSlugs.has(key)) {
+    seenBlogSlugs.add(key);
+    blogPostsList.push(post);
+  }
+}
 
 const runtimeCourses = courseDataLayer.getAllCourses();
 const academyMetaList = (academiesJson.academies || []).map(a => ({ ...a }));
 
 const headerComment = `// ============================================================================
 // AUTO-GENERATED RUNTIME DATA BUNDLE (DO NOT EDIT MANUALLY)
-// Source of Truth: data/courses.json + data/academies.json + data/curricula/*.json
+// Source of Truth: data/courses.json + data/academies.json + data/blog-posts.json + data/curricula/*.json
 // Rebuild via: node scripts/build-canonical-data.js
 // ============================================================================
 `;
@@ -46,17 +60,20 @@ NS_ACADEMIES.forEach(function (academy) {
   });
 });
 
+const NS_BLOG_POSTS = ${JSON.stringify(blogPostsList, null, 2)};
+
 if (typeof window !== 'undefined') {
   window.NS_CANONICAL_META = NS_CANONICAL_META;
   window.NS_COURSES = NS_COURSES;
   window.NS_ACADEMIES = NS_ACADEMIES;
+  window.NS_BLOG_POSTS = NS_BLOG_POSTS;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { NS_ACADEMIES: NS_ACADEMIES, NS_COURSES: NS_COURSES, NS_CANONICAL_META: NS_CANONICAL_META };
+  module.exports = { NS_ACADEMIES: NS_ACADEMIES, NS_COURSES: NS_COURSES, NS_CANONICAL_META: NS_CANONICAL_META, NS_BLOG_POSTS: NS_BLOG_POSTS };
 }
 `;
 
 fs.writeFileSync(path.join(ROOT, 'data.js'), output, 'utf8');
 const kb = (Buffer.byteLength(output, 'utf8') / 1024).toFixed(1);
-console.log(`✅ Built canonical data.js (${runtimeCourses.length} courses, ${academyMetaList.length} academies, zero duplicate courses, ${kb} KB)`);
+console.log(`✅ Built canonical data.js (${runtimeCourses.length} courses, ${academyMetaList.length} academies, ${blogPostsList.length} blog posts, zero duplicate courses, ${kb} KB)`);

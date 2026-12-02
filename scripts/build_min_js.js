@@ -49,12 +49,14 @@ files.forEach(f => {
       delete copy.courses;
       return copy;
     }));
+    const blogPostsCompact = JSON.stringify(loaded.NS_BLOG_POSTS || []);
     const dataCompact = [
       `var NS_CANONICAL_META=${metaMeta};`,
       `var NS_COURSES=${coursesCompact};`,
       `var NS_ACADEMIES=${acadsCompact};`,
+      `var NS_BLOG_POSTS=${blogPostsCompact};`,
       `NS_ACADEMIES.forEach(function(a){a.courses=NS_COURSES.filter(function(c){return c.academyId===a.id});});`,
-      `if(typeof window!=='undefined'){window.NS_CANONICAL_META=NS_CANONICAL_META;window.NS_COURSES=NS_COURSES;window.NS_ACADEMIES=NS_ACADEMIES;}`
+      `if(typeof window!=='undefined'){window.NS_CANONICAL_META=NS_CANONICAL_META;window.NS_COURSES=NS_COURSES;window.NS_ACADEMIES=NS_ACADEMIES;window.NS_BLOG_POSTS=NS_BLOG_POSTS;}`
     ].join('\n');
     const cdPath = path.join(JS_DIR, 'course-data.js');
     const cdMin = fs.existsSync(cdPath) ? ('\n' + simpleJsMinify(fs.readFileSync(cdPath, 'utf8'))) : '';
