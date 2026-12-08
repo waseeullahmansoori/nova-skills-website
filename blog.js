@@ -378,13 +378,20 @@ function renderBlogGrid() {
       : '';
 
     const thumbFit = p.imageContain ? 'contain' : 'cover';
+    const thumbAspect = p.imageFrameAspect || `${p.imageWidth} / ${p.imageHeight}`;
+    const thumbBg = p.imageBg || '#fbf4ea';
     const thumbBoxStyle = (p.imageContain && p.imageWidth && p.imageHeight)
-      ? `background:#fbf4ea; overflow:hidden; aspect-ratio:${p.imageWidth} / ${p.imageHeight}; height:auto;`
+      ? `background:${thumbBg}; overflow:hidden; aspect-ratio:${thumbAspect}; height:auto;${p.imageFrameAspect ? ' padding:10px;' : ''}`
       : `background:${getCategoryGradient(p.category)}; color:white; overflow:hidden;`;
     const thumbImgDims = (p.imageWidth && p.imageHeight) ? `width="${p.imageWidth}" height="${p.imageHeight}"` : '';
+    const thumbImgStyle = p.imageFrameAspect
+      ? 'max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; border-radius:4px; box-shadow:0 4px 12px rgba(1,23,49,0.14); border:1px solid #cbd5e1;'
+      : `width:100%; height:100%; object-fit:${thumbFit}; display:block;`;
+    const avatarLabel = p.authorAvatar || getInitials(p.author);
+    const creditLabel = p.creditText || p.author || 'Nova Skills';
 
     const thumbContent = imgPath
-      ? `<a href="${postUrl}" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;" aria-label="${escapeHtml(p.title || 'Article')}"><img src="${imgPath}" alt="${escapeHtml(imageAlt)}" ${thumbImgDims} style="width:100%; height:100%; object-fit:${thumbFit}; display:block;" loading="lazy" /></a>`
+      ? `<a href="${postUrl}" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;" aria-label="${escapeHtml(p.title || 'Article')}"><img src="${imgPath}" alt="${escapeHtml(imageAlt)}" ${thumbImgDims} style="${thumbImgStyle}" loading="lazy" /></a>`
       : `<a href="${postUrl}" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; color:inherit;" aria-label="${escapeHtml(p.title || 'Article')}"><span style="font-size:3rem;">${getCategoryEmoji(p.category)}</span></a>`;
 
     return `
@@ -398,8 +405,8 @@ function renderBlogGrid() {
           <h3 class="blog-card-title"><a href="${postUrl}">${escapeHtml(p.title || '')}</a></h3>
           <p class="blog-card-excerpt">${escapeHtml(excerptText)}</p>
           <div class="blog-card-meta">
-            <div class="blog-author-avatar">${getInitials(p.author)}</div>
-            <span class="blog-author-name">${escapeHtml(p.author || 'Nova Skills')}</span>
+            <div class="blog-author-avatar">${escapeHtml(avatarLabel)}</div>
+            <span class="blog-author-name">${escapeHtml(creditLabel)}</span>
             <span class="blog-meta-dot">•</span>
             <span class="blog-read-time">${p.readingTime || p.readTime || 8} min</span>
           </div>
@@ -560,7 +567,9 @@ function renderLatestPosts() {
     const sidebarAlt = p.imageAlt || p.title || '';
     const thumbHtml = imgPath
       ? (p.imageContain
-          ? `<img src="${imgPath}" alt="${escapeHtml(sidebarAlt)}" style="width:68px; height:auto; aspect-ratio:${p.imageWidth || 1672} / ${p.imageHeight || 941}; object-fit:contain; background:#fbf4ea; border-radius:8px; flex-shrink:0;" loading="lazy" />`
+          ? (p.imageFrameAspect
+              ? `<div style="width:68px; aspect-ratio:${p.imageFrameAspect}; background:${p.imageBg || '#eef4f8'}; border-radius:8px; padding:4px; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><img src="${imgPath}" alt="${escapeHtml(sidebarAlt)}" style="max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:2px; border:1px solid #cbd5e1;" loading="lazy" /></div>`
+              : `<img src="${imgPath}" alt="${escapeHtml(sidebarAlt)}" style="width:68px; height:auto; aspect-ratio:${p.imageWidth || 1672} / ${p.imageHeight || 941}; object-fit:contain; background:#fbf4ea; border-radius:8px; flex-shrink:0;" loading="lazy" />`)
           : `<img src="${imgPath}" alt="${escapeHtml(sidebarAlt)}" style="width:48px; height:48px; object-fit:cover; border-radius:8px; flex-shrink:0;" loading="lazy" />`)
       : `<div style="width:48px; height:48px; border-radius:8px; background:var(--grad-navy-teal); color:white; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;">${getCategoryEmoji(p.category)}</div>`;
 

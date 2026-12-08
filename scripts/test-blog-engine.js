@@ -152,13 +152,15 @@ console.log('\n--- TEST 3: Older Test Blog Moves Down ---');
   console.log('Position 4:', grid[3].slug);
   console.log('Position 5:', grid[4].slug);
   console.log('Position 6:', grid[5].slug);
+  console.log('Position 7:', grid[6].slug);
   const isSorted = (
-    grid[0].slug === 'ai-video-editing-reel-opening' &&
-    grid[1].slug === 'ai-skills-future-careers-2027-2030' &&
-    grid[2].slug === 'high-demand-courses-2027-ai-skills-careers' &&
-    grid[3].slug === 'ai-seo-geo-digital-marketing-2026' &&
-    grid[4].slug === 'n8n-ai-automation-beginners' &&
-    grid[5].slug === 'test-older-blog'
+    grid[0].slug === 'ai-video-editing-motion-graphics-antigravity-guide' &&
+    grid[1].slug === 'ai-video-editing-reel-opening' &&
+    grid[2].slug === 'ai-skills-future-careers-2027-2030' &&
+    grid[3].slug === 'high-demand-courses-2027-ai-skills-careers' &&
+    grid[4].slug === 'ai-seo-geo-digital-marketing-2026' &&
+    grid[5].slug === 'n8n-ai-automation-beginners' &&
+    grid[6].slug === 'test-older-blog'
   );
   console.log('Is sorting correct?', isSorted ? 'PASS' : 'FAIL');
 }

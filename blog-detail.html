@@ -19,6 +19,11 @@
         var id = (params.get('id') || '').trim();
         var canLink = document.getElementById('page-canonical');
         if (id) {
+          if (id === 'ai-video-editing-motion-graphics-antigravity-guide') {
+            if (canLink) canLink.setAttribute('href', 'https://novaskills.in/blog/ai-video-editing-motion-graphics-antigravity-guide/');
+            window.location.replace('/blog/ai-video-editing-motion-graphics-antigravity-guide/');
+            return;
+          }
           if (id === 'ai-video-editing-reel-opening') {
             if (canLink) canLink.setAttribute('href', 'https://novaskills.in/blog/ai-video-editing-reel-opening/');
             window.location.replace('/blog/ai-video-editing-reel-opening/');
