@@ -104,6 +104,7 @@ expectedAcademies.forEach(slug => {
 // Blog articles
 const expectedBlogs = [
   'waseeullah-mansoori',
+  'ai-digital-marketing-2027-build-ai-marketing-team',
   'ai-video-editing-motion-graphics-antigravity-guide',
   'ai-video-editing-reel-opening',
   'ai-skills-future-careers-2027-2030',
@@ -133,8 +134,8 @@ publishedCourses.forEach(course => {
   assert(locMatches.includes(expectedUrl), `Course in sitemap: ?id=${course.id}`);
 });
 
-// Total expected URLs: 1 + 6 + 4 + 1 + 12 + 7 + 1 + 36 + 109 = 177
-assert(locMatches.length === 177, `Total sitemap URL inventory matches exactly 177 pages (found: ${locMatches.length})`);
+// Total expected URLs: 1 + 6 + 4 + 1 + 12 + 8 + 1 + 36 + 109 = 178
+assert(locMatches.length === 178, `Total sitemap URL inventory matches exactly 178 pages (found: ${locMatches.length})`);
 
 // Negative assertion: Excluded routes
 const excludedRoutes = [

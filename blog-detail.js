@@ -41,6 +41,7 @@ function populateArticle(post) {
 
   // Map specific OG / Twitter images for blog posts
   const blogImageMap = {
+    'ai-digital-marketing-2027-build-ai-marketing-team': 'https://novaskills.in/images/seo/og-blog-ai-digital-marketing-2027.jpg',
     'ai-video-editing-motion-graphics-antigravity-guide': 'https://novaskills.in/images/blog/nova-skills-ai-video-editing-antigravity-guide.webp',
     'ai-video-editing-reel-opening': 'https://novaskills.in/images/blog/nova-skills-reel-opening.webp',
     'ai-skills-future-careers-2027-2030': 'https://novaskills.in/images/seo/ai-skills-future-careers-2027-2030.jpg',

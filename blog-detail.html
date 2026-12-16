@@ -19,6 +19,11 @@
         var id = (params.get('id') || '').trim();
         var canLink = document.getElementById('page-canonical');
         if (id) {
+          if (id === 'ai-digital-marketing-2027-build-ai-marketing-team') {
+            if (canLink) canLink.setAttribute('href', 'https://novaskills.in/blog/ai-digital-marketing-2027-build-ai-marketing-team/');
+            window.location.replace('/blog/ai-digital-marketing-2027-build-ai-marketing-team/');
+            return;
+          }
           if (id === 'ai-video-editing-motion-graphics-antigravity-guide') {
             if (canLink) canLink.setAttribute('href', 'https://novaskills.in/blog/ai-video-editing-motion-graphics-antigravity-guide/');
             window.location.replace('/blog/ai-video-editing-motion-graphics-antigravity-guide/');
@@ -260,9 +265,9 @@
   <div id="ns-footer"></div>
 
   <!-- JavaScript -->
-  <script src="/js/data.min.js?v=20261208b" defer></script>
+  <script src="/js/data.min.js?v=20261217a" defer></script>
   <script src="/js/components.min.js?v=3.2.0" defer></script>
   <script src="/js/nova-ai-widget.min.js" defer></script>
-  <script src="/js/blog-detail.min.js?v=20261208b" defer></script>
+  <script src="/js/blog-detail.min.js?v=20261217a" defer></script>
 </body>
 </html>

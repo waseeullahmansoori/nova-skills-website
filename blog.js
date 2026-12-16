@@ -389,6 +389,9 @@ function renderBlogGrid() {
       : `width:100%; height:100%; object-fit:${thumbFit}; display:block;`;
     const avatarLabel = p.authorAvatar || getInitials(p.author);
     const creditLabel = p.creditText || p.author || 'Nova Skills';
+    const badgeLabel = p.badgeText || (p.trending ? '🔥 Trending' : '');
+    const ctaText = p.ctaLabel ? `${escapeHtml(p.ctaLabel)} →` : 'Read Article →';
+    const dateSpan = p.showDate ? `<span class="blog-meta-dot">•</span><span class="blog-read-time">📅 ${escapeHtml(formatDate(p.publishedAt || p.publishDate || p.date))}</span>` : '';
 
     const thumbContent = imgPath
       ? `<a href="${postUrl}" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;" aria-label="${escapeHtml(p.title || 'Article')}"><img src="${imgPath}" alt="${escapeHtml(imageAlt)}" ${thumbImgDims} style="${thumbImgStyle}" loading="lazy" /></a>`
@@ -397,7 +400,7 @@ function renderBlogGrid() {
     return `
       <article class="blog-card">
         <div class="blog-card-thumb" style="${thumbBoxStyle}">
-          ${p.trending ? '<span class="blog-trending-badge">🔥 Trending</span>' : ''}
+          ${badgeLabel ? `<span class="blog-trending-badge">${escapeHtml(badgeLabel)}</span>` : ''}
           ${thumbContent}
         </div>
         <div class="blog-card-body">
@@ -407,10 +410,11 @@ function renderBlogGrid() {
           <div class="blog-card-meta">
             <div class="blog-author-avatar">${escapeHtml(avatarLabel)}</div>
             <span class="blog-author-name">${escapeHtml(creditLabel)}</span>
+            ${dateSpan}
             <span class="blog-meta-dot">•</span>
             <span class="blog-read-time">${p.readingTime || p.readTime || 8} min</span>
           </div>
-          <a href="${postUrl}" class="blog-read-more">Read Article →</a>
+          <a href="${postUrl}" class="blog-read-more">${ctaText}</a>
         </div>
       </article>
     `;
@@ -721,6 +725,7 @@ function getCategoryEmoji(cat) {
   const map = {
     'Career Advice': '🎯',
     'Career Guidance': '🎯',
+    'AI Digital Marketing': '🚀',
     'Digital Marketing': '📊',
     'Design': '🎨',
     'Graphic Design': '🎨',
@@ -743,6 +748,7 @@ function getCategoryGradient(cat) {
   const map = {
     'Career Advice': 'linear-gradient(135deg, #011731, #0599a8)',
     'Career Guidance': 'linear-gradient(135deg, #011731, #0599a8)',
+    'AI Digital Marketing': 'linear-gradient(135deg, #061934, #009C9C)',
     'Digital Marketing': 'linear-gradient(135deg, #FF6B00, #FF9A3C)',
     'Design': 'linear-gradient(135deg, #EC4899, #8B5CF6)',
     'Graphic Design': 'linear-gradient(135deg, #EC4899, #8B5CF6)',
