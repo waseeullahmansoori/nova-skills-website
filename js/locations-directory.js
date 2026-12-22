@@ -31,29 +31,53 @@
     const cards = Array.from(citiesGrid.querySelectorAll('.loc-city-card'));
     const totalCities = cards.length;
 
+    // Normalizer for alias, punctuation, hyphen, space and district matching
+    // Strict substring/token matching prevents false cross-city hits (e.g. Jaipur vs Jeypore)
+    function normalizeLocSearch(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\-\u2013\u2014\/(),.'+]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function compactLocSearch(str) {
+      return normalizeLocSearch(str).replace(/\s+/g, '');
+    }
+
     // Filter state handler
     function filterLocations(sourceType = 'user_action') {
-      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const rawQuery = (searchInput ? searchInput.value : '').trim();
+      const normQuery = normalizeLocSearch(rawQuery);
+      const compactQuery = compactLocSearch(rawQuery);
+      const queryWords = normQuery ? normQuery.split(' ').filter(Boolean) : [];
       const selectedState = (stateSelect ? stateSelect.value : 'all').trim().toLowerCase();
 
       // Show/hide clear search button
       if (clearSearchBtn) {
-        clearSearchBtn.style.display = query.length > 0 ? 'block' : 'none';
+        clearSearchBtn.style.display = rawQuery.length > 0 ? 'block' : 'none';
       }
 
       let visibleCount = 0;
 
       cards.forEach(card => {
-        const cityName = (card.getAttribute('data-city') || '').toLowerCase();
-        const stateName = (card.getAttribute('data-state') || '').toLowerCase();
-        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+        const cityName = normalizeLocSearch(card.getAttribute('data-city') || '');
+        const stateRaw = (card.getAttribute('data-state') || '').trim().toLowerCase();
+        const stateName = normalizeLocSearch(card.getAttribute('data-state') || '');
+        const districtName = normalizeLocSearch(card.getAttribute('data-district') || '');
+        const aliasRaw = card.getAttribute('data-aliases') || '';
+        const aliasList = aliasRaw.split(',').map(normalizeLocSearch).filter(Boolean);
+        const keywords = normalizeLocSearch(card.getAttribute('data-keywords') || '');
 
-        const matchesQuery = !query ||
-          cityName.includes(query) ||
-          stateName.includes(query) ||
-          keywords.includes(query);
+        const combinedHaystack = [cityName, stateName, districtName, ...aliasList, keywords].filter(Boolean).join(' ');
+        const haystackTokens = combinedHaystack.split(' ').filter(Boolean);
 
-        const matchesState = selectedState === 'all' || stateName === selectedState;
+        const matchesQuery = !normQuery ||
+          combinedHaystack.includes(normQuery) ||
+          (queryWords.length > 1 && queryWords.every(w => haystackTokens.some(t => t.includes(w)))) ||
+          (compactQuery.length >= 2 && [cityName, districtName, ...aliasList].some(item => compactLocSearch(item).includes(compactQuery)));
+
+        const matchesState = selectedState === 'all' || stateRaw === selectedState;
 
         if (matchesQuery && matchesState) {
           card.style.display = '';
@@ -161,24 +185,35 @@
   }
 
   // Global helper for city demo booking modal trigger
-  window.openLocationDemo = function (citySlug, cityName) {
+  window.openLocationDemo = function (citySlug, cityName, stateName, courseId, courseName) {
     try {
       sessionStorage.setItem('nova_last_city_slug', citySlug || '');
       sessionStorage.setItem('nova_last_city_name', cityName || '');
+      if (stateName) sessionStorage.setItem('nova_last_city_state', stateName);
     } catch (e) {}
 
     // Track demo modal open
     if (typeof window.sendGA4Event === 'function') {
       window.sendGA4Event('location_demo_open', {
         location_slug: citySlug || '',
+        location_state: stateName || '',
+        course_id: courseId || '',
         cta_placement: 'directory_card'
       });
     }
 
     if (typeof window.openDemoModal === 'function') {
-      window.openDemoModal({ city: cityName || '', sourceCta: 'directory_card' });
+      window.openDemoModal({
+        city: cityName || '',
+        citySlug: citySlug || '',
+        state: stateName || '',
+        courseId: courseId || '',
+        courseName: courseName || '',
+        sourcePage: window.location.pathname,
+        sourceCta: 'directory_card'
+      });
     } else if (typeof window.openFreeDemoModal === 'function') {
-      window.openFreeDemoModal();
+      window.openFreeDemoModal(courseId || '');
     } else {
       const demoModal = document.getElementById('demo-booking-modal') || document.querySelector('.free-demo-modal');
       if (demoModal) {
@@ -191,22 +226,33 @@
   };
 
   // Global helper for city consultation modal trigger
-  window.openLocationConsultation = function (citySlug, cityName) {
+  window.openLocationConsultation = function (citySlug, cityName, stateName, courseId, courseName) {
     try {
       sessionStorage.setItem('nova_last_city_slug', citySlug || '');
       sessionStorage.setItem('nova_last_city_name', cityName || '');
+      if (stateName) sessionStorage.setItem('nova_last_city_state', stateName);
     } catch (e) {}
 
     // Track consultation open
     if (typeof window.sendGA4Event === 'function') {
       window.sendGA4Event('location_consultation_open', {
         location_slug: citySlug || '',
+        location_state: stateName || '',
+        course_id: courseId || '',
         cta_placement: 'directory_card'
       });
     }
 
     if (typeof window.openCounsellingModal === 'function') {
-      window.openCounsellingModal({ city: cityName || '', sourceCta: 'directory_card' });
+      window.openCounsellingModal({
+        city: cityName || '',
+        citySlug: citySlug || '',
+        state: stateName || '',
+        courseId: courseId || '',
+        courseName: courseName || '',
+        sourcePage: window.location.pathname,
+        sourceCta: 'directory_card'
+      });
     } else if (typeof window.openConsultationPopup === 'function') {
       window.openConsultationPopup();
     } else if (typeof window.openConsultationModal === 'function') {

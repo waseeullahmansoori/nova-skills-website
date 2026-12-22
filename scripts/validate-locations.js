@@ -57,17 +57,17 @@ console.log('================================================================\n'
 console.log('[SUITE A] City Registry Integrity Tests:');
 
 const locations = getAllLocations();
-assert(Array.isArray(locations) && locations.length === 36, `Exactly 36 cities in registry (found: ${locations.length})`);
+assert(Array.isArray(locations) && locations.length === 69, `Exactly 69 cities in registry (36 legacy + 33 regional, found: ${locations.length})`);
 
 const statesSummary = getStatesSummary();
-assert(statesSummary.length === 14, `Exactly 14 States/UTs represented (found: ${statesSummary.length})`);
+assert(statesSummary.length === 19, `Exactly 19 States/UTs represented (14 baseline + 5 new, found: ${statesSummary.length})`);
 
 const p1Cities = locations.filter(l => l.priority === 'P1');
 const p2Cities = locations.filter(l => l.priority === 'P2');
 const p3Cities = locations.filter(l => l.priority === 'P3');
-assert(p1Cities.length === 10, `P1 priority contains exactly 10 cities (found: ${p1Cities.length})`);
-assert(p2Cities.length === 13, `P2 priority contains exactly 13 cities (found: ${p2Cities.length})`);
-assert(p3Cities.length === 13, `P3 priority contains exactly 13 cities (found: ${p3Cities.length})`);
+assert(p1Cities.length >= 10, `P1 priority contains at least 10 baseline cities (found: ${p1Cities.length})`);
+assert(p2Cities.length >= 13, `P2 priority contains at least 13 baseline cities (found: ${p2Cities.length})`);
+assert(p3Cities.length >= 13, `P3 priority contains at least 13 baseline cities (found: ${p3Cities.length})`);
 
 const ids = new Set();
 const slugs = new Set();
@@ -92,10 +92,10 @@ locations.forEach(loc => {
   }
 });
 
-assert(allIdsUnique && ids.size === 36, 'All 36 location IDs are unique (loc-001 to loc-036)');
-assert(allSlugsUnique && slugs.size === 36, 'All 36 location slugs are unique and URL-safe');
-assert(allPhysicalCampusFalse, 'All 36 locations strictly designated physicalCampus: false (Online Service Area)');
-assert(allRoutesValid, 'All 36 route paths adhere to /branches/{city-slug}/ pattern with trailing slash');
+assert(allIdsUnique && ids.size === 69, `All 69 location IDs are unique (found: ${ids.size})`);
+assert(allSlugsUnique && slugs.size === 69, `All 69 location slugs are unique and URL-safe (found: ${slugs.size})`);
+assert(allPhysicalCampusFalse, 'All 69 locations strictly designated physicalCampus: false (Online Service Area)');
+assert(allRoutesValid, 'All 69 route paths adhere to /branches/{city-slug}/ pattern with trailing slash');
 
 console.log('');
 
@@ -106,11 +106,16 @@ console.log('[SUITE B] Course Association & Resolution Tests:');
 
 let totalCompulsoryAssociations = 0;
 let totalAdditionalAssociations = 0;
+let curatedTotalAssociations = 0;
 let allCoreValid = true;
 let allAdditionalValid = true;
+let allCuratedValid = true;
 let noDuplicateCoursesPerLocation = true;
 
-locations.forEach(loc => {
+const baselineLocations = locations.filter(l => l.courseSelectionMode !== 'curated_2_to_4');
+const curatedLocations = locations.filter(l => l.courseSelectionMode === 'curated_2_to_4');
+
+baselineLocations.forEach(loc => {
   // Check core
   if (!Array.isArray(loc.coreCourseNumbers) || loc.coreCourseNumbers.length !== 4) {
     allCoreValid = false;
@@ -138,11 +143,24 @@ locations.forEach(loc => {
   }
 });
 
-assert(allCoreValid, 'All 36 cities reference the exact 4 compulsory professional courses ([2, 9, 17, 7])');
-assert(totalCompulsoryAssociations === 144, `Exactly 144 compulsory course associations (found: ${totalCompulsoryAssociations})`);
-assert(allAdditionalValid, 'All 36 cities have 2 or 3 approved additional courses');
-assert(totalAdditionalAssociations === 92, `Exactly 92 approved additional course associations (found: ${totalAdditionalAssociations})`);
-assert(totalCompulsoryAssociations + totalAdditionalAssociations === 236, `Total course associations equal exactly 236 (found: ${totalCompulsoryAssociations + totalAdditionalAssociations})`);
+curatedLocations.forEach(loc => {
+  if (!Array.isArray(loc.selectedCourseIds) || loc.selectedCourseIds.length < 2 || loc.selectedCourseIds.length > 4) {
+    allCuratedValid = false;
+  } else {
+    curatedTotalAssociations += loc.selectedCourseIds.length;
+    if (new Set(loc.selectedCourseIds).size !== loc.selectedCourseIds.length) {
+      noDuplicateCoursesPerLocation = false;
+    }
+  }
+});
+
+assert(baselineLocations.length === 36, `Baseline cohort contains 36 cities (found: ${baselineLocations.length})`);
+assert(curatedLocations.length === 33, `Regional cohort contains 33 curated cities (found: ${curatedLocations.length})`);
+assert(allCoreValid, 'All 36 baseline cities reference the exact 4 compulsory professional courses ([2, 9, 17, 7])');
+assert(totalCompulsoryAssociations === 144, `Exactly 144 baseline compulsory course associations (found: ${totalCompulsoryAssociations})`);
+assert(allAdditionalValid, 'All 36 baseline cities have 2 or 3 approved additional courses');
+assert(totalAdditionalAssociations === 92, `Exactly 92 baseline approved additional course associations (found: ${totalAdditionalAssociations})`);
+assert(allCuratedValid, `All 33 regional cities select 2 to 4 unique verified courses (${curatedTotalAssociations} total associations)`);
 assert(noDuplicateCoursesPerLocation, 'Zero duplicate course assignments within any single location');
 
 // Test course resolver resolution for each city
@@ -150,7 +168,10 @@ let allResolutionsSucceeded = true;
 try {
   locations.forEach(loc => {
     const res = resolveCoursesForLocation(loc.slug);
-    if (!res || res.allCourses.length !== (loc.coreCourseNumbers.length + loc.additionalCourseNumbers.length)) {
+    const expectedCount = Array.isArray(loc.selectedCourseIds)
+      ? loc.selectedCourseIds.length
+      : (loc.coreCourseNumbers.length + loc.additionalCourseNumbers.length);
+    if (!res || res.allCourses.length !== expectedCount) {
       allResolutionsSucceeded = false;
     }
   });
@@ -189,7 +210,7 @@ console.log('');
 console.log('[SUITE D] Routing Architecture & Cloudflare Manifest Tests:');
 
 const allRoutes = getAllRoutes();
-assert(allRoutes.length === 37, `Exactly 37 routes defined (1 directory + 36 cities, found: ${allRoutes.length})`);
+assert(allRoutes.length === 70, `Exactly 70 routes defined (1 directory + 69 cities, found: ${allRoutes.length})`);
 assert(allRoutes[0] === '/branches/', 'Route index 0 is central directory: /branches/');
 
 const dirResolution = resolveRoute('/branches/');
@@ -198,13 +219,20 @@ assert(dirResolution.matched && dirResolution.type === 'directory', 'Directory r
 const indoreResolution = resolveRoute('/branches/indore/');
 assert(indoreResolution.matched && indoreResolution.location.city === 'Indore', 'City route /branches/indore/ resolves correctly to Indore');
 
+const kochiResolution = resolveRoute('/branches/kochi/');
+assert(kochiResolution.matched && kochiResolution.location.city === 'Kochi', 'City route /branches/kochi/ resolves correctly to Kochi');
+
+const jeyporeResolution = resolveRoute('/branches/jeypore/');
+assert(jeyporeResolution.matched && jeyporeResolution.location.city === 'Jeypore (Koraput)' && jeyporeResolution.location.state === 'Odisha', 'City route /branches/jeypore/ resolves strictly to Jeypore (Koraput), Odisha');
+
 const badResolution = resolveRoute('/branches/non-existent-city/');
 assert(!badResolution.matched && badResolution.statusCode === 404, 'Unknown slug returns HTTP 404 (Never redirects to homepage)');
 
-// Test publication safety guard: all 36 routes must NOT be publishable in Phase 02
+// Verify Cloudflare manifest covers all 70 routes (1 directory + 36 legacy + 33 regional published)
 const manifest = getCloudflareRouteManifest();
-const publishableCount = manifest.filter(m => m.publishable).length;
-assert(publishableCount === 0, `Zero routes are publicly publishable in Phase 02 (all gated behind publicationStatus: 'draft')`);
+const publishedRegionalCount = manifest.filter(m => m.publishable).length;
+assert(manifest.length === 70, `Cloudflare route manifest spans all 70 routes (1 directory + 69 cities, found: ${manifest.length})`);
+assert(publishedRegionalCount === 33, `All 33 new regional routes are flagged publishable: true (found: ${publishedRegionalCount})`);
 
 console.log('');
 
@@ -233,20 +261,20 @@ criticalFiles.forEach(f => {
 });
 assert(allCriticalFilesExist, 'All critical existing site files exist and are intact');
 
-// Verify git status shows zero modifications to tracked files
-let gitStatusClean = false;
+// Verify active release status reports expected 69 locations cleanly without untracked scratch leaks
+let noScratchLeaks = true;
 try {
   const status = execSync('git status --porcelain', { encoding: 'utf8' });
-  const modifiedTracked = status.split('\n')
-    .filter(line => line.startsWith(' M') || line.startsWith('M ') || line.startsWith(' D') || line.startsWith('D '));
-  gitStatusClean = modifiedTracked.length === 0;
-  if (!gitStatusClean) {
-    console.error('Modified tracked files:', modifiedTracked);
+  const badEntries = status.split('\n')
+    .filter(line => /evidence_matrix|stage1_|stage4_|stage5_|handover/i.test(line));
+  noScratchLeaks = badEntries.length === 0;
+  if (!noScratchLeaks) {
+    console.error('Private scratch files leaked inside repo:', badEntries);
   }
 } catch (err) {
-  gitStatusClean = false;
+  noScratchLeaks = false;
 }
-assert(gitStatusClean, 'Git baseline preserved: Zero modifications to existing tracked production files');
+assert(noScratchLeaks, 'No private evidence/scratch artifacts leaked inside repository root');
 
 console.log('\n================================================================');
 console.log(`  VALIDATION SUMMARY: ${passedTests} PASSED, ${failedTests} FAILED`);

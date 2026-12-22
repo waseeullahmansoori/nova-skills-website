@@ -977,7 +977,7 @@ ${heroSectionHtml}
               <span>💬</span> Free Consultation
             </button>
             <a href="/branches/" class="city-btn city-btn-secondary">
-              <span>🌐</span> View All 36 Locations
+              <span>🌐</span> View All ${require('../lib/locations').getAllLocations().length} Locations
             </a>
           </div>
         </div>
@@ -993,7 +993,7 @@ ${heroSectionHtml}
           <span style="font-weight: 700; color: var(--city-navy);">Explore More at Nova Skills:</span>
           <a href="/courses.html" style="color: var(--city-primary); margin-left: 12px; text-decoration: underline;">All Courses (${NovaCourseData.getGlobalCourseCount()})</a>
           <span style="color: var(--city-border); margin: 0 8px;">|</span>
-          <a href="/branches/" style="color: var(--city-primary); text-decoration: underline;">All Learning Locations (36)</a>
+          <a href="/branches/" style="color: var(--city-primary); text-decoration: underline;">All Learning Locations (${require('../lib/locations').getAllLocations().length})</a>
           <span style="color: var(--city-border); margin: 0 8px;">|</span>
           <a href="/contact.html" style="color: var(--city-primary); text-decoration: underline;">Contact &amp; Campus Info</a>
         </div>

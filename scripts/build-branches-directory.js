@@ -36,6 +36,8 @@ function escapeHtml(str) {
 function buildDirectoryHtml() {
   const locations = getAllLocations();
   const statesSummary = getStatesSummary();
+  const totalCitiesCount = locations.length;
+  const totalStatesCount = statesSummary.length;
 
   // Core 4 courses data
   const coreCourses = [
@@ -50,36 +52,44 @@ function buildDirectoryHtml() {
     return `<option value="${escapeHtml(s.state.toLowerCase())}">${escapeHtml(s.state)} (${s.count} ${s.count === 1 ? 'City' : 'Cities'})</option>`;
   }).join('\n                ');
 
-  // 2. Generate 36 City Cards
+  // 2. Generate All City Cards
   const cityCardsHtml = locations.map(loc => {
     const courseRes = resolveCoursesForLocation(loc.slug);
-    const additionalTitles = courseRes.additionalCourses.map(c => c.title).slice(0, 3);
-    const keywords = [loc.city, loc.state, loc.stateCode, ...additionalTitles].join(' ').toLowerCase();
+    const isCuratedNew = loc.courseSelectionMode === 'curated_2_to_4' && Array.isArray(courseRes.curatedCourses);
+    const pathwayCourses = isCuratedNew ? courseRes.curatedCourses : courseRes.additionalCourses;
+    const pathwayTitles = pathwayCourses.map(c => c.title).slice(0, 4);
+    const aliases = Array.isArray(loc.aliases) ? loc.aliases : [];
+    const keywords = [loc.city, loc.district || '', loc.state, loc.stateCode, ...aliases, ...pathwayTitles].filter(Boolean).join(' ').toLowerCase();
 
-    // Publication check (Gate 05 & Gate 19): Link verified preview/published city pages to /branches/{slug}/
+    // Publication check: Link verified preview/published city pages to /branches/{slug}/
     const isPublished = loc.publicationStatus === 'published' || loc.publicationStatus === 'preview_ready';
     const exploreHref = isPublished ? `/branches/${loc.slug}/` : '/courses.html';
     const exploreLabel = isPublished ? 'View City Page →' : 'Explore Courses';
 
-    const additionalTagsHtml = additionalTitles.map(t => {
+    const additionalTagsHtml = pathwayTitles.slice(0, 3).map(t => {
       return `<span class="loc-pathway-tag">${escapeHtml(t)}</span>`;
     }).join('\n                    ');
 
-    return `
-          <!-- City Card: ${escapeHtml(loc.city)} -->
-          <article class="loc-city-card" data-city="${escapeHtml(loc.city.toLowerCase())}" data-state="${escapeHtml(loc.state.toLowerCase())}" data-slug="${escapeHtml(loc.slug)}" data-keywords="${escapeHtml(keywords)}">
-            <header class="loc-city-card-header">
-              <div class="loc-city-title-group">
-                <h3 class="loc-city-name">${escapeHtml(loc.city)}</h3>
-                <span class="loc-city-state">${escapeHtml(loc.state)}</span>
-              </div>
-              <span class="loc-city-mode-badge" title="Live Interactive Online Training">💻 Live Online</span>
-            </header>
+    const thumbHtml = (loc.heroImage && loc.heroImage.cardWebp)
+      ? `<div class="loc-card-thumb"><img src="${escapeHtml(loc.heroImage.cardWebp)}" alt="${escapeHtml(loc.heroImage.alt || (loc.city + ' Live Online Learning Preview'))}" width="480" height="270" loading="lazy" decoding="async" /></div>`
+      : '';
 
-            <div class="loc-city-divider"></div>
+    const demoCourse = (courseRes.allCourses || []).find(c => c.freeDemo);
+    const firstCourse = (courseRes.allCourses || [])[0] || {};
+    const actionBtnHtml = demoCourse
+      ? `<button type="button" class="loc-card-btn-demo" onclick="window.openLocationDemo('${escapeHtml(loc.slug)}', '${escapeHtml(loc.city)}', '${escapeHtml(loc.state)}', '${escapeHtml(demoCourse.id)}', '${escapeHtml(demoCourse.title)}')" aria-label="Book Free Live Online Demo for ${escapeHtml(loc.city)}">Book Demo</button>`
+      : `<button type="button" class="loc-card-btn-demo" onclick="window.openLocationConsultation('${escapeHtml(loc.slug)}', '${escapeHtml(loc.city)}', '${escapeHtml(loc.state)}', '${escapeHtml(firstCourse.id || '')}', '${escapeHtml(firstCourse.title || '')}')" aria-label="Request Course Counselling for ${escapeHtml(loc.city)}">Counselling</button>`;
 
-            <div class="loc-city-courses-block">
-              <div class="loc-courses-label">Core Professional Programs</div>
+    const aliasHintHtml = aliases.length > 0
+      ? `<p class="loc-alias-hint">Also searched as: ${escapeHtml(aliases.slice(0, 4).join(', '))}</p>`
+      : '';
+
+    const coursesSectionHtml = isCuratedNew
+      ? `<div class="loc-courses-label">Curated Online Tracks (${pathwayCourses.length} Matches)</div>
+              <div class="loc-additional-pathways-wrap">
+                ${additionalTagsHtml}
+              </div>`
+      : `<div class="loc-courses-label">Core Professional Programs</div>
               <div class="loc-core-programs-list">
                 Digital Marketing • Graphic Design • Video Editing • AI &amp; Automation
               </div>
@@ -87,12 +97,30 @@ function buildDirectoryHtml() {
               <div class="loc-courses-label" style="margin-top: 10px;">Recommended Pathways</div>
               <div class="loc-additional-pathways-wrap">
                 ${additionalTagsHtml}
+              </div>`;
+
+    return `
+          <!-- City Card: ${escapeHtml(loc.city)} -->
+          <article class="loc-city-card" data-city="${escapeHtml(loc.city.toLowerCase())}" data-state="${escapeHtml(loc.state.toLowerCase())}" data-district="${escapeHtml((loc.district || '').toLowerCase())}" data-aliases="${escapeHtml(aliases.join(',').toLowerCase())}" data-slug="${escapeHtml(loc.slug)}" data-keywords="${escapeHtml(keywords)}">
+            ${thumbHtml}
+            <header class="loc-city-card-header">
+              <div class="loc-city-title-group">
+                <h3 class="loc-city-name">${escapeHtml(loc.city)}</h3>
+                <span class="loc-city-state">${escapeHtml(loc.state)}${loc.district && !loc.city.includes(loc.district) ? ' • ' + escapeHtml(loc.district) + ' Dist.' : ''}</span>
               </div>
+              <span class="loc-city-mode-badge" title="Live Interactive Online Training Only (Sole campus in Siddharth Nagar, UP)">💻 Live Online</span>
+            </header>
+            ${aliasHintHtml}
+
+            <div class="loc-city-divider"></div>
+
+            <div class="loc-city-courses-block">
+              ${coursesSectionHtml}
             </div>
 
             <div class="loc-city-card-actions">
-              <a href="${exploreHref}" class="loc-card-btn-explore" aria-label="Explore courses for ${escapeHtml(loc.city)}">${exploreLabel}</a>
-              <button type="button" class="loc-card-btn-demo" onclick="window.openLocationDemo('${escapeHtml(loc.slug)}', '${escapeHtml(loc.city)}')" aria-label="Book Free Demo for ${escapeHtml(loc.city)}">Free Demo</button>
+              <a href="${exploreHref}" class="loc-card-btn-explore" aria-label="Explore live online courses for ${escapeHtml(loc.city)}">${exploreLabel}</a>
+              ${actionBtnHtml}
             </div>
           </article>`;
   }).join('\n');
@@ -106,7 +134,7 @@ function buildDirectoryHtml() {
         "@id": "https://novaskills.in/branches/#webpage",
         "url": "https://novaskills.in/branches/",
         "name": "Learning Locations & Nationwide Online Learning Hubs | Nova Skills",
-        "description": "Explore Nova Skills live online professional courses across 36 Indian cities. Find your location, compare learning paths and request a 2-Day Free Demo.",
+        "description": `Explore Nova Skills live online professional courses across ${totalCitiesCount} Indian cities and ${totalStatesCount} states & UTs. Find your location, compare learning paths and request a demo or counselling.`,
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://novaskills.in/#website",
@@ -133,11 +161,12 @@ function buildDirectoryHtml() {
       },
       {
         "@type": "ItemList",
-        "name": "Nova Skills 36 Nationwide Online Learning Locations",
-        "numberOfItems": 36,
+        "name": `Nova Skills ${totalCitiesCount} Nationwide Online Learning Locations`,
+        "numberOfItems": totalCitiesCount,
         "itemListElement": locations.map((loc, idx) => ({
           "@type": "ListItem",
           "position": idx + 1,
+          "url": `https://novaskills.in${loc.route}`,
           "name": `${loc.city}, ${loc.state}`,
           "description": `Live interactive online certification training for students in ${loc.city}, ${loc.state}.`
         }))
@@ -168,7 +197,7 @@ function buildDirectoryHtml() {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learning Locations &amp; Nationwide Online Learning Hubs | Nova Skills</title>
-  <meta name="description" content="Explore Nova Skills live online professional courses across 36 Indian cities. Find your location, compare learning paths and request a 2-Day Free Demo." />
+  <meta name="description" content="Explore Nova Skills live online professional courses across ${totalCitiesCount} Indian cities and ${totalStatesCount} states &amp; UTs. Compare local learning pathways and book a demo or counselling." />
   <meta name="keywords" content="Nova Skills branches, Nova Skills locations, live online classes India, digital marketing course, graphic design course, video editing course, AI training India" />
   <link rel="canonical" href="https://novaskills.in/branches/" />
   
@@ -180,7 +209,7 @@ function buildDirectoryHtml() {
   <meta property="og:site_name" content="Nova Skills" />
   <meta property="og:url" content="https://novaskills.in/branches/" />
   <meta property="og:title" content="Learning Locations &amp; Nationwide Online Learning Hubs | Nova Skills" />
-  <meta property="og:description" content="Explore Nova Skills live online professional courses across 36 Indian cities. Find your location, compare learning paths and request a 2-Day Free Demo." />
+  <meta property="og:description" content="Explore Nova Skills live online professional courses across ${totalCitiesCount} Indian cities and ${totalStatesCount} states &amp; UTs. Compare learning pathways and book a demo or counselling." />
   <meta property="og:image" content="https://novaskills.in/public/images/seo/og-banner.png?v=2026" />
   <meta property="og:locale" content="en_IN" />
 
@@ -188,7 +217,7 @@ function buildDirectoryHtml() {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@novaskills_in" />
   <meta name="twitter:title" content="Learning Locations &amp; Nationwide Online Learning Hubs | Nova Skills" />
-  <meta name="twitter:description" content="Explore Nova Skills live online professional courses across 36 Indian cities. Find your location, compare learning paths and request a 2-Day Free Demo." />
+  <meta name="twitter:description" content="Explore Nova Skills live online professional courses across ${totalCitiesCount} Indian cities and ${totalStatesCount} states &amp; UTs. Compare learning pathways and book a demo or counselling." />
   <meta name="twitter:image" content="https://novaskills.in/public/images/seo/og-banner.png?v=2026" />
 
   <!-- Favicon & Fonts Preload -->
@@ -198,7 +227,7 @@ function buildDirectoryHtml() {
 
   <!-- Base Site Styles & Scoped Directory Styles -->
   <link rel="stylesheet" href="/css/styles.min.css?v=2.9.0" />
-  <link rel="stylesheet" href="/css/locations-directory.css?v=2.9.1" />
+  <link rel="stylesheet" href="/css/locations-directory.css?v=2.9.2" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -226,15 +255,15 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
               Your Next Skill <span class="loc-hero-title-accent">Has No City Limits.</span>
             </h1>
             <p class="loc-hero-subtitle">
-              Discover professional courses and live interactive online learning opportunities across 36 selected Indian cities. Practical skills, direct mentor reviews, and career-first portfolios.
+              Discover professional courses and live interactive online learning opportunities across ${totalCitiesCount} Indian cities and ${totalStatesCount} states &amp; UTs. Practical skills, direct mentor reviews, and career-first portfolios.
             </p>
 
             <div class="loc-hero-metrics" aria-label="Nationwide Coverage Overview">
               <div class="loc-metric-pill">
-                <strong>36</strong> Selected Cities
+                <strong>${totalCitiesCount}</strong> Selected Cities
               </div>
               <div class="loc-metric-pill">
-                <strong>14</strong> States &amp; UTs
+                <strong>${totalStatesCount}</strong> States &amp; UTs
               </div>
               <div class="loc-metric-pill">
                 <strong>12</strong> Professional Academies
@@ -295,7 +324,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
                 type="text" 
                 id="city-search-input" 
                 class="loc-search-input" 
-                placeholder="Search by city (e.g. Indore, Jaipur, Lucknow, Patna)..." 
+                placeholder="Search by city, district, state or spelling (e.g., Kochi, Cochin, Bengaluru, Vizag)..." 
                 aria-label="Search learning locations by city or state"
                 autocomplete="off"
               />
@@ -305,7 +334,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
             <!-- State Dropdown Filter -->
             <div class="loc-select-box">
               <select id="state-filter-select" class="loc-select-input" aria-label="Filter locations by State or Union Territory">
-                <option value="all">All States &amp; UTs (36 Cities)</option>
+                <option value="all">All States &amp; UTs (${totalCitiesCount} Cities)</option>
                 ${stateOptionsHtml}
               </select>
             </div>
@@ -319,14 +348,14 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           <!-- Filter Live Status Row -->
           <div class="loc-filter-status-row">
             <span class="loc-result-badge">
-              Showing <strong id="cities-count">${locations.length}</strong> of ${locations.length} Learning Locations
+              Showing <strong id="cities-count">${totalCitiesCount}</strong> of ${totalCitiesCount} Learning Locations
             </span>
-            <span id="filter-live-announcer" class="sr-only" aria-live="polite">Showing all 36 learning locations.</span>
+            <span id="filter-live-announcer" class="sr-only" aria-live="polite">Showing all ${totalCitiesCount} learning locations.</span>
             <span>Delivery Format: <strong>Live Interactive Online</strong></span>
           </div>
         </div>
 
-        <!-- 36 City Cards Grid -->
+        <!-- City Cards Grid -->
         <div class="loc-cities-grid" id="cities-grid">
           ${cityCardsHtml}
         </div>
@@ -336,7 +365,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           <div class="loc-empty-icon" aria-hidden="true">📍</div>
           <h3 class="loc-empty-title">No matching location found</h3>
           <p class="loc-empty-desc">
-            We couldn't find a learning location matching your query. Try searching another city or clear your filters to view all 36 locations.
+            We couldn't find a learning location matching your query. Try searching another city, state, or alternate spelling, or clear your filters to view all ${totalCitiesCount} locations.
           </p>
           <button type="button" id="reset-empty-btn" class="loc-btn loc-btn-primary">
             Clear Filters &amp; View All Locations
@@ -356,7 +385,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           <span class="loc-section-tag">Flagship Curriculum</span>
           <h2 class="loc-section-title" id="pathways-heading">Four Skills. Multiple Career Directions.</h2>
           <p class="loc-section-subtitle">
-            The four compulsory professional programs available to learners across all 36 cities via live interactive online batches.
+            Core career programs and tailored 2–4 course regional shortlists available to learners across all ${totalCitiesCount} locations via live interactive online batches.
           </p>
         </header>
 
@@ -692,9 +721,9 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           <!-- Live Interactive Online -->
           <div class="loc-comparison-card highlight-online">
             <span class="loc-comparison-badge">💻 Live Online Learning Locations</span>
-            <h3 class="loc-comparison-title">36 Cities Across 14 States &amp; UTs</h3>
+            <h3 class="loc-comparison-title">${totalCitiesCount} Cities Across ${totalStatesCount} States &amp; UTs</h3>
             <p class="loc-comparison-desc">
-              All 36 locations in this directory operate as live interactive online service areas, allowing students to learn without relocating.
+              All ${totalCitiesCount} locations in this directory operate as live interactive online service areas, allowing students to learn without relocating.
             </p>
             <ul class="loc-comparison-features">
               <li class="loc-comparison-feature-item">
@@ -716,7 +745,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
 
         <!-- Strict Consumer Disclosure Box -->
         <div class="loc-transparency-box" role="note">
-          <strong>Important Institutional Note:</strong> The 36 locations listed in this directory designate authorized online learning service areas and regional student cohorts. Nova Skills does not operate brick-and-mortar branch campuses or franchise offices in these cities. Classroom training is conducted exclusively at our official Siddharth Nagar, Uttar Pradesh campus.
+          <strong>Important Institutional Note:</strong> The ${totalCitiesCount} locations listed in this directory designate authorized online learning service areas and regional student cohorts. Nova Skills does not operate brick-and-mortar branch campuses or franchise offices in these cities. Classroom training is conducted exclusively at our official Siddharth Nagar, Uttar Pradesh campus.
         </div>
 
       </div>
@@ -769,17 +798,17 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
               <svg class="loc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="loc-faq-answer">
-              <p>Yes. Students from all 36 listed cities can enroll in live interactive online batches. All sessions include live two-way mentor interactions, hands-on project reviews, recorded lecture archives, and weekend doubt-clearing sessions.</p>
+              <p>Yes. Students from all ${totalCitiesCount} listed cities across ${totalStatesCount} states &amp; UTs can enroll in live interactive online batches. All sessions include live two-way mentor interactions, hands-on project reviews, recorded lecture archives, and weekend doubt-clearing sessions.</p>
             </div>
           </details>
 
           <details class="loc-faq-item">
             <summary class="loc-faq-question">
-              <span>Does Nova Skills have physical campuses in all 36 listed cities?</span>
+              <span>Does Nova Skills have physical campuses in all ${totalCitiesCount} listed cities?</span>
               <svg class="loc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="loc-faq-answer">
-              <p>No. Nova Skills' physical classroom campus is located in Siddharth Nagar, Uttar Pradesh. The 36 cities listed in this directory represent our live online learning service areas, where students participate through high-definition live interactive virtual classrooms.</p>
+              <p>No. Nova Skills' physical classroom campus is located in Siddharth Nagar, Uttar Pradesh. The ${totalCitiesCount} cities listed in this directory represent our live online learning service areas, where students participate through high-definition live interactive virtual classrooms.</p>
             </div>
           </details>
 
@@ -876,7 +905,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
   <script src="/js/data.min.js?v=3.1.0" defer></script>
   <script src="/js/components.min.js?v=3.2.0" defer></script>
   <script src="/js/icon-system.js" defer></script>
-  <script src="/js/locations-directory.js" defer></script>
+  <script src="/js/locations-directory.js?v=2.0.0" defer></script>
 </body>
 </html>`;
 

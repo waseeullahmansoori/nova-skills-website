@@ -116,11 +116,11 @@ expectedBlogs.forEach(slug => {
   assert(locMatches.includes(`https://novaskills.in/blog/${slug}/`), `Blog article in sitemap: /blog/${slug}/`);
 });
 
-// Branches directory and all 36 locations
+// Branches directory and all 69 locations
 assert(locMatches.includes('https://novaskills.in/branches/'), 'Branches directory (/branches/) is in sitemap');
 const locationsRegistry = require('../lib/locations');
 const allLocations = locationsRegistry.getAllLocations();
-assert(allLocations.length === 36, `Locations registry contains 36 cities (found: ${allLocations.length})`);
+assert(allLocations.length === 69, `Locations registry contains 69 cities (found: ${allLocations.length})`);
 allLocations.forEach(loc => {
   assert(locMatches.includes(`https://novaskills.in/branches/${loc.slug}/`), `Branch location in sitemap: /branches/${loc.slug}/`);
 });
@@ -134,8 +134,9 @@ publishedCourses.forEach(course => {
   assert(locMatches.includes(expectedUrl), `Course in sitemap: ?id=${course.id}`);
 });
 
-// Total expected URLs: 1 + 6 + 4 + 1 + 12 + 8 + 1 + 36 + 109 = 178
-assert(locMatches.length === 178, `Total sitemap URL inventory matches exactly 178 pages (found: ${locMatches.length})`);
+// Total expected URLs: 1 + 6 + 4 + 1 + 12 + 8 + 1 + 69 + 109 = 211
+const expectedSitemapTotal = 1 + 6 + 4 + 1 + 12 + 8 + 1 + allLocations.length + publishedCourses.length;
+assert(locMatches.length === expectedSitemapTotal, `Total sitemap URL inventory matches exactly ${expectedSitemapTotal} pages (found: ${locMatches.length})`);
 
 // Negative assertion: Excluded routes
 const excludedRoutes = [

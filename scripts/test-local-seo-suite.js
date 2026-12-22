@@ -88,10 +88,10 @@ const cityDirs = fs.readdirSync(BRANCHES_DIR).filter(item => {
   return fs.statSync(path.join(BRANCHES_DIR, item)).isDirectory();
 });
 
-if (cityDirs.length === 36) {
-  pass(`Exact city directory count verified: 36 cities found`);
+if (cityDirs.length === 69) {
+  pass(`Exact city directory count verified: 69 cities found`);
 } else {
-  fail(`Expected 36 city directories in /branches/, found ${cityDirs.length}`);
+  fail(`Expected 69 city directories in /branches/, found ${cityDirs.length}`);
 }
 
 let allCitiesFreeOfLocalBusiness = true;
@@ -136,16 +136,16 @@ cityDirs.forEach(slug => {
 });
 
 if (allCitiesFreeOfLocalBusiness) {
-  pass('All 36 city pages are 100% free of LocalBusiness schema (Google Policy Compliant)');
+  pass(`All ${cityDirs.length} city pages are 100% free of LocalBusiness schema (Google Policy Compliant)`);
 }
 if (allCitiesHaveCampusNotice) {
-  pass('All 36 city pages explicitly disclose Siddharth Nagar physical campus & live online delivery');
+  pass(`All ${cityDirs.length} city pages explicitly disclose Siddharth Nagar physical campus & live online delivery`);
 }
 if (allCitiesHaveValidCanonical) {
-  pass('All 36 city pages have valid self-referential canonical URLs');
+  pass(`All ${cityDirs.length} city pages have valid self-referential canonical URLs`);
 }
 if (allCitiesHaveAccurateTitle) {
-  pass('All 36 city pages have branded, location-targeted title tags');
+  pass(`All ${cityDirs.length} city pages have branded, location-targeted title tags`);
 }
 
 console.log('\n============================================================');
@@ -176,7 +176,7 @@ if (fs.existsSync(DIRECTORY_PATH)) {
   });
 
   if (allCitiesLinked) {
-    pass('Directory contains crawlable internal links to all 36 city hub pages');
+    pass(`Directory contains crawlable internal links to all ${cityDirs.length} city hub pages`);
   }
 
   if (/Siddharth Nagar/i.test(dirHtml) && /Headquarters/i.test(dirHtml)) {

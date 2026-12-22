@@ -101,10 +101,10 @@ assert(academiesRaw.academies && academiesRaw.academies.length === 12, 'data/aca
 
 const locsRaw = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'locations', 'locations.json'), 'utf8'));
 const locsList = Array.isArray(locsRaw) ? locsRaw : locsRaw.locations;
-assert(locsList.length === 36, 'data/locations/locations.json contains exactly 36 online service areas');
+assert(locsList.length === 69, `data/locations/locations.json contains exactly 69 online service areas (found: ${locsList.length})`);
 
 const allAreOnline = locsList.every(l => l.physicalCampus === false && l.locationType === 'online_service_area');
-assert(allAreOnline, 'All 36 city locations strictly declare physicalCampus=false and locationType=online_service_area');
+assert(allAreOnline, `All ${locsList.length} city locations strictly declare physicalCampus=false and locationType=online_service_area`);
 
 const contactHtml = fs.readFileSync(path.join(ROOT_DIR, 'contact', 'index.html'), 'utf8');
 assert(contactHtml.includes('Siddharth Nagar') && contactHtml.includes('272153'), 'contact/index.html explicitly discloses Siddharth Nagar physical campus');

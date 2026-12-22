@@ -1,0 +1,7 @@
+# Illustrative Mock Environmental Sensor Sample — Nova Skills Training Exercise
+timestamp_ist,station_id,temperature_value,unit_reported,dissolved_o2_mg_l,audit_flag
+2026-11-15T06:00,STN-01,27.4,C,6.8,CLEAN
+2026-11-15T07:00,STN-01,27.9,C,6.7,CLEAN
+2026-11-15T08:00,STN-01,83.1,F,6.6,UNIT_MISMATCH_CONVERT_F_TO_C (28.4C)
+2026-11-15T09:00,STN-01,28.8,C,6.5,CLEAN
+2026-11-15T10:00,STN-01,199.0,C,6.6,OUTLIER_SPIKE_CHECK_PROBE

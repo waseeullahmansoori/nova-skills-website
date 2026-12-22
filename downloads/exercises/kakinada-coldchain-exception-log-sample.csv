@@ -1,0 +1,6 @@
+# Illustrative Mock Cold-Chain Exception Log — Nova Skills Training Exercise
+dispatch_id,route_zone,box_temp_c,seal_status,reading_time_ist,escalation_rule_expected
+CC-401,Harbour Jetty to Processing Unit,2.4,INTACT,05:30,OK — Within 0C to 4C limit
+CC-402,Unit 2 to Reefer Dock,,INTACT,06:15,ESCALATE — Missing temperature value (Null Guard)
+CC-403,Unit 1 to Export Gate,6.8,INTACT,06:45,CRITICAL — Above +4C threshold (Trigger Shift Lead)
+CC-404,Cold Store B to Reefer Bay,1.9,DAMAGED,07:10,HOLD — Physical seal compromised

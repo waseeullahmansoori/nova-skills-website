@@ -1097,7 +1097,7 @@ async function submitNovaForm({
       phone: cleanPhone,
       email: data.email || '',
       city: data.city || '',
-      state: data.state || '',
+      state: data.state || (typeof document !== 'undefined' && document.body ? (document.body.getAttribute('data-city-state') || '') : ''),
       qualification: data.qualification || '',
       currentStatus: data.currentStatus || '',
       careerGoal: data.careerGoal || '',
@@ -1133,7 +1133,7 @@ async function submitNovaForm({
       // Multi-touch Attribution
       pageUrl: window.location.href,
       referrer: resolvedReferrer,
-      sourcePage: window.location.pathname,
+      sourcePage: data.sourcePage || window.location.pathname,
       sourceComponent: resolvedMethod,
       submissionMethod: resolvedMethod,
 
@@ -1264,7 +1264,9 @@ async function submitNovaForm({
         course_id: courseId || '',
         academy_id: academyId || '',
         course_name: cleanCourseName,
-        source_page: window.location.pathname,
+        city_slug: data.citySlug || (typeof document !== 'undefined' && document.body ? (document.body.getAttribute('data-city-slug') || '') : ''),
+        state: data.state || (typeof document !== 'undefined' && document.body ? (document.body.getAttribute('data-city-state') || '') : ''),
+        source_page: data.sourcePage || window.location.pathname,
         source_component: resolvedMethod,
         submission_method: resolvedMethod,
         learning_mode: preferredMode,
@@ -3381,7 +3383,16 @@ function openEnrollmentModal(arg1, arg2, arg3, arg4, arg5) {
     }
   }
 
-  // Reset input values to pristine state
+  // Reset input values to pristine state & clear stale lead IDs between courses
+  clearAllFieldErrors();
+  if (form) {
+    delete form.dataset.currentLeadId;
+    delete form.dataset.isFetching;
+    delete form.dataset.submitting;
+    form.dataset.cityState = options.state || (document.body ? (document.body.getAttribute('data-city-state') || '') : '');
+    form.dataset.citySlug = options.citySlug || (document.body ? (document.body.getAttribute('data-city-slug') || '') : '');
+    form.dataset.sourcePage = options.sourcePage || window.location.pathname;
+  }
   const nameInput = document.getElementById('enroll-name');
   const phoneInput = document.getElementById('enroll-phone');
   const emailInput = document.getElementById('enroll-email');
@@ -3391,14 +3402,15 @@ function openEnrollmentModal(arg1, arg2, arg3, arg4, arg5) {
   if (phoneInput) phoneInput.value = '';
   if (emailInput) emailInput.value = '';
   if (cityInput) {
-    // Contextual city pre-filling from session or page data
-    let contextualCity = '';
+    // Contextual city pre-filling: explicit option / page attribute first, session fallback second
+    let contextualCity = options.city || '';
     try {
-      contextualCity = sessionStorage.getItem('nova_last_city_name') || document.body.getAttribute('data-city-name') || '';
+      if (!contextualCity && document.body) contextualCity = document.body.getAttribute('data-city-name') || '';
       if (!contextualCity && typeof NovaContact !== 'undefined' && typeof NovaContact.resolveCurrentPageContactContext === 'function') {
         const ctx = NovaContact.resolveCurrentPageContactContext();
         if (ctx && ctx.cityName) contextualCity = ctx.cityName;
       }
+      if (!contextualCity) contextualCity = sessionStorage.getItem('nova_last_city_name') || '';
     } catch (e) {}
     cityInput.value = contextualCity;
   }
@@ -3595,7 +3607,12 @@ async function handleEnrollmentSubmit(e) {
         phone: cleanPhone,
         email,
         course: courseTitleFull,
+        course_id: form.dataset.courseId || '',
+        academy: academyName,
         city,
+        citySlug: form.dataset.citySlug || (document.body ? (document.body.getAttribute('data-city-slug') || '') : ''),
+        state: form.dataset.cityState || (document.body ? (document.body.getAttribute('data-city-state') || '') : ''),
+        sourcePage: form.dataset.sourcePage || window.location.pathname,
         message: fullMessageDetails
       },
       onSuccessCallback: () => {
@@ -3938,6 +3955,8 @@ function injectDemoModalHTML() {
             <input type="hidden" id="demo-academy-id" name="academyId" value="" />
             <input type="hidden" id="demo-academy-name" name="academyName" value="" />
             <input type="hidden" id="demo-source-cta" name="sourceCta" value="" />
+            <input type="hidden" id="demo-city-slug" name="citySlug" value="" />
+            <input type="hidden" id="demo-source-page" name="sourcePage" value="" />
 
             <div class="demo-form-fields">
               <!-- 1. Full Name (Required) -->
@@ -3973,15 +3992,22 @@ function injectDemoModalHTML() {
                   <option value="Live Online">Online Live (Interactive Online Classes • Nationwide)</option>
                   <option value="Classroom">Classroom Training (In-Person Centre • Siddharth Nagar Campus)</option>
                 </select>
-                <div class="form-help-text" id="demo-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across all 36 locations nationwide.</div>
+                <div class="form-help-text" id="demo-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across 69 learning locations across 19 states &amp; UTs.</div>
                 <span class="field-error" id="demo-mode-error" role="alert"></span>
               </div>
 
               <!-- 5. City (Optional / Contextual) -->
               <div class="form-group" id="group-demo-city">
                 <label class="form-label" for="demo-city">City / Location <span class="opt">(Optional)</span></label>
-                <input type="text" id="demo-city" class="form-input" placeholder="e.g., Siddharth Nagar, Lucknow, Delhi" autocomplete="address-level2" />
+                <input type="text" id="demo-city" class="form-input" placeholder="e.g., Siddharth Nagar, Kochi, Bengaluru" autocomplete="address-level2" />
                 <span class="field-error" id="demo-city-error" role="alert"></span>
+              </div>
+
+              <!-- 5b. State / UT (Optional / Contextual) -->
+              <div class="form-group" id="group-demo-state">
+                <label class="form-label" for="demo-state">State / UT <span class="opt">(Optional)</span></label>
+                <input type="text" id="demo-state" class="form-input" placeholder="e.g., Kerala, Karnataka, Uttar Pradesh" autocomplete="address-level1" />
+                <span class="field-error" id="demo-state-error" role="alert"></span>
               </div>
 
               <!-- 6. Email Address (Optional) -->
@@ -4079,20 +4105,21 @@ function injectDemoModalHTML() {
       if (aIdInput) aIdInput.value = aId;
       if (aNameInput) aNameInput.value = aName;
 
-      const contextDiv = document.getElementById('demo-selected-context');
-      const contextText = document.getElementById('demo-context-text');
-      if (contextDiv && contextText) {
-        contextText.textContent = cName + (aName ? ' (' + aName + ')' : '');
-        contextDiv.style.display = 'flex';
-      }
+      if (typeof syncDemoContextBanner === 'function') syncDemoContextBanner();
     } else {
       const cIdInput = document.getElementById('demo-course-id');
       const cNameInput = document.getElementById('demo-course-name');
       if (cIdInput) cIdInput.value = '';
       if (cNameInput) cNameInput.value = '';
-      const contextDiv = document.getElementById('demo-selected-context');
-      if (contextDiv) contextDiv.style.display = 'none';
+      if (typeof syncDemoContextBanner === 'function') syncDemoContextBanner();
     }
+  });
+
+  document.getElementById('demo-city')?.addEventListener('input', () => {
+    if (typeof syncDemoContextBanner === 'function') syncDemoContextBanner();
+  });
+  document.getElementById('demo-state')?.addEventListener('input', () => {
+    if (typeof syncDemoContextBanner === 'function') syncDemoContextBanner();
   });
 
   // Bind form submit
@@ -4202,6 +4229,27 @@ function populateDemoCourseSelect(filterAcademyId, preselectedCourseId, preselec
   }
 }
 
+function syncDemoContextBanner() {
+  const contextDiv = document.getElementById('demo-selected-context');
+  const contextText = document.getElementById('demo-context-text');
+  if (!contextDiv || !contextText) return;
+  const cName = document.getElementById('demo-course-name')?.value || document.getElementById('demo-course-select')?.value || '';
+  const aName = document.getElementById('demo-academy-name')?.value || '';
+  const cityVal = document.getElementById('demo-city')?.value?.trim() || '';
+  const stateVal = document.getElementById('demo-state')?.value?.trim() || '';
+  const locStr = [cityVal, stateVal].filter(Boolean).join(', ');
+  const parts = [];
+  if (cName) parts.push(cName + (aName ? ' (' + aName + ')' : ''));
+  else if (aName) parts.push(aName);
+  if (locStr) parts.push(locStr + ' • Live Online');
+  if (parts.length > 0) {
+    contextText.textContent = parts.join(' — ');
+    contextDiv.style.display = 'flex';
+  } else {
+    contextDiv.style.display = 'none';
+  }
+}
+
 function openDemoModal(arg1, arg2, arg3, arg4) {
   injectDemoModalHTML();
 
@@ -4213,6 +4261,10 @@ function openDemoModal(arg1, arg2, arg3, arg4) {
   let academyId = '';
   let academyName = '';
   let sourceCta = '';
+  let city = '';
+  let citySlug = '';
+  let state = '';
+  let sourcePage = '';
 
   if (typeof arg1 === 'object' && arg1 !== null) {
     courseId = arg1.courseId || arg1.id || arg1.slug || '';
@@ -4220,6 +4272,10 @@ function openDemoModal(arg1, arg2, arg3, arg4) {
     academyId = arg1.academyId || '';
     academyName = arg1.academyName || arg1.academy || '';
     sourceCta = arg1.sourceCta || arg1.source || '';
+    city = arg1.city || '';
+    citySlug = arg1.citySlug || '';
+    state = arg1.state || '';
+    sourcePage = arg1.sourcePage || '';
   } else {
     courseName = typeof arg1 === 'string' ? arg1 : '';
     academyName = typeof arg2 === 'string' ? arg2 : '';
@@ -4268,42 +4324,47 @@ function openDemoModal(arg1, arg2, arg3, arg4) {
     }
   }
 
+  const demoForm = document.getElementById('demo-booking-form');
+  if (demoForm) {
+    delete demoForm.dataset.currentLeadId;
+    delete demoForm.dataset.isFetching;
+    delete demoForm.dataset.submitting;
+    demoForm.reset?.();
+  }
+  clearAllDemoFieldErrors();
+
   const modal = document.getElementById('demo-booking-modal');
-  const contextDiv = document.getElementById('demo-selected-context');
-  const contextText = document.getElementById('demo-context-text');
   const courseIdInput = document.getElementById('demo-course-id');
   const courseNameInput = document.getElementById('demo-course-name');
   const academyIdInput = document.getElementById('demo-academy-id');
   const academyNameInput = document.getElementById('demo-academy-name');
   const sourceCtaInput = document.getElementById('demo-source-cta');
+  const citySlugInput = document.getElementById('demo-city-slug');
+  const sourcePageInput = document.getElementById('demo-source-page');
 
   populateDemoCourseSelect(academyId, courseId, courseName);
+
+  if (!city && document.body) city = document.body.getAttribute('data-city-name') || '';
+  if (!citySlug && document.body) citySlug = document.body.getAttribute('data-city-slug') || '';
+  if (!state && document.body) state = document.body.getAttribute('data-city-state') || '';
+  if (!sourcePage) sourcePage = window.location.pathname;
+  if (!city) {
+    try { city = sessionStorage.getItem('nova_last_city_name') || ''; } catch (e) {}
+  }
 
   if (courseIdInput) courseIdInput.value = courseId;
   if (courseNameInput) courseNameInput.value = courseName;
   if (academyIdInput) academyIdInput.value = academyId;
   if (academyNameInput) academyNameInput.value = academyName;
   if (sourceCtaInput) sourceCtaInput.value = sourceCta;
-
-  if (contextDiv && contextText) {
-    if (courseName) {
-      contextText.textContent = courseName + (academyName ? ' (' + academyName + ')' : '');
-      contextDiv.style.display = 'flex';
-    } else if (academyName) {
-      contextText.textContent = academyName + ' — Select an eligible program below';
-      contextDiv.style.display = 'flex';
-    } else {
-      contextDiv.style.display = 'none';
-    }
-  }
-
-  let savedCity = '';
-  try { savedCity = sessionStorage.getItem('nova_last_city_name') || ''; } catch (e) {}
+  if (citySlugInput) citySlugInput.value = citySlug;
+  if (sourcePageInput) sourcePageInput.value = sourcePage;
 
   const nameInput = document.getElementById('demo-name');
   const phoneInput = document.getElementById('demo-phone');
   const modeSelect = document.getElementById('demo-mode-select');
   const cityInput = document.getElementById('demo-city');
+  const stateInput = document.getElementById('demo-state');
   const emailInput = document.getElementById('demo-email');
   const slotSelect = document.getElementById('demo-slot-select');
   const msgInput = document.getElementById('demo-message');
@@ -4311,13 +4372,15 @@ function openDemoModal(arg1, arg2, arg3, arg4) {
   if (nameInput) nameInput.value = '';
   if (phoneInput) phoneInput.value = '';
   if (modeSelect) modeSelect.selectedIndex = 0;
-  if (cityInput) cityInput.value = savedCity;
+  if (cityInput) cityInput.value = city;
+  if (stateInput) stateInput.value = state;
   if (emailInput) emailInput.value = '';
   if (slotSelect) slotSelect.selectedIndex = 0;
   if (msgInput) msgInput.value = '';
 
+  syncDemoContextBanner();
   setDemoModalState('idle');
-  NovaAnalytics.attachFormStartListener(document.getElementById('demo-booking-form'), 'demo_booking', { course_id: courseId, academy_id: academyId });
+  NovaAnalytics.attachFormStartListener(document.getElementById('demo-booking-form'), 'demo_booking', { course_id: courseId, academy_id: academyId, city_slug: citySlug, state: state });
 
   document.body.classList.add('modal-open-hide-widgets');
 
@@ -4467,6 +4530,9 @@ async function handleDemoSubmit(e) {
   const academyName = selectedOpt?.dataset?.academy || document.getElementById('demo-academy-name')?.value || '';
   const courseId = selectedOpt?.dataset?.id || document.getElementById('demo-course-id')?.value || '';
   const sourceCta = document.getElementById('demo-source-cta')?.value || '';
+  const stateVal = document.getElementById('demo-state')?.value?.trim() || (document.body ? (document.body.getAttribute('data-city-state') || '') : '');
+  const citySlug = document.getElementById('demo-city-slug')?.value || (document.body ? (document.body.getAttribute('data-city-slug') || '') : '');
+  const sourcePage = document.getElementById('demo-source-page')?.value || window.location.pathname;
 
   const demoNotes = [
     'LEAD TYPE: free_demo',
@@ -4475,6 +4541,8 @@ async function handleDemoSubmit(e) {
     `Learning Mode: ${learningMode}`,
     `Preferred Time: ${preferredSlot}`,
     city ? `City: ${city.trim()}` : '',
+    stateVal ? `State: ${stateVal}` : '',
+    `Source Page: ${sourcePage}`,
     sourceCta ? `Source CTA: ${sourceCta}` : '',
     userMessage ? `User Note: ${userMessage.trim()}` : ''
   ].filter(Boolean).join(' | ');
@@ -4496,6 +4564,9 @@ async function handleDemoSubmit(e) {
         email: vEmail.value,
         course: `[FREE DEMO] ${selectedCourse}${academyName ? ' (' + academyName + ')' : ''}`,
         city: city.trim(),
+        citySlug,
+        state: stateVal,
+        sourcePage,
         message: demoNotes,
         lead_type: 'free_demo',
         formType: 'demo_booking',
@@ -4667,6 +4738,8 @@ function injectCounsellingModalHTML() {
             <input type="hidden" id="counselling-academy-id" name="academyId" value="" />
             <input type="hidden" id="counselling-academy-name" name="academyName" value="" />
             <input type="hidden" id="counselling-source-cta" name="sourceCta" value="" />
+            <input type="hidden" id="counselling-city-slug" name="citySlug" value="" />
+            <input type="hidden" id="counselling-source-page" name="sourcePage" value="" />
 
             <div class="demo-form-fields">
               <!-- 1. Full Name (Required) -->
@@ -4703,15 +4776,22 @@ function injectCounsellingModalHTML() {
                   <option value="Live Online">Online Live (Interactive Online Classes • Nationwide)</option>
                   <option value="Classroom">Classroom Training (In-Person Centre • Siddharth Nagar Campus)</option>
                 </select>
-                <div class="form-help-text" id="counselling-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across all 36 locations nationwide.</div>
+                <div class="form-help-text" id="counselling-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across 69 learning locations across 19 states &amp; UTs.</div>
                 <span class="field-error" id="counselling-mode-error" role="alert"></span>
               </div>
 
               <!-- 5. City / Location (Optional) -->
               <div class="form-group" id="group-counselling-city">
                 <label class="form-label" for="counselling-city">City / Location <span class="opt">(Optional)</span></label>
-                <input type="text" id="counselling-city" class="form-input" placeholder="e.g., Siddharth Nagar, Lucknow, Delhi" autocomplete="address-level2" />
+                <input type="text" id="counselling-city" class="form-input" placeholder="e.g., Siddharth Nagar, Kochi, Bengaluru" autocomplete="address-level2" />
                 <span class="field-error" id="counselling-city-error" role="alert"></span>
+              </div>
+
+              <!-- 5b. State / UT (Optional) -->
+              <div class="form-group" id="group-counselling-state">
+                <label class="form-label" for="counselling-state">State / UT <span class="opt">(Optional)</span></label>
+                <input type="text" id="counselling-state" class="form-input" placeholder="e.g., Kerala, Karnataka, Uttar Pradesh" autocomplete="address-level1" />
+                <span class="field-error" id="counselling-state-error" role="alert"></span>
               </div>
 
               <!-- 6. Email Address (Optional) -->
@@ -4798,17 +4878,21 @@ function injectCounsellingModalHTML() {
       if (aIdInput) aIdInput.value = aId;
       if (aNameInput) aNameInput.value = aName;
 
-      if (contextDiv && contextText) {
-        contextText.textContent = cName + (aName ? ' (' + aName + ')' : '');
-        contextDiv.style.display = 'flex';
-      }
+      if (typeof syncCounsellingContextBanner === 'function') syncCounsellingContextBanner();
     } else {
       if (cIdInput) cIdInput.value = '';
       if (cNameInput) cNameInput.value = '';
       if (aIdInput) aIdInput.value = '';
       if (aNameInput) aNameInput.value = '';
-      if (contextDiv) contextDiv.style.display = 'none';
+      if (typeof syncCounsellingContextBanner === 'function') syncCounsellingContextBanner();
     }
+  });
+
+  document.getElementById('counselling-city')?.addEventListener('input', () => {
+    if (typeof syncCounsellingContextBanner === 'function') syncCounsellingContextBanner();
+  });
+  document.getElementById('counselling-state')?.addEventListener('input', () => {
+    if (typeof syncCounsellingContextBanner === 'function') syncCounsellingContextBanner();
   });
 
   document.getElementById('counselling-booking-form')?.addEventListener('submit', handleCounsellingSubmit);
@@ -4868,6 +4952,28 @@ function populateCounsellingCourseSelect(filterAcademyId, preselectedCourseId, p
   }
 }
 
+function syncCounsellingContextBanner() {
+  const contextDiv = document.getElementById('counselling-selected-context');
+  const contextText = document.getElementById('counselling-context-text');
+  if (!contextDiv || !contextText) return;
+  const cName = document.getElementById('counselling-course-name')?.value || '';
+  const aName = document.getElementById('counselling-academy-name')?.value || '';
+  const cityVal = document.getElementById('counselling-city')?.value?.trim() || '';
+  const stateVal = document.getElementById('counselling-state')?.value?.trim() || '';
+  const locStr = [cityVal, stateVal].filter(Boolean).join(', ');
+  const parts = [];
+  if (cName && cName !== 'not-sure') parts.push(cName + (aName ? ' (' + aName + ')' : ''));
+  else if (aName) parts.push(aName + ' — Academic Guidance');
+  else parts.push('Career Pathway Guidance');
+  if (locStr) parts.push(locStr);
+  if (cName || aName || locStr) {
+    contextText.textContent = parts.join(' — ');
+    contextDiv.style.display = 'flex';
+  } else {
+    contextDiv.style.display = 'none';
+  }
+}
+
 function openCounsellingModal(arg1, arg2, arg3, arg4) {
   injectCounsellingModalHTML();
 
@@ -4880,6 +4986,9 @@ function openCounsellingModal(arg1, arg2, arg3, arg4) {
   let academyName = '';
   let sourceCta = '';
   let city = '';
+  let citySlug = '';
+  let state = '';
+  let sourcePage = '';
 
   if (typeof arg1 === 'object' && arg1 !== null) {
     courseId = arg1.courseId || arg1.id || arg1.slug || '';
@@ -4888,6 +4997,9 @@ function openCounsellingModal(arg1, arg2, arg3, arg4) {
     academyName = arg1.academyName || arg1.academy || '';
     sourceCta = arg1.sourceCta || arg1.source || '';
     city = arg1.city || '';
+    citySlug = arg1.citySlug || '';
+    state = arg1.state || '';
+    sourcePage = arg1.sourcePage || '';
   } else {
     courseName = typeof arg1 === 'string' ? arg1 : '';
     academyName = typeof arg2 === 'string' ? arg2 : '';
@@ -4907,18 +5019,31 @@ function openCounsellingModal(arg1, arg2, arg3, arg4) {
     }
   }
 
+  const counsellingForm = document.getElementById('counselling-booking-form');
+  if (counsellingForm) {
+    delete counsellingForm.dataset.currentLeadId;
+    delete counsellingForm.dataset.isFetching;
+    delete counsellingForm.dataset.submitting;
+    counsellingForm.reset?.();
+  }
+  clearAllCounsellingFieldErrors();
+
+  if (!city && document.body) city = document.body.getAttribute('data-city-name') || '';
+  if (!citySlug && document.body) citySlug = document.body.getAttribute('data-city-slug') || '';
+  if (!state && document.body) state = document.body.getAttribute('data-city-state') || '';
+  if (!sourcePage) sourcePage = window.location.pathname;
   if (!city) {
     try { city = sessionStorage.getItem('nova_last_city_name') || ''; } catch (e) {}
   }
 
   const modal = document.getElementById('career-counselling-modal');
-  const contextDiv = document.getElementById('counselling-selected-context');
-  const contextText = document.getElementById('counselling-context-text');
   const courseIdInput = document.getElementById('counselling-course-id');
   const courseNameInput = document.getElementById('counselling-course-name');
   const academyIdInput = document.getElementById('counselling-academy-id');
   const academyNameInput = document.getElementById('counselling-academy-name');
   const sourceCtaInput = document.getElementById('counselling-source-cta');
+  const citySlugInput = document.getElementById('counselling-city-slug');
+  const sourcePageInput = document.getElementById('counselling-source-page');
 
   populateCounsellingCourseSelect(academyId, courseId, courseName);
 
@@ -4927,23 +5052,14 @@ function openCounsellingModal(arg1, arg2, arg3, arg4) {
   if (academyIdInput) academyIdInput.value = academyId;
   if (academyNameInput) academyNameInput.value = academyName;
   if (sourceCtaInput) sourceCtaInput.value = sourceCta;
-
-  if (contextDiv && contextText) {
-    if (courseName && courseName !== 'not-sure') {
-      contextText.textContent = courseName + (academyName ? ' (' + academyName + ')' : '');
-      contextDiv.style.display = 'flex';
-    } else if (academyName) {
-      contextText.textContent = academyName + ' — Academic Guidance';
-      contextDiv.style.display = 'flex';
-    } else {
-      contextDiv.style.display = 'none';
-    }
-  }
+  if (citySlugInput) citySlugInput.value = citySlug;
+  if (sourcePageInput) sourcePageInput.value = sourcePage;
 
   const nameInput = document.getElementById('counselling-name');
   const phoneInput = document.getElementById('counselling-phone');
   const modeSelect = document.getElementById('counselling-mode-select');
   const cityInput = document.getElementById('counselling-city');
+  const stateInput = document.getElementById('counselling-state');
   const emailInput = document.getElementById('counselling-email');
   const msgInput = document.getElementById('counselling-message');
 
@@ -4951,11 +5067,13 @@ function openCounsellingModal(arg1, arg2, arg3, arg4) {
   if (phoneInput) phoneInput.value = '';
   if (modeSelect) modeSelect.selectedIndex = 0;
   if (cityInput) cityInput.value = city;
+  if (stateInput) stateInput.value = state;
   if (emailInput) emailInput.value = '';
   if (msgInput) msgInput.value = '';
 
+  syncCounsellingContextBanner();
   setCounsellingModalState('idle');
-  NovaAnalytics.attachFormStartListener(document.getElementById('counselling-booking-form'), 'career_counselling', { course_id: courseId, academy_id: academyId });
+  NovaAnalytics.attachFormStartListener(document.getElementById('counselling-booking-form'), 'career_counselling', { course_id: courseId, academy_id: academyId, city_slug: citySlug, state: state });
 
   document.body.classList.add('modal-open-hide-widgets');
 
@@ -5092,6 +5210,9 @@ async function handleCounsellingSubmit(e) {
   const academyName = selectedOpt?.dataset?.academy || document.getElementById('counselling-academy-name')?.value || '';
   const courseId = selectedOpt?.dataset?.id || document.getElementById('counselling-course-id')?.value || '';
   const sourceCta = document.getElementById('counselling-source-cta')?.value || '';
+  const stateVal = document.getElementById('counselling-state')?.value?.trim() || (document.body ? (document.body.getAttribute('data-city-state') || '') : '');
+  const citySlug = document.getElementById('counselling-city-slug')?.value || (document.body ? (document.body.getAttribute('data-city-slug') || '') : '');
+  const sourcePage = document.getElementById('counselling-source-page')?.value || window.location.pathname;
 
   const cleanCourseDisplay = (selectedCourse === 'not-sure' || !selectedCourse)
     ? 'Not Sure — Help Me Choose a Course'
@@ -5103,6 +5224,8 @@ async function handleCounsellingSubmit(e) {
     academyName ? `Academy: ${academyName}` : '',
     `Learning Mode: ${learningMode}`,
     city ? `City: ${city.trim()}` : '',
+    stateVal ? `State: ${stateVal}` : '',
+    `Source Page: ${sourcePage}`,
     sourceCta ? `Source CTA: ${sourceCta}` : '',
     userMessage ? `Career Goal / Question: ${userMessage.trim()}` : ''
   ].filter(Boolean).join(' | ');
@@ -5126,6 +5249,9 @@ async function handleCounsellingSubmit(e) {
           ? '[CAREER COUNSELLING] Not Sure — Help Me Choose'
           : `[CAREER COUNSELLING] ${selectedCourse}${academyName ? ' (' + academyName + ')' : ''}`,
         city: city.trim(),
+        citySlug,
+        state: stateVal,
+        sourcePage,
         message: counsellingNotes,
         lead_type: 'free_consultation',
         formType: 'career_counselling',

@@ -1,0 +1,5 @@
+# Illustrative Mock Supplier Delay & Dedupe Guard Test — Nova Skills Training
+event_id,supplier_code,shipment_id,eta_delay_mins,alert_hash,expected_worker_action
+EV-901,SUP-EV04,SHP-7721,45,SHP-7721_STAGE1,SEND_SHIFT_ALERT (First threshold breach)
+EV-902,SUP-EV04,SHP-7721,50,SHP-7721_STAGE1,SUPPRESS_DUPLICATE (Already notified within 60m window)
+EV-903,SUP-EV04,SHP-7721,125,SHP-7721_ESCALATE,ESCALATE_SUPERVISOR (Crossed 120m tier change)

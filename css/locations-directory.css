@@ -1292,3 +1292,41 @@
     max-height: 260px;
   }
 }
+
+.loc-card-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #EAF3F8;
+  border: 1px solid rgba(0, 70, 114, 0.14);
+}
+
+.loc-card-thumb picture,
+.loc-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.loc-mode-badge-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #E6F7F8;
+  color: #014E58;
+  border: 1px solid rgba(5, 153, 168, 0.3);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.loc-alias-hint {
+  font-size: 0.78rem;
+  color: #475569;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
