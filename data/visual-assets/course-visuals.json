@@ -1410,6 +1410,77 @@
           }
         }
       ]
+    },
+    "ai-jewellery-design-cad-pro": {
+      "sectionTag": "CURRICULUM DEMONSTRATION",
+      "sectionTitle": "See What You'll <span class=\"gradient-text\">Design &amp; Model</span>",
+      "sectionSubtitle": "From dimensioned 2D layouts and Rhino wireframe construction to photoreal Indian bridal CAD renders.",
+      "ctaHeading": "See the Jewellery CAD Pipeline Live",
+      "ctaSubtitle": "Preview 2D-to-CAD workflows and stone-setting techniques in a 2-day free demo.",
+      "projects": [
+        {
+          "id": "ns-proj-jewellery-01",
+          "role": "featured",
+          "category": "Design to CAD",
+          "title": "Sketch-to-CAD Wireframe Study",
+          "badge": "Curriculum Demonstration",
+          "description": "A solitaire ring taken from a dimensioned 2D layout to clean Rhino curves and a MatrixGold wireframe model with a built head.",
+          "skills": [
+            "Technical Drawing",
+            "Rail & Profile Curves",
+            "Parametric Ring",
+            "Prong Head"
+          ],
+          "tools": [
+            "CorelDRAW",
+            "Rhino 3D",
+            "MatrixGold"
+          ],
+          "moduleRef": "Modules 9, 14 and 21",
+          "moduleHref": "#curriculum-section",
+          "image": {
+            "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+            "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+            "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-sketch-to-cad.webp",
+            "width": 1600,
+            "height": 1000,
+            "mobileWidth": 900,
+            "mobileHeight": 675,
+            "alt": "Solitaire ring shown as a 2D technical layout turning into a 3D CAD wireframe model"
+          }
+        },
+        {
+          "id": "ns-proj-jewellery-02",
+          "role": "supporting",
+          "category": "Render & Present",
+          "title": "Photoreal Bridal Jewellery Render",
+          "badge": "Curriculum Demonstration",
+          "description": "An Indian bridal necklace and jhumka set modelled in CAD and rendered with accurate gold, kundan and gemstone materials under studio lighting.",
+          "skills": [
+            "PBR Metals",
+            "Gemstone Refraction",
+            "Studio Lighting",
+            "Catalogue Output"
+          ],
+          "tools": [
+            "Rhino 3D",
+            "MatrixGold",
+            "Adobe Photoshop"
+          ],
+          "moduleRef": "Modules 29 and 35",
+          "moduleHref": "#curriculum-section",
+          "image": {
+            "desktop": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+            "card": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+            "mobile": "/public/assets/nova-images/mobile/unit-02/ai-jewellery-bridal-render.webp",
+            "width": 1600,
+            "height": 1000,
+            "mobileWidth": 900,
+            "mobileHeight": 675,
+            "alt": "Photorealistic render of an Indian bridal necklace and jhumka set in gold with gemstones on a dark background"
+          }
+        }
+      ]
     }
   },
   "sectionVisualsByCourse": {
@@ -1578,6 +1649,25 @@
           "mobileWidth": 960,
           "mobileHeight": 540,
           "alt": "Visual website builder interface showing component tree navigator, live canvas, and style inspector"
+        }
+      ]
+    },
+    "ai-jewellery-design-cad-pro": {
+      "curriculum": [
+        {
+          "id": "IMG-JEWELLERY-LAB-01",
+          "tag": "STONE SETTING & METAL FINISH LAB PREVIEW",
+          "title": "Stone Setting & Metal Finish Lab Preview",
+          "desc": "Compare prong, bezel and pavé settings on the same centre stone in yellow gold, rose gold and platinum finishes.",
+          "wide": true,
+          "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+          "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+          "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-setting-finish-lab.webp",
+          "width": 1600,
+          "height": 900,
+          "mobileWidth": 960,
+          "mobileHeight": 540,
+          "alt": "Three versions of one ring showing prong, bezel and pavé settings in yellow gold, rose gold and platinum"
         }
       ]
     }

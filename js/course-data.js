@@ -154,9 +154,9 @@
           uiDisplayLabel: NEUTRAL_TAX_DISCLOSURE
         },
         installment: c.pricing.installment,
-        rating: ui.rating || 4.8,
-        reviews: ui.reviews || 120,
-        students: ui.students || 500,
+        rating: ui.rating === null ? null : (ui.rating || 4.8),
+        reviews: ui.reviews === null ? null : (ui.reviews || 120),
+        students: ui.students === null ? null : (ui.students || 500),
         featured: Boolean(ui.featured),
         tags: Array.isArray(ui.tags) ? ui.tags : [],
         liveProjects: typeof proj.primaryCount === 'number' ? proj.primaryCount : null,

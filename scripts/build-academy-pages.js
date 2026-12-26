@@ -359,8 +359,9 @@ function buildCourseCardHTML(course, extraClass = '') {
   const safeId = course.id;
   const isFeatured = course.featured || (course.tags && course.tags.includes('popular'));
   const projectLabel = NovaCourseData.getCourseProjectLabel(course);
-  const rating = course.rating || 4.8;
-  const reviews = course.reviews || 120;
+  const hasRating = course.rating !== null && course.rating !== undefined && course.reviews !== null && course.reviews !== undefined;
+  const rating = hasRating ? course.rating : null;
+  const reviews = hasRating ? course.reviews : null;
   const normLevel = normalizeProgramLevel(course.programLevel || course.level);
   const courseUrl = NovaCourseData.getCourseDetailUrl(course);
 
@@ -399,7 +400,7 @@ function buildCourseCardHTML(course, extraClass = '') {
           <span class="feature-item">💻 ${projectLabel}</span>
           <span class="feature-item">📜 Verified Certificate</span>
           ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
-          <span class="feature-item">⭐ ${rating} (${reviews})</span>
+          ${hasRating ? `<span class="feature-item">⭐ ${rating} (${reviews})</span>` : ''}
         </div>
         <div class="course-footer course-footer-stack">
           ${isCourseDemoEligible(course) ? `
@@ -1966,11 +1967,11 @@ ${sectionsContent}
   <div id="ns-footer"></div>
 
   <!-- JavaScript Bundles -->
-  <script src="/js/data.min.js?v=3.1.0" defer></script>
-  <script src="/js/components.min.js?v=3.2.0" defer></script>
+  <script src="/js/data.min.js?v=3.1.1" defer></script>
+  <script src="/js/components.min.js?v=3.2.1" defer></script>
   <script src="/nova-ai-widget.js?v=3.1.0" defer></script>
   <script src="/js/icon-system.js" defer></script>
-  <script src="/js/academy-detail.min.js?v=3.1.0" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="/js/academy-hero-experiment.js?v=1.0" defer></script>` : ''}
+  <script src="/js/academy-detail.min.js?v=3.1.1" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="/js/academy-hero-experiment.js?v=1.0" defer></script>` : ''}
 </body>
 </html>
 `;

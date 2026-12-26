@@ -116,7 +116,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
           <span class="feature-item">💻 ${projectLabel}</span>
           <span class="feature-item">📜 Verified Certificate</span>
           ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
-          <span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>
+          ${(course.rating && course.reviews) ? `<span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>` : ''}
         </div>
         <div class="course-footer course-footer-stack">
           ${demoEligible ? `
@@ -243,10 +243,10 @@ function updateCoursesPage() {
     html = html.replace('</style>', badgeCriticalCss + '\n</style>');
   }
   html = html.replace(/styles\.min\.css\?v=[0-9.]+/g, 'styles.min.css?v=2.9.0');
-  html = html.replace(/data\.min\.js\?v=[0-9.]+/g, 'data.min.js?v=3.1.0');
-  html = html.replace(/components\.min\.js\?v=[0-9.]+/g, 'components.min.js?v=3.2.0');
-  html = html.replace(/courses\.min\.js\?v=[0-9.]+/g, 'courses.min.js?v=3.1.0');
-  html = html.replace(/courses\.js\?v=[0-9.]+/g, 'courses.js?v=3.1.0');
+  html = html.replace(/data\.min\.js\?v=[0-9.]+/g, 'data.min.js?v=3.1.1');
+  html = html.replace(/components\.min\.js\?v=[0-9.]+/g, 'components.min.js?v=3.2.1');
+  html = html.replace(/courses\.min\.js\?v=[0-9.]+/g, 'courses.min.js?v=3.1.1');
+  html = html.replace(/courses\.js\?v=[0-9.]+/g, 'courses.js?v=3.1.1');
 
   // 5. Pre-render course cards inside #courses-grid-page
   const cardsHtml = PUBLISHED_COURSES.map((c, idx) => buildCourseCardHTML(c, idx)).join('\n');
@@ -260,7 +260,7 @@ function updateCoursesPage() {
 
   html = html.replace(gridRegex, replacementGrid);
   if (!html.includes('/js/icon-system.js')) {
-    html = html.replace('<script src="/js/courses.min.js?v=3.1.0', '<script src="/js/icon-system.js?v=2.2.0" defer></script>\n  <script src="/js/courses.min.js?v=3.1.0');
+    html = html.replace('<script src="/js/courses.min.js?v=3.1.1', '<script src="/js/icon-system.js?v=2.2.0" defer></script>\n  <script src="/js/courses.min.js?v=3.1.1');
   }
 
   fs.writeFileSync(coursesPath, html, 'utf8');

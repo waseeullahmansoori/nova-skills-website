@@ -2867,6 +2867,8 @@ function injectEnrollmentModalHTML() {
 }
 
 const COURSE_CATALOG_METADATA = {
+  'AI-Powered Jewellery Design & 3D CAD Professional': { academy: '3D Academy', duration: '6 Months', fee: '₹45,000', category: '3d' },
+  '3D Visualisation Professional': { academy: '3D Academy', duration: '5 Months', fee: '₹29,900', category: '3d' },
   'No-Code Website Professional': { academy: 'No-Code Web Academy', duration: '3 Months', fee: '₹19,900', category: 'no-code' },
   'E-Commerce Website Mastery': { academy: 'No-Code Web Academy', duration: '6 Months', fee: '₹34,900', category: 'no-code' },
   'Professional Video Editing': { academy: 'Video & Motion Academy', duration: '4 Months', fee: '₹24,900', category: 'video' },

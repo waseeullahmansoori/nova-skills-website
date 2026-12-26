@@ -235,7 +235,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
           <span class="feature-item">💻 ${projectLabel}</span>
           <span class="feature-item">📜 Verified Certificate</span>
           ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
-          <span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>
+          ${(course.rating && course.reviews) ? `<span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>` : ''}
         </div>
         <div class="course-footer course-footer-stack">
           ${((typeof window !== 'undefined' && window.NovaCourseData && typeof window.NovaCourseData.isCourseDemoEligible === 'function')
@@ -382,12 +382,12 @@ function filterAndSortCourses(overrideState) {
   } else if (sortVal === 'price-desc') {
     result.sort((a, b) => b.price - a.price);
   } else if (sortVal === 'rating') {
-    result.sort((a, b) => b.rating - a.rating);
+    result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
   } else if (sortVal === 'latest') {
     result.sort((a, b) => b.id.localeCompare(a.id));
   } else {
     // Popular (default)
-    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.students - a.students);
+    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.students || 0) - (a.students || 0));
   }
 
   return result;

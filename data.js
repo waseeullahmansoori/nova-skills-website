@@ -16199,6 +16199,445 @@ const NS_COURSES = [
     }
   },
   {
+    "id": "ai-jewellery-design-cad-pro",
+    "slug": "ai-jewellery-design-3d-cad-professional",
+    "status": "published",
+    "courseNumber": 76,
+    "course_number": 76,
+    "academy": "3D Academy",
+    "academyId": "3d",
+    "academySlug": "3d",
+    "programLevel": "Professional Program",
+    "programType": "professional",
+    "courseRole": "Career/Monetization",
+    "icon": "💎",
+    "color": "linear-gradient(135deg, #0599a8, #011731)",
+    "name": "AI-Powered Jewellery Design & 3D CAD Professional",
+    "title": "AI-Powered Jewellery Design & 3D CAD Professional",
+    "shortTitle": "AI-Powered Jewellery Design & 3D CAD Professional",
+    "shortDesc": "AI-assisted jewellery design from concept to production: CorelDRAW 2D layouts, Photoshop illustration, Rhino and MatrixGold CAD, stone setting, costing, rendering and catalogue.",
+    "fullDesc": "Design jewellery the way studios will in 2027: research and concept with AI, draw in CorelDRAW, illustrate in Photoshop, model in Rhino and MatrixGold, then deliver production-ready files, costing, renders and a catalogue.",
+    "positioning": "AI-assisted jewellery design from concept to production: CorelDRAW 2D layouts, Photoshop illustration, Rhino and MatrixGold CAD, stone setting, costing, rendering and catalogue.",
+    "duration": "6 Months",
+    "durationValue": 6,
+    "durationUnit": "months",
+    "durationMonths": 6,
+    "durationWeeks": 24,
+    "guidedHours": 240,
+    "learningHours": 240,
+    "hours": 240,
+    "mode": "Online",
+    "deliveryModes": [
+      "online-live"
+    ],
+    "level": "Beginner to Professional",
+    "price": 45000,
+    "fee": 45000,
+    "effective_price": 45000,
+    "originalPrice": 49900,
+    "originalFee": 49900,
+    "regular_price": 49900,
+    "regular_fee": 49900,
+    "regularPrice": 49900,
+    "launch_price": 45000,
+    "launch_fee": 45000,
+    "launchBatchFee": 45000,
+    "offer_active": true,
+    "discount": 10,
+    "pricing": {
+      "currency": "INR",
+      "regularPrice": 49900,
+      "launchPrice": 45000,
+      "currentPrice": 45000,
+      "originalPrice": 49900,
+      "offerActive": true,
+      "discount": {
+        "type": "percentage",
+        "percent": 10,
+        "displayEnabled": true
+      },
+      "discountPercent": 10,
+      "tax": {
+        "type": "GST",
+        "rate": 18,
+        "treatment": "pending-approval",
+        "verificationStatus": "pending",
+        "source": "requires-admin-confirmation",
+        "disclosure": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
+      },
+      "gst": {
+        "rate": 18,
+        "treatment": "pending-approval",
+        "verificationStatus": "pending",
+        "source": "requires-admin-confirmation",
+        "uiDisplayLabel": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+        "faqProseNote": "Standard neutral tax disclosure applied pending formal GST policy signoff.",
+        "totalWithExtraGst": null
+      },
+      "payable": {
+        "taxAmount": null,
+        "totalAmount": null,
+        "displayNote": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
+      },
+      "installment": {
+        "available": true,
+        "providerVerified": false,
+        "note": "Flexible monthly installment options available"
+      }
+    },
+    "tax": {
+      "type": "GST",
+      "rate": 18,
+      "treatment": "pending-approval",
+      "verificationStatus": "pending",
+      "source": "requires-admin-confirmation",
+      "disclosure": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
+    },
+    "gst": {
+      "rate": 18,
+      "treatment": "pending-approval",
+      "verificationStatus": "pending",
+      "source": "requires-admin-confirmation",
+      "uiDisplayLabel": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+      "faqProseNote": "Standard neutral tax disclosure applied pending formal GST policy signoff.",
+      "totalWithExtraGst": null
+    },
+    "installment": {
+      "available": true,
+      "providerVerified": false,
+      "note": "Flexible monthly installment options available"
+    },
+    "rating": null,
+    "reviews": null,
+    "students": null,
+    "featured": false,
+    "tags": [],
+    "liveProjects": 3,
+    "projectsCount": 3,
+    "projectDisplayLabel": "3 Projects",
+    "projectSuppressNumeric": false,
+    "projectsMeta": {
+      "metrics": [
+        {
+          "type": "live-practical",
+          "count": 3,
+          "displayLabel": "3 Projects"
+        },
+        {
+          "type": "graduation-deliverables",
+          "count": 5,
+          "displayLabel": "5 Portfolio Projects"
+        }
+      ],
+      "primaryCount": 3,
+      "displayLabel": "3 Projects",
+      "suppressNumericBadge": false,
+      "reviewRequired": false,
+      "reviewNotes": []
+    },
+    "certificate": true,
+    "certificateMeta": {
+      "type": "Professional Program",
+      "description": "QR-Code Verifiable Nova Skills Completion Certificate"
+    },
+    "placementSupport": true,
+    "demo_available": true,
+    "freeDemo": true,
+    "tools": [
+      "Rhino 3D",
+      "MatrixGold",
+      "CorelDRAW",
+      "Adobe Photoshop",
+      "Grasshopper"
+    ],
+    "eligibility": {
+      "minimumAge": null,
+      "maximumAge": null,
+      "prerequisites": [
+        "Basic computer skills and a computer that can run Rhino 3D. No prior jewellery or CAD experience is required."
+      ],
+      "recommendedBackground": [
+        "An interest in drawing, design or jewellery helps. Familiarity with any design software is useful but not expected."
+      ],
+      "bestFor": [
+        "Beginners who want a complete route into jewellery design, from fundamentals to production CAD.",
+        "Working CAD operators and karigars who want to add AI, parametric and MatrixGold workflows.",
+        "Jewellery business owners and family-business successors who want to design and cost in-house.",
+        "Fashion, fine-arts and design students adding a specialised, employable skill.",
+        "Graphic designers and 3D artists moving into the jewellery industry.",
+        "Freelancers who want to offer jewellery CAD, rendering and catalogue services."
+      ],
+      "notFor": [
+        "Learners looking for gemmology grading or diamond certification training.",
+        "Those who want hands-on bench work such as soldering, casting or manual stone setting.",
+        "Anyone expecting AI tools to replace learning CAD and manufacturing rules.",
+        "Learners who cannot commit regular weekly practice time on a computer.",
+        "Those who want a short single-software crash course."
+      ]
+    },
+    "learningOutcomes": [
+      "ACHIEVE: Classify jewellery by category, style and making method and explain its design logic.",
+      "ACHIEVE: Specify metals, purity, gemstone cuts and sizes for a design.",
+      "ACHIEVE: Produce dimensioned multi-view technical drawings with correct ring, bangle and necklace sizing.",
+      "ACHIEVE: Write structured prompts that give controlled, repeatable AI research and concept results.",
+      "ACHIEVE: Build verified trend reports, customer personas and collection briefs.",
+      "ACHIEVE: Generate original AI jewellery concepts and reject those that cannot be manufactured.",
+      "ACHIEVE: Draw clean, closed, millimetre-accurate vector curves in CorelDRAW.",
+      "ACHIEVE: Create stone-setting layouts with numbered stones and size schedules.",
+      "ACHIEVE: Design complete Western and Indian jewellery ranges in 2D.",
+      "ACHIEVE: Render gold, platinum, diamonds, coloured stones, pearls and enamel in Photoshop.",
+      "ACHIEVE: Retouch jewellery photographs while preserving geometry, stone count and colour.",
+      "ACHIEVE: Set up Rhino correctly for jewellery units, tolerances and layers.",
+      "ACHIEVE: Construct continuous, analysed curves and build clean NURBS surfaces and solids.",
+      "ACHIEVE: Model organic forms with SubD and combine them with precise CAD parts.",
+      "ACHIEVE: Model rings, earrings, pendants, bangles and multi-part assemblies with working findings.",
+      "ACHIEVE: Build Grasshopper definitions that generate design variations and size ranges.",
+      "ACHIEVE: Construct parametric rings and resize them across a commercial range in MatrixGold.",
+      "ACHIEVE: Place gemstones on curves, surfaces and channels and produce gem maps.",
+      "ACHIEVE: Build prong, bezel, channel and pavé settings with correct seats and clearances.",
+      "ACHIEVE: Audit and optimise CAD models against manufacturing tolerances and allowances.",
+      "ACHIEVE: Repair meshes and export verified watertight 3D print files.",
+      "ACHIEVE: Calculate metal and stone weights and prepare itemised costing and quotations.",
+      "ACHIEVE: Produce photoreal renders, technical documentation and a manufacturing handover package.",
+      "ACHIEVE: Present a branded catalogue and a professional portfolio with documented case studies."
+    ],
+    "images": {
+      "card": {
+        "desktop": "/public/assets/nova-images/desktop/unit-08/ai-jewellery-design-cad-pro.webp",
+        "mobile": "/public/assets/nova-images/mobile/unit-08/ai-jewellery-design-cad-pro.webp",
+        "mimeType": "image/webp",
+        "alt": "AI-Powered Jewellery Design & 3D CAD Professional — jewellery CAD workstation and applied training visual",
+        "width": 800,
+        "height": 600,
+        "mobileWidth": 600,
+        "mobileHeight": 450,
+        "imageId": "ai-jewellery-design-cad-pro/unit-08",
+        "imageSource": "Google Flow bespoke generation"
+      },
+      "hero": "/public/assets/nova-images/desktop/unit-08/ai-jewellery-design-cad-pro.webp",
+      "gallery": [
+        {
+          "kind": "project-showcase",
+          "title": "Sketch-to-CAD Wireframe Study",
+          "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "width": 1600,
+          "height": 1000,
+          "mobileWidth": 900,
+          "mobileHeight": 675,
+          "alt": "Solitaire ring shown as a 2D technical layout turning into a 3D CAD wireframe model"
+        },
+        {
+          "kind": "project-showcase",
+          "title": "Photoreal Bridal Jewellery Render",
+          "desktop": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+          "card": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+          "mobile": "/public/assets/nova-images/mobile/unit-02/ai-jewellery-bridal-render.webp",
+          "width": 1600,
+          "height": 1000,
+          "mobileWidth": 900,
+          "mobileHeight": 675,
+          "alt": "Photorealistic render of an Indian bridal necklace and jhumka set in gold with gemstones on a dark background"
+        }
+      ]
+    },
+    "curriculumRef": "curricula/ai-jewellery-design-cad-pro.json",
+    "curriculum": [
+      {
+        "module": "Module 01",
+        "title": "Jewellery Design Fundamentals",
+        "lessons": 4
+      },
+      {
+        "module": "Module 02",
+        "title": "Precious Metals, Gemstones & Jewellery Materials",
+        "lessons": 4
+      },
+      {
+        "module": "Module 03",
+        "title": "Jewellery Technical Drawing & Measurement",
+        "lessons": 4
+      },
+      {
+        "module": "Module 04",
+        "title": "AI-Assisted Jewellery Research – ChatGPT, Gemini & Pinterest",
+        "lessons": 4
+      },
+      {
+        "module": "Module 05",
+        "title": "AI Jewellery Concept Generation – ChatGPT & Gemini",
+        "lessons": 4
+      },
+      {
+        "module": "Module 06",
+        "title": "CorelDRAW – Interface & Vector Design Fundamentals",
+        "lessons": 4
+      },
+      {
+        "module": "Module 07",
+        "title": "CorelDRAW – Advanced Jewellery Construction Tools",
+        "lessons": 4
+      },
+      {
+        "module": "Module 08",
+        "title": "CorelDRAW – Gemstone Drawing & Stone Setting Layouts",
+        "lessons": 4
+      },
+      {
+        "module": "Module 09",
+        "title": "CorelDRAW – Professional 2D Jewellery Designing",
+        "lessons": 4
+      },
+      {
+        "module": "Module 10",
+        "title": "Adobe Photoshop – Jewellery Illustration Fundamentals",
+        "lessons": 4
+      },
+      {
+        "module": "Module 11",
+        "title": "Adobe Photoshop – Metal Rendering & Gemstone Illustration",
+        "lessons": 4
+      },
+      {
+        "module": "Module 12",
+        "title": "Adobe Photoshop – Jewellery Photography, Retouching & AI Editing",
+        "lessons": 4
+      },
+      {
+        "module": "Module 13",
+        "title": "Rhino 3D – CAD Fundamentals & Workspace Navigation",
+        "lessons": 4
+      },
+      {
+        "module": "Module 14",
+        "title": "Rhino 3D – Precision Curve Modelling",
+        "lessons": 4
+      },
+      {
+        "module": "Module 15",
+        "title": "Rhino 3D – Transformations & Pattern Development",
+        "lessons": 4
+      },
+      {
+        "module": "Module 16",
+        "title": "Rhino 3D – Surface & Solid Modelling",
+        "lessons": 4
+      },
+      {
+        "module": "Module 17",
+        "title": "Rhino 3D – SubD & Organic Jewellery Modelling",
+        "lessons": 4
+      },
+      {
+        "module": "Module 18",
+        "title": "Rhino 3D – Advanced Jewellery Product Modelling",
+        "lessons": 4
+      },
+      {
+        "module": "Module 19",
+        "title": "Rhino 3D – Grasshopper & Parametric Jewellery Design",
+        "lessons": 4
+      },
+      {
+        "module": "Module 20",
+        "title": "MatrixGold – Professional Jewellery CAD Fundamentals",
+        "lessons": 4
+      },
+      {
+        "module": "Module 21",
+        "title": "MatrixGold – Ring Construction & Parametric Builders",
+        "lessons": 4
+      },
+      {
+        "module": "Module 22",
+        "title": "MatrixGold – Gemstone Management & Placement",
+        "lessons": 4
+      },
+      {
+        "module": "Module 23",
+        "title": "MatrixGold – Professional Stone Setting & Cutter Development",
+        "lessons": 4
+      },
+      {
+        "module": "Module 24",
+        "title": "MatrixGold – Pavé, Micro-Pavé & Advanced Stone Layouts",
+        "lessons": 4
+      },
+      {
+        "module": "Module 25",
+        "title": "MatrixGold – Advanced Jewellery Construction & Decorative Tools",
+        "lessons": 4
+      },
+      {
+        "module": "Module 26",
+        "title": "Jewellery Manufacturing & Design for Production",
+        "lessons": 4
+      },
+      {
+        "module": "Module 27",
+        "title": "Rhino 3D & MatrixGold – Mesh Repair and 3D Printing Preparation",
+        "lessons": 4
+      },
+      {
+        "module": "Module 28",
+        "title": "Jewellery Weight Calculation, Costing & Estimation",
+        "lessons": 4
+      },
+      {
+        "module": "Module 29",
+        "title": "Jewellery Rendering & Photorealistic Visualization",
+        "lessons": 4
+      },
+      {
+        "module": "Module 30",
+        "title": "Jewellery Technical Documentation & Production Handover",
+        "lessons": 4
+      },
+      {
+        "module": "Module 31",
+        "title": "Canva & AI – Jewellery Catalogue and Brand Presentation",
+        "lessons": 4
+      },
+      {
+        "module": "Module 32",
+        "title": "Professional Jewellery Collection Development",
+        "lessons": 4
+      },
+      {
+        "module": "Module 33",
+        "title": "Jewellery Design Portfolio & Professional Workflow Management",
+        "lessons": 4
+      },
+      {
+        "module": "Module 34",
+        "title": "Integrated Industry Project – Diamond Engagement Jewellery",
+        "lessons": 4
+      },
+      {
+        "module": "Module 35",
+        "title": "Integrated Industry Project – Indian Bridal Jewellery",
+        "lessons": 4
+      },
+      {
+        "module": "Module 36",
+        "title": "Integrated Industry Project – Commercial Jewellery Brand Collection",
+        "lessons": 4
+      }
+    ],
+    "seo": {
+      "title": "AI Jewellery Design & 3D CAD Course 2027 | Nova Skills",
+      "description": "6-month AI-powered jewellery design and CAD course: CorelDRAW, Photoshop, Rhino 3D and MatrixGold. 36 modules, 3 industry projects. Fee ₹45,000.",
+      "canonicalUrl": "https://novaskills.in/course-detail.html?id=ai-jewellery-design-cad-pro",
+      "ogImage": "https://novaskills.in/public/images/seo/og-banner.png?v=2026"
+    },
+    "dataQuality": {
+      "status": "verified",
+      "reviewRequired": false,
+      "reviewNotes": []
+    }
+  },
+  {
     "id": "blender-cert",
     "slug": "blender",
     "status": "published",
@@ -16947,262 +17386,6 @@ const NS_COURSES = [
       "title": "V-Ray Photorealistic Rendering & Lighting Course | 6 Weeks, ₹8,900 | Nova Skills",
       "description": "Learn V-Ray Photorealistic Rendering & Lighting at Nova Skills. 6 Weeks (48 hrs) practical training with projects, tools, and placement-oriented portfolio guidance.",
       "canonicalUrl": "https://novaskills.in/course-detail.html?id=v-ray-cert",
-      "ogImage": "https://novaskills.in/public/images/seo/og-banner.png?v=2026"
-    },
-    "dataQuality": {
-      "status": "verified",
-      "reviewRequired": false,
-      "reviewNotes": []
-    }
-  },
-  {
-    "id": "twinmotion-cert",
-    "slug": "twinmotion",
-    "status": "published",
-    "courseNumber": 76,
-    "course_number": 76,
-    "academy": "3D Academy",
-    "academyId": "3d",
-    "academySlug": "3d",
-    "programLevel": "Certification Course",
-    "programType": "certification",
-    "courseRole": "Junior Architectural Visualization Artist & Real-Time Presentation Specialist",
-    "icon": "🏗️",
-    "color": "linear-gradient(135deg, #10B981, #75d766)",
-    "name": "Twinmotion Real-Time Architectural Visualization",
-    "title": "Twinmotion Real-Time Architectural Visualization",
-    "shortTitle": "Twinmotion Real-Time Architectural Visualization",
-    "shortDesc": "Learn Twinmotion to transform existing 3D models into compelling architectural presentations. Create realistic environments, lighting scenarios, landscapes, walkthrough videos and client-ready visual experiences through practical real-time visualization workflows.",
-    "fullDesc": "Learn to transform existing architectural and interior models into compelling visual presentations with Twinmotion. Develop practical skills in importing 3D scenes, refining materials, creating natural and artificial lighting, adding landscapes and environmental assets, and preparing realistic architectural images. Build camera sequences and cinematic walkthroughs, explore day and evening presentation options, and deliver client-ready visual experiences using professional scene optimization, export and handover workflows.",
-    "positioning": "Real-Time Architectural Visualization, Environment Design, Walkthrough Animations & Interactive Presentations",
-    "duration": "5 Weeks",
-    "durationValue": 5,
-    "durationUnit": "weeks",
-    "durationMonths": 1.2,
-    "durationWeeks": 5,
-    "guidedHours": 40,
-    "learningHours": 40,
-    "hours": 40,
-    "mode": "Online",
-    "deliveryModes": [
-      "online-live"
-    ],
-    "level": "Beginner to Applied",
-    "price": 6900,
-    "fee": 6900,
-    "effective_price": 6900,
-    "originalPrice": 6900,
-    "originalFee": 6900,
-    "regular_price": 6900,
-    "regular_fee": 6900,
-    "regularPrice": 6900,
-    "launch_price": null,
-    "launch_fee": null,
-    "launchBatchFee": null,
-    "offer_active": false,
-    "discount": 0,
-    "pricing": {
-      "currency": "INR",
-      "regularPrice": 6900,
-      "launchPrice": 6900,
-      "currentPrice": 6900,
-      "originalPrice": 6900,
-      "offerActive": false,
-      "discount": {
-        "type": "percentage",
-        "percent": 0,
-        "displayEnabled": false
-      },
-      "discountPercent": 0,
-      "tax": {
-        "type": "GST",
-        "rate": 18,
-        "treatment": "pending-approval",
-        "verificationStatus": "pending",
-        "source": "requires-admin-confirmation",
-        "disclosure": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
-      },
-      "gst": {
-        "rate": 18,
-        "treatment": "pending-approval",
-        "verificationStatus": "pending",
-        "source": "requires-admin-confirmation",
-        "uiDisplayLabel": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
-        "faqProseNote": "Pending finance/admin confirmation: FAQ prose previously stated statutory 18% GST extra while hero stated 18% GST included. Neutral disclosure applied sitewide pending formal policy signoff.",
-        "totalWithExtraGst": null
-      },
-      "payable": {
-        "taxAmount": null,
-        "totalAmount": null,
-        "displayNote": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
-      },
-      "installment": {
-        "available": true,
-        "providerVerified": false,
-        "note": "Flexible monthly installment options available"
-      }
-    },
-    "tax": {
-      "type": "GST",
-      "rate": 18,
-      "treatment": "pending-approval",
-      "verificationStatus": "pending",
-      "source": "requires-admin-confirmation",
-      "disclosure": "The final payable amount, including any applicable taxes, will be clearly displayed before payment."
-    },
-    "gst": {
-      "rate": 18,
-      "treatment": "pending-approval",
-      "verificationStatus": "pending",
-      "source": "requires-admin-confirmation",
-      "uiDisplayLabel": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
-      "faqProseNote": "Pending finance/admin confirmation: FAQ prose previously stated statutory 18% GST extra while hero stated 18% GST included. Neutral disclosure applied sitewide pending formal policy signoff.",
-      "totalWithExtraGst": null
-    },
-    "installment": {
-      "available": true,
-      "providerVerified": false,
-      "note": "Flexible monthly installment options available"
-    },
-    "rating": 4.8,
-    "reviews": 90,
-    "students": 520,
-    "featured": false,
-    "tags": [],
-    "liveProjects": 1,
-    "projectsCount": 1,
-    "projectDisplayLabel": "1 Project",
-    "projectSuppressNumeric": false,
-    "projectsMeta": {
-      "metrics": [
-        {
-          "type": "live-practical",
-          "count": 1,
-          "displayLabel": "1 Practical Project"
-        }
-      ],
-      "primaryCount": 1,
-      "displayLabel": "1 Project",
-      "suppressNumericBadge": false,
-      "reviewRequired": false,
-      "reviewNotes": []
-    },
-    "certificate": true,
-    "certificateMeta": {
-      "type": "Certification Course",
-      "description": "QR-Code Verifiable Nova Skills Completion Certificate"
-    },
-    "placementSupport": false,
-    "demo_available": false,
-    "freeDemo": false,
-    "tools": [
-      "Twinmotion",
-      "Datasmith / Direct Link",
-      "SketchUp / Revit / 3ds Max (Import Sources)",
-      "Adobe Photoshop"
-    ],
-    "eligibility": {
-      "minimumAge": null,
-      "maximumAge": null,
-      "prerequisites": [
-        "Basic 3D spatial understanding (3D navigation concepts, objects, materials, viewpoints, composition)",
-        "Basic digital file management and folder organization"
-      ],
-      "recommendedBackground": [],
-      "bestFor": [],
-      "notRequired": [
-        "No advanced CAD drafting or structural engineering required",
-        "No complex 3D modeling from scratch required (prepared models supplied for all exercises)",
-        "No Unreal Engine programming, Blueprints, or C++ coding required",
-        "No VR headset required (VR covered conceptually and as an optional demonstration)"
-      ],
-      "systemRequirements": null
-    },
-    "learningOutcomes": [
-      "Understand Twinmotion's real-time visualization workflow and production role.",
-      "Navigate the Twinmotion interface, viewport, docks, and scene graph efficiently.",
-      "Configure suitable viewport quality and hardware settings for stable performance.",
-      "Import prepared 3D architectural models with correct units, orientation, and scale.",
-      "Use compatible Datasmith and Direct Link workflows for seamless geometry transfer.",
-      "Reimport and synchronize design updates when source models are modified.",
-      "Organize architectural geometry using containers, groups, and clear scene hierarchies.",
-      "Identify and resolve common material-import issues, missing textures, and UV distortions.",
-      "Apply realistic architectural materials from the built-in library (wood, concrete, glass, metal).",
-      "Understand physically based rendering (PBR) properties: roughness, metallic, normal, and opacity.",
-      "Configure natural daylight, sun position, elevation, and atmospheric exposure.",
-      "Create evening and artificial-light scenarios using interior fixtures, spotlights, and IES lights.",
-      "Use HDRI environments for realistic environmental illumination and reflections.",
-      "Control dynamic weather, cloud cover, rain, seasons, and time-of-day settings.",
-      "Understand Lumen real-time global illumination and indirect bounce lighting concepts.",
-      "Utilize built-in vegetation, trees, shrubs, and Megascans library assets effectively.",
-      "Create basic landscapes, terrain surfaces, and realistic architectural site context.",
-      "Populate architectural scenes with scale-appropriate people, characters, and vehicles.",
-      "Manage scene asset density, polygon complexity, and real-time viewport performance.",
-      "Set up architectural cameras with balanced height, field of view, and vertical perspective.",
-      "Compose professional architectural still images following photography principles.",
-      "Animate smooth camera movement and keyframe transitions through architectural spaces.",
-      "Build and export a polished 30–60-second architectural walkthrough video.",
-      "Distinguish between Standard Real-Time, Lumen, and hardware-accelerated Path Tracer modes.",
-      "Package local interactive presentations using Twinmotion Presenter for client review.",
-      "Understand Twinmotion Cloud subscription requirements and VR hardware considerations.",
-      "Export high-resolution still images and video sequences with standardized naming.",
-      "Perform visualization quality assurance audits to detect clipping, light leaks, and scale errors.",
-      "Package editable Twinmotion (.tm) project archives with all external asset dependencies.",
-      "Prepare comprehensive client handover guides, revision logs, and compatibility notes."
-    ],
-    "images": {
-      "card": {
-        "desktop": "/public/assets/course-cards/svg/twinmotion-cert.svg",
-        "mobile": "/public/assets/course-cards/svg/twinmotion-cert.svg",
-        "mimeType": "image/svg+xml",
-        "alt": "Twinmotion Real-Time Architectural Visualization — bespoke interactive workflow and software preview",
-        "width": 800,
-        "height": 600,
-        "mobileWidth": 600,
-        "mobileHeight": 450,
-        "imageId": "SVG-TWINMOTION-CERT",
-        "imageSource": "SVG"
-      },
-      "hero": "/public/assets/course-cards/svg/twinmotion-cert.svg",
-      "gallery": []
-    },
-    "curriculumRef": "curricula/twinmotion-cert.json",
-    "curriculum": [
-      {
-        "module": "Module 01",
-        "title": "Twinmotion Foundations & Import",
-        "lessons": 11
-      },
-      {
-        "module": "Module 02",
-        "title": "Materials & Lighting",
-        "lessons": 12
-      },
-      {
-        "module": "Module 03",
-        "title": "Environment & Scene Population",
-        "lessons": 12
-      },
-      {
-        "module": "Module 04",
-        "title": "Cameras, Media & Animation",
-        "lessons": 10
-      },
-      {
-        "module": "Module 05",
-        "title": "Presentation & Visualization Quality",
-        "lessons": 10
-      },
-      {
-        "module": "Module 06",
-        "title": "Architectural Presentation Capstone",
-        "lessons": 12
-      }
-    ],
-    "seo": {
-      "title": "Twinmotion Real-Time Architectural Visualization Course | 5 Weeks, ₹6,900 | Nova Skills",
-      "description": "Learn Twinmotion Real-Time Architectural Visualization at Nova Skills. 5 Weeks (40 hrs) practical training with projects, tools, and placement-oriented portfolio guidance.",
-      "canonicalUrl": "https://novaskills.in/course-detail.html?id=twinmotion-cert",
       "ogImage": "https://novaskills.in/public/images/seo/og-banner.png?v=2026"
     },
     "dataQuality": {

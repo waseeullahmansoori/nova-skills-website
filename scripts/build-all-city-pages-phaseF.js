@@ -352,7 +352,6 @@ const ARCH_3D_COURSE_IDS = new Set([
   'blender-cert',
   '3ds-max-cert',
   'v-ray-cert',
-  'twinmotion-cert',
   'cinema-4d-cert',
   'unreal-engine-basics'
 ]);

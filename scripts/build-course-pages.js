@@ -165,7 +165,10 @@ function escapeHTML(str) {
     .replace(/'/g, '&#39;');
 }
 
-function getCourseSeoTitle(course) {
+function getCourseSeoTitle(course, detailData = null) {
+  if (detailData && detailData.seo_title) {
+    return detailData.seo_title;
+  }
   let rawName = course.title || course.name || course.course_name || course.id;
   // If title has a dash/subtitle and is long, split on dash to preserve core subject
   if (rawName.includes('—')) {
@@ -288,7 +291,9 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
   };
 
   let teachesSkills = [];
-  if (detailData && detailData.hands_on_tech && Array.isArray(detailData.hands_on_tech.core_tools)) {
+  if (course.id === 'ai-jewellery-design-cad-pro' && detailData && Array.isArray(detailData.learning_outcomes) && detailData.learning_outcomes.length > 0) {
+    teachesSkills = detailData.learning_outcomes.map(o => String(o).replace(/^ACHIEVE:\s*/i, '').trim());
+  } else if (detailData && detailData.hands_on_tech && Array.isArray(detailData.hands_on_tech.core_tools)) {
     teachesSkills = detailData.hands_on_tech.core_tools.map(t => (t.tool || t.name || t));
   } else if (course.tools && course.tools.length > 0) {
     teachesSkills = course.tools;
@@ -296,18 +301,21 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
     teachesSkills = [course.name, course.academy, 'Practical Training', 'Industry Projects'];
   }
 
+  const ssrHours = course.learningHours || (detailData && (detailData.guidedHours || detailData.learning_hours)) || 40;
   const courseSchema = {
     "@type": "Course",
     "@id": `${canonicalUrl}#course`,
     "name": course.name,
-    "description": course.shortDesc || course.fullDesc,
+    "description": (detailData && detailData.seo_description) || course.shortDesc || course.fullDesc,
     "url": canonicalUrl,
     "image": "https://novaskills.in/public/images/seo/og-banner.png?v=2026",
     "courseCode": course.id,
     "inLanguage": "en",
+    "educationalLevel": course.level || "Beginner to Professional",
     "courseMode": course.mode || "Online",
     "educationalCredentialAwarded": "Professional Certificate of Completion by Nova Skills",
     "teaches": teachesSkills,
+    ...(detailData && detailData.last_updated ? { "dateModified": detailData.last_updated } : {}),
     "provider": {
       "@type": "EducationalOrganization",
       "@id": "https://novaskills.in/#organization",
@@ -334,7 +342,7 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
   };
 
   if (detailData && detailData.modules && Array.isArray(detailData.modules)) {
-    courseSchema.hasCourseInstance.courseWorkload = `${course.learningHours || (detailData && detailData.learning_hours) || 40} Hours`;
+    courseSchema.hasCourseInstance.courseWorkload = course.id === 'ai-jewellery-design-cad-pro' ? `PT${ssrHours}H` : `${ssrHours} Hours`;
     courseSchema.syllabusSections = detailData.modules.map(m => ({
       "@type": "Syllabus",
       "name": m.module_title,
@@ -386,7 +394,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
 
   // Preserve existing canonical public URL
   const canonicalUrl = `https://novaskills.in/course-detail.html?id=${encodeURIComponent(courseId)}`;
-  const pageTitleText = getCourseSeoTitle(baseCourse);
+  const pageTitleText = getCourseSeoTitle(baseCourse, detailData);
   const metaDescText = (detailData && detailData.seo_description) || getCourseMetaDescription(baseCourse, detailData);
 
   // Compute pricing values
@@ -480,17 +488,30 @@ function generateStaticCourseHtml(courseId, templateHtml) {
   // Program Overview
   let overviewHtml = '';
   if (detailData && detailData.overview) {
-    overviewHtml = `
-      <p style="font-size:1.15rem; font-weight:700; color:var(--navy); margin-bottom:14px; line-height:1.5;">
-        ${escapeHTML(detailData.overview.positioning || baseCourse.positioning || '')}
-      </p>
-      <p style="margin-bottom:16px;">${escapeHTML(detailData.overview.short_description || baseCourse.shortDesc || '')}</p>
-      <p style="margin-bottom:0;">
-        Designed and delivered by senior practitioners, this curriculum delivers deep practical execution through
-        <strong>${escapeHTML(projectLabel)}</strong>, live interactive labs,
-        code/design critiques, and commercial delivery standards.
-      </p>
-    `.trim();
+    const answerHtml = detailData.overview.answer_summary
+      ? `<p style="font-size:1.0625rem; font-weight:600; color:var(--navy); background:rgba(5,153,168,0.06); border-left:4px solid var(--teal); padding:14px 18px; border-radius:0 10px 10px 0; margin-bottom:20px; line-height:1.65;">${escapeHTML(detailData.overview.answer_summary)}</p>`
+      : '';
+    if (Array.isArray(detailData.overview.paragraphs) && detailData.overview.paragraphs.length > 0) {
+      overviewHtml = (
+        answerHtml +
+        detailData.overview.paragraphs.map((p, idx) =>
+          `<p style="${idx === detailData.overview.paragraphs.length - 1 ? 'margin-bottom:0;' : 'margin-bottom:16px;'}">${escapeHTML(p)}</p>`
+        ).join('')
+      ).trim();
+    } else {
+      overviewHtml = `
+        ${answerHtml}
+        <p style="font-size:1.15rem; font-weight:700; color:var(--navy); margin-bottom:14px; line-height:1.5;">
+          ${escapeHTML(detailData.overview.positioning || baseCourse.positioning || '')}
+        </p>
+        <p style="margin-bottom:16px;">${escapeHTML(detailData.overview.short_description || baseCourse.shortDesc || '')}</p>
+        <p style="margin-bottom:0;">
+          Designed and delivered by senior practitioners, this curriculum delivers deep practical execution through
+          <strong>${escapeHTML(projectLabel)}</strong>, live interactive labs,
+          code/design critiques, and commercial delivery standards.
+        </p>
+      `.trim();
+    }
   }
 
   // Why Learn Now
@@ -504,9 +525,9 @@ function generateStaticCourseHtml(courseId, templateHtml) {
           <span class="why-now-badge">2026/27 Industry Shift</span>
         </div>
         <p class="why-now-text">${escapeHTML(detailData.why_now.industry_shift || '')}</p>
-        <div style="font-size:0.9rem; color:var(--teal); font-weight:600; margin-top:4px;">
+        <p class="why-now-text" style="margin-top:10px; margin-bottom:0;">
           ${escapeHTML(detailData.why_now.ai_impact || detailData.why_now.business_demand || 'Industry toolchains and modern workflows drive high career demand.')}
-        </div>
+        </p>
       </div>
     `.trim();
   }
@@ -632,11 +653,33 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     `;
   }
 
+  if (detailData && !detailData.specialization_selector_config && Array.isArray(detailData.specialization_tracks) && detailData.specialization_tracks.length > 0 && courseId === 'ai-jewellery-design-cad-pro') {
+    showSpecSection = true;
+    specTracksHtml = `
+      <div class="specialization-tracks-grid">
+        ${detailData.specialization_tracks.map((track, tIdx) => `
+          <div class="specialization-track-card ${tIdx === 1 ? 'featured-track' : ''}">
+            <div class="track-badge-row">
+              <span class="track-pill">${escapeHTML(track.track || `Track ${tIdx + 1}`)}</span>
+              <span class="track-focus-badge">${escapeHTML(track.badge || 'FOCUS TRACK')}</span>
+            </div>
+            <div class="track-title">${escapeHTML(track.title || '')}</div>
+            <p class="track-focus-text">${escapeHTML(track.focus || '')}</p>
+            ${track.modules_ref ? `<div class="track-ideal-for"><strong>Scope:</strong> ${escapeHTML(track.modules_ref)}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `.trim();
+  }
+
   let curriculumHtml = '';
   if (detailData && detailData.modules && Array.isArray(detailData.modules)) {
-    curriculumHtml = detailData.modules.map((mod, idx) => `
-      <div class="curriculum-module ${idx === 0 ? 'open' : ''}">
-        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${idx === 0}">
+    const startAllCollapsed = courseId === 'ai-jewellery-design-cad-pro';
+    curriculumHtml = detailData.modules.map((mod, idx) => {
+      const isOpenInit = !startAllCollapsed && idx === 0;
+      return `
+      <div class="curriculum-module ${isOpenInit ? 'open' : ''}">
+        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}">
           <span class="module-label">${String(mod.module_number || 'Module ' + (idx + 1)).replace(/^Module\s*/i, 'Module ')}</span>
           <span class="module-title">${escapeHTML(mod.module_title || mod.title || 'Module Overview')}</span>
           <span class="module-lessons-count">${Array.isArray(mod.lessons) ? mod.lessons.length : (typeof mod.lessons === "number" ? mod.lessons : (mod.lesson_count || (Array.isArray(mod.topics) ? mod.topics.length : 4)))} Lessons</span>
@@ -699,7 +742,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
           </div>
         </div>
       </div>
-    `).join('').trim();
+    `;}).join('').trim();
   }
 
   // Tools
@@ -864,10 +907,10 @@ function generateStaticCourseHtml(courseId, templateHtml) {
   }
 
   // Domain Mentors
-  const mentorsHtml = NovaCredibility.renderMentorCardsForCourse(baseCourse.academyId);
+  const mentorsHtml = NovaCredibility.renderMentorCardsForCourse(baseCourse.academyId, detailData?.custom_mentors);
 
   // Testimonials
-  const testimonialsHtml = NovaCredibility.renderTestimonialsSectionForCourse(baseCourse.id, baseCourse.name);
+  const testimonialsHtml = NovaCredibility.renderTestimonialsSectionForCourse(baseCourse.id, baseCourse.name, { hide: Boolean(detailData?.hideStudentExperience) });
 
   // Boundaries
   let boundariesHtml = '';
@@ -908,7 +951,15 @@ function generateStaticCourseHtml(courseId, templateHtml) {
   }
 
   // Related Courses (3 courses)
-  const relatedCourses = NS_COURSES.filter(c => c.id !== baseCourse.id && c.academyId === baseCourse.academyId).slice(0, 3);
+  let relatedCourses = [];
+  const preferredRelIds = detailData?.next_learning_path?.related_program_ids;
+  if (Array.isArray(preferredRelIds) && preferredRelIds.length > 0) {
+    relatedCourses = preferredRelIds.map(id => NS_COURSES.find(c => c.id === id)).filter(Boolean).slice(0, 3);
+  }
+  if (relatedCourses.length < 3) {
+    const fallback = NS_COURSES.filter(c => c.id !== baseCourse.id && c.academyId === baseCourse.academyId && !relatedCourses.some(r => r.id === c.id));
+    relatedCourses = [...relatedCourses, ...fallback].slice(0, 3);
+  }
   let relatedHtml = relatedCourses.map(c => {
     const relSafeName = (c.name || '').replace(/'/g, "\\'");
     const relSafeAcademy = (c.academy || '').replace(/'/g, "\\'");
@@ -1004,13 +1055,18 @@ function generateStaticCourseHtml(courseId, templateHtml) {
   html = html.replace(/<span\s+id="breadcrumb-course-name">[\s\S]*?<\/span>/i, `<span id="breadcrumb-course-name">${escapeHTML(baseCourse.name)}</span>`);
 
   // Academy Tag
-  html = html.replace(/<div\s+class="course-detail-academy-tag"\s+id="detail-academy-tag">[\s\S]*?<\/div>/i, `<div class="course-detail-academy-tag" id="detail-academy-tag">\n            <a href="${acadUrl}" style="color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">${renderAcademyTagHtml(baseCourse.academyId || baseCourse.academy)}</a>\n          </div>`);
+  const editionBadgeHtml = (detailData && (detailData.edition || detailData.last_updated) && courseId === 'ai-jewellery-design-cad-pro')
+    ? `<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(5,153,168,0.16);border:1px solid rgba(5,153,168,0.35);color:#75d766;font-size:0.72rem;font-weight:700;white-space:nowrap;">${escapeHTML(detailData.edition || '2027 Edition')}${detailData.last_updated ? ` · Updated ${escapeHTML(detailData.last_updated)}` : ''}</span>`
+    : '';
+  const academyTagStyle = editionBadgeHtml ? ' style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;"' : '';
+  html = html.replace(/<div\s+class="course-detail-academy-tag"\s+id="detail-academy-tag">[\s\S]*?<\/div>/i, `<div class="course-detail-academy-tag" id="detail-academy-tag"${academyTagStyle}>\n            <a href="${acadUrl}" style="color:inherit; text-decoration:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;">${renderAcademyTagHtml(baseCourse.academyId || baseCourse.academy)}</a>${editionBadgeHtml}\n          </div>`);
 
   // Detail Title (H1)
   html = html.replace(/<h1\s+class="course-detail-title"\s+id="detail-title">[\s\S]*?<\/h1>/i, `<h1 class="course-detail-title" id="detail-title">${escapeHTML(baseCourse.name)}</h1>`);
 
-  // Detail Desc
-  html = html.replace(/<p\s+class="course-detail-desc"\s+id="detail-desc">[\s\S]*?<\/p>/i, `<p class="course-detail-desc" id="detail-desc">${escapeHTML(baseCourse.positioning || baseCourse.shortDesc)}</p>`);
+  // Detail Desc (use detailData.tagline when present on new Jewellery CAD program)
+  const heroDescText = (courseId === 'ai-jewellery-design-cad-pro' && detailData && detailData.tagline) ? detailData.tagline : (baseCourse.positioning || baseCourse.shortDesc);
+  html = html.replace(/<p\s+class="course-detail-desc"\s+id="detail-desc">[\s\S]*?<\/p>/i, `<p class="course-detail-desc" id="detail-desc">${escapeHTML(heroDescText)}</p>`);
 
   // Detail Meta
   html = html.replace(/<div\s+class="course-detail-meta"\s+id="detail-meta">[\s\S]*?<\/div>/i, `<div class="course-detail-meta" id="detail-meta">\n            ${metaBadgesHtml}\n          </div>`);
@@ -1145,6 +1201,187 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     html = html.replace(/<div\s+class="related-grid"\s+id="related-courses-grid">[\s\S]*?<\/div>/i, `<div class="related-grid" id="related-courses-grid">\n        ${relatedHtml}\n      </div>`);
   }
 
+  // Rich Extended SSR Pre-render (Production Outcomes, Journey Stages, Workflow, Use Cases, AI Protocols, Career, Comparison Table, Portfolio Specs, Assessment, Cost Transparency, Next Path)
+  if (detailData && courseId === 'ai-jewellery-design-cad-pro') {
+    if (Array.isArray(detailData.what_you_will_be_able_to_build) && detailData.what_you_will_be_able_to_build.length > 0) {
+      const buildGridHtml = `<div class="build-outcomes-grid">${detailData.what_you_will_be_able_to_build.map(item => `
+        <div class="build-outcome-card">
+          <div class="build-outcome-header"><span class="build-outcome-icon">${item.icon || '🚀'}</span><span class="build-outcome-tag">${escapeHTML(item.tag || 'BUILD')}</span></div>
+          <div class="build-outcome-title">${escapeHTML(item.title || '')}</div>
+          <p class="build-outcome-desc">${escapeHTML(item.description || '')}</p>
+        </div>`).join('')}</div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="build-outcomes-section" style="display:none;">[\s\S]*?<div id="build-outcomes-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="build-outcomes-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">PRODUCTION OUTCOMES</span>\n        <h2 class="section-title">What You Will Be <span class="gradient-text">Able to Build</span></h2>\n      </div>\n      <div id="build-outcomes-container" style="max-width:860px;">\n        ${buildGridHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.learning_journey && Array.isArray(detailData.learning_journey.stages) && detailData.learning_journey.stages.length > 0) {
+      const jHtml = `<div class="workflow-stages-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">${detailData.learning_journey.stages.map((s, sIdx) => `
+        <div class="workflow-step-card" style="border-top: 3px solid var(--teal);">
+          <div class="workflow-step-badge">${sIdx + 1}</div>
+          <div class="workflow-step-name">${escapeHTML(s.stage || '')}</div>
+          <p class="workflow-step-desc">${escapeHTML(s.focus || '')}</p>
+        </div>`).join('')}</div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="journey-section" style="display:none;">[\s\S]*?<div id="journey-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="journey-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">CURRICULUM ARCHITECTURE</span>\n        <h2 class="section-title">Multi-Stage <span class="gradient-text">Learning Journey</span></h2>\n      </div>\n      <div id="journey-container" style="max-width:860px;">\n        ${jHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.industry_workflow && Array.isArray(detailData.industry_workflow.stages) && detailData.industry_workflow.stages.length > 0) {
+      const wfHtml = `<div class="workflow-pipeline-container"><p class="course-section-intro">${escapeHTML(detailData.industry_workflow.overview || '')}</p><div class="workflow-stages-grid">${detailData.industry_workflow.stages.map(st => `
+        <div class="workflow-step-card">
+          <div class="workflow-step-badge">${st.step || '•'}</div>
+          <div class="workflow-step-name">${escapeHTML(st.name || '')}</div>
+          <p class="workflow-step-desc">${escapeHTML(st.desc || '')}</p>
+        </div>`).join('')}</div></div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="workflow-section" style="display:none;">[\s\S]*?<div id="workflow-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="workflow-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">PRODUCTION PIPELINE</span>\n        <h2 class="section-title">10-Step Professional <span class="gradient-text">Industry Workflow</span></h2>\n      </div>\n      <div id="workflow-container" style="max-width:860px;">\n        ${wfHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (Array.isArray(detailData.business_use_cases) && detailData.business_use_cases.length > 0) {
+      const ucHtml = `<div class="usecases-grid">${detailData.business_use_cases.map(uc => `
+        <div class="usecase-card">
+          <span class="usecase-sector-badge">${escapeHTML(uc.sector || '')}</span>
+          <div class="usecase-problem">${escapeHTML(uc.business_problem || '')}</div>
+          <div class="usecase-detail-row">${escapeHTML(uc.approach || '')}</div>
+        </div>`).join('')}</div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="usecases-section" style="display:none;">[\s\S]*?<div id="usecases-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="usecases-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">COMMERCIAL IMPACT</span>\n        <h2 class="section-title">Real-World <span class="gradient-text">Business Use Cases</span></h2>\n      </div>\n      <div id="usecases-container" style="max-width:860px;">\n        ${ucHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.ai_integration && Array.isArray(detailData.ai_integration.items) && detailData.ai_integration.items.length > 0) {
+      const aiHtml = `<div class="ai-integration-card"><div class="ai-matrix-grid">${detailData.ai_integration.items.map(it => `
+        <div class="ai-matrix-item">
+          <h4>${escapeHTML(it.title || '')}</h4>
+          <p>${escapeHTML(it.desc || '')}</p>
+        </div>`).join('')}</div></div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="ai-integration-section" style="display:none;">[\s\S]*?<div id="ai-integration-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="ai-integration-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">AI AUGMENTATION</span>\n        <h2 class="section-title">AI Integration &amp; <span class="gradient-text">Quality Protocols</span></h2>\n      </div>\n      <div id="ai-integration-container" style="max-width:860px;">\n        ${aiHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.career_paths || detailData.freelance_applications) {
+      const cp = detailData.career_paths || {};
+      const fa = detailData.freelance_applications || {};
+      const crHtml = `
+        <div class="career-freelance-grid">
+          <div class="career-card">
+            <h3><span>💼</span> Target Roles</h3>
+            <div class="roles-stack">
+              <div class="role-tier">
+                <ul style="list-style:disc; margin-left:20px; margin-top:6px;">
+                  ${(cp.approved_pathways || []).map(r => `<li>${escapeHTML(r)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="career-card">
+            <h3><span>🌐</span> Client Services You Can Offer</h3>
+            <div class="roles-stack">
+              <div class="role-tier">
+                <ul style="list-style:disc; margin-left:20px; margin-top:6px;">
+                  ${(fa.services_offered || []).map(s => `<li>${escapeHTML(s)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="career-disclaimer-note" style="margin-top:16px; padding:12px 16px; background:#f1f5f9; border-left:3px solid #0599a8; border-radius:6px; font-size:0.8125rem; color:#475569; line-height:1.5;">
+          ⚖️ <strong>Career &amp; Placement Transparency:</strong> Roles and client services listed represent typical target paths based on curriculum skills. Enrolment does not guarantee a job offer, interview, specific income, or client contract.
+        </div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="career-section" style="display:none;">[\s\S]*?<div id="career-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="career-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">CAREER &amp; MONETIZATION</span>\n        <h2 class="section-title">Target Roles &amp; <span class="gradient-text">Client Services</span></h2>\n      </div>\n      <div id="career-container" style="max-width:860px;">\n        ${crHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.course_comparison && Array.isArray(detailData.course_comparison.rows)) {
+      const headers = detailData.course_comparison.column_headers || ['Area', 'Typical jewellery CAD course', 'This program'];
+      const cmpHtml = `<div class="comparison-matrix-wrapper"><div class="table-wrapper"><table class="comparison-table"><thead><tr><th>${escapeHTML(headers[0])}</th><th>${escapeHTML(headers[1])}</th><th class="col-nova">${escapeHTML(headers[2])}</th></tr></thead><tbody>${detailData.course_comparison.rows.map(r => `<tr><td><strong>${escapeHTML(r.area)}</strong></td><td>${escapeHTML(r.typical)}</td><td class="col-nova">${escapeHTML(r.program)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="course-comparison-section" style="display:none;">[\s\S]*?<div id="course-comparison-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="course-comparison-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">PROGRAM COMPARISON</span>\n        <h2 class="section-title">Why This Program Is <span class="gradient-text">Radically Different</span></h2>\n      </div>\n      <div id="course-comparison-container" style="max-width:860px;">\n        ${cmpHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.portfolio_specs) {
+      const ps = detailData.portfolio_specs;
+      const psHtml = `<div class="portfolio-specs-card"><p style="font-size:1.02rem; color:var(--text-secondary); margin-bottom:16px; line-height:1.6;">${escapeHTML(ps.description || '')}</p><div class="portfolio-deliverables-grid">${(ps.deliverables || []).map(d => `<div class="portfolio-deliverable-item"><span style="font-size:1.2rem;">📁</span><span>${escapeHTML(d)}</span></div>`).join('')}</div></div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="portfolio-specs-section" style="display:none;">[\s\S]*?<div id="portfolio-specs-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="portfolio-specs-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">PROOF OF WORK</span>\n        <h2 class="section-title" id="portfolio-specs-title">Your Production <span class="gradient-text">Portfolio Specs</span></h2>\n      </div>\n      <div id="portfolio-specs-container" style="max-width:860px;">\n        ${psHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    if (detailData.assessment_model && Array.isArray(detailData.assessment_model.breakdown)) {
+      const amHtml = `<div class="assessment-model-card"><div class="assessment-tiers-grid">${detailData.assessment_model.breakdown.map(t => `<div class="assessment-tier-card"><div class="assessment-tier-header"><span class="assessment-tier-name">${escapeHTML(t.item)}</span></div><p class="assessment-tier-desc">${escapeHTML(t.desc || '')}</p></div>`).join('')}</div></div>`;
+      html = html.replace(
+        /<section class="container course-body-section" id="assessment-model-section" style="display:none;">[\s\S]*?<div id="assessment-model-container"[^>]*>[\s\S]*?<\/div>\s*<\/section>/i,
+        `<section class="container course-body-section" id="assessment-model-section" style="display:block;">\n      <div class="section-header" style="text-align:left; margin-bottom:32px;">\n        <span class="section-tag">EVALUATION MODEL</span>\n        <h2 class="section-title" id="assessment-model-title">Practical Assessment &amp; <span class="gradient-text">Competency Model</span></h2>\n      </div>\n      <div id="assessment-model-container" style="max-width:860px;">\n        ${amHtml}\n      </div>\n    </section>`
+      );
+    }
+
+    // Cost Transparency static SSR (without false free-tier or software-licence claims)
+    const costCardsHtml = `
+      <div class="cost-pillar-card pillar-tuition">
+        <div class="cost-pillar-header"><div class="pillar-number">1</div><h3 class="pillar-title">Included in Tuition</h3><p class="pillar-desc">Covered by your program fee</p></div>
+        <div class="pillar-fee-box">
+          <div class="fee-row fee-main"><span class="fee-label">Program Fee (10% OFF):</span><span class="fee-val">₹45,000 <small style="text-decoration:line-through;opacity:0.65;">₹49,900</small></span></div>
+          <div class="fee-row fee-tax"><span class="fee-label">Taxes:</span><span class="fee-val">Disclosed before payment</span></div>
+        </div>
+        <ul class="cost-pillar-list">
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">${hours} hours of live online instruction across 36 modules (144 lessons)</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">Reviews on 108 module practical tasks, 3 integrated industry projects &amp; final portfolio</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">ISO 9001:2015 verified Nova Skills certificate with online QR verification</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">Recorded session archive, project briefs &amp; portfolio presentation guidance</div></li>
+        </ul>
+        <div class="pillar-footer text-emerald"><span class="footer-icon">✓</span> Valid GST invoice with Input Tax Credit (ITC) provided</div>
+      </div>
+      <div class="cost-pillar-card pillar-free">
+        <div class="cost-pillar-header"><div class="pillar-number pillar-number-emerald">2</div><h3 class="pillar-title">Workstation &amp; Tool Readiness</h3><p class="pillar-desc">Confirm computer &amp; software requirements before joining</p></div>
+        <ul class="cost-pillar-list">
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">•</span><div class="cost-item-text"><span class="cost-tool-name">Core Jewellery &amp; Design Suite</span> — CorelDRAW, Adobe Photoshop, Rhino 3D, Grasshopper &amp; MatrixGold</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">•</span><div class="cost-item-text"><span class="cost-tool-name">Windows System Requirement</span> — Windows computer capable of running Rhino 3D and MatrixGold (ask counsellor for current spec)</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">•</span><div class="cost-item-text"><span class="cost-tool-name">Research &amp; Supporting Workflows</span> — Canva, Pinterest, Google Sheets &amp; free-tier AI concept research tools</div></li>
+        </ul>
+        <div class="pillar-guarantee-box"><strong>Admissions Guidance:</strong> Speak with our admissions counsellor on <a href="/contact/">/contact/</a> or test compatibility during your 2-day free demo before enrolling.</div>
+      </div>`;
+    const finBannerHtml = `
+      <div class="financing-banner-content">
+        <div class="financing-badge">Structured 3-Stage Milestone / Partner EMI</div>
+        <h4 class="financing-banner-title">Financing &amp; Installment Plans: Comprehensive 6-Month Program</h4>
+        <p class="financing-banner-desc">For this 6 Months program (current fee ₹45,000, regular ₹49,900), students can access a structured 3-stage milestone payment schedule upon admissions approval, as well as institutional 6 to 9-month EMI plans through partner payment gateways. The final payable amount, including any applicable taxes, will be clearly displayed before payment. All financing terms are subject to standard verification and lender approval.</p>
+      </div>
+      <div class="financing-banner-cta"><a href="/contact/" class="btn btn-secondary btn-sm">Speak with Admissions</a></div>`;
+
+    html = html.replace(/<div class="cost-transparency-grid" id="cost-transparency-container">[\s\S]*?<\/div>/i, `<div class="cost-transparency-grid" id="cost-transparency-container">\n        ${costCardsHtml}\n      </div>`);
+    html = html.replace(/<div class="financing-policy-banner" id="financing-policy-banner">[\s\S]*?<\/div>/i, `<div class="financing-policy-banner" id="financing-policy-banner">\n        ${finBannerHtml}\n      </div>`);
+
+    // Next learning path
+    if (detailData.next_learning_path) {
+      const nextHtml = `
+        <div class="next-path-card">
+          <div style="font-weight:700; color:var(--navy); font-size:1.05rem;">Your Progressive Learning Journey</div>
+          <div class="next-path-flow">
+            <div class="flow-node active">${escapeHTML(baseCourse.name)} (Current)</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node target">${escapeHTML(detailData.next_learning_path.recommended_next || '')}</div>
+          </div>
+          <div class="next-path-actions">
+            <a href="/course-detail.html?id=3d-viz-pro" class="btn btn-primary btn-sm">Advance to Next Program →</a>
+          </div>
+        </div>`;
+      html = html.replace(/<div id="next-path-container"[^>]*>[\s\S]*?<\/div>/i, `<div id="next-path-container" style="max-width:860px;">\n        ${nextHtml}\n      </div>`);
+    }
+  }
+
   // Dynamic Includes List
   let placementIncludeItem;
   if (baseCourse.academyId === 'kids-tech') {
@@ -1210,6 +1447,14 @@ function generateStaticCourseHtml(courseId, templateHtml) {
 
   // Cert Course Display Name
   html = html.replace(/<div\s+class="cert-course-name"\s+id="cert-course-display"[\s\S]*?<\/div>/i, `<div class="cert-course-name" id="cert-course-display" style="font-size:0.8rem; padding:4px 12px;">${escapeHTML(baseCourse.name)}</div>`);
+
+  if (courseId === 'ai-jewellery-design-cad-pro') {
+    html = html.replace(
+      '</style>',
+      '.course-body-section{content-visibility:auto;contain-intrinsic-size:1px 650px}.curriculum-module:not(.open) .curriculum-module-body{display:none!important}</style>'
+    );
+    return html.replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
+  }
 
   return html.replace(/[ \t]+$/gm, '');
 }
@@ -1398,6 +1643,12 @@ export async function onRequest(context) {
     // 1. If no course ID is specified, redirect permanently to course catalog
     if (!rawId) {
       return Response.redirect('https://novaskills.in/courses', 301);
+    }
+    const retiredCourseRedirects = {
+      'twinmotion-cert': 'https://novaskills.in/academies/3d/'
+    };
+    if (Object.prototype.hasOwnProperty.call(retiredCourseRedirects, rawId.toLowerCase())) {
+      return Response.redirect(retiredCourseRedirects[rawId.toLowerCase()], 301);
     }
 
     // 2. Resolve alias or legacy parameter

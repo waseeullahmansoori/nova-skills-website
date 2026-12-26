@@ -51,7 +51,7 @@ export const KNOWLEDGE_BASE = {
       "id": "3d",
       "name": "3D Academy",
       "courseCount": 8,
-      "startingPrice": 6900
+      "startingPrice": 8900
     },
     {
       "id": "career",
@@ -2228,6 +2228,50 @@ export const KNOWLEDGE_BASE = {
       "url": "https://novaskills.in/course-detail.html?id=3d-viz-pro"
     },
     {
+      "id": "ai-jewellery-design-cad-pro",
+      "name": "AI-Powered Jewellery Design & 3D CAD Professional",
+      "academy": "3D Academy",
+      "programLevel": "Professional Program",
+      "duration": "6 Months",
+      "guidedHours": 240,
+      "fee": "₹45,000",
+      "originalFee": "₹49,900",
+      "projects": "3 Projects",
+      "highlights": [
+        "Rhino 3D",
+        "MatrixGold",
+        "CorelDRAW",
+        "Adobe Photoshop",
+        "Grasshopper"
+      ],
+      "targetAudience": {
+        "minimumAge": null,
+        "maximumAge": null,
+        "prerequisites": [
+          "Basic computer skills and a computer that can run Rhino 3D. No prior jewellery or CAD experience is required."
+        ],
+        "recommendedBackground": [
+          "An interest in drawing, design or jewellery helps. Familiarity with any design software is useful but not expected."
+        ],
+        "bestFor": [
+          "Beginners who want a complete route into jewellery design, from fundamentals to production CAD.",
+          "Working CAD operators and karigars who want to add AI, parametric and MatrixGold workflows.",
+          "Jewellery business owners and family-business successors who want to design and cost in-house.",
+          "Fashion, fine-arts and design students adding a specialised, employable skill.",
+          "Graphic designers and 3D artists moving into the jewellery industry.",
+          "Freelancers who want to offer jewellery CAD, rendering and catalogue services."
+        ],
+        "notFor": [
+          "Learners looking for gemmology grading or diamond certification training.",
+          "Those who want hands-on bench work such as soldering, casting or manual stone setting.",
+          "Anyone expecting AI tools to replace learning CAD and manufacturing rules.",
+          "Learners who cannot commit regular weekly practice time on a computer.",
+          "Those who want a short single-software crash course."
+        ]
+      },
+      "url": "https://novaskills.in/course-detail.html?id=ai-jewellery-design-cad-pro"
+    },
+    {
       "id": "blender-cert",
       "name": "Blender 3D Modeling, Materials & Rendering",
       "academy": "3D Academy",
@@ -2329,41 +2373,6 @@ export const KNOWLEDGE_BASE = {
         "systemRequirements": null
       },
       "url": "https://novaskills.in/course-detail.html?id=v-ray-cert"
-    },
-    {
-      "id": "twinmotion-cert",
-      "name": "Twinmotion Real-Time Architectural Visualization",
-      "academy": "3D Academy",
-      "programLevel": "Certification Course",
-      "duration": "5 Weeks",
-      "guidedHours": 40,
-      "fee": "₹6,900",
-      "originalFee": null,
-      "projects": "1 Project",
-      "highlights": [
-        "Twinmotion",
-        "Datasmith / Direct Link",
-        "SketchUp / Revit / 3ds Max (Import Sources)",
-        "Adobe Photoshop"
-      ],
-      "targetAudience": {
-        "minimumAge": null,
-        "maximumAge": null,
-        "prerequisites": [
-          "Basic 3D spatial understanding (3D navigation concepts, objects, materials, viewpoints, composition)",
-          "Basic digital file management and folder organization"
-        ],
-        "recommendedBackground": [],
-        "bestFor": [],
-        "notRequired": [
-          "No advanced CAD drafting or structural engineering required",
-          "No complex 3D modeling from scratch required (prepared models supplied for all exercises)",
-          "No Unreal Engine programming, Blueprints, or C++ coding required",
-          "No VR headset required (VR covered conceptually and as an optional demonstration)"
-        ],
-        "systemRequirements": null
-      },
-      "url": "https://novaskills.in/course-detail.html?id=twinmotion-cert"
     },
     {
       "id": "cinema-4d-cert",

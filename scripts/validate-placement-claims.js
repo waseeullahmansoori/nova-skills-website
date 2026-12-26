@@ -46,8 +46,8 @@ const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
 check('Registry has version and legal disclaimer', registry.version && registry.legalDisclaimer && registry.legalDisclaimer.officialStatement);
 check('Registry contains all 4 tiers', registry.tiers && registry.tiers.tierA_career_programs && registry.tiers.tierB_professional_programs && registry.tiers.tierC_modular_certifications && registry.tiers.tierD_kids_tech);
 check('Tier A defines exactly 10 Career Programs', registry.tiers.tierA_career_programs.totalCourses === 10 && registry.tiers.tierA_career_programs.courseIds.length === 10);
-check('Tier B defines exactly 14 Professional Programs', registry.tiers.tierB_professional_programs.totalCourses === 14 && registry.tiers.tierB_professional_programs.courseIds.length === 14);
-check('Tier C defines 83 Modular Certifications', registry.tiers.tierC_modular_certifications.totalCourses === 83);
+check('Tier B defines 15 Professional Programs', registry.tiers.tierB_professional_programs.totalCourses === 15 && registry.tiers.tierB_professional_programs.courseIds.length === 15);
+check('Tier C defines 82 Modular Certifications', registry.tiers.tierC_modular_certifications.totalCourses === 82);
 check('Tier D defines 2 Kids Tech Programs with Minor Safeguards', registry.tiers.tierD_kids_tech.totalCourses === 2 && registry.tiers.tierD_kids_tech.courseIds.length === 2);
 check('Registry defines 7 mandatory eligibility criteria', Array.isArray(registry.eligibilityCriteria) && registry.eligibilityCriteria.length === 7);
 check('Registry defines 6 approved employment sectors', registry.employerClassification && registry.employerClassification.tierC_employment_sectors && registry.employerClassification.tierC_employment_sectors.sectors.length === 6);
@@ -85,7 +85,7 @@ allCourses.forEach(c => {
 });
 
 check('Exactly 10 Tier A Career Programs verified', actualTierACount === 10);
-check('Exactly 14 Tier B Professional Programs verified', actualTierBCount === 14);
+check('Exactly 15 Tier B Professional Programs verified', actualTierBCount === 15);
 check('Zero placement support on anomalous short certifications (Word, PPT, Excel, Logo, Packaging)',
   !allCourses.find(c => c.id === 'microsoft-word').placementSupport &&
   !allCourses.find(c => c.id === 'microsoft-powerpoint').placementSupport &&

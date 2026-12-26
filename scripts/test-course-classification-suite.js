@@ -33,7 +33,7 @@ const EXPECTED_ACADEMY_COUNTS = {
   'programming': { name: 'Programming Academy', career: 2, pro: 1, cert: 7, total: 10 },
   'no-code-web': { name: 'No-Code Web Academy', career: 1, pro: 1, cert: 6, total: 8 },
   'video-motion': { name: 'Video & Motion Academy', career: 1, pro: 2, cert: 5, total: 8 },
-  '3d': { name: '3D Academy', career: 1, pro: 1, cert: 6, total: 8 },
+  '3d': { name: '3D Academy', career: 1, pro: 2, cert: 5, total: 8 },
   'career-freelancing': { name: 'Career & Freelancing Academy', career: 0, pro: 2, cert: 8, total: 10 },
   'communication': { name: 'Communication Academy', career: 1, pro: 1, cert: 5, total: 7 },
   'kids-tech': { name: 'Kids Tech Academy', career: 1, pro: 1, cert: 5, total: 7 },
@@ -68,6 +68,7 @@ const EXPECTED_PRO_IDS = [
   'video-pro',
   'generative-ai-video-production-professional',
   '3d-viz-pro',
+  'ai-jewellery-design-cad-pro',
   'freelancing-client-acquisition-professional',
   'career-launch-placement-readiness-professional',
   'spoken-english-pro',
@@ -101,8 +102,8 @@ const proInCourses = courses.filter(c => c.programLevel === 'Professional Progra
 const certInCourses = courses.filter(c => c.programLevel === 'Certification Course');
 
 assert(careerInCourses.length === 11, `data.js has exactly 11 Career Programs (found ${careerInCourses.length})`);
-assert(proInCourses.length === 19, `data.js has exactly 19 Professional Programs (found ${proInCourses.length})`);
-assert(certInCourses.length === 79, `data.js has exactly 79 Certification Courses (found ${certInCourses.length})`);
+assert(proInCourses.length === 20, `data.js has exactly 20 Professional Programs (found ${proInCourses.length})`);
+assert(certInCourses.length === 78, `data.js has exactly 78 Certification Courses (found ${certInCourses.length})`);
 assert(careerInCourses.length + proInCourses.length + certInCourses.length === 109, 'Sum of all categories equals 109');
 
 // Verify all 11 Career IDs
@@ -111,7 +112,7 @@ EXPECTED_CAREER_IDS.forEach(id => {
   assert(match && match.programLevel === 'Career Program', `Course ${id} classified as Career Program in NS_COURSES`);
 });
 
-// Verify all 19 Pro IDs
+// Verify all 20 Pro IDs
 EXPECTED_PRO_IDS.forEach(id => {
   const match = courses.find(c => c.id === id);
   assert(match && match.programLevel === 'Professional Program', `Course ${id} classified as Professional Program in NS_COURSES`);
@@ -129,15 +130,16 @@ assert(c15 && c15.price === 19900 && c15.originalPrice === 19900, 'Course 15 pri
 
 // --- TEST SECTION 2: js/data.min.js VERIFICATION ---
 console.log('\n--- TEST SECTION 2: js/data.min.js Bundle Verification ---');
-const { NS_COURSES: minCourses } = require(path.join(ROOT_DIR, 'js', 'data.min.js'));
+const minBundle = require(path.join(ROOT_DIR, 'js', 'data.min.js'));
+const minCourses = minBundle.NS_COURSES || (typeof minBundle.getPublishedCourses === 'function' ? minBundle.getPublishedCourses() : []);
 const minCareer = minCourses.filter(c => c.programLevel === 'Career Program');
 const minPro = minCourses.filter(c => c.programLevel === 'Professional Program');
 const minCert = minCourses.filter(c => c.programLevel === 'Certification Course');
 
 assert(minCourses && minCourses.length === 109, `js/data.min.js contains exactly 109 courses (found ${minCourses?.length})`);
 assert(minCareer.length === 11, `js/data.min.js has exactly 11 Career Programs (found ${minCareer.length})`);
-assert(minPro.length === 19, `js/data.min.js has exactly 19 Professional Programs (found ${minPro.length})`);
-assert(minCert.length === 79, `js/data.min.js has exactly 79 Certification Courses (found ${minCert.length})`);
+assert(minPro.length === 20, `js/data.min.js has exactly 20 Professional Programs (found ${minPro.length})`);
+assert(minCert.length === 78, `js/data.min.js has exactly 78 Certification Courses (found ${minCert.length})`);
 
 // --- TEST SECTION 3: ALL 12 ACADEMY LANDING PAGES HTML VERIFICATION ---
 console.log('\n--- TEST SECTION 3: All 12 Academy Landing Pages HTML Verification ---');
@@ -201,8 +203,8 @@ const proBadgeCount = (coursesHtml.match(/class="course-track-pill track-pro">Pr
 const certBadgeCount = (coursesHtml.match(/class="course-track-pill track-cert">Certification Course<\/span>/g) || []).length;
 
 assert(careerBadgeCount === 11, `courses.html contains exactly 11 track-career badges (found ${careerBadgeCount})`);
-assert(proBadgeCount === 19, `courses.html contains exactly 19 track-pro badges (found ${proBadgeCount})`);
-assert(certBadgeCount === 79, `courses.html contains exactly 79 track-cert badges (found ${certBadgeCount})`);
+assert(proBadgeCount === 20, `courses.html contains exactly 20 track-pro badges (found ${proBadgeCount})`);
+assert(certBadgeCount === 78, `courses.html contains exactly 78 track-cert badges (found ${certBadgeCount})`);
 
 // --- SUMMARY ---
 console.log('\n===============================================================');

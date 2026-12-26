@@ -19,6 +19,12 @@ export async function onRequest(context) {
     if (!rawId) {
       return Response.redirect('https://novaskills.in/courses', 301);
     }
+    const retiredCourseRedirects = {
+      'twinmotion-cert': 'https://novaskills.in/academies/3d/'
+    };
+    if (Object.prototype.hasOwnProperty.call(retiredCourseRedirects, rawId.toLowerCase())) {
+      return Response.redirect(retiredCourseRedirects[rawId.toLowerCase()], 301);
+    }
 
     // 2. Resolve alias or legacy parameter
     const id = COURSE_ALIASES[rawId] || rawId;

@@ -306,7 +306,7 @@ function populateCourseDetail(course) {
   if (title) title.textContent = course.name;
 
   const desc = document.getElementById('detail-desc');
-  if (desc) desc.textContent = course.positioning || course.shortDesc || course.fullDesc;
+  if (desc) desc.textContent = (course.id === 'ai-jewellery-design-cad-pro' && course.fullDesc) ? course.fullDesc : (course.positioning || course.shortDesc || course.fullDesc);
 
   // Meta Badges
   const meta = document.getElementById('detail-meta');
@@ -430,6 +430,7 @@ function populateCourseDetail(course) {
   populateEnrollIncludes(course);
 
   // Bind High-Conversion CTAs to pre-fill enrollment modal with course & academy
+  updateWhatsAppCourseLink(course.name);
   bindCourseCtas(course);
 
   // Initial Curriculum rendering while fetch loads
@@ -477,9 +478,22 @@ function populateCourseDetail(course) {
     `;
   }
 
+  if (course.id === 'ai-jewellery-design-cad-pro') {
+    const editionEl = document.getElementById('detail-academy-tag');
+    if (editionEl && !editionEl.textContent.includes('2027 Edition')) {
+      editionEl.style.cssText = 'display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;';
+      const aEl = editionEl.querySelector('a');
+      if (aEl) aEl.style.whiteSpace = 'nowrap';
+      const span = document.createElement('span');
+      span.style.cssText = 'display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(5,153,168,0.16);border:1px solid rgba(5,153,168,0.35);color:#75d766;font-size:0.72rem;font-weight:700;white-space:nowrap;';
+      span.textContent = '2027 Edition · Updated 2026-12-27';
+      editionEl.appendChild(span);
+    }
+  }
+
   // Tailor Mentors and Testimonials based on Academy
-  populateDomainMentors(course);
-  populateTestimonials(course);
+  populateDomainMentors(course, null);
+  populateTestimonials(course, null);
 
   // Inject Base Schema.org
   injectCourseSchema(course, courseImg, canonicalUrl);
@@ -490,12 +504,20 @@ function hydratePrerenderedCourse(course) {
   bindCourseCtas(course);
   bindAccordionEvents();
   bindFaqEvents();
+  if (course.id === 'ai-jewellery-design-cad-pro') {
+    populateTestimonials(course, { hideStudentExperience: true });
+  }
 
   const showcaseContainer = document.getElementById('project-showcase-container');
   if (showcaseContainer && showcaseContainer.children.length === 0) {
     renderCourseProjectShowcase(course, null);
   }
   renderCourseSectionVisuals(course);
+
+  const costContainer = document.getElementById('cost-transparency-container');
+  if (costContainer && costContainer.children.length === 0) {
+    renderClientCostTransparency(course, null);
+  }
 
   const relatedContainer = document.getElementById('related-courses-grid');
   if (relatedContainer && relatedContainer.children.length === 0) {
@@ -505,6 +527,7 @@ function hydratePrerenderedCourse(course) {
 
 /* Bind High-Conversion CTAs to pre-fill enrollment modal with course & academy */
 function bindCourseCtas(course) {
+  updateWhatsAppCourseLink(course.name);
   if (typeof NovaAnalytics !== 'undefined' && typeof NovaAnalytics.trackCourseView === 'function') {
     NovaAnalytics.trackCourseView(course);
   } else if (typeof sendGA4Event === 'function') {
@@ -621,7 +644,7 @@ function populateDomainMentors(course) {
   if (!mentorsContainer) return;
 
   if (typeof NovaCredibility !== 'undefined' && typeof NovaCredibility.renderMentorCardsForCourse === 'function') {
-    mentorsContainer.innerHTML = NovaCredibility.renderMentorCardsForCourse(course.academyId);
+    mentorsContainer.innerHTML = NovaCredibility.renderMentorCardsForCourse(course.academyId, arguments[1]?.custom_mentors || null);
     return;
   }
 
@@ -679,10 +702,16 @@ function populateDomainMentors(course) {
 }
 
 /* Dynamically tailor Student Testimonials / Social Proof based on Course */
-function populateTestimonials(course) {
+function populateTestimonials(course, detailData = null) {
   const testimonialsSlot = document.getElementById('testimonials-slot');
   const existingSection = document.getElementById('testimonials-section');
   if (!testimonialsSlot && !existingSection) return;
+
+  if (detailData?.hideStudentExperience || course.id === 'ai-jewellery-design-cad-pro') {
+    if (testimonialsSlot) testimonialsSlot.innerHTML = '';
+    if (existingSection) existingSection.remove();
+    return;
+  }
 
   if (typeof NovaCredibility !== 'undefined' && typeof NovaCredibility.renderTestimonialsSectionForCourse === 'function') {
     const rendered = NovaCredibility.renderTestimonialsSectionForCourse(course.id, course.name);
@@ -1659,6 +1688,96 @@ const COURSE_PROJECT_REGISTRY = {
       }
     ]
   },
+  "ai-jewellery-design-cad-pro": {
+    "curriculum": [
+      {
+        "id": "IMG-JEWELLERY-LAB-01",
+        "tag": "STONE SETTING & METAL FINISH LAB PREVIEW",
+        "title": "Stone Setting & Metal Finish Lab Preview",
+        "desc": "Compare prong, bezel and pavé settings on the same centre stone in yellow gold, rose gold and platinum finishes.",
+        "wide": true,
+        "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "width": 1600,
+        "height": 900,
+        "mobileWidth": 960,
+        "mobileHeight": 540,
+        "alt": "Three versions of one ring showing prong, bezel and pavé settings in yellow gold, rose gold and platinum"
+      }
+    ]
+  },
+  "ai-jewellery-design-cad-pro": {
+    "sectionTag": "CURRICULUM DEMONSTRATION",
+    "sectionTitle": "See What You'll <span class=\"gradient-text\">Design &amp; Model</span>",
+    "sectionSubtitle": "From dimensioned 2D layouts and Rhino wireframe construction to photoreal Indian bridal CAD renders.",
+    "ctaHeading": "See the Jewellery CAD Pipeline Live",
+    "ctaSubtitle": "Preview 2D-to-CAD workflows and stone-setting techniques in a 2-day free demo.",
+    "projects": [
+      {
+        "id": "ns-proj-jewellery-01",
+        "role": "featured",
+        "category": "Design to CAD",
+        "title": "Sketch-to-CAD Wireframe Study",
+        "badge": "Curriculum Demonstration",
+        "description": "A solitaire ring taken from a dimensioned 2D layout to clean Rhino curves and a MatrixGold wireframe model with a built head.",
+        "skills": [
+          "Technical Drawing",
+          "Rail & Profile Curves",
+          "Parametric Ring",
+          "Prong Head"
+        ],
+        "tools": [
+          "CorelDRAW",
+          "Rhino 3D",
+          "MatrixGold"
+        ],
+        "moduleRef": "Modules 9, 14 and 21",
+        "moduleHref": "#curriculum-section",
+        "image": {
+          "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-sketch-to-cad.webp",
+          "width": 1600,
+          "height": 1000,
+          "mobileWidth": 900,
+          "mobileHeight": 675,
+          "alt": "Solitaire ring shown as a 2D technical layout turning into a 3D CAD wireframe model"
+        }
+      },
+      {
+        "id": "ns-proj-jewellery-02",
+        "role": "supporting",
+        "category": "Render & Present",
+        "title": "Photoreal Bridal Jewellery Render",
+        "badge": "Curriculum Demonstration",
+        "description": "An Indian bridal necklace and jhumka set modelled in CAD and rendered with accurate gold, kundan and gemstone materials under studio lighting.",
+        "skills": [
+          "PBR Metals",
+          "Gemstone Refraction",
+          "Studio Lighting",
+          "Catalogue Output"
+        ],
+        "tools": [
+          "Rhino 3D",
+          "MatrixGold",
+          "Adobe Photoshop"
+        ],
+        "moduleRef": "Modules 29 and 35",
+        "moduleHref": "#curriculum-section",
+        "image": {
+          "desktop": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+          "card": "/public/assets/nova-images/desktop/unit-02/ai-jewellery-bridal-render.webp",
+          "mobile": "/public/assets/nova-images/mobile/unit-02/ai-jewellery-bridal-render.webp",
+          "width": 1600,
+          "height": 1000,
+          "mobileWidth": 900,
+          "mobileHeight": 675,
+          "alt": "Photorealistic render of an Indian bridal necklace and jhumka set in gold with gemstones on a dark background"
+        }
+      }
+    ]
+  },
   "3d-viz-pro": {
     "sectionTag": "CURRICULUM DEMONSTRATION",
     "sectionTitle": "See What You'll <span class=\"gradient-text\">Model & Shade</span>",
@@ -2283,6 +2402,25 @@ const COURSE_SECTION_VISUALS = {
       }
     ]
   },
+  "ai-jewellery-design-cad-pro": {
+    "curriculum": [
+      {
+        "id": "IMG-JEWELLERY-LAB-01",
+        "tag": "STONE SETTING & METAL FINISH LAB PREVIEW",
+        "title": "Stone Setting & Metal Finish Lab Preview",
+        "desc": "Compare prong, bezel and pavé settings on the same centre stone in yellow gold, rose gold and platinum finishes.",
+        "wide": true,
+        "desktop": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "card": "/public/assets/nova-images/desktop/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "mobile": "/public/assets/nova-images/mobile/unit-01/ai-jewellery-setting-finish-lab.webp",
+        "width": 1600,
+        "height": 900,
+        "mobileWidth": 960,
+        "mobileHeight": 540,
+        "alt": "Three versions of one ring showing prong, bezel and pavé settings in yellow gold, rose gold and platinum"
+      }
+    ]
+  },
   "3d-viz-pro": {
     "curriculum": [
       {
@@ -2575,6 +2713,8 @@ function renderClientCostTransparency(baseCourse, detailData) {
   const banner = document.getElementById('financing-policy-banner');
   if (!container && !banner) return;
 
+  const isCustomCostTransparency = Boolean((detailData && detailData.cost_transparency_custom) || baseCourse.id === 'ai-jewellery-design-cad-pro');
+
   const duration = baseCourse.duration || (detailData && detailData.duration) || '3 Months';
   const durationMonths = baseCourse.durationMonths || (parseInt(baseCourse.duration, 10) || 1);
   const durLower = duration.toLowerCase();
@@ -2752,7 +2892,74 @@ function renderClientCostTransparency(baseCourse, detailData) {
     financingDesc = `For this comprehensive ${duration} career mastery program (launch fee ₹${launchFee.toLocaleString('en-IN')}), students can access a structured 3-stage milestone payment schedule upon admissions approval, as well as institutional 6 to 9-month EMI plans through our partner payment gateways. The final payable amount, including any applicable taxes, will be clearly displayed before payment. All financing terms are subject to standard verification and lender approval.`;
   }
 
-  if (container) {
+  if (container && isCustomCostTransparency) {
+    const origFeeNum = baseCourse.originalPrice || (detailData && detailData.original_price) || 49900;
+    container.innerHTML = `
+      <div class="cost-pillar-card pillar-tuition">
+        <div class="cost-pillar-header">
+          <div class="pillar-number">1</div>
+          <h3 class="pillar-title">Included in Tuition</h3>
+          <p class="pillar-desc">Covered by your program fee</p>
+        </div>
+        <div class="pillar-fee-box">
+          <div class="fee-row fee-main">
+            <span class="fee-label">Program Fee (10% OFF):</span>
+            <span class="fee-val">₹${launchFee.toLocaleString('en-IN')} <small style="text-decoration:line-through;opacity:0.65;">₹${origFeeNum.toLocaleString('en-IN')}</small></span>
+          </div>
+          <div class="fee-row fee-tax">
+            <span class="fee-label">Taxes:</span>
+            <span class="fee-val">Disclosed before payment</span>
+          </div>
+        </div>
+        <ul class="cost-pillar-list">
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">✓</span>
+            <div class="cost-item-text">${guidedHours} hours of live online instruction across 36 modules (144 lessons)</div>
+          </li>
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">✓</span>
+            <div class="cost-item-text">Reviews on 108 module practical tasks, 3 integrated industry projects &amp; final portfolio</div>
+          </li>
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">✓</span>
+            <div class="cost-item-text">ISO 9001:2015 verified Nova Skills certificate with online QR verification</div>
+          </li>
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">✓</span>
+            <div class="cost-item-text">Recorded session archive, project briefs &amp; portfolio presentation guidance</div>
+          </li>
+        </ul>
+        <div class="pillar-footer text-emerald">
+          <span class="footer-icon">✓</span> Valid GST invoice with Input Tax Credit (ITC) provided
+        </div>
+      </div>
+
+      <div class="cost-pillar-card pillar-free">
+        <div class="cost-pillar-header">
+          <div class="pillar-number pillar-number-emerald">2</div>
+          <h3 class="pillar-title">Workstation &amp; Tool Readiness</h3>
+          <p class="pillar-desc">Confirm computer &amp; software requirements before joining</p>
+        </div>
+        <ul class="cost-pillar-list">
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">•</span>
+            <div class="cost-item-text"><span class="cost-tool-name">Core Jewellery &amp; Design Suite</span> — CorelDRAW, Adobe Photoshop, Rhino 3D, Grasshopper &amp; MatrixGold</div>
+          </li>
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">•</span>
+            <div class="cost-item-text"><span class="cost-tool-name">Windows System Requirement</span> — Windows computer capable of running Rhino 3D and MatrixGold (ask counsellor for current spec)</div>
+          </li>
+          <li class="cost-pillar-item">
+            <span class="cost-item-bullet bullet-included">•</span>
+            <div class="cost-item-text"><span class="cost-tool-name">Research &amp; Supporting Workflows</span> — Canva, Pinterest, Google Sheets &amp; free-tier AI concept research tools</div>
+          </li>
+        </ul>
+        <div class="pillar-guarantee-box">
+          <strong>Admissions Guidance:</strong> Speak with our admissions counsellor on <a href="/contact/">/contact/</a> or test compatibility during your 2-day free demo before enrolling.
+        </div>
+      </div>
+    `;
+  } else if (container) {
     container.innerHTML = `
       <!-- Pillar 1: Included in Tuition -->
       <div class="cost-pillar-card pillar-tuition">
@@ -2908,17 +3115,27 @@ function renderEnrichedCourseDetail(baseCourse, data) {
     const overviewProjLabel = (typeof window !== 'undefined' && window.NovaCourseData && typeof window.NovaCourseData.getCourseProjectLabel === 'function')
       ? window.NovaCourseData.getCourseProjectLabel(baseCourse)
       : `${data.what_you_will_build ? data.what_you_will_build.length : (baseCourse.liveProjects || 2)} Portfolio Projects`;
-    overviewEl.innerHTML = `
-      <p style="font-size:1.15rem; font-weight:700; color:var(--navy); margin-bottom:14px; line-height:1.5;">
-        ${escapeHTML(data.overview.positioning || '')}
-      </p>
-      <p style="margin-bottom:16px;">${escapeHTML(data.overview.short_description || '')}</p>
-      <p style="margin-bottom:0;">
-        Designed and delivered by senior practitioners, this curriculum delivers deep practical execution through
-        <strong>${escapeHTML(overviewProjLabel)}</strong>, live interactive labs,
-        code/design critiques, and commercial delivery standards.
-      </p>
-    `;
+    const answerHtml = data.overview.answer_summary
+      ? `<p style="font-size:1.0625rem; font-weight:600; color:var(--navy); background:rgba(5,153,168,0.06); border-left:4px solid var(--teal); padding:14px 18px; border-radius:0 10px 10px 0; margin-bottom:20px; line-height:1.65;">${escapeHTML(data.overview.answer_summary)}</p>`
+      : '';
+    if (Array.isArray(data.overview.paragraphs) && data.overview.paragraphs.length > 0) {
+      overviewEl.innerHTML = answerHtml + data.overview.paragraphs.map((p, idx) =>
+        `<p style="${idx === data.overview.paragraphs.length - 1 ? 'margin-bottom:0;' : 'margin-bottom:16px;'}">${escapeHTML(p)}</p>`
+      ).join('');
+    } else {
+      overviewEl.innerHTML = `
+        ${answerHtml}
+        <p style="font-size:1.15rem; font-weight:700; color:var(--navy); margin-bottom:14px; line-height:1.5;">
+          ${escapeHTML(data.overview.positioning || '')}
+        </p>
+        <p style="margin-bottom:16px;">${escapeHTML(data.overview.short_description || '')}</p>
+        <p style="margin-bottom:0;">
+          Designed and delivered by senior practitioners, this curriculum delivers deep practical execution through
+          <strong>${escapeHTML(overviewProjLabel)}</strong>, live interactive labs,
+          code/design critiques, and commercial delivery standards.
+        </p>
+      `;
+    }
   }
 
   // --- Why Learn This Now (Templates B & C) ---
@@ -2934,9 +3151,9 @@ function renderEnrichedCourseDetail(baseCourse, data) {
             <span class="why-now-badge">2026/27 Industry Shift</span>
           </div>
           <p class="why-now-text">${escapeHTML(data.why_now.industry_shift || '')}</p>
-          <div style="font-size:0.9rem; color:var(--teal); font-weight:600; margin-top:4px;">
+          <p class="why-now-text" style="margin-top:10px; margin-bottom:0;">
             ${escapeHTML(data.why_now.ai_impact || data.why_now.business_demand || 'Industry toolchains and modern workflows drive high career demand.')}
-          </div>
+          </p>
         </div>
       `;
     } else {
@@ -3148,6 +3365,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
               </div>
               <div class="track-title">${escapeHTML(track.title || '')}</div>
               <p class="track-focus-text">${escapeHTML(track.focus || '')}</p>
+              ${track.modules_ref ? `<div class="track-ideal-for"><strong>Scope:</strong> ${escapeHTML(track.modules_ref)}</div>` : ''}
               ${track.ideal_for ? `<div class="track-ideal-for"><strong>Ideal For:</strong> ${escapeHTML(track.ideal_for)}</div>` : ''}
               ${track.target_roles && Array.isArray(track.target_roles) ? `
                 <div class="track-roles-list">
@@ -3236,11 +3454,11 @@ function renderEnrichedCourseDetail(baseCourse, data) {
   renderCourseProjectShowcase(baseCourse, data);
   renderCourseSectionVisuals(baseCourse);
 
-  // --- Learning Journey (Template C: Master Programs) ---
+  // --- Learning Journey (Curriculum Architecture Stages) ---
   const journeySection = document.getElementById('journey-section');
   const journeyContainer = document.getElementById('journey-container');
   if (journeySection && journeyContainer) {
-    if (isMaster && data.learning_journey && data.learning_journey.stages) {
+    if (data.learning_journey && Array.isArray(data.learning_journey.stages) && data.learning_journey.stages.length > 0 && (isMaster || isProOrSpec)) {
       journeySection.style.display = 'block';
       journeyContainer.innerHTML = `
         <div class="workflow-stages-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
@@ -3367,9 +3585,12 @@ function renderEnrichedCourseDetail(baseCourse, data) {
   }
 
   if (currContainer && data.modules && Array.isArray(data.modules)) {
-    currContainer.innerHTML = data.modules.map((mod, idx) => `
-      <div class="curriculum-module ${idx === 0 ? 'open' : ''}">
-        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${idx === 0}">
+    const startAllCollapsed = baseCourse && baseCourse.id === 'ai-jewellery-design-cad-pro';
+    currContainer.innerHTML = data.modules.map((mod, idx) => {
+      const isOpenInit = !startAllCollapsed && idx === 0;
+      return `
+      <div class="curriculum-module ${isOpenInit ? 'open' : ''}">
+        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}">
           <span class="module-label">${String(mod.module_number || 'Module ' + (idx + 1)).replace(/^Module\s*/i, 'Module ')}</span>
           <span class="module-title" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-title"' : ''}>${escapeHTML(mod.module_title || mod.title || 'Module Overview')}</span>
           <span class="module-lessons-count" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-lessons-count"' : ''}>${Array.isArray(mod.lessons) ? mod.lessons.length : (typeof mod.lessons === "number" ? mod.lessons : (mod.lesson_count || (Array.isArray(mod.topics) ? mod.topics.length : 4)))} Lessons</span>
@@ -3424,7 +3645,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
           </div>
         </div>
       </div>
-    `).join('');
+    `;}).join('');
     bindAccordionEvents();
   }
 
@@ -3631,7 +3852,21 @@ function renderEnrichedCourseDetail(baseCourse, data) {
     if ((isMaster || isProOrSpec) && data.ai_integration) {
       aiSection.style.display = 'block';
       const ai = data.ai_integration;
-      aiContainer.innerHTML = `
+      if (Array.isArray(ai.items) && ai.items.length > 0) {
+        aiContainer.innerHTML = `
+          <div class="ai-integration-card">
+            <div class="ai-matrix-grid">
+              ${ai.items.map(it => `
+                <div class="ai-matrix-item">
+                  <h4>${escapeHTML(it.title || '')}</h4>
+                  <p>${escapeHTML(it.desc || '')}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        aiContainer.innerHTML = `
         <div class="ai-integration-card">
           <div class="ai-role-badge-row">
             <span class="ai-role-badge">${escapeHTML(ai.role_classification || 'AI-AUGMENTED')}</span>
@@ -3657,6 +3892,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
           </div>
         </div>
       `;
+      }
     } else {
       aiSection.style.display = 'none';
     }
@@ -3678,6 +3914,14 @@ function renderEnrichedCourseDetail(baseCourse, data) {
               ${cp.entry_roles ? `<div class="role-tier"><strong>Entry-Level:</strong> ${escapeHTML(cp.entry_roles)}</div>` : ''}
               ${cp.mid_roles ? `<div class="role-tier"><strong>Mid-Level:</strong> ${escapeHTML(cp.mid_roles)}</div>` : ''}
               ${cp.specialist_roles ? `<div class="role-tier"><strong>Specialist Roles:</strong> ${escapeHTML(cp.specialist_roles)}</div>` : ''}
+              ${!cp.entry_roles && Array.isArray(cp.approved_pathways) && cp.approved_pathways.length > 0 ? `
+                <div class="role-tier">
+                  <strong>Target Roles:</strong>
+                  <ul style="list-style:disc; margin-left:20px; margin-top:6px;">
+                    ${cp.approved_pathways.map(r => `<li>${escapeHTML(r)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
             </div>
           </div>
           <div class="career-card">
@@ -3707,7 +3951,34 @@ function renderEnrichedCourseDetail(baseCourse, data) {
   const compSection = document.getElementById('course-comparison-section');
   const compContainer = document.getElementById('course-comparison-container');
   if (compSection && compContainer) {
-    if (data.course_comparison && data.course_comparison.typical_course && data.course_comparison.novaskills_mastery) {
+    if (data.course_comparison && Array.isArray(data.course_comparison.rows) && data.course_comparison.rows.length > 0) {
+      const headers = data.course_comparison.column_headers || ['Area', 'Typical jewellery CAD course', 'This program'];
+      compSection.style.display = 'block';
+      compContainer.innerHTML = `
+        <div class="comparison-matrix-wrapper">
+          <div class="table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>${escapeHTML(headers[0])}</th>
+                  <th>${escapeHTML(headers[1])}</th>
+                  <th class="col-nova">${escapeHTML(headers[2])}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.course_comparison.rows.map(r => `
+                  <tr>
+                    <td><strong>${escapeHTML(r.area)}</strong></td>
+                    <td>${escapeHTML(r.typical)}</td>
+                    <td class="col-nova">${escapeHTML(r.program)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if (data.course_comparison && data.course_comparison.typical_course && data.course_comparison.novaskills_mastery) {
       compSection.style.display = 'block';
       const typical = data.course_comparison.typical_course;
       const nova = data.course_comparison.novaskills_mastery;
@@ -3799,7 +4070,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
               <div class="assessment-tier-card">
                 <div class="assessment-tier-header">
                   <span class="assessment-tier-name">${escapeHTML(tier.item)}</span>
-                  <span class="assessment-tier-weight">${escapeHTML(tier.weight)}</span>
+                  ${tier.weight ? `<span class="assessment-tier-weight">${escapeHTML(tier.weight)}</span>` : ''}
                 </div>
                 <p class="assessment-tier-desc">${escapeHTML(tier.desc || '')}</p>
               </div>
@@ -3950,6 +4221,10 @@ function renderEnrichedCourseDetail(baseCourse, data) {
     if (twTitle) twTitle.setAttribute('content', data.seo_title);
   }
 
+  populateDomainMentors(baseCourse, data);
+  populateTestimonials(baseCourse, data);
+  renderRelatedCourses(baseCourse, data);
+
   // Refresh meta description with specific hands-on tools & target audience from deep curriculum data
   const updatedDesc = data.seo_description || getCourseMetaDescription(baseCourse, data);
   const metaDesc = document.getElementById('page-meta-desc') || document.querySelector('meta[name="description"]');
@@ -4089,7 +4364,7 @@ function initStickyEnrollBarObserver() {
 /* ============================================================
    5. RELATED COURSES ALGORITHM
    ============================================================ */
-function renderRelatedCourses(currentCourse) {
+function renderRelatedCourses(currentCourse, detailData = null) {
   const container = document.getElementById('related-courses-grid');
   if (!container) return;
 
@@ -4099,10 +4374,14 @@ function renderRelatedCourses(currentCourse) {
       ? NS_COURSES
       : (typeof window !== 'undefined' && Array.isArray(window.NS_COURSES) ? window.NS_COURSES : []));
 
+  const preferredIds = (detailData && detailData.next_learning_path && Array.isArray(detailData.next_learning_path.related_program_ids))
+    ? detailData.next_learning_path.related_program_ids
+    : [];
+  const preferredCourses = preferredIds.map(id => courses.find(c => c.id === id)).filter(Boolean);
   const sameAcademyCourses = courses.filter(c => c.id !== currentCourse.id && c.academyId === currentCourse.academyId);
   const otherAcademyCourses = courses.filter(c => c.id !== currentCourse.id && c.academyId !== currentCourse.academyId);
 
-  const recommendationPool = [...sameAcademyCourses, ...otherAcademyCourses];
+  const recommendationPool = [...preferredCourses, ...sameAcademyCourses, ...otherAcademyCourses];
   const uniqueRelated = [];
   const seenIds = new Set([currentCourse.id]);
 
@@ -4219,13 +4498,18 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
   };
 
   let teachesSkills = [];
-  if (detailData && detailData.hands_on_tech && Array.isArray(detailData.hands_on_tech.core_tools)) {
+  if (detailData && Array.isArray(detailData.learning_outcomes) && detailData.learning_outcomes.length > 0) {
+    teachesSkills = detailData.learning_outcomes.map(o => String(o).replace(/^ACHIEVE:\s*/i, '').trim());
+  } else if (detailData && detailData.hands_on_tech && Array.isArray(detailData.hands_on_tech.core_tools)) {
     teachesSkills = detailData.hands_on_tech.core_tools.map(t => (t.tool || t.name || t));
   } else if (course.tools && course.tools.length > 0) {
     teachesSkills = course.tools;
   } else {
     teachesSkills = [course.name, course.academy, 'Practical Training', 'Industry Projects'];
   }
+
+  const resolvedHours = (detailData && detailData.learning_hours) || course.learningHours || 40;
+  const isoWorkload = `PT${resolvedHours}H`;
 
   const courseSchema = {
     "@type": "Course",
@@ -4236,9 +4520,11 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
     "image": courseImg,
     "courseCode": course.id,
     "inLanguage": "en",
+    "educationalLevel": course.level || "Beginner to Professional",
     "courseMode": course.mode || "Hybrid",
     "educationalCredentialAwarded": "Professional Certificate of Completion by Nova Skills",
     "teaches": teachesSkills,
+    ...(detailData && detailData.last_updated ? { "dateModified": detailData.last_updated } : {}),
     "provider": {
       "@type": "EducationalOrganization",
       "@id": "https://novaskills.in/#organization",
@@ -4257,6 +4543,7 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
       "@type": "CourseInstance",
       "courseMode": course.mode || "Hybrid",
       "duration": course.duration || "3 Months",
+      "courseWorkload": isoWorkload,
       "instructor": {
         "@type": "Organization",
         "name": "Nova Skills Faculty & Industry Mentors"
@@ -4265,7 +4552,6 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
   };
 
   if (detailData && detailData.modules && Array.isArray(detailData.modules)) {
-    courseSchema.hasCourseInstance.courseWorkload = `${detailData.learning_hours || 40} Hours`;
     courseSchema.syllabusSections = detailData.modules.map(m => ({
       "@type": "Syllabus",
       "name": m.module_title,
@@ -4283,7 +4569,7 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
       "@id": `${canonicalUrl}#faq`,
       "mainEntity": detailData.faq.map((item, fIdx) => {
         let ans = item.answer;
-        if (fIdx === 1 && builds.length > 0) {
+        if (!ans && fIdx === 1 && builds.length > 0) {
           const bNames = builds.map(b => typeof b === 'object' ? (b.title || b.name || '') : b);
           ans = `You will build production-grade projects: ${bNames.slice(0, 2).join(' and ')}, resulting in portfolio-ready case studies rather than trivial homework exercises.`;
         }
