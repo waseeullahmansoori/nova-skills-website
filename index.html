@@ -125,6 +125,8 @@
   <!-- Non-Render-Blocking Production Stylesheet -->
   <link rel="preload" href="/css/styles.min.css?v=2.9.0" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="/css/styles.min.css?v=2.9.0" /></noscript>
+  <link rel="preload" href="/css/msme-registration.css?v=1.0.0" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="/css/msme-registration.css?v=1.0.0" /></noscript>
 
 
   <!-- Schema.org EducationalOrganization & LocalBusiness Structured Data -->
@@ -132,6 +134,12 @@
   {
     "@context": "https://schema.org",
     "@type": ["Organization", "EducationalOrganization", "LocalBusiness"],
+    "@id": "https://novaskills.in/#organization",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "Udyam Registration Number",
+      "value": "UDYAM-UP-70-0042099"
+    },
     "name": "Nova Skills Education Institute",
     "alternateName": "Nova Skills",
     "url": "https://novaskills.in/",
@@ -1188,6 +1196,14 @@
             <h2 class="section-title">Education That<br /><span class="gradient-text">Actually Works</span></h2>
             <p class="why-subtitle">We're not just another coaching centre. We build industry-ready professionals through practical, project-based learning that employers value.</p>
 
+            <div style="margin:0 0 24px; padding:14px 18px; border-radius:14px; background:#f8fafc; border:1px solid rgba(5,153,168,0.2); border-left:3px solid #0599a8;">
+              <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#036b76; margin-bottom:4px;">Business Registration &amp; Institutional Transparency</div>
+              <p style="font-size:0.88rem; color:#334155; margin:0; line-height:1.55;">
+                Nova Skills is an MSME (Udyam) registered enterprise under the Ministry of Micro, Small and Medium Enterprises, Government of India (<strong>UDYAM-UP-70-0042099</strong>).
+                <a href="/msme-registration/" style="color:#036b76; font-weight:700; text-decoration:underline; margin-left:4px;">View Registration Details &rarr;</a>
+              </p>
+            </div>
+
             <div class="why-features">
               <div class="why-feature">
                 <div class="why-icon">
@@ -1604,6 +1620,47 @@
       </div>
     </section>
 
+    <!-- ===== BUSINESS REGISTRATION & TRANSPARENCY (MSME UDYAM) ===== -->
+    <section class="msme-home-section" id="msme-registration" aria-labelledby="msme-home-heading">
+      <div class="container">
+        <div class="msme-home-card">
+          <div>
+            <div class="msme-home-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <path d="m9 15 2 2 4-4"></path>
+              </svg>
+              MSME Registered Enterprise
+            </div>
+            <h2 class="msme-home-title" id="msme-home-heading">Udyam Registration</h2>
+            <p class="msme-home-sub">
+              Ministry of Micro, Small and Medium Enterprises<br />
+              Government of India
+            </p>
+            <div class="msme-home-reg">
+              <span>Registration No.</span>
+              <strong>UDYAM-UP-70-0042099</strong>
+            </div>
+            <div>
+              <a href="/msme-registration/" class="msme-btn-primary">
+                View Registration Details &rarr;
+              </a>
+            </div>
+          </div>
+          <a href="/msme-registration/" class="msme-home-thumb-link" aria-label="View Nova Skills privacy-redacted MSME Udyam Registration Certificate">
+            <img
+              src="/public/images/msme/nova-skills-msme-certificate-thumbnail.webp"
+              alt="Nova Skills MSME Udyam Registration Certificate thumbnail (privacy-redacted public copy)"
+              width="520"
+              height="760"
+              loading="lazy"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== TESTIMONIALS ===== -->
     <section class="testimonials-section" id="testimonials" aria-label="Student testimonials">
       <div class="container">
@@ -1798,6 +1855,11 @@
               <li>✅ Issued upon project completion + assessment</li>
             </ul>
             <a href="#counselling" class="btn btn-primary" id="cert-cta">Get Certified Today</a>
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid rgba(1,23,49,0.1); font-size:0.86rem; color:#475569; line-height:1.55;">
+              <strong style="color:#011731; display:block; margin-bottom:2px;">Business Registrations (Separate from Student Certificates)</strong>
+              Nova Skills is registered under MSME (Udyam) for enterprise identity transparency.
+              <a href="/msme-registration/" style="color:#036b76; font-weight:700; text-decoration:underline; margin-left:4px;">View MSME Details &rarr;</a>
+            </div>
           </div>
           <div class="cert-visual">
             <div class="certificate-mockup">
@@ -2155,6 +2217,7 @@
             <a href="/terms-and-conditions/">Terms of Service</a>
             <a href="/refund-policy/">Refund &amp; Cancellation Policy</a>
             <a href="/verify">Verify Certificate</a>
+            <a href="/msme-registration/">MSME Registered Enterprise &bull; View Udyam Registration &rarr;</a>
           </div>
           <p class="footer-made">Made with ❤️ in India</p>
         </div>

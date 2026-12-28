@@ -76,7 +76,7 @@ function generateSitemap() {
   });
 
   // 3. Dedicated Legal Policy & Contact Directory URLs (Accurate filesystem modification dates)
-  const legalDirs = ['privacy-policy', 'refund-policy', 'terms-and-conditions', 'contact'];
+  const legalDirs = ['privacy-policy', 'refund-policy', 'terms-and-conditions', 'contact', 'msme-registration'];
   legalDirs.forEach((dir) => {
     const dirIndexPath = path.join(ROOT_DIR, dir, 'index.html');
     if (fs.existsSync(dirIndexPath)) {
