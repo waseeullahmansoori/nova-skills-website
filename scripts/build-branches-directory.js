@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assetUrl } = require('../lib/build/asset-versions');
+const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 
 const {
   getAllLocations,
@@ -216,7 +217,7 @@ function buildDirectoryHtml() {
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@novaskills_in" />
+  <meta name="twitter:site" content="@NovaSkillsPro" />
   <meta name="twitter:title" content="Learning Locations &amp; Nationwide Online Learning Hubs | Nova Skills" />
   <meta name="twitter:description" content="Explore Nova Skills live online professional courses across ${totalCitiesCount} Indian cities and ${totalStatesCount} states &amp; UTs. Compare learning pathways and book a demo or counselling." />
   <meta name="twitter:image" content="https://novaskills.in/public/images/seo/og-banner.png?v=2026" />
@@ -267,7 +268,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
                 <strong>${totalStatesCount}</strong> States &amp; UTs
               </div>
               <div class="loc-metric-pill">
-                <strong>12</strong> Professional Academies
+                <strong>${FACTS.counts.academies}</strong> Professional Academies
               </div>
             </div>
 
@@ -640,7 +641,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
             <span class="loc-step-num">01</span>
             <h3 class="loc-step-title">Explore a Program</h3>
             <p class="loc-step-desc">
-              Browse our verified 109-course catalogue, compare curriculum modules, software tools, and practical project requirements.
+              Browse our ${FACTS.counts.courses}-course catalogue, compare curriculum modules, software tools, and practical project requirements.
             </p>
           </div>
 
@@ -819,7 +820,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
               <svg class="loc-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="loc-faq-answer">
-              <p>You can explore 109+ practical courses across our 12 specialized Academies, including AI Digital Marketing, Graphic Design, Professional Video Editing, AI for Business, Full Stack Web Development, Python, and UI/UX Design.</p>
+              <p>You can explore ${FACTS.counts.coursesDisplay} practical courses across our ${FACTS.counts.academies} specialized Academies, including AI Digital Marketing, Graphic Design, Professional Video Editing, AI for Business, Full Stack Web Development, Python, and UI/UX Design.</p>
             </div>
           </details>
 

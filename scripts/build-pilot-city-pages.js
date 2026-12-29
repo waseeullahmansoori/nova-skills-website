@@ -412,7 +412,7 @@ function generateCityHtml(config) {
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@novaskills_in" />
+  <meta name="twitter:site" content="@NovaSkillsPro" />
   <meta name="twitter:title" content="${escapeHtml(config.title)}" />
   <meta name="twitter:description" content="${escapeHtml(config.metaDesc)}" />
   <meta name="twitter:image" content="https://novaskills.in/public/images/seo/og-banner.png?v=2026" />

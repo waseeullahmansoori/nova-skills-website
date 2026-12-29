@@ -16,6 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assetUrl } = require('../lib/build/asset-versions');
+const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 
 const {
   getLocationBySlug,
@@ -120,7 +121,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/programming/ns-academy-programming-hero-tablet-600w.png',
     mobilePath: '/images/academies/programming/ns-academy-programming-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online web development workstation for Patna learners',
-    badge: 'Live Interactive Online • Software Development & Python'
+    badge: 'Live Interactive Online • Programming Foundations, Spoken English & Career Launch'
   },
   'nashik': {
     status: 'VISUAL_READY',
@@ -129,7 +130,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/3d/ns-academy-3d-hero-tablet-600w.png',
     mobilePath: '/images/academies/3d/ns-academy-3d-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online 3D animation workstation for Nashik learners',
-    badge: 'Live Interactive Online • 3D Animation & Motion Graphics'
+    badge: 'Live Interactive Online • E-Commerce, Office Productivity & Freelancing'
   },
   'rajkot': {
     status: 'VISUAL_READY',
@@ -138,7 +139,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/no-code-web/ns-academy-nocode-hero-tablet-600w.png',
     mobilePath: '/images/academies/no-code-web/ns-academy-nocode-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online web building workstation for Rajkot learners',
-    badge: 'Live Interactive Online • No-Code Web & Commerce'
+    badge: 'Live Interactive Online • E-Commerce, Creative Design & Freelancing'
   },
   'bhopal': {
     status: 'VISUAL_READY',
@@ -147,7 +148,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/office-productivity/ns-academy-office-hero-tablet-600w.png',
     mobilePath: '/images/academies/office-productivity/ns-academy-office-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online business intelligence workstation for Bhopal learners',
-    badge: 'Live Interactive Online • Data Analysis & Workplace Skills'
+    badge: 'Live Interactive Online • Python, UI/UX Design & AI Productivity'
   },
   'raipur': {
     status: 'VISUAL_READY',
@@ -156,7 +157,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/programming/ns-academy-programming-hero-tablet-600w.png',
     mobilePath: '/images/academies/programming/ns-academy-programming-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online full stack programming workstation for Raipur learners',
-    badge: 'Live Interactive Online • Full Stack & UI/UX Pathways'
+    badge: 'Live Interactive Online • MIS, Office Productivity & Freelancing'
   },
 
   // P2 Cities (13)
@@ -185,7 +186,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/3d/ns-academy-3d-hero-tablet-600w.png',
     mobilePath: '/images/academies/3d/ns-academy-3d-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online 3D visualization workstation for Kota learners',
-    badge: 'Live Interactive Online • 3D Design & Python'
+    badge: 'Live Interactive Online • Programming Foundations, Python & Career Launch'
   },
   'chhatrapati-sambhajinagar': {
     status: 'VISUAL_READY',
@@ -194,7 +195,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/3d/ns-academy-3d-hero-tablet-600w.png',
     mobilePath: '/images/academies/3d/ns-academy-3d-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online 3D animation workstation for Chhatrapati Sambhajinagar learners',
-    badge: 'Live Interactive Online • 3D Animation & Product UI/UX'
+    badge: 'Live Interactive Online • MIS, E-Commerce & Office Productivity'
   },
   'prayagraj': {
     status: 'VISUAL_READY',
@@ -230,7 +231,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/office-productivity/ns-academy-office-hero-tablet-600w.png',
     mobilePath: '/images/academies/office-productivity/ns-academy-office-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online office productivity workstation for Gorakhpur learners',
-    badge: 'Live Interactive Online • Office Skills & Python'
+    badge: 'Live Interactive Online • Programming Foundations, Spoken English & Career Launch'
   },
   'gwalior': {
     status: 'VISUAL_READY',
@@ -239,7 +240,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/programming/ns-academy-programming-hero-tablet-600w.png',
     mobilePath: '/images/academies/programming/ns-academy-programming-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online software development workstation for Gwalior learners',
-    badge: 'Live Interactive Online • Full Stack & Data Intelligence'
+    badge: 'Live Interactive Online • UI/UX Design, Python & AI Productivity'
   },
   'hisar': {
     status: 'VISUAL_READY',
@@ -248,7 +249,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/no-code-web/ns-academy-nocode-hero-tablet-600w.png',
     mobilePath: '/images/academies/no-code-web/ns-academy-nocode-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online e-commerce website workstation for Hisar learners',
-    badge: 'Live Interactive Online • E-Commerce & Python'
+    badge: 'Live Interactive Online • No-Code Web, MIS & Office Productivity'
   },
   'basti': {
     status: 'TEXT_FIRST_PREFERRED',
@@ -280,7 +281,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/no-code-web/ns-academy-nocode-hero-tablet-600w.png',
     mobilePath: '/images/academies/no-code-web/ns-academy-nocode-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online web design workstation for Jammu learners',
-    badge: 'Live Interactive Online • Web Design & AI Productivity'
+    badge: 'Live Interactive Online • Programming Foundations & AI Productivity'
   },
   'solan': {
     status: 'TEXT_FIRST_PREFERRED',
@@ -323,7 +324,7 @@ const CITY_VISUAL_MAP = {
     tabletPath: '/images/academies/no-code-web/ns-academy-nocode-hero-tablet-600w.png',
     mobilePath: '/images/academies/no-code-web/ns-academy-nocode-hero-mobile-400w.png',
     alt: 'Nova Skills live interactive online no-code web workstation for Kaithal learners',
-    badge: 'Live Interactive Online • No-Code Web & Communication'
+    badge: 'Live Interactive Online • No-Code Web & E-Commerce'
   },
   'anantnag': {
     status: 'TEXT_FIRST_PREFERRED',
@@ -438,7 +439,7 @@ function generateCityHtml(config) {
           </article>`;
   }
 
-  const coreCardsHtml = coreCourses.map(c => renderCourseCard(c, 'Compulsory Professional')).join('\n');
+  const coreCardsHtml = coreCourses.map(c => renderCourseCard(c, FACTS.courseSelection.cardBadge)).join('\n');
   const additionalCardsHtml = additionalCourses.map(c => renderCourseCard(c, 'Featured Pathway')).join('\n');
 
   // 2. Decision Explorer Tabs & Panels
@@ -568,7 +569,7 @@ function generateCityHtml(config) {
       "caption": visualCfg.badge,
       "license": "https://novaskills.in/terms-and-conditions/",
       "acquireLicensePage": "https://novaskills.in/contact/",
-      "creditText": "Nova Skills Education Institute",
+      "creditText": "Nova Skills",
       "creator": {
         "@type": "Organization",
         "name": "Nova Skills"
@@ -714,7 +715,7 @@ function generateCityHtml(config) {
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@novaskills_in" />
+  <meta name="twitter:site" content="@NovaSkillsPro" />
   <meta name="twitter:title" content="${escapeHtml(config.title)}" />
   <meta name="twitter:description" content="${escapeHtml(config.metaDesc)}" />
   <meta name="twitter:image" content="https://novaskills.in/public/images/seo/og-banner.png?v=2026" />
@@ -744,7 +745,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
       <ol class="city-breadcrumb-list">
         <li class="city-breadcrumb-item"><a href="/">Home</a></li>
         <li class="city-breadcrumb-sep">/</li>
-        <li class="city-breadcrumb-item"><a href="/branches/">Branches &amp; Locations</a></li>
+        <li class="city-breadcrumb-item"><a href="/branches/">Learning Locations</a></li>
         <li class="city-breadcrumb-sep">/</li>
         <li class="city-breadcrumb-current" aria-current="page">${escapeHtml(loc.city)}</li>
       </ol>
@@ -771,19 +772,27 @@ ${heroSectionHtml}
     </section>
 
     <!-- ============================================================
-         SECTION 03: FOUR MANDATORY PROFESSIONAL PROGRAMS
+         SECTION 03: PROFESSIONAL COURSES (independent enrolment — data/institutional-facts.json courseSelection)
          ============================================================ -->
     <section class="city-container" style="padding: 70px 0 40px;" aria-labelledby="core-heading">
       <header class="city-section-header">
-        <span class="city-section-tag">Core Curriculum</span>
-        <h2 class="city-section-title" id="core-heading">Four Compulsory Professional Programs</h2>
+        <span class="city-section-tag">Professional Courses</span>
+        <h2 class="city-section-title" id="core-heading">${escapeHtml(FACTS.courseSelection.heading)}</h2>
         <p class="city-section-subtitle">
-          The four cornerstone certification tracks available to learners in ${escapeHtml(loc.city)} with 100% practical live project portfolios.
+          ${escapeHtml(FACTS.courseSelection.supportingCopy)} <strong>${escapeHtml(FACTS.courseSelection.clarification)}</strong>
         </p>
       </header>
       <div class="city-courses-grid">
         ${coreCardsHtml}
       </div>
+      <aside class="city-decision-support" aria-labelledby="decision-support-heading" style="margin-top: 36px; padding: 28px; border-radius: 18px; background: #f4f8fb; border: 1px solid rgba(0, 70, 114, 0.1);">
+        <h3 id="decision-support-heading" style="margin: 0 0 8px; font-size: 1.25rem; color: var(--city-primary);">${escapeHtml(FACTS.courseSelection.decisionSupport.heading)}</h3>
+        <p style="margin: 0 0 18px; color: var(--city-text-muted); max-width: 70ch;">${escapeHtml(FACTS.courseSelection.decisionSupport.text)}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="${FACTS.courseSelection.decisionSupport.primaryCta.href}" class="city-btn-primary" onclick="if (window.openCityConsultation) { window.openCityConsultation(); return false; }" data-source-cta="city_decision_support">${escapeHtml(FACTS.courseSelection.decisionSupport.primaryCta.label)}</a>
+          <a href="${FACTS.courseSelection.decisionSupport.secondaryCta.href}" class="city-btn-secondary">${escapeHtml(FACTS.courseSelection.decisionSupport.secondaryCta.label)}</a>
+        </div>
+      </aside>
     </section>
 
     <!-- ============================================================
@@ -927,7 +936,7 @@ ${heroSectionHtml}
               <svg class="city-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="city-faq-answer">
-              <p>Yes. We offer flexible weekday evening and weekend batches specifically designed for college students and working professionals in ${escapeHtml(loc.city)}. All live classes are recorded and archived for 24/7 access.</p>
+              <p>Yes. We offer flexible weekday evening and weekend batches specifically designed for college students and working professionals in ${escapeHtml(loc.city)}. Ask our counsellors about current batch timings and whether session recordings are available for revision on your course.</p>
             </div>
           </details>
 
@@ -947,7 +956,7 @@ ${heroSectionHtml}
               <svg class="city-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="city-faq-answer">
-              <p>Yes. Upon successfully completing course modules and evaluating your practical capstone projects, you receive an accredited Nova Skills Certificate of Completion along with comprehensive portfolio preparation assistance.</p>
+              <p>Yes. Upon successfully completing course modules and evaluating your practical capstone projects, you receive a Nova Skills Certificate of Completion along with comprehensive portfolio preparation assistance.</p>
             </div>
           </details>
 
