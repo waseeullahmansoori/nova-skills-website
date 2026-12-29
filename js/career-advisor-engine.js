@@ -19,7 +19,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var ENGINE_VERSION = '2026.12.30-b';
+  var ENGINE_VERSION = '2026.12.30-c';
   var WEIGHTS = { goal: 30, interest: 25, readiness: 15, outcomes: 15, preferences: 10, value: 5 }; // hypotheses from the brief (section 23), see 06_RECOMMENDATION_WEIGHTS_AND_RULES.md
   var STATUS = { OK: 'COMPATIBLE', NO: 'INCOMPATIBLE', CONFIRM: 'NEEDS_CONFIRMATION' };
   var LABEL = { STRONG: 'STRONG_FIT', SUITABLE: 'SUITABLE_OPTION', EXPLORE: 'EXPLORE_OPTION', CONFIRM: 'NEEDS_CONFIRMATION' };
@@ -172,7 +172,7 @@
       var primaryHit = has(p.interests, course.int[0]);
       var hits = p.interests.filter(function (i) { return has(course.int, i); });
       if (primaryHit) { s.interest = WEIGHTS.interest; reasons.push({ code: 'INTEREST_PRIMARY', interest: course.int[0] }); }
-      else if (hits.length) { s.interest = 15; reasons.push({ code: 'INTEREST_RELATED', interest: hits[0] }); }
+      else if (hits.length) { s.interest = 10; reasons.push({ code: 'INTEREST_RELATED', interest: hits[0] }); } // related-only match: a primary-interest course must be able to outrank it even when the goal match is weaker
       if (hits.length && course.tasks && course.tasks.length) reasons.push({ code: 'PRACTICAL_TASKS', task: course.tasks[0] });
       if (!hits.length && s.goal > 0) { s.goal = Math.round(s.goal / 2); reasons = reasons.filter(function (r) { return r.code !== 'GOAL_PRIMARY' && r.code !== 'GOAL_SECONDARY'; }); reasons.push({ code: 'GOAL_ONLY_PARTIAL', goal: p.goal }); }
     }

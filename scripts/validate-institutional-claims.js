@@ -31,7 +31,7 @@ const PUBLIC = facts.getPublicFacts();
 const FULL = facts.getFacts();
 const ALLOWLIST_PATH = path.join(__dirname, 'institutional-claims.allowlist.json');
 const FIXTURES_PATH = path.join(__dirname, 'fixtures', 'institutional-claims.fixtures.json');
-const RUNTIME_SCRIPTS = ['components.js', 'nova-ai-widget.js', 'course-detail.js', 'courses.js', 'academy-detail.js', 'assessment.js', 'main.js', 'js/locations-city.js'];
+const RUNTIME_SCRIPTS = ['components.js', 'nova-ai-widget.js', 'course-detail.js', 'courses.js', 'academy-detail.js', 'js/career-advisor-ui.js', 'js/career-advisor-engine.js', 'main.js', 'js/locations-city.js'];
 
 const args = process.argv.slice(2);
 const reportIdx = args.indexOf('--report');

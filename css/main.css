@@ -9577,3 +9577,14 @@ body.filter-sheet-open #nova-ai-widget-container {
     font-size: 1.25rem;
   }
 }
+
+/* ===== Phase 04C: Career Advisor entry points ===== */
+.course-help-choose{display:block;margin-top:12px;text-align:center;font-size:.9rem;color:var(--text-muted);text-decoration:none;padding:10px 8px;border-radius:var(--radius-md);border:1px dashed #cbd5e1}
+.course-help-choose strong{color:var(--teal-text)}
+.course-help-choose:hover{border-color:var(--teal);background:#f0fbfc}
+.no-results-suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.no-results-chip{border:1px solid #cbd5e1;background:#fff;border-radius:var(--radius-full);padding:8px 14px;font-size:.9rem;font-weight:600;color:var(--navy);cursor:pointer;min-height:40px}
+.no-results-chip:hover,.no-results-chip:focus-visible{border-color:var(--teal);color:var(--teal-text);outline:none;box-shadow:0 0 0 3px rgba(5,153,168,.2)}
+.no-results-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.no-results-note{font-size:.85rem;color:var(--text-light);margin-top:12px}
+.newsletter-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}

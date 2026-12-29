@@ -1381,7 +1381,7 @@ function buildAnnouncementBarHTML() {
 
         <!-- Slide 5 -->
         <div class="announcement-slide" data-index="4" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">🤖 <strong>Try Our AI Career Advisor</strong> • Get a personalised course recommendation in less than 30 seconds.</span>
+          <span class="announcement-text">🧭 <strong>Try Our Free Career Advisor</strong> • Find the right course for your goals, budget and device</span>
           <a href="/assessment.html" class="announcement-cta">Start Assessment →</a>
         </div>
 
@@ -1503,7 +1503,7 @@ function buildNavLinksHTML(page) {
     <!-- 3. ✨ AI CAREER ADVISOR -->
     <li>
       <a href="/assessment.html" class="nav-link nav-ai-pill ${page === 'assessment' ? 'active' : ''}"${activeAria('assessment')} id="nav-link-ai">
-        <span class="ai-sparkle">✨</span> AI Career Advisor
+        <span class="ai-sparkle">✨</span> Career Advisor
       </a>
     </li>
 

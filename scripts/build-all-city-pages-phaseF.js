@@ -791,6 +791,7 @@ ${heroSectionHtml}
         <div style="display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="${FACTS.courseSelection.decisionSupport.primaryCta.href}" class="city-btn-primary" onclick="if (window.openCityConsultation) { window.openCityConsultation(); return false; }" data-source-cta="city_decision_support">${escapeHtml(FACTS.courseSelection.decisionSupport.primaryCta.label)}</a>
           <a href="${FACTS.courseSelection.decisionSupport.secondaryCta.href}" class="city-btn-secondary">${escapeHtml(FACTS.courseSelection.decisionSupport.secondaryCta.label)}</a>
+          <a href="/assessment.html" class="city-btn-secondary" data-cta="career_advisor">Find My Right Course</a>
         </div>
       </aside>
     </section>
