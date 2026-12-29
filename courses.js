@@ -145,7 +145,7 @@ function renderCourses() {
 
   if (filtered.length === 0) {
     if (grid) grid.innerHTML = '';
-    if (noResults) noResults.removeAttribute('hidden');
+    if (noResults) { noResults.removeAttribute('hidden'); renderNoResultsSuggestions(); }
   } else {
     if (noResults) noResults.setAttribute('hidden', '');
     if (grid) {
@@ -213,7 +213,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
 
   return `
     <div class="course-card" data-category="${course.academyId}">
-      ${course.featured ? '<span class="course-hot-tag">🔥 Popular</span>' : ''}
+      ${course.featured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
       <div class="course-thumbnail${cardMedia.wrapperClass}">
         <div class="course-thumb-bg${cardMedia.bgClass}" style="background:${course.color}">
           ${cardMedia.innerHtml}
@@ -264,6 +264,93 @@ function buildCourseCardHTML(course, cardIndex = 0) {
 }
 
 /* Filter and Sort Logic supporting optional draft state override */
+
+/* ---- Sorting helpers (Phase 04C): transparent and stable. The data holds no popularity or rating figures,
+   so no sort may imply them. 'popular'/'latest'/'rating' are legacy keys kept as aliases for old links. ---- */
+const SORT_ALIASES = { popular: 'featured', latest: 'name-asc', rating: 'featured' };
+function normaliseSortKey(v) { v = String(v || 'featured'); return SORT_ALIASES[v] || v; }
+function courseFee(c) { const n = Number(c && c.price); return Number.isFinite(n) && n > 0 ? n : null; }
+function durationToWeeks(c) {
+  if (c && Number.isFinite(c.durationWeeks) && c.durationWeeks > 0) return c.durationWeeks;
+  const m = String((c && c.duration) || '').match(/(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*(day|week|month|year)/i);
+  if (!m) return null;
+  const n = m[2] ? (Number(m[1]) + Number(m[2])) / 2 : Number(m[1]);
+  const unit = m[3].toLowerCase();
+  return unit.indexOf('day') === 0 ? n / 7 : unit.indexOf('week') === 0 ? n : unit.indexOf('month') === 0 ? n * 4.345 : n * 52;
+}
+function beginnerRank(c) {
+  const l = String((c && c.level) || '').toLowerCase();
+  if (!l) return 4;
+  if (/^(beginner|foundation|coding foundation)/.test(l)) return 0;
+  if (/beginner|foundation/.test(l)) return 1;
+  if (/intermediate/.test(l)) return 2;
+  return 3;
+}
+function byName(a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'en', { sensitivity: 'base' }); }
+function nullsLast(va, vb, dir) { if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return dir * (va - vb); }
+function getAdvisorRanking() {
+  try { const raw = sessionStorage.getItem('ns_advisor_ranking_v1'); if (!raw) return null; const r = JSON.parse(raw); return r && Array.isArray(r.ids) && r.ids.length ? r.ids : null; } catch (e) { return null; }
+}
+const SORTERS = {
+  featured: (a, b) => ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)) || byName(a, b),
+  'name-asc': byName,
+  'name-desc': (a, b) => byName(b, a),
+  'price-asc': (a, b) => nullsLast(courseFee(a), courseFee(b), 1) || byName(a, b),
+  'price-desc': (a, b) => nullsLast(courseFee(a), courseFee(b), -1) || byName(a, b),
+  'duration-asc': (a, b) => nullsLast(durationToWeeks(a), durationToWeeks(b), 1) || byName(a, b),
+  beginner: (a, b) => (beginnerRank(a) - beginnerRank(b)) || nullsLast(courseFee(a), courseFee(b), 1) || byName(a, b),
+  recommended: (a, b) => {
+    const ids = getAdvisorRanking() || [];
+    const ia = ids.indexOf(a.id), ib = ids.indexOf(b.id);
+    const ra = ia < 0 ? Infinity : ia, rb = ib < 0 ? Infinity : ib;
+    return (ra === rb ? 0 : ra - rb) || SORTERS.featured(a, b);
+  }
+};
+function sortCourses(list, sortVal) {
+  const cmp = SORTERS[normaliseSortKey(sortVal)] || SORTERS.featured;
+  return list.map((c, i) => ({ c, i })).sort((x, y) => cmp(x.c, y.c) || x.i - y.i).map(x => x.c);
+}
+
+/* ---- Search phrase expansion (Phase 04C): common student phrases map to catalogue vocabulary.
+   A course is never presented as a job vacancy; 'job' finds job-oriented programmes and placement-assistance courses. ---- */
+const SEARCH_PHRASES = [
+  [/\b(jobs?|naukri|job oriented|job ready|placement|rozgar)\b/, ['job', 'placement', 'career program', 'interview']],
+  [/\b(freelanc\w*|fiverr|upwork|clients?)\b/, ['freelanc', 'client', 'upwork', 'fiverr']],
+  [/\b(work from home|wfh|ghar se kaam|ghar se|ghar baithe|remote)\b/, ['work from home', 'remote', 'freelanc', 'canva', 'social media', 'content', 'excel', 'data entry', 'video edit']],
+  [/\b(beginners?|basics?|starter|from zero|from scratch|no experience)\b/, ['beginner', 'foundation', 'basic']],
+  [/\b(without coding|no coding|no code|non coding|bina coding|coding ke bina)\b/, ['no-code', 'no code', 'without coding', 'canva', 'excel', 'digital marketing', 'graphic design', 'video edit', 'social media'], 'exclusive'],
+  [/\b(after 12th|12th pass|after 10th|10th pass|school students?)\b/, ['beginner', 'foundation', '12th', 'school']],
+  [/\b(ai|artificial intelligence|chatgpt|gen ai|generative)\b/, ['ai', 'artificial intelligence', 'chatgpt', 'gemini', 'copilot']],
+  [/\b(automation|automate|n8n|zapier|make\.com|workflow)\b/, ['automation', 'n8n', 'zapier', 'make.com', 'workflow']],
+  [/\b(digital marketing|marketing|ads|seo|social media)\b/, ['marketing', 'seo', 'ads', 'social media']],
+  [/\b(graphic design|graphics|poster|logo|canva|photoshop|designing)\b/, ['graphic', 'design', 'canva', 'photoshop', 'illustrator', 'logo']],
+  [/\b(video editing|video|editing|reels?|shorts|youtube)\b/, ['video', 'reels', 'premiere', 'capcut', 'davinci', 'youtube', 'editing']],
+  [/\b(business growth|grow business|business|dukaan|shop)\b/, ['business', 'marketing', 'sales', 'automation', 'ecommerce', 'shopify']],
+  [/\b(excel|spreadsheets?|sheets)\b/, ['excel', 'spreadsheet', 'sheets', 'data']],
+  [/\b(office|office work|ms office|computer course|basic computer|data entry|typing)\b/, ['office', 'excel', 'word', 'powerpoint', 'workplace', 'computer']],
+  [/\b(coding|programming|developer|python|javascript|web development|website)\b/, ['coding', 'programming', 'python', 'javascript', 'web', 'html', 'css', 'react', 'website']],
+  [/\b(accounting|tally|gst|accounts)\b/, ['tally', 'accounting', 'gst', 'bookkeeping']],
+  [/\b(english|speaking|communication|interview)\b/, ['english', 'communication', 'speaking', 'interview', 'resume']],
+  [/\b(kids|children|child|bacche|bachon)\b/, ['kids', 'scratch', 'young', 'children']],
+  [/\b(3d|interior|architecture|sketchup|blender|vray|v-ray)\b/, ['3d', 'interior', 'architect', 'sketchup', 'blender', 'render']],
+  [/\b(content creator|creator|influencer|podcast)\b/, ['creator', 'youtube', 'podcast', 'content', 'personal brand']]
+];
+const SEARCH_SUGGESTIONS = ['job', 'work from home', 'without coding', 'after 12th', 'AI', 'Excel', 'video editing', 'digital marketing'];
+function expandSearchTerms(q) {
+  const terms = [q];
+  const exclusive = SEARCH_PHRASES.find(pair => pair[2] === 'exclusive' && pair[0].test(q));
+  (exclusive ? [exclusive] : SEARCH_PHRASES).forEach(pair => { if (pair[0].test(q)) pair[1].forEach(t => { if (terms.indexOf(t) < 0) terms.push(t); }); });
+  return terms;
+}
+function courseMatchesTerm(c, term) {
+  if (term === 'placement' && c.placementSupport) return true;
+  if (term === 'kids' && c.academyId === 'kids') return true;
+  const hay = [c.name, c.shortDesc, c.fullDesc, c.academy, c.programLevel, c.level].map(v => String(v || '').toLowerCase());
+  if (hay.some(h => h.includes(term))) return true;
+  if ((c.tools || []).some(t => String(t).toLowerCase().includes(term))) return true;
+  return (c.curriculum || []).some(m => String((m && m.title) || '').toLowerCase().includes(term));
+}
+
 function filterAndSortCourses(overrideState) {
   let searchVal = '';
   let selectedAcademies = [];
@@ -303,15 +390,11 @@ function filterAndSortCourses(overrideState) {
   let result = getCoursesData().filter(c => {
     const courseLevelNorm = normalizeProgramLevel(c.programLevel);
 
-    // Search across name, shortDesc, fullDesc, academy, tools, programLevel, curriculum titles
+    // Search across name, descriptions, academy, programme level, level, tools and curriculum titles,
+    // with student-phrase expansion (job, work from home, without coding, after 12th, ...)
     if (searchVal) {
-      const matchName = c.name.toLowerCase().includes(searchVal);
-      const matchDesc = (c.shortDesc || '').toLowerCase().includes(searchVal) || (c.fullDesc || '').toLowerCase().includes(searchVal);
-      const matchAcademy = (c.academy || '').toLowerCase().includes(searchVal);
-      const matchLevel = (c.programLevel || '').toLowerCase().includes(searchVal);
-      const matchTools = (c.tools || []).some(t => t.toLowerCase().includes(searchVal));
-      const matchCurriculum = (c.curriculum || []).some(m => (m.title || '').toLowerCase().includes(searchVal));
-      if (!matchName && !matchDesc && !matchAcademy && !matchLevel && !matchTools && !matchCurriculum) return false;
+      const terms = expandSearchTerms(searchVal);
+      if (!terms.some(term => courseMatchesTerm(c, term))) return false;
     }
     // Academy filter
     if (selectedAcademies.length > 0 && !selectedAcademies.includes(c.academyId)) return false;
@@ -376,25 +459,43 @@ function filterAndSortCourses(overrideState) {
     return true;
   });
 
-  // Sorting
-  if (sortVal === 'price-asc') {
-    result.sort((a, b) => a.price - b.price);
-  } else if (sortVal === 'price-desc') {
-    result.sort((a, b) => b.price - a.price);
-  } else if (sortVal === 'rating') {
-    result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  } else if (sortVal === 'latest') {
-    result.sort((a, b) => b.id.localeCompare(a.id));
-  } else {
-    // Popular (default)
-    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.students || 0) - (a.students || 0));
-  }
+  // Sorting (stable; see SORTERS)
+  result = sortCourses(result, sortVal);
 
   return result;
 }
 
+/* Zero-result state: related phrases + advisor entry point (never a job listing) */
+function renderNoResultsSuggestions() {
+  const box = document.getElementById('no-results-suggestions');
+  if (!box || box.childElementCount) return;
+  box.innerHTML = SEARCH_SUGGESTIONS.map(p => `<button type="button" class="no-results-chip" data-search="${escapeHTML(p)}">${escapeHTML(p)}</button>`).join('');
+  box.addEventListener('click', e => {
+    const btn = e.target.closest('[data-search]');
+    if (!btn) return;
+    const input = document.getElementById('filter-search-input');
+    if (input) { input.value = btn.getAttribute('data-search'); renderCourses(); input.focus(); }
+  });
+}
+
+/* "Recommended for You" appears only when a Career Advisor ranking exists in this browser session */
+function initRecommendedSort() {
+  const ids = getAdvisorRanking();
+  if (!ids) return;
+  ['sort-select', 'mobile-sort-select'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel || sel.querySelector('option[value="recommended"]')) return;
+    const opt = document.createElement('option');
+    opt.value = 'recommended';
+    opt.textContent = 'Recommended for You';
+    sel.insertBefore(opt, sel.firstChild);
+    sel.value = 'recommended';
+  });
+}
+
 /* Event listeners for inputs */
 function bindFilterEvents() {
+  initRecommendedSort();
   document.getElementById('filter-search-input')?.addEventListener('input', renderCourses);
   document.getElementById('sort-select')?.addEventListener('change', (e) => {
     const mobSort = document.getElementById('mobile-sort-select');

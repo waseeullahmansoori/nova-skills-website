@@ -380,7 +380,7 @@ function buildCourseCardHTML(course, extraClass = '') {
 
   return `
     <div class="course-card ${extraClass}" data-category="${course.academyId}" data-level="${normLevel}" data-title="${(course.name || '').replace(/"/g, '&quot;')}" data-desc="${(course.shortDesc || '').replace(/"/g, '&quot;')}">
-      ${isFeatured ? '<span class="course-hot-tag">🔥 Popular</span>' : ''}
+      ${isFeatured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
       <div class="course-thumbnail${cardMedia.wrapperClass}">
         <div class="course-thumb-bg${cardMedia.bgClass}" style="background:${course.color || 'linear-gradient(135deg, #0599a8, #011731)'}">
           ${cardMedia.innerHtml}

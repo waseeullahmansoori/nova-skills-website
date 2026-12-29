@@ -96,7 +96,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
 
   return `
     <div class="course-card" data-category="${course.academyId}">
-      ${course.featured ? '<span class="course-hot-tag">🔥 Popular</span>' : ''}
+      ${course.featured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
       <div class="course-thumbnail${hasVisualClass}">
         <div class="course-thumb-bg${hasVisualClass}" style="background:${course.color}">
           ${thumbInnerHtml}

@@ -70,9 +70,9 @@
 </style>
 
   <!-- Non-Render-Blocking Production Stylesheet -->
-  <link rel="preload" href="/css/styles.min.css?v=da0f3cd7c7" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <link rel="stylesheet" href="/css/styles.min.css?v=da0f3cd7c7" />
-  <noscript><link rel="stylesheet" href="/css/styles.min.css?v=da0f3cd7c7" /></noscript>
+  <link rel="preload" href="/css/styles.min.css?v=dfc49fe3f5" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=dfc49fe3f5" />
+  <noscript><link rel="stylesheet" href="/css/styles.min.css?v=dfc49fe3f5" /></noscript>
   <script type="application/ld+json" id="courses-catalog-jsonld">
 {
   "@context": "https://schema.org",
@@ -2769,11 +2769,14 @@
               <label for="mobile-sort-select" class="sr-only">Sort programs by</label>
               <div class="mobile-sort-select-wrapper">
                 <select id="mobile-sort-select" class="mobile-sort-select" aria-label="Sort courses">
-                  <option value="popular">Most Popular</option>
-                  <option value="latest">Latest</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                                  </select>
+                  <option value="featured">Featured first (default)</option>
+                  <option value="name-asc">Course Name A–Z</option>
+                  <option value="name-desc">Course Name Z–A</option>
+                  <option value="price-asc">Fees: Low to High</option>
+                  <option value="price-desc">Fees: High to Low</option>
+                  <option value="duration-asc">Duration: Short to Long</option>
+                  <option value="beginner">Beginner-Friendly first</option>
+                </select>
                 <span class="mobile-sort-chevron" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -2803,11 +2806,14 @@
           <div class="courses-sort">
             <label for="sort-select">Sort By:</label>
             <select id="sort-select">
-              <option value="popular">Most Popular</option>
-              <option value="latest">Latest</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-                          </select>
+              <option value="featured">Featured first (default)</option>
+              <option value="name-asc">Course Name A–Z</option>
+              <option value="name-desc">Course Name Z–A</option>
+              <option value="price-asc">Fees: Low to High</option>
+              <option value="price-desc">Fees: High to Low</option>
+              <option value="duration-asc">Duration: Short to Long</option>
+              <option value="beginner">Beginner-Friendly first</option>
+            </select>
           </div>
         </div>
 
@@ -2824,7 +2830,7 @@
         <div class="courses-grid-page" id="courses-grid-page">
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #FF6B00, #8B5CF6)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/IMG-008.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/IMG-008.webp" alt="AI Digital Marketing Strategist — strategic digital marketing growth planning and performance executive dashboard" class="course-thumb-img" width="600" height="450" loading="eager" decoding="async" /></picture>
@@ -2872,7 +2878,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #FF6B00, #FF9A3C)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-01/IMG-048.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-01/IMG-048.webp" alt="AI Digital Marketing Specialist — campaign planning, analytics and paid acquisition workspace" class="course-thumb-img" width="600" height="450" loading="eager" decoding="async" /></picture>
@@ -3016,7 +3022,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/desktop/google-ads.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/course-cards/mobile/google-ads.webp" alt="Google Ads Performance Specialist — custom workspace and practical curriculum preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3064,7 +3070,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/meta-ads.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/meta-ads.svg" alt="Meta Ads &amp; Lead Generation Specialist — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3106,7 +3112,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/seo-geo.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/seo-geo.svg" alt="SEO &amp; AI Search Optimization (AEO/GEO) — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3154,7 +3160,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/social-media-marketing.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/social-media-marketing.svg" alt="Social Media Marketing &amp; Growth — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3196,7 +3202,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/content-marketing.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/content-marketing.svg" alt="AI-Powered Content Marketing — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3238,7 +3244,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #012B46)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/email-marketing.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/email-marketing.svg" alt="Email Marketing &amp; Automation — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3280,7 +3286,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #EF7F1A)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/images/projects/dm-professional/ns-proj-dm-analytics-dashboard-card-640w.png" type="image/png" width="640" height="360" /><img src="/images/projects/dm-professional/ns-proj-dm-analytics-dashboard-mobile-400w.png" alt="Google Analytics 4 &amp; GTM — project workflow and practical capstone preview" class="course-thumb-img" width="400" height="225" loading="lazy" decoding="async" /></picture>
@@ -3322,7 +3328,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/images/projects/dm-professional/ns-proj-dm-technical-seo-blueprint-card-640w.png" type="image/png" width="640" height="360" /><img src="/images/projects/dm-professional/ns-proj-dm-technical-seo-blueprint-mobile-400w.png" alt="Google Search Console &amp; SEO Reporting — project workflow and practical capstone preview" class="course-thumb-img" width="400" height="225" loading="lazy" decoding="async" /></picture>
@@ -3364,7 +3370,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #10B981)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/local-seo.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/local-seo.svg" alt="Local SEO &amp; Google Business Profile — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3406,7 +3412,7 @@
     </div>
 
     <div class="course-card" data-category="digital-marketing">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #EF4444)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/youtube-marketing.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/youtube-marketing.svg" alt="YouTube Marketing &amp; Channel Growth — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3448,7 +3454,7 @@
     </div>
 
     <div class="course-card" data-category="ai">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #0599a8, #75d766)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-02/IMG-048.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-02/IMG-048.webp" alt="AI Solutions Engineering &amp; Agentic AI Mastery — AI solutions engineering, multi-agent systems and LLM workflows" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -3892,7 +3898,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #8B5CF6, #EC4899)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/IMG-006.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/IMG-006.webp" alt="Creative Design Master — creative design studio visual brand system and multi-format artwork" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4036,7 +4042,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #001E36, #31A8FF)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/desktop/adobe-photoshop.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/course-cards/mobile/adobe-photoshop.webp" alt="Adobe Photoshop — Commercial Image Editing &amp; Design — custom workspace and practical curriculum preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4078,7 +4084,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #FF9A00, #FF5500)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/adobe-illustrator.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/adobe-illustrator.svg" alt="Adobe Illustrator — Vector Graphics &amp; Print Design — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4120,7 +4126,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #00C4CC, #7D2AE8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/canva-pro.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/canva-pro.svg" alt="Canva Professional — Brand &amp; Marketing Design — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4162,7 +4168,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #0ACF83, #A259FF)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/figma-ui-design.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/figma-ui-design.svg" alt="Figma UI Design &amp; Responsive Prototyping — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4204,7 +4210,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #8B5CF6, #F59E0B)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/images/projects/graphic-design-pro/ns-proj-gd-brand-identity-card-640w.png" type="image/png" width="640" height="360" /><img src="/images/projects/graphic-design-pro/ns-proj-gd-brand-identity-mobile-400w.png" alt="Brand Identity Design &amp; Visual Systems — project workflow and practical capstone preview" class="course-thumb-img" width="400" height="225" loading="lazy" decoding="async" /></picture>
@@ -4246,7 +4252,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #EF7F1A)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/images/projects/graphic-design-pro/ns-proj-gd-packaging-capstone-card-640w.png" type="image/png" width="640" height="360" /><img src="/images/projects/graphic-design-pro/ns-proj-gd-packaging-capstone-mobile-400w.png" alt="Packaging Artwork &amp; Print-Ready Design — project workflow and practical capstone preview" class="course-thumb-img" width="400" height="225" loading="lazy" decoding="async" /></picture>
@@ -4294,7 +4300,7 @@
     </div>
 
     <div class="course-card" data-category="design">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #004672, #EF7F1A)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/logo-design.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/logo-design.svg" alt="Logo Design &amp; Vector Identity Marks — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4342,7 +4348,7 @@
     </div>
 
     <div class="course-card" data-category="programming">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #2563EB, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-04/IMG-048.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-04/IMG-048.webp" alt="Full Stack Programming Foundation — full stack software engineering and web application code" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -4438,7 +4444,7 @@
     </div>
 
     <div class="course-card" data-category="programming">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #3B82F6, #10B981)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/images/projects/fullstack-foundation/ns-proj-fs-saas-capstone-card-640w.png" type="image/png" width="640" height="360" /><img src="/images/projects/fullstack-foundation/ns-proj-fs-saas-capstone-mobile-400w.png" alt="AI-Assisted Full Stack Web Development — project workflow and practical capstone preview" class="course-thumb-img" width="400" height="225" loading="lazy" decoding="async" /></picture>
@@ -4780,7 +4786,7 @@
     </div>
 
     <div class="course-card" data-category="nocode">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #F59E0B, #EF4444)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-07/IMG-048.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-07/IMG-048.webp" alt="E-Commerce Website Mastery — e-commerce storefront architecture and product merchandising" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -5134,7 +5140,7 @@
     </div>
 
     <div class="course-card" data-category="video">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EF4444, #F97316)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/IMG-007.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/IMG-007.webp" alt="AI-Integrated Video Editing &amp; Motion Graphics Professional — AI-integrated video editing suite, motion graphics timeline and color workspace" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -5488,7 +5494,7 @@
     </div>
 
     <div class="course-card" data-category="3d">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #10B981, #059669)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-01/IMG-068.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-01/IMG-068.webp" alt="Architectural Visualisation Master — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -5842,7 +5848,7 @@
     </div>
 
     <div class="course-card" data-category="career">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #011731, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-01/IMG-074.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-01/IMG-074.webp" alt="Freelancing &amp; Client Acquisition Professional — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -5890,7 +5896,7 @@
     </div>
 
     <div class="course-card" data-category="career">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #011731, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/career-launch-placement-readiness-professional.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/career-launch-placement-readiness-professional.svg" alt="Career Launch &amp; Placement Readiness Professional — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -6292,7 +6298,7 @@
     </div>
 
     <div class="course-card" data-category="communication">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #75d766, #011731)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-01/IMG-073.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-01/IMG-073.webp" alt="Business English &amp; Personality Development — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -6340,7 +6346,7 @@
     </div>
 
     <div class="course-card" data-category="communication">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #75d766, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/spoken-english-pro.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/spoken-english-pro.svg" alt="Professional Spoken English — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -6604,7 +6610,7 @@
     </div>
 
     <div class="course-card" data-category="kids">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #8B5CF6)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-02/IMG-072.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-02/IMG-072.webp" alt="Future Tech Kids Mastery — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -6910,7 +6916,7 @@
     </div>
 
     <div class="course-card" data-category="creator">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #FF6B00, #EC4899)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/youtube-mastery.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/youtube-mastery.svg" alt="YouTube Growth &amp; Content Strategy Professional — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -6958,7 +6964,7 @@
     </div>
 
     <div class="course-card" data-category="creator">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #FF6B00, #8B5CF6)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-02/IMG-070.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-02/IMG-070.webp" alt="Content Creator Professional — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -7216,7 +7222,7 @@
     </div>
 
     <div class="course-card" data-category="office">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #0599a8, #2563EB)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-02/IMG-071.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-02/IMG-071.webp" alt="MIS &amp; Business Intelligence Professional — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -7264,7 +7270,7 @@
     </div>
 
     <div class="course-card" data-category="office">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #0599a8, #75d766)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/unit-02/IMG-075.webp" type="image/webp" width="800" height="600" /><img src="/public/assets/nova-images/mobile/unit-02/IMG-075.webp" alt="Office Productivity Professional — practical workstation and applied training visual" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -7564,7 +7570,7 @@
     </div>
 
     <div class="course-card" data-category="office">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:#004672">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/microsoft-copilot.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/microsoft-copilot.svg" alt="Microsoft 365 Copilot — AI Workplace Productivity — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -7612,7 +7618,7 @@
     </div>
 
     <div class="course-card" data-category="office">
-      <span class="course-hot-tag">🔥 Popular</span>
+      <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:#004672">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/tally-gst.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/tally-gst.svg" alt="TallyPrime — Accounting &amp; GST Compliance — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -7658,8 +7664,13 @@
         <div class="no-results" id="no-results" hidden>
           <div class="no-results-icon">🔍</div>
           <h3>No Courses Found</h3>
-          <p>Try clearing your filters or searching for different keywords.</p>
-          <button class="btn btn-primary" style="margin-top:16px;" onclick="resetAllFilters()">Reset Filters</button>
+          <p>Try clearing your filters, or search by what you want to do:</p>
+          <div class="no-results-suggestions" id="no-results-suggestions" aria-label="Suggested searches"></div>
+          <div class="no-results-actions">
+            <button class="btn btn-primary" onclick="resetAllFilters()">Reset Filters</button>
+            <a href="/assessment.html" class="btn btn-outline">Help Me Choose →</a>
+          </div>
+          <p class="no-results-note">Courses are training programmes, not job vacancies. Placement assistance applies to eligible courses only.</p>
         </div>
 
       </div>
@@ -7670,8 +7681,11 @@
     <section class="container">
       <div class="newsletter-cta-section">
         <h2>Not Sure Which Course to Choose?</h2>
-        <p>Talk to our expert career counsellors for a free 1-on-1 career mapping session.</p>
-        <button class="btn btn-cta" onclick="openConsultationPopup()">Book Free Counselling Session →</button>
+        <p>Use the free Career Advisor to find courses that fit your goal, budget and device, or talk to a counsellor for a free 1-on-1 session.</p>
+        <div class="newsletter-cta-actions">
+          <a href="/assessment.html" class="btn btn-cta">Find My Right Course →</a>
+          <button class="btn btn-outline" onclick="openConsultationPopup()">Book Free Counselling Session</button>
+        </div>
       </div>
     </section>
   </main>
@@ -7831,8 +7845,8 @@
 
   <!-- JavaScript -->
   <script src="/js/data.min.js?v=7bfcb99d8b" defer></script>
-  <script src="/js/components.min.js?v=18041c374d" defer></script>
+  <script src="/js/components.min.js?v=973fd3512a" defer></script>
   <script src="/js/icon-system.js?v=8babde8886" defer></script>
-  <script src="/js/courses.min.js?v=9585438d05" onerror="this.onerror=null;this.src='courses.js?v=54da96539c';" defer></script>
+  <script src="/js/courses.min.js?v=c877b9dba1" onerror="this.onerror=null;this.src='courses.js?v=bff86d4b58';" defer></script>
 </body>
 </html>
