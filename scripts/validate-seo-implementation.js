@@ -104,7 +104,13 @@ assert(aiPostHtml.includes('Waseeullah Mansoori'), 'Research blog attributes aut
 console.log('\n--- 5. Validating components.js & Minified Bundles ---');
 const compJs = fs.readFileSync(path.join(ROOT_DIR, 'components.js'), 'utf8');
 assert(!compJs.includes('August 2026'), 'components.js has removed outdated August 2026 announcement');
-assert(compJs.includes('Admissions Open for New Batches'), 'components.js has active evergreen admissions announcement');
+// Slide 0 copy is owned by index.html (canonical homepage) and mirrored by buildAnnouncementBarHTML in components.js
+// (0d6aabd "unify exact Homepage announcement bar"). Derive the expectation from index.html instead of a copy literal.
+const announcementCopyRe = /<span class="announcement-text">([\s\S]*?)<\/span>/;
+const indexAnnouncementCopy = (fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8').match(announcementCopyRe) || [])[1] || '';
+const compAnnouncementCopy = (compJs.match(announcementCopyRe) || [])[1] || '';
+assert(indexAnnouncementCopy.length > 0 && compAnnouncementCopy === indexAnnouncementCopy, 'components.js announcement slide 0 copy matches canonical index.html copy exactly');
+assert(/Admissions Open/.test(compAnnouncementCopy) && !/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|20\d\d)\b/.test(compAnnouncementCopy), 'components.js has active evergreen admissions announcement (no month/year)');
 
 // 6. Validate sitemap.xml
 console.log('\n--- 6. Validating sitemap.xml ---');

@@ -218,11 +218,18 @@ assert(stylesCss.includes('min-height: 44px') || stylesCss.includes('min-height:
 
 // TEST 11 — FILTER THEN OPEN COURSE (Integrity of Course Links)
 console.log('\n--- 6. Course Detail Link Integrity ---');
+// Approved prices come from the Master Mapping (launch offers since e055f2e: selling price = effective_fee, strike-through = regular_fee)
+const masterMapping = require('./Nova_Skills_109_Course_Master_Mapping.json');
+const mappingFor = id => masterMapping.courses.find(m => m.stable_id === id);
+const mArchviz = mappingFor('archviz-mastery');
 const sampleArchviz = defaultResults.find(c => c.id === 'archviz-mastery');
-assert(sampleArchviz && sampleArchviz.price === 69900 && sampleArchviz.duration === '8 Months', 'TEST 11: archviz-mastery retains approved 69,900 price and 8 Months duration');
+assert(mArchviz && sampleArchviz && sampleArchviz.price === mArchviz.effective_fee && sampleArchviz.originalPrice === mArchviz.regular_fee && sampleArchviz.duration === '8 Months',
+  `TEST 11: archviz-mastery retains approved ${mArchviz?.effective_fee.toLocaleString('en-IN')} price (regular ${mArchviz?.regular_fee.toLocaleString('en-IN')}) and 8 Months duration (got ${sampleArchviz?.price}/${sampleArchviz?.originalPrice}, ${sampleArchviz?.duration})`);
 
+const mExcel = mappingFor('microsoft-excel');
 const sampleExcel = defaultResults.find(c => c.id === 'microsoft-excel');
-assert(sampleExcel && sampleExcel.price === 6900 && sampleExcel.duration === '6 Weeks', 'TEST 11: microsoft-excel retains approved 6,900 price and 6 Weeks duration');
+assert(mExcel && sampleExcel && sampleExcel.price === mExcel.effective_fee && sampleExcel.originalPrice === mExcel.regular_fee && sampleExcel.duration === '6 Weeks',
+  `TEST 11: microsoft-excel retains approved ${mExcel?.effective_fee.toLocaleString('en-IN')} price (regular ${mExcel?.regular_fee.toLocaleString('en-IN')}) and 6 Weeks duration (got ${sampleExcel?.price}/${sampleExcel?.originalPrice}, ${sampleExcel?.duration})`);
 
 // TEST 12 — DESKTOP REGRESSION
 console.log('\n--- 7. Desktop Layout & Media Query Regression ---');

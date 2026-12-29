@@ -109,10 +109,18 @@ academySlugs.forEach(slug => {
   
   const acadHtml = fs.readFileSync(acadPath, 'utf8');
 
-  // Hero CTA
+  // Hero CTA — da1b66a: "remove hero demo button and keep Enroll Now and Free Consultation in single horizontal row across
+  // all 12 academies". Demo context is carried by the promotional banner (checked below), not by the hero.
+  const academyRecord = NS_ACADEMIES.find(a => a.id === ACADEMY_SLUG_MAP[slug]);
+  const heroActions = (acadHtml.match(/<div class="academy-actions">([\s\S]*?)<\/div>/) || [])[1] || '';
   assert(
-    acadHtml.includes('btn-academy-hero-demo') && acadHtml.includes(`academyId:'${slug}'`) && acadHtml.includes("sourceCta:'academy_hero'"),
-    `Academy ${slug} Hero has Book Free Demo CTA with academy context`
+    academyRecord && heroActions.includes('id="btn-enroll-now"') && heroActions.includes(`openEnrollmentModal('', '${academyRecord.name.replace(/'/g, "\\'")}')`) &&
+      heroActions.includes('id="btn-free-consultation"') && heroActions.includes('openConsultationPopup()'),
+    `Academy ${slug} Hero has Enroll Now (academy context '${academyRecord ? academyRecord.name : slug}') + Free Consultation actions`
+  );
+  assert(
+    !acadHtml.includes('btn-academy-hero-demo') && !acadHtml.includes("sourceCta:'academy_hero'"),
+    `Academy ${slug} Hero carries no demo button (demo CTA lives in the promotional banner — da1b66a)`
   );
 
   // Promotional Banner CTA

@@ -46,12 +46,15 @@ const academies = data.NS_ACADEMIES;
 
 assert(Array.isArray(courses) && courses.length === 109, '1. data.js contains exactly 109 courses', `Found ${courses?.length}`);
 
-// 2. Count offers
+// 2. Count offers — expected counts come from the approved Master Mapping (offer_active), not from a literal
+const mappingData = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'Nova_Skills_109_Course_Master_Mapping.json'), 'utf8'));
+const expectedOfferCount = mappingData.courses.filter(m => m.offer_active).length;
+const expectedRegularCount = mappingData.courses.length - expectedOfferCount;
 const offerCourses = courses.filter(c => c.originalPrice > c.price);
 const nonOfferCourses = courses.filter(c => c.originalPrice === c.price);
 
-assert(offerCourses.length === 48, '2. Exactly 48 courses have launch offers (launch_fee < regular_fee)', `Found ${offerCourses.length}`);
-assert(nonOfferCourses.length === 61, '3. Exactly 61 courses retain regular fee without discounts', `Found ${nonOfferCourses.length}`);
+assert(offerCourses.length === expectedOfferCount, `2. Exactly ${expectedOfferCount} courses have launch offers (launch_fee < regular_fee), per Master Mapping offer_active`, `Found ${offerCourses.length}`);
+assert(nonOfferCourses.length === expectedRegularCount, `3. Exactly ${expectedRegularCount} courses retain regular fee without discounts, per Master Mapping`, `Found ${nonOfferCourses.length}`);
 assert(offerCourses.length + nonOfferCourses.length === 109, '4. Offer courses + Non-offer courses === 109', `${offerCourses.length} + ${nonOfferCourses.length}`);
 
 // 3. Inverted price & fake discount checks
@@ -136,7 +139,6 @@ courses.forEach(c => {
 assert(contentErrors === 0, '11. nova-skills-109-course-content.json has 100% price parity with NS_COURSES', `Errors: ${contentErrors}`);
 
 // 9. Check Nova_Skills_109_Course_Master_Mapping.json parity
-const mappingData = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'Nova_Skills_109_Course_Master_Mapping.json'), 'utf8'));
 let mappingErrors = 0;
 courses.forEach(c => {
   const m = mappingData.courses.find(x => x.stable_id === c.id);
@@ -146,16 +148,30 @@ courses.forEach(c => {
 });
 assert(mappingErrors === 0, '12. Nova_Skills_109_Course_Master_Mapping.json has 100% price parity with NS_COURSES', `Errors: ${mappingErrors}`);
 
-// 10. Check components.js COURSE_CATALOG_METADATA
+// 10. Check components.js COURSE_CATALOG_METADATA — expected strings are built from canonical data
+// (NS_COURSES + data/academies.json), never from literals (academy names were centralised in 762d470).
 const compJs = fs.readFileSync(path.join(ROOT_DIR, 'components.js'), 'utf8');
 const compMinJs = fs.readFileSync(path.join(ROOT_DIR, 'js', 'components.min.js'), 'utf8');
+const academiesJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'academies.json'), 'utf8'));
+const academyNameById = new Map(academiesJson.academies.map(a => [a.id, a.name]));
+const escJs = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+const expectedMetadataEntry = c => `'${escJs(c.name)}': { academy: '${escJs(academyNameById.get(c.academyId))}', duration: '${c.duration}', fee: '₹${c.price.toLocaleString('en-IN')}'`;
+const keyMetadataCourses = ['video-pro', 'ai-mastery', 'fullstack-foundation'].map(id => courses.find(c => c.id === id));
+const missingMetadata = keyMetadataCourses.filter(c => !c || !compJs.includes(expectedMetadataEntry(c)));
 assert(
-  compJs.includes("'Professional Video Editing': { academy: 'Video & Motion Academy', duration: '4 Months', fee: '₹24,900'") &&
-  compJs.includes("'AI Solutions Engineering & Agentic AI Mastery': { academy: 'AI & Automation Academy', duration: '9 Months', fee: '₹64,900'") &&
-  compJs.includes("'Full Stack Programming Foundation': { academy: 'Programming Academy', duration: '6 Months', fee: '₹29,999'"),
-  '13. components.js COURSE_CATALOG_METADATA contains updated launch fees',
-  'Missing key fee strings'
+  missingMetadata.length === 0,
+  '13. components.js COURSE_CATALOG_METADATA contains updated launch fees and canonical academy names for key courses',
+  `Missing/incorrect entries: ${missingMetadata.map(c => (c ? expectedMetadataEntry(c) : 'unknown course')).join(' | ')}`
 );
+// Every COURSE_CATALOG_METADATA entry that names a current course must carry the canonical academy, duration and selling fee.
+const metadataBlock = compJs.slice(compJs.indexOf('const COURSE_CATALOG_METADATA = {'), compJs.indexOf('\n};', compJs.indexOf('const COURSE_CATALOG_METADATA = {')));
+const metadataEntries = [...metadataBlock.matchAll(/'((?:[^'\\]|\\.)*)':\s*\{\s*academy:\s*'((?:[^'\\]|\\.)*)',\s*duration:\s*'([^']*)',\s*fee:\s*'([^']*)'/g)];
+const courseByName = new Map(courses.map(c => [c.name, c]));
+const staleMetadata = metadataEntries
+  .filter(m => courseByName.has(m[1].replace(/\\'/g, "'")))
+  .filter(m => !compJs.includes(expectedMetadataEntry(courseByName.get(m[1].replace(/\\'/g, "'")))))
+  .map(m => m[1]);
+assert(metadataEntries.length > 0 && staleMetadata.length === 0, `13b. All ${metadataEntries.filter(m => courseByName.has(m[1].replace(/\\'/g, "'"))).length} COURSE_CATALOG_METADATA entries for current courses match canonical academy/duration/fee`, `Stale: ${staleMetadata.join(', ')}`);
 assert(
   compMinJs.includes('₹24,900') && compMinJs.includes('₹64,900') && compMinJs.includes('₹29,999'),
   '14. js/components.min.js contains updated launch fees',
@@ -164,15 +180,21 @@ assert(
 
 // 11. Check index.html featured cards
 const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+// Featured set is owned by FEATURED_CARD_SPECS (scripts/build-homepage-featured.js); the modal arguments are
+// rebuilt here from canonical data with the generator's escaping (escJsStr) — no literals.
+const featuredSpecSource = fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'build-homepage-featured.js'), 'utf8');
+const featuredSpecBlock = featuredSpecSource.slice(featuredSpecSource.indexOf('const FEATURED_CARD_SPECS'), featuredSpecSource.indexOf('\n];', featuredSpecSource.indexOf('const FEATURED_CARD_SPECS')));
+const featuredIds = [...featuredSpecBlock.matchAll(/courseId:\s*'([a-z0-9-]+)'/g)].map(m => m[1]);
+const expectedModalCalls = featuredIds.map(id => {
+  const c = courses.find(x => x.id === id);
+  if (!c) return `<<unknown featured course ${id}>>`;
+  return `openEnrollmentModal('${escJs(c.name)}', '${escJs(academyNameById.get(c.academyId))}', '${escJs(c.duration)}', '₹${c.price.toLocaleString('en-IN')}', '${escJs(c.id)}')`;
+});
+const missingModalCalls = expectedModalCalls.filter(s => !indexHtml.includes(s));
 assert(
-  indexHtml.includes("openEnrollmentModal('AI Digital Marketing Specialist', 'Digital Marketing Academy', '3 Months', '₹19,900', 'dm-professional')") &&
-  indexHtml.includes("openEnrollmentModal('AI Solutions Engineering & Agentic AI Mastery', 'AI & Automation Academy', '9 Months', '₹64,900', 'ai-mastery')") &&
-  indexHtml.includes("openEnrollmentModal('Full Stack Programming Foundation', 'Programming Academy', '6 Months', '₹29,999', 'fullstack-foundation')") &&
-  indexHtml.includes("openEnrollmentModal('Creative Design Master', 'Design Academy', '8 Months', '₹44,900', 'creative-design')") &&
-  indexHtml.includes("openEnrollmentModal('AI-Integrated Video Editing & Motion Graphics Professional', 'Video & Motion Academy', '8 Months', '₹49,900', 'ai-integrated-video-editing-motion-graphics-professional')") &&
-  indexHtml.includes("openEnrollmentModal('AI Digital Marketing Strategist', 'Digital Marketing Academy', '6 Months', '₹34,900', 'dm-mastery')"),
-  '15. index.html featured cards have accurate modal enroll arguments and launch fees',
-  'Mismatch in index.html featured cards'
+  featuredIds.length >= 6 && missingModalCalls.length === 0,
+  `15. index.html featured cards (${featuredIds.length}) have accurate modal enroll arguments and launch fees`,
+  `Mismatch in index.html featured cards: ${missingModalCalls.join(' | ')}`
 );
 
 // 12. Check courses.html pre-rendered prices

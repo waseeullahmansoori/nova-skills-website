@@ -95,7 +95,15 @@ pages.forEach(page => {
   assert(content.includes('name="twitter:site"'), `${page} has twitter:site`);
 
   // Canonical link & Absolute HTTPS URLs
-  assert(content.includes('<link rel="canonical"'), `${page} has canonical link`);
+  // P2-1 (aea42af): the 404 page is excluded from the index (noindex, nofollow) and must NOT advertise a canonical URL —
+  // a canonical on a fully excluded error page is a contradictory signal. Every other page must carry a canonical.
+  const robotsDirective = (content.match(/<meta\s+name="robots"\s+content="([^"]*)"/i) || [])[1] || '';
+  const fullyExcluded = /noindex/i.test(robotsDirective) && /nofollow/i.test(robotsDirective);
+  if (fullyExcluded) {
+    assert(!content.includes('<link rel="canonical"'), `${page} is noindex, nofollow and carries no canonical link`);
+  } else {
+    assert(content.includes('<link rel="canonical"'), `${page} has canonical link`);
+  }
   assert(content.includes('https://novaskills.in/'), `${page} uses absolute HTTPS URLs`);
 
   if (page.includes('thank-you') || page.includes('lead-success')) {
@@ -133,15 +141,32 @@ if (jsonLdMatch) {
   }
 }
 
-// Check no duplicate LocalBusiness elsewhere
-let duplicateFound = false;
-pages.filter(p => p !== 'index.html').forEach(p => {
+// Check no duplicate LocalBusiness elsewhere.
+// Exemption: contact/index.html intentionally carries the LocalBusiness entity (Local SEO Phase 3, 567bae1; required by
+// scripts/test-local-seo-suite.js) — it must share the homepage entity's @id so search engines see ONE business, not two.
+const LOCAL_BUSINESS_PAGES = new Set(['index.html', 'contact/index.html']);
+const duplicatePages = [];
+pages.filter(p => !LOCAL_BUSINESS_PAGES.has(p)).forEach(p => {
   const c = fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
   if (c.includes('"LocalBusiness"')) {
-    duplicateFound = true;
+    duplicatePages.push(p);
   }
 });
-assert(!duplicateFound, 'No duplicate LocalBusiness schema found on secondary pages');
+assert(duplicatePages.length === 0, `No duplicate LocalBusiness schema found on secondary pages${duplicatePages.length ? ` (found on: ${duplicatePages.join(', ')})` : ''}`);
+{
+  const contactHtml = fs.readFileSync(path.join(__dirname, '..', 'contact', 'index.html'), 'utf8');
+  const homeOrgId = (() => { try { return JSON.parse(jsonLdMatch[1])['@id'] || null; } catch (_) { return null; } })();
+  const contactLocalBusinessIds = [];
+  for (const m of contactHtml.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const parsed = JSON.parse(m[1]);
+      const nodes = parsed['@graph'] || [parsed];
+      nodes.forEach(n => { if ([].concat(n['@type'] || []).includes('LocalBusiness')) contactLocalBusinessIds.push(n['@id'] || null); });
+    } catch (_) { /* malformed blocks are caught by the dedicated structured-data validators */ }
+  }
+  assert(contactLocalBusinessIds.length === 1 && !!homeOrgId && contactLocalBusinessIds[0] === homeOrgId,
+    `contact/index.html LocalBusiness entity reuses the homepage organisation @id (${homeOrgId || 'none'}) — found: ${contactLocalBusinessIds.join(', ') || 'none'}`);
+}
 
 // 4. COURSE SCHEMA VALIDATION (ALL 28 COURSES)
 console.log('\n--- 4. Course Schema (JSON-LD) Validation (28 Courses) ---');
@@ -215,7 +240,8 @@ assert(indexHtml.includes('href="/public/images/hero/hero-student-800.avif"') ||
 assert(indexHtml.includes('<picture class="hero-character-picture">'), 'index.html uses <picture> element for hero image');
 assert(indexHtml.includes('type="image/avif"'), 'index.html specifies AVIF source');
 assert(indexHtml.includes('type="image/webp"'), 'index.html specifies WebP source');
-assert(indexHtml.includes('width="480" height="600"'), 'hero image specifies explicit width and height attributes (CLS prevention)');
+// Intent is CLS prevention: the hero <img> must declare explicit intrinsic dimensions (values are a design decision — 30124f4 moved to 440×520)
+assert(/<img[^>]*class="hero-character-img"[^>]*\bwidth="\d+"\s+height="\d+"/.test(indexHtml) || /<img[^>]*\bwidth="\d+"\s+height="\d+"[^>]*class="hero-character-img"/.test(indexHtml), 'hero image specifies explicit width and height attributes (CLS prevention)');
 
 // 5. LAZY LOADING & PERFORMANCE VALIDATION
 console.log('\n--- 5. Lazy Loading & Core Web Vitals Optimization Validation ---');
@@ -273,9 +299,11 @@ assert(fs.existsSync(jsCompPath), 'Minified production bundle js/components.min.
 assert(fs.existsSync(jsMainPath), 'Minified production bundle js/main.min.js exists');
 assert(fs.existsSync(jsAiPath), 'Minified production bundle js/nova-ai-widget.min.js exists');
 
-assert(indexHtml.includes('data.min.js" defer'), 'index.html loads js/data.min.js with defer');
-assert(indexHtml.includes('components.min.js" defer'), 'index.html loads js/components.min.js with defer');
-assert(indexHtml.includes('main.min.js" defer'), 'index.html loads js/main.min.js with defer');
+// Query-agnostic: bundles carry a content-hash cache query (?v=<hash>); `defer` must be present regardless of it.
+const deferredBundle = bundle => new RegExp(`<script\\s+src="/js/${bundle.replace(/\./g, '\\.')}(\\?v=[^"]+)?"[^>]*\\sdefer\\b`);
+assert(deferredBundle('data.min.js').test(indexHtml), 'index.html loads js/data.min.js with defer');
+assert(deferredBundle('components.min.js').test(indexHtml), 'index.html loads js/components.min.js with defer');
+assert(deferredBundle('main.min.js').test(indexHtml), 'index.html loads js/main.min.js with defer');
 
 
 const compJsContent = fs.readFileSync(path.join(__dirname, '..', 'components.js'), 'utf8');
@@ -291,7 +319,8 @@ assert(headersContent.includes('max-age=31536000, immutable'), '_headers configu
 assert(headersContent.includes('X-Content-Type-Options: nosniff'), '_headers configures security headers');
 assert(headersContent.includes('public, max-age=0, must-revalidate'), '_headers configures max-age=0, must-revalidate for HTML pages');
 assert(headersContent.includes('no-store, no-cache, must-revalidate, max-age=0'), '_headers excludes dynamic lead routes (/thank-you, /lead-success, /api) from aggressive caching');
-assert(headersContent.includes('Link: </public/fonts/PlusJakartaSans-700.woff2>'), '_headers configures HTTP 103 Early Hints for critical font preloading');
+// The Link header may list several fonts; the 700 weight must be preloaded as a font somewhere on a Link: line.
+assert(/^\s*Link:.*<\/public\/fonts\/PlusJakartaSans-700\.woff2>;\s*rel=preload;\s*as=font/m.test(headersContent), '_headers configures HTTP 103 Early Hints for critical font preloading');
 
 // 10. BROTLI COMPRESSION & MIME TYPE VALIDATION
 console.log('\n--- 10. Brotli Compression & MIME Type Validation ---');
@@ -358,7 +387,8 @@ assert(componentsJs.includes('href="/terms-and-conditions/"'), 'components.js fo
 assert(componentsJs.includes('href="/refund-policy/"'), 'components.js footer legal: Refund Policy link correct');
 
 // AI widget root-absolute path (no fragile relative path)
-assert(componentsJs.includes("aiScript.src = '/js/nova-ai-widget.min.js'"), 'components.js AI widget uses root-absolute /js/nova-ai-widget.min.js');
+// Query-agnostic: the widget bundle path may carry a content-hash cache query; the path itself must stay root-absolute.
+assert(/aiScript\.src = '\/js\/nova-ai-widget\.min\.js(\?v=[^']+)?'/.test(componentsJs), 'components.js AI widget uses root-absolute /js/nova-ai-widget.min.js');
 assert(!componentsJs.includes("'../js/nova-ai-widget"), 'components.js AI widget has no relative ../js path');
 
 // Minified bundle reflects same fixes

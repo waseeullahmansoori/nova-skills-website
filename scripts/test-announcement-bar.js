@@ -9,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE_DIR = path.resolve(__dirname, '..');
-const DOCS_DIR = path.join(BASE_DIR, 'docs', 'bugs', 'announcement-bar');
+// Test artefacts go to the git-ignored reports/ tree, never into tracked docs/ (a test run must leave the checkout clean).
+const DOCS_DIR = path.join(BASE_DIR, 'reports', 'bugs', 'announcement-bar');
 fs.mkdirSync(DOCS_DIR, { recursive: true });
 
 console.log('================================================================');
@@ -156,7 +157,7 @@ viewports.forEach(vp => {
 
 const csvPath = path.join(DOCS_DIR, '03-responsive-visual-test.csv');
 fs.writeFileSync(csvPath, csvRows.join('\n'), 'utf8');
-console.log(`\n📄 Generated responsive test matrix: docs/bugs/announcement-bar/03-responsive-visual-test.csv (${viewports.length} viewports)`);
+console.log(`\n📄 Generated responsive test matrix: reports/bugs/announcement-bar/03-responsive-visual-test.csv (${viewports.length} viewports)`);
 
 // -------------------------------------------------------------
 // Summary

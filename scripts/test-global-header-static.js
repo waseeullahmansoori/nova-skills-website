@@ -1,9 +1,22 @@
 const fs = require('fs');
 const path = require('path');
+const { assetVersion } = require('../lib/build/asset-versions');
 
 console.log('================================================================');
 console.log('  GLOBAL HEADER ARCHITECTURE: STATIC & EDGE COVERAGE AUDIT');
 console.log('================================================================\n');
+
+// Every public route must load the SAME, CURRENT bundle. The expected cache query is the content hash of the
+// file on disk (lib/build/asset-versions.js) — a literal version drifts the moment a bundle is rebuilt (NS-018).
+const expectedJsVersion = assetVersion('/js/components.min.js');
+const expectedCssVersion = assetVersion('/css/styles.min.css');
+const HASH_QUERY_RE = /^[0-9a-f]{10}$/;
+if (!HASH_QUERY_RE.test(expectedJsVersion || '') || !HASH_QUERY_RE.test(expectedCssVersion || '')) {
+  console.error(`  ✗ FAIL: asset-versions could not hash bundles (js=${expectedJsVersion}, css=${expectedCssVersion})`);
+  process.exit(1);
+}
+const expectedJsRef = `/js/components.min.js?v=${expectedJsVersion}`;
+const expectedCssRef = `/css/styles.min.css?v=${expectedCssVersion}`;
 
 const EXCLUDED_ROUTES = new Set([
   'admin.html',
@@ -41,8 +54,13 @@ function check(cond, msg) {
 for (const f of publicHtml) {
   const c = fs.readFileSync(f, 'utf8');
   check(c.includes('id="ns-header"'), `${f}: has #ns-header global header mount/shell`);
-  check(c.includes('/js/components.min.js?v=2.8.0'), `${f}: loads /js/components.min.js?v=2.8.0`);
-  check(c.includes('/css/styles.min.css?v=2.8.0'), `${f}: loads /css/styles.min.css?v=2.8.0`);
+  check(c.includes(expectedJsRef), `${f}: loads ${expectedJsRef} (current content hash)`);
+  check(c.includes(expectedCssRef), `${f}: loads ${expectedCssRef} (current content hash)`);
+  // Any other version of these bundles on the page means mixed/stale cache versions (the NS-018 symptom).
+  const jsRefs = c.match(/\/js\/components\.min\.js\?v=[^"'\s]+/g) || [];
+  const cssRefs = c.match(/\/css\/styles\.min\.css\?v=[^"'\s]+/g) || [];
+  check(jsRefs.every(r => /\?v=[0-9a-f]{10}$/.test(r) && r === expectedJsRef), `${f}: every components.min.js reference uses the current 10-hex hash (found: ${[...new Set(jsRefs)].join(', ') || 'none'})`);
+  check(cssRefs.every(r => /\?v=[0-9a-f]{10}$/.test(r) && r === expectedCssRef), `${f}: every styles.min.css reference uses the current 10-hex hash (found: ${[...new Set(cssRefs)].join(', ') || 'none'})`);
   check(!c.includes('/* ===== HERO@media '), `${f}: zero malformed HERO comment in critical-css`);
   if (f !== 'index.html') {
     check(!c.includes('id="main-header"'), `${f}: no duplicated static #main-header copy`);
@@ -55,12 +73,15 @@ const compCode = fs.readFileSync('components.js', 'utf8');
 const bStart = compCode.indexOf('function buildAnnouncementBarHTML');
 const bEnd = compCode.indexOf('/* ─────────────────────────────────────────────', compCode.indexOf('function buildHeaderHTML'));
 const buildFn = new Function(compCode.substring(bStart, bEnd) + '; return buildHeaderHTML("home");');
-const canonicalHeader = buildFn().trim().replace(/\r\n/g, '\n');
+// Line endings (CRLF checkouts) and trailing whitespace on a line are editor/checkout artefacts with no HTML meaning;
+// normalise both sides identically so the comparison is about markup, not whitespace.
+const normaliseMarkup = s => s.trim().replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n');
+const canonicalHeader = normaliseMarkup(buildFn());
 
 const idxHtml = fs.readFileSync('index.html', 'utf8');
 const sIdx = idxHtml.indexOf('<div id="ns-header">') + '<div id="ns-header">'.length;
 const eIdx = idxHtml.indexOf('</div>\r\n\r\n  <main>') !== -1 ? idxHtml.indexOf('</div>\r\n\r\n  <main>') : idxHtml.indexOf('</div>\n\n  <main>');
-const idxHeaderInner = idxHtml.substring(sIdx, eIdx).trim().replace(/\r\n/g, '\n');
+const idxHeaderInner = normaliseMarkup(idxHtml.substring(sIdx, eIdx));
 
 check(idxHeaderInner === canonicalHeader, 'index.html #ns-header SSR HTML matches components.js buildHeaderHTML("home") 100% character-for-character');
 check(canonicalHeader.includes('Admissions Open for Upcoming Batches'), 'Announcement Slide 0 preserves exact Homepage copy');
@@ -75,8 +96,10 @@ for (const ex of EXCLUDED_ROUTES) {
 
 // Check Cloudflare Edge bundle
 const edge = fs.readFileSync('functions/_rendered_courses.js', 'utf8');
-const v28Matches = (edge.match(/components\.min\.js\?v=2\.8\.0/g) || []).length;
-check(v28Matches >= 110, `functions/_rendered_courses.js updated all 109 courses + 404 with v=2.8.0 (found: ${v28Matches})`);
+const edgeJsRefs = edge.match(/components\.min\.js\?v=[^"'\\\s]+/g) || [];
+const edgeCurrentMatches = edgeJsRefs.filter(r => r === `components.min.js?v=${expectedJsVersion}`).length;
+check(edgeCurrentMatches >= 110, `functions/_rendered_courses.js updated all 109 courses + 404 with current components.min.js hash v=${expectedJsVersion} (found: ${edgeCurrentMatches})`);
+check(edgeJsRefs.length === edgeCurrentMatches, `functions/_rendered_courses.js has zero stale components.min.js versions (stale: ${edgeJsRefs.length - edgeCurrentMatches})`);
 check(edge.includes('"dm-professional"') && edge.includes('"graphic-design-pro"'), 'Edge course entries intact in functions/_rendered_courses.js');
 
 // Check css/main.css & css/styles.min.css

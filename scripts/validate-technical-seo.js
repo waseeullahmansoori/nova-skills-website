@@ -76,29 +76,38 @@ assert(allHttps, 'All sitemap URLs use preferred HTTPS non-WWW origin (https://n
 const validLastmod = lastmodMatches.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
 assert(validLastmod, 'All lastmod dates follow ISO 8601 YYYY-MM-DD format');
 
-// Core public pages
-assert(locMatches.includes('https://novaskills.in/'), 'Homepage (https://novaskills.in/) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/courses'), 'Courses catalog (/courses) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/placements'), 'Placements (/placements) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/assessment'), 'Assessment (/assessment) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/blog'), 'Blog index (/blog) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/success-stories'), 'Success stories (/success-stories) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/verify'), 'Verify tool (/verify) is in sitemap');
+// Every URL asserted below is collected so the total inventory is derived from the enumerated groups
+// (a hand-maintained total lagged behind the generator twice: 211 vs 212 after /msme-registration/).
+const expectedInventory = new Set();
+function expectUrl(url, testName) {
+  expectedInventory.add(url);
+  assert(locMatches.includes(url), testName);
+}
 
-// Legal & Contact pages
-assert(locMatches.includes('https://novaskills.in/privacy-policy/'), 'Privacy policy (/privacy-policy/) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/refund-policy/'), 'Refund policy (/refund-policy/) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/terms-and-conditions/'), 'Terms & Conditions (/terms-and-conditions/) is in sitemap');
-assert(locMatches.includes('https://novaskills.in/contact/'), 'Contact (/contact/) is in sitemap');
+// Core public pages
+expectUrl('https://novaskills.in/', 'Homepage (https://novaskills.in/) is in sitemap');
+expectUrl('https://novaskills.in/courses', 'Courses catalog (/courses) is in sitemap');
+expectUrl('https://novaskills.in/placements', 'Placements (/placements) is in sitemap');
+expectUrl('https://novaskills.in/assessment', 'Assessment (/assessment) is in sitemap');
+expectUrl('https://novaskills.in/blog', 'Blog index (/blog) is in sitemap');
+expectUrl('https://novaskills.in/success-stories', 'Success stories (/success-stories) is in sitemap');
+expectUrl('https://novaskills.in/verify', 'Verify tool (/verify) is in sitemap');
+
+// Legal, Contact & Institutional directory pages
+expectUrl('https://novaskills.in/privacy-policy/', 'Privacy policy (/privacy-policy/) is in sitemap');
+expectUrl('https://novaskills.in/refund-policy/', 'Refund policy (/refund-policy/) is in sitemap');
+expectUrl('https://novaskills.in/terms-and-conditions/', 'Terms & Conditions (/terms-and-conditions/) is in sitemap');
+expectUrl('https://novaskills.in/contact/', 'Contact (/contact/) is in sitemap');
+expectUrl('https://novaskills.in/msme-registration/', 'MSME registration transparency page (/msme-registration/) is in sitemap');
 
 // Academies directory and all 12 academies
-assert(locMatches.includes('https://novaskills.in/academies/'), 'Academies directory (/academies/) is in sitemap');
+expectUrl('https://novaskills.in/academies/', 'Academies directory (/academies/) is in sitemap');
 const expectedAcademies = [
   'digital-marketing', 'ai', 'design', 'programming', 'no-code-web', 'video-motion',
   '3d', 'career-freelancing', 'communication', 'kids-tech', 'creator', 'office-productivity'
 ];
 expectedAcademies.forEach(slug => {
-  assert(locMatches.includes(`https://novaskills.in/academies/${slug}/`), `Academy in sitemap: /academies/${slug}/`);
+  expectUrl(`https://novaskills.in/academies/${slug}/`, `Academy in sitemap: /academies/${slug}/`);
 });
 
 // Blog articles
@@ -113,16 +122,16 @@ const expectedBlogs = [
   'n8n-ai-automation-beginners'
 ];
 expectedBlogs.forEach(slug => {
-  assert(locMatches.includes(`https://novaskills.in/blog/${slug}/`), `Blog article in sitemap: /blog/${slug}/`);
+  expectUrl(`https://novaskills.in/blog/${slug}/`, `Blog article in sitemap: /blog/${slug}/`);
 });
 
 // Branches directory and all 69 locations
-assert(locMatches.includes('https://novaskills.in/branches/'), 'Branches directory (/branches/) is in sitemap');
+expectUrl('https://novaskills.in/branches/', 'Branches directory (/branches/) is in sitemap');
 const locationsRegistry = require('../lib/locations');
 const allLocations = locationsRegistry.getAllLocations();
 assert(allLocations.length === 69, `Locations registry contains 69 cities (found: ${allLocations.length})`);
 allLocations.forEach(loc => {
-  assert(locMatches.includes(`https://novaskills.in/branches/${loc.slug}/`), `Branch location in sitemap: /branches/${loc.slug}/`);
+  expectUrl(`https://novaskills.in/branches/${loc.slug}/`, `Branch location in sitemap: /branches/${loc.slug}/`);
 });
 
 // All 109 courses with course ID parameter
@@ -130,12 +139,13 @@ const NovaCourseData = require('../js/course-data.js');
 const publishedCourses = NovaCourseData.getPublishedCourses();
 assert(publishedCourses.length === 109, `Published course master has 109 courses (found: ${publishedCourses.length})`);
 publishedCourses.forEach(course => {
-  const expectedUrl = `https://novaskills.in/course-detail.html?id=${course.id}`;
-  assert(locMatches.includes(expectedUrl), `Course in sitemap: ?id=${course.id}`);
+  expectUrl(`https://novaskills.in/course-detail.html?id=${course.id}`, `Course in sitemap: ?id=${course.id}`);
 });
 
-// Total expected URLs: 1 + 6 + 4 + 1 + 12 + 8 + 1 + 69 + 109 = 211
-const expectedSitemapTotal = 1 + 6 + 4 + 1 + 12 + 8 + 1 + allLocations.length + publishedCourses.length;
+// Total expected URLs = every URL enumerated above (core + legal/institutional + academies + blog + branches + courses)
+const expectedSitemapTotal = expectedInventory.size;
+const unexpectedLocs = locMatches.filter(u => !expectedInventory.has(u));
+assert(unexpectedLocs.length === 0, `Sitemap contains no URLs outside the enumerated inventory`, unexpectedLocs.length ? `unexpected: ${unexpectedLocs.join(', ')}` : '');
 assert(locMatches.length === expectedSitemapTotal, `Total sitemap URL inventory matches exactly ${expectedSitemapTotal} pages (found: ${locMatches.length})`);
 
 // Negative assertion: Excluded routes

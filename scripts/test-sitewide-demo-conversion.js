@@ -101,14 +101,18 @@ assert(compCode.includes('demo-booking-modal'), 'demo-booking-modal markup exist
 
 // 10. Demo form submits correct lead type
 console.log('\nTest 10: Demo form submits correct lead type');
-assert(compCode.includes("formName: 'demo_booking'"), "submitNovaForm called with formName: 'demo_booking'");
+// c45bd30 (dedicated 2-day demo form): legacy lead type formName 'free_demo' + standardised taxonomy formType 'demo_booking'
+assert(compCode.includes("formName: 'free_demo'"), "submitNovaForm called with formName: 'free_demo' (legacy lead type)");
+assert(compCode.includes("formType: 'demo_booking'"), "submitNovaForm called with formType: 'demo_booking' (standard taxonomy)");
 assert(compCode.includes("submissionMethod: 'demo_modal'"), "submitNovaForm called with submissionMethod: 'demo_modal'");
 
 // 11. Successful submission does not falsely claim confirmed class
 console.log('\nTest 11: Successful submission copy accuracy');
-assert(compCode.includes('Your Free Demo Request Has Been Submitted'), 'Demo modal success header is "Your Free Demo Request Has Been Submitted"');
-assert(compCode.includes('Our admissions team will contact you with available session details'), 'Demo modal success copy mentions admissions contact, not confirmed seat');
-assert(!compCode.includes('Your demo class is confirmed'), 'Does not falsely promise immediate confirmed class');
+// Success UI is a toast since c45bd30; the toast and the inline success copy must both say "request received, team will contact you"
+assert(compCode.includes("title: '🎉 Demo Request Received!'"), 'Demo success toast header is "🎉 Demo Request Received!"');
+assert(compCode.includes('Your 2-Day Free Demo request has been received.') && compCode.includes('Our admissions team will contact you to confirm course eligibility, batch availability and the demo schedule.'),
+  'Demo success copy mentions admissions contact to confirm eligibility/batch/schedule, not a confirmed seat');
+assert(!compCode.includes('Your demo class is confirmed') && !/demo (?:class|seat|session) (?:is|has been) (?:confirmed|booked)/i.test(compCode), 'Does not falsely promise immediate confirmed class');
 
 // 12. Duplicate leads prevented
 console.log('\nTest 12: Duplicate lead prevention');
@@ -117,8 +121,16 @@ assert(compCode.includes("form.dataset.submitting === 'true'"), 'Dataset submitt
 
 // 13. Zero PII in analytics
 console.log('\nTest 13: Zero PII in analytics');
-const demoGaMatches = compCode.match(/sendGA4Event\('demo_[^']+'[^)]*\)/g) || [];
-assert(demoGaMatches.length >= 4, `At least 4 demo GA4 events dispatched (found ${demoGaMatches.length})`);
+// Demo analytics now flow through NovaAnalytics (select_course / form_start / generate_lead taxonomy) instead of
+// ad-hoc sendGA4Event('demo_…') calls. Collect every demo instrumentation point carrying a 'demo_…' taxonomy value.
+const demoGaMatches = [
+  ...(compCode.match(/\b(?:trackCourseSelect|attachFormStartListener|trackFormStart|trackEvent)\([^;]*?'demo_[a-z_]+'[^;]*?\)/g) || []),
+  ...(compCode.match(/formId === 'demo-booking-form' \? 'demo_[a-z_]+'/g) || []),
+  ...(compCode.match(/fId === 'demo-booking-form'[^\n]*\n\s*return 'demo_[a-z_]+'/g) || []),
+  ...(compCode.match(/formType: 'demo_[a-z_]+'/g) || [])
+];
+assert(demoGaMatches.length >= 4, `At least 4 demo analytics instrumentation points dispatched via NovaAnalytics taxonomy (found ${demoGaMatches.length})`);
+assert(/'demo_form_select'/.test(compCode) && /attachFormStartListener\([^;]*'demo_booking'/.test(compCode), 'Demo form emits select_course (demo_form_select) and form_start (demo_booking) events');
 demoGaMatches.forEach(call => {
   const hasUserPii = /\b(user_name|full_name|user_phone|user_email)\b/.test(call) || /(?<![a-zA-Z_])(email|phone|mobile):/.test(call);
   assert(!hasUserPii, `No PII dispatched in event: ${call.slice(0, 45).replace(/\s+/g, ' ')}...`);

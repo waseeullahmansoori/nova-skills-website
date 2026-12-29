@@ -1,7 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 const { NS_COURSES, NS_ACADEMIES } = require('../data.js');
+const NovaCourseData = require('../js/course-data.js');
 const { getAcademyIcon, renderCourseIcon, renderAcademyTagHtml } = require('../js/icon-system.js');
+
+// Generated HTML is LF; a core.autocrlf checkout is CRLF. Normalise so card-boundary matching is checkout-independent.
+const readHtml = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 console.log('================================================================');
 console.log('🔬 NOVA SKILLS GLOBAL ICON TOKEN RENDERING & ARCHITECTURE SUITE');
@@ -147,8 +151,8 @@ filesToAudit.forEach(file => {
 // -------------------------------------------------------------
 console.log('\n--- SUITE 4: Verification of 5 Reported Course Cards ---');
 
-const coursesHtml = fs.readFileSync('courses.html', 'utf8');
-const officeHtml = fs.readFileSync('academies/office-productivity/index.html', 'utf8');
+const coursesHtml = readHtml('courses.html');
+const officeHtml = readHtml('academies/office-productivity/index.html');
 
 const reportedCourses = [
   { id: 'microsoft-copilot', name: 'Microsoft 365 Copilot', expectedIcon: '🤖' },
@@ -171,8 +175,19 @@ reportedCourses.forEach(c => {
   const cardStart = officeHtml.lastIndexOf('<div class="course-card', officeHtml.indexOf(c.id));
   const cardEnd = officeHtml.indexOf('</div>\n    </div>', officeHtml.indexOf(c.id));
   const cardChunk = officeHtml.substring(cardStart, cardEnd + 20);
-  
-  assert(cardChunk.includes(c.expectedIcon), `${c.name} card displays expected visual '${c.expectedIcon}'`);
+
+  // Card media (scripts/build-academy-pages.js renderAcademyCourseMediaHtml, 612b2ed/214d5c1): when the canonical
+  // course record carries a card visual the card renders that <picture>; the emoji is only the data fallback.
+  const canonical = NovaCourseData.getCourseById(c.id);
+  const cardVisual = canonical && canonical.images && canonical.images.card;
+  if (cardVisual) {
+    const visualOnDisk = fs.existsSync(path.join(__dirname, '..', cardVisual.desktop.replace(/^\//, '')));
+    assert(visualOnDisk, `${c.name} card visual exists on disk (${cardVisual.desktop})`);
+    assert(cardChunk.includes('<picture class="course-thumb-picture">') && cardChunk.includes(`srcset="${cardVisual.desktop}"`),
+      `${c.name} card displays its canonical SVG visual <picture> (${cardVisual.desktop})`);
+  } else {
+    assert(cardChunk.includes(c.expectedIcon), `${c.name} card displays expected emoji fallback visual '${c.expectedIcon}'`);
+  }
   assert(cardChunk.includes('Office Productivity Academy') && cardChunk.includes('📋'), `${c.name} card displays official academy tag '📋 Office Productivity Academy'`);
   assert(!cardChunk.includes('fas fa-') && !cardChunk.includes('fa-solid'), `${c.name} card contains ZERO raw class names`);
 });
@@ -194,7 +209,8 @@ NS_COURSES.forEach(course => {
     if (cardStart !== -1 && cardEnd !== -1) {
       const card = coursesHtml.substring(cardStart, cardEnd + 20);
       
-      const hasThumb = card.includes('class="course-thumb-bg"');
+      // scripts/build-courses-page.js emits `course-thumb-bg has-course-visual` when the course has a card visual
+      const hasThumb = /class="course-thumb-bg( has-course-visual)?"/.test(card);
       const hasTag = card.includes('class="course-academy-tag"');
       const hasRawClass = /fas\s+fa-|fa-solid|fa-brands/i.test(card);
       

@@ -28,6 +28,12 @@ vm.runInThisContext(dataJs);
 assert(Array.isArray(NS_COURSES) && NS_COURSES.length === 109, `data.js has exactly 109 courses (got ${NS_COURSES?.length})`);
 assert(Array.isArray(NS_ACADEMIES) && NS_ACADEMIES.length === 12, `data.js has exactly 12 academies (got ${NS_ACADEMIES?.length})`);
 
+// 1b. Load the approved pricing ledger (single source of truth for launch offers vs regular fees —
+// e055f2e "48 selective introductory launch offers", APPROVED_2026-11-09 / d9d3cb7 APPROVED_2026-12-27).
+const masterMapping = JSON.parse(fs.readFileSync(path.join(__dirname, 'Nova_Skills_109_Course_Master_Mapping.json'), 'utf8'));
+const mappingById = new Map(masterMapping.courses.map(m => [m.stable_id, m]));
+assert(masterMapping.courses.length === NS_COURSES.length, `Master mapping covers every course (mapping: ${masterMapping.courses.length}, data.js: ${NS_COURSES.length})`);
+
 // 2. Unique course IDs and numbers
 const courseIds = new Set();
 const courseNumbers = new Set();
@@ -58,9 +64,17 @@ NS_COURSES.forEach(c => {
     // Verify tools are authentic
     assert(Array.isArray(c.tools) && c.tools.length > 0, `${c.id}: has valid authentic tools array (${c.tools?.length} tools)`);
 
-    // Verify no fake discount for certifications
-    if (c.programLevel && c.programLevel.includes('Cert')) {
-      assert(c.originalPrice === c.price, `${c.id}: certification course has zero fake discount (price: ${c.price}, originalPrice: ${c.originalPrice})`);
+    // Verify pricing against the approved Master Mapping (authoritative pricing ledger).
+    // Launch-offer courses: price must be the approved launch fee and the strike-through the approved regular fee.
+    // Every other course: zero fake discount (originalPrice === price === approved regular fee).
+    const m = mappingById.get(c.id);
+    assert(!!m, `${c.id}: present in Nova_Skills_109_Course_Master_Mapping.json`);
+    if (m && m.offer_active) {
+      assert(c.price === m.launch_fee && c.originalPrice === m.regular_fee,
+        `${c.id}: approved launch offer (price ${c.price} = launch_fee ${m.launch_fee}, originalPrice ${c.originalPrice} = regular_fee ${m.regular_fee})`);
+    } else if (m) {
+      assert(c.originalPrice === c.price && c.price === m.regular_fee,
+        `${c.id}: no launch offer → zero fake discount (price: ${c.price}, originalPrice: ${c.originalPrice}, approved regular_fee: ${m.regular_fee})`);
     }
   }
 });
@@ -86,6 +100,7 @@ NS_COURSES.forEach(c => {
 });
 
 // 5. Validate Office Productivity Academy matrix (Courses 102 to 109)
+// `fee` is the approved REGULAR fee; the selling price is taken from the Master Mapping (launch fee when an offer is active).
 const officeExpected = [
   { id: 'microsoft-excel', title: 'Microsoft Excel — Business Reporting & Data Analysis', duration: '6 Weeks', hours: 48, fee: 6900 },
   { id: 'microsoft-word', title: 'Microsoft Word — Professional Documents & Mail Merge', duration: '3 Weeks', hours: 24, fee: 3900 },
@@ -103,8 +118,11 @@ officeExpected.forEach(exp => {
   if (c) {
     assert(c.title === exp.title, `${exp.id}: title "${c.title}" matches approved "${exp.title}"`);
     assert(c.duration === exp.duration, `${exp.id}: duration "${c.duration}" matches approved "${exp.duration}"`);
-    assert(c.price === exp.fee, `${exp.id}: fee ${c.price} matches approved ${exp.fee}`);
-    assert(c.originalPrice === exp.fee, `${exp.id}: originalPrice ${c.originalPrice} has zero fake discount`);
+    const m = mappingById.get(exp.id);
+    assert(!!m && m.regular_fee === exp.fee && c.originalPrice === exp.fee,
+      `${exp.id}: approved regular fee ${exp.fee} intact (mapping regular_fee ${m?.regular_fee}, originalPrice ${c.originalPrice})`);
+    assert(!!m && c.price === m.effective_fee,
+      `${exp.id}: fee ${c.price} matches approved effective fee ${m?.effective_fee}${m?.offer_active ? ` (launch offer on regular ${m.regular_fee})` : ' (no offer)'}`);
   }
 });
 
@@ -136,7 +154,11 @@ assert(noCodeAcademyHtml.includes("openEnrollmentModal('No-Code Website Professi
 
 const c15RenderedHtml = fs.readFileSync(path.join(rootDir, '_rendered_courses', 'nocode-web-pro.html'), 'utf8');
 assert(c15RenderedHtml.includes('₹19,900'), '_rendered_courses/nocode-web-pro.html displays approved fee ₹19,900');
-assert(c15RenderedHtml.includes('USER_CONFIRMED_2026-11-07'), '_rendered_courses/nocode-web-pro.html contains confirmation reference USER_CONFIRMED_2026-11-07');
+// The confirmation token is an internal audit marker: it lives in the authoritative source JSON (commercial_status),
+// not in customer-facing HTML (d36afb6 rewrote the public FAQ copy to the GST template and removed the token).
+const c15Json = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'courses', 'nocode-web-pro.json'), 'utf8'));
+assert(JSON.stringify(c15Json.commercial_status || c15Json).includes('USER_CONFIRMED_2026-11-07'), 'data/courses/nocode-web-pro.json commercial_status carries confirmation reference USER_CONFIRMED_2026-11-07');
+assert(c15Json.price === 19900 && c15Json.originalPrice === 19900, `data/courses/nocode-web-pro.json locks ₹19,900 with zero fake discount (price ${c15Json.price}, originalPrice ${c15Json.originalPrice})`);
 assert(edgeBundle.includes("openEnrollmentModal('No-Code Website Professional', 'No-Code Web Academy', '3 Months', '₹19,900', 'nocode-web-pro')"), 'Edge bundle correctly binds ₹19,900 for Course #15');
 
 console.log('\n========================================');

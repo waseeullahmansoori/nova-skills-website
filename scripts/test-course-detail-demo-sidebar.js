@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const { assetVersion } = require('../lib/build/asset-versions');
+const NovaCourseData = require('../js/course-data.js');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 let testsPassed = 0;
@@ -42,7 +44,10 @@ assert(courseDetailHtml.includes('style="width:20px;height:20px;max-width:20px;m
 assert(courseDetailHtml.includes('Book Your Free Demo'), 'course-detail.html has updated "Book Your Free Demo" text');
 assert(courseDetailHtml.includes('Enroll Now — Book Seat'), 'course-detail.html preserves primary Enroll Now button');
 assert(courseDetailHtml.includes('Request Callback / Syllabus'), 'course-detail.html preserves Request Callback button');
-assert(courseDetailHtml.includes('course-detail.css?v=2.3.0'), 'course-detail.html has bumped cache query to v=2.3.0');
+// Cache query must be the content hash of the stylesheet actually on disk (lib/build/asset-versions.js), not a hand-bumped literal.
+const courseDetailCssVersion = assetVersion('/css/course-detail.css');
+assert(/course-detail\.css\?v=[0-9a-f]{10}"/.test(courseDetailHtml), 'course-detail.html references course-detail.css with a 10-hex content-hash cache query');
+assert(courseDetailHtml.includes(`course-detail.css?v=${courseDetailCssVersion}`), `course-detail.html cache query matches current css/course-detail.css content hash (v=${courseDetailCssVersion})`);
 
 // Test 4: Verify All 109 Pre-rendered Course Pages
 console.log('\nTest 4: Verify All 109 _rendered_courses/*.html files');
@@ -52,7 +57,8 @@ assert(htmlFiles.length === 109, `Found exactly 109 pre-rendered course pages (f
 
 let allHaveIconWrap = true;
 let allHaveExplicitSvg = true;
-let allHaveBookDemo = true;
+const demoCtaMismatches = [];
+let demoEligibleCount = 0;
 let allHaveEnroll = true;
 let allHaveCallback = true;
 let allHaveZeroOrphan1to1 = true;
@@ -61,7 +67,12 @@ for (const f of htmlFiles) {
   const content = fs.readFileSync(path.join(renderedDir, f), 'utf8');
   if (!content.includes('demo-benefit-icon-wrap')) allHaveIconWrap = false;
   if (!content.includes('width="20" height="20"')) allHaveExplicitSvg = false;
-  if (!content.includes('Book Your Free Demo')) allHaveBookDemo = false;
+  // The demo CTA is rendered iff the course is demo-eligible (scripts/build-course-pages.js → isCourseDemoEligible, 9c1c18e/6d0cf6b).
+  const course = NovaCourseData.getCourseById(f.replace(/\.html$/, ''));
+  const eligible = !!course && NovaCourseData.isCourseDemoEligible(course);
+  if (eligible) demoEligibleCount++;
+  if (!course) demoCtaMismatches.push(`${f}: no canonical course record`);
+  else if (eligible !== content.includes('Book Your Free Demo')) demoCtaMismatches.push(`${f}: eligible=${eligible} but CTA ${eligible ? 'missing' : 'present'}`);
   if (!content.includes('Enroll Now — Book Seat')) allHaveEnroll = false;
   if (!content.includes('Request Callback / Syllabus')) allHaveCallback = false;
   
@@ -74,7 +85,8 @@ for (const f of htmlFiles) {
 
 assert(allHaveIconWrap, 'All 109 pre-rendered courses have .demo-benefit-icon-wrap');
 assert(allHaveExplicitSvg, 'All 109 pre-rendered courses have explicit SVG dimensions');
-assert(allHaveBookDemo, 'All 109 pre-rendered courses have "Book Your Free Demo" secondary CTA');
+assert(demoEligibleCount > 0, `Demo eligibility covers at least one pre-rendered course (eligible: ${demoEligibleCount}/${htmlFiles.length})`);
+assert(demoCtaMismatches.length === 0, `"Book Your Free Demo" secondary CTA present on exactly the ${demoEligibleCount} demo-eligible courses and absent on the other ${htmlFiles.length - demoEligibleCount}${demoCtaMismatches.length ? ` — mismatches: ${demoCtaMismatches.slice(0, 5).join('; ')}` : ''}`);
 assert(allHaveEnroll, 'All 109 pre-rendered courses have "Enroll Now — Book Seat" primary CTA');
 assert(allHaveCallback, 'All 109 pre-rendered courses have "Request Callback / Syllabus" tertiary CTA');
 assert(allHaveZeroOrphan1to1, 'All 109 pre-rendered courses have zero duplicate 1:1 items');

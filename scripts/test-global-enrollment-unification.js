@@ -214,9 +214,12 @@ assert(all109Resolved, 'All 109 courses have valid id, title, duration, and fee'
 const c15 = NS_COURSES.find(c => c.id === 'nocode-web-pro');
 assert(c15 && c15.fee === 19900, 'Course #15 (nocode-web-pro) resolves fee ₹19,900');
 
-// Test Course #31 figma-ui-design
+// Test Course #31 figma-ui-design — fee expectations come from the approved Master Mapping (launch offer since e055f2e)
+const masterMapping = require('./Nova_Skills_109_Course_Master_Mapping.json');
+const m31 = masterMapping.courses.find(m => m.stable_id === 'figma-ui-design');
 const c31 = NS_COURSES.find(c => c.id === 'figma-ui-design');
-assert(c31 && c31.fee === 9900 && c31.duration === '8 Weeks', 'Course #31 (figma-ui-design) resolves fee ₹9,900 & 8 Weeks');
+assert(m31 && c31 && c31.fee === m31.effective_fee && c31.price === m31.effective_fee && c31.originalPrice === m31.regular_fee && c31.duration === '8 Weeks',
+  `Course #31 (figma-ui-design) resolves fee ₹${m31 ? m31.effective_fee.toLocaleString('en-IN') : '?'} (regular ₹${m31 ? m31.regular_fee.toLocaleString('en-IN') : '?'}${m31 && m31.offer_active ? ', launch offer' : ''}) & 8 Weeks — got fee ${c31?.fee}, originalPrice ${c31?.originalPrice}, duration ${c31?.duration}`);
 
 // --- TEST M: Desktop Layout Standards ---
 console.log('\n--- TEST M: Desktop Layout Standards ---');

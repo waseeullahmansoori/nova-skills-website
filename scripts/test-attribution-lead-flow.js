@@ -84,7 +84,8 @@ function setupEnvironment({ url, referrer, sessionStorage = new MockSessionStora
       querySelectorAll: (sel) => [],
       createElement: (tag) => new MockElement(tag),
       head: { appendChild: () => {}, insertAdjacentHTML: () => {} },
-      body: { appendChild: () => {}, insertAdjacentHTML: () => {} },
+      // components.js reads document.body.getAttribute('data-city-state') for regional hubs (cb8896b); a real <body> always has it.
+      body: { appendChild: () => {}, insertAdjacentHTML: () => {}, getAttribute: () => null, dataset: {}, classList: { add: () => {}, remove: () => {}, contains: () => false } },
       addEventListener: () => {},
       removeEventListener: () => {}
     },

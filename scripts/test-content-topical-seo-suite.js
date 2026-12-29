@@ -12,6 +12,8 @@ const path = require('path');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const CONTENT_SEO_DIR = path.join(ROOT_DIR, 'docs', 'seo', 'content');
+// Generated QA artefacts go to the git-ignored reports/ tree (docs/ is read-only for tests so a run leaves the checkout clean).
+const REPORTS_DIR = path.join(ROOT_DIR, 'reports', 'seo', 'content');
 const COURSES_JSON = path.join(ROOT_DIR, 'data', 'courses.json');
 const ACADEMIES_JSON = path.join(ROOT_DIR, 'data', 'academies.json');
 const MENTORS_JSON = path.join(ROOT_DIR, 'data', 'mentors.json');
@@ -230,8 +232,9 @@ recordTest('Docs Integrity', `All ${requiredDocs.length} Content SEO strategy & 
 // Write 12-content-automated-validation.csv
 const qaCsvHeader = 'Suite,Check Name,Expected,Actual,Status\n';
 const qaCsvRows = qaValidationRecords.map(r => `"${r.suite}","${r.check}","${r.expected}","${r.actual}","${r.status}"`).join('\n');
-fs.writeFileSync(path.join(CONTENT_SEO_DIR, '12-content-automated-validation.csv'), qaCsvHeader + qaCsvRows, 'utf8');
-console.log('\nGenerated 12-content-automated-validation.csv');
+fs.mkdirSync(REPORTS_DIR, { recursive: true });
+fs.writeFileSync(path.join(REPORTS_DIR, '12-content-automated-validation.csv'), qaCsvHeader + qaCsvRows, 'utf8');
+console.log('\nGenerated reports/seo/content/12-content-automated-validation.csv');
 
 // Write 12-content-qa-report.md
 const qaMd = `# Nova Skills — Layer 39/12: Content & Topical Authority QA Report
@@ -257,8 +260,8 @@ The automated QA suite inspected all 109 courses, 12 academies, 5 blog articles,
 All quality gates passed. Approved for production deployment.
 `;
 
-fs.writeFileSync(path.join(CONTENT_SEO_DIR, '12-content-qa-report.md'), qaMd, 'utf8');
-console.log('Generated 12-content-qa-report.md');
+fs.writeFileSync(path.join(REPORTS_DIR, '12-content-qa-report.md'), qaMd, 'utf8');
+console.log('Generated reports/seo/content/12-content-qa-report.md');
 
 console.log('============================================================');
 console.log(`VALIDATION SUMMARY: ${passedTests}/${totalTests} TESTS PASSED`);

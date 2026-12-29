@@ -528,7 +528,8 @@ assert(modal && !modal.classList.contains('open'), 'closeEnrollmentModal removes
 // -------------------------------------------------------------
 // Write 05-enrollment-cta-test-matrix.csv
 // -------------------------------------------------------------
-const csvDir = path.join(BASE_DIR, 'docs', 'bugs', 'enrollment');
+// Test artefacts go to the git-ignored reports/ tree, never into tracked docs/ (a test run must leave the checkout clean).
+const csvDir = path.join(BASE_DIR, 'reports', 'bugs', 'enrollment');
 fs.mkdirSync(csvDir, { recursive: true });
 const csvPath = path.join(csvDir, '05-enrollment-cta-test-matrix.csv');
 
@@ -543,7 +544,7 @@ const csvContent = testMatrixRows.map(row => {
 }).join('\n');
 
 fs.writeFileSync(csvPath, csvContent, 'utf8');
-console.log(`\n📄 Generated test matrix: docs/bugs/enrollment/05-enrollment-cta-test-matrix.csv (${testMatrixRows.length - 1} rows)`);
+console.log(`\n📄 Generated test matrix: reports/bugs/enrollment/05-enrollment-cta-test-matrix.csv (${testMatrixRows.length - 1} rows)`);
 
 console.log('================================================================');
 console.log(`SUMMARY: ${passedTests} PASSED, ${failedTests} FAILED`);

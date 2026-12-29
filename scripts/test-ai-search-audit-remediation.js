@@ -77,8 +77,18 @@ check('courses.html contains 109 pre-rendered courses, count 109, and Collection
 check('index.html featured courses contain semantic links and Details buttons', () => {
   const p = path.join(ROOT_DIR, 'index.html');
   const html = fs.readFileSync(p, 'utf8');
-  const expectedCourses = ['dm-professional', 'ai-mastery', 'fullstack-foundation', 'creative-design', 'motion-mastery', 'dm-mastery'];
+  // The featured set is owned by FEATURED_CARD_SPECS in scripts/build-homepage-featured.js (the generator).
+  const specSource = fs.readFileSync(path.join(ROOT_DIR, 'scripts', 'build-homepage-featured.js'), 'utf8');
+  const specBlock = specSource.slice(specSource.indexOf('const FEATURED_CARD_SPECS'), specSource.indexOf('\n];', specSource.indexOf('const FEATURED_CARD_SPECS')));
+  const expectedCourses = [...specBlock.matchAll(/courseId:\s*'([a-z0-9-]+)'/g)].map(m => m[1]);
+  assert(expectedCourses.length >= 6, `FEATURED_CARD_SPECS must define at least 6 featured courses (found: ${expectedCourses.length})`);
+
+  const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
+  const renderedIds = [...html.matchAll(/data-course-id="([a-z0-9-]+)"/g)].map(m => m[1]);
+  assert.deepStrictEqual(renderedIds, expectedCourses, `index.html featured cards (${renderedIds.join(', ')}) must match FEATURED_CARD_SPECS (${expectedCourses.join(', ')})`);
   expectedCourses.forEach(id => {
+    const course = NovaCourseData.getCourseById(id);
+    assert(course && course.id === id, `Featured course ${id} must resolve to a published course in js/course-data.js`);
     assert(html.includes(`/course-detail.html?id=${id}`), `index.html must link to course ${id}`);
   });
 });
@@ -111,7 +121,37 @@ check('functions/_rendered_courses.js contains Siddharth Nagar and zero Hyderaba
 check('sitemap.xml is clean, canonical, and has zero 308-redirecting URLs', () => {
   const xml = fs.readFileSync(path.join(ROOT_DIR, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.strictEqual(locs.length, 138, `Sitemap must have exactly 138 URLs (found: ${locs.length})`);
+
+  // Expected inventory derived from the same registries the sitemap generator consumes
+  // (no hard-coded total: the catalogue, locations, blog and institutional pages all grow).
+  const ORIGIN = 'https://novaskills.in';
+  const expected = new Set();
+  ['/', '/courses', '/placements', '/assessment', '/blog', '/success-stories', '/verify', '/academies/', '/branches/']
+    .forEach(route => expected.add(ORIGIN + route));
+  // Indexable top-level directory pages (legal, contact, institutional) — every indexable <dir>/index.html must be listed.
+  const nonDirectoryRoots = new Set(['academies', 'blog', 'branches', 'node_modules', 'scripts', 'functions', 'public']);
+  fs.readdirSync(ROOT_DIR, { withFileTypes: true })
+    .filter(e => e.isDirectory() && !e.name.startsWith('.') && !e.name.startsWith('_') && !nonDirectoryRoots.has(e.name))
+    .forEach(e => {
+      const idx = path.join(ROOT_DIR, e.name, 'index.html');
+      if (!fs.existsSync(idx)) return;
+      const robots = (fs.readFileSync(idx, 'utf8').match(/name="robots"\s+content="([^"]*)"/i) || [])[1] || '';
+      if (robots && /noindex/i.test(robots)) return;
+      expected.add(`${ORIGIN}/${e.name}/`);
+    });
+  const academiesJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'academies.json'), 'utf8'));
+  academiesJson.academies.filter(a => a.status === 'active').forEach(a => expected.add(`${ORIGIN}/academies/${a.slug}/`));
+  fs.readdirSync(path.join(ROOT_DIR, 'blog'), { withFileTypes: true })
+    .filter(e => e.isDirectory() && fs.existsSync(path.join(ROOT_DIR, 'blog', e.name, 'index.html')))
+    .forEach(e => expected.add(`${ORIGIN}/blog/${e.name}/`));
+  require(path.join(ROOT_DIR, 'lib', 'locations')).getAllLocations().forEach(loc => expected.add(`${ORIGIN}/branches/${loc.slug}/`));
+  require(path.join(ROOT_DIR, 'js', 'course-data.js')).getPublishedCourses().forEach(c => expected.add(`${ORIGIN}/course-detail.html?id=${c.id}`));
+
+  const missing = [...expected].filter(u => !locs.includes(u));
+  const extra = locs.filter(u => !expected.has(u));
+  assert.strictEqual(missing.length, 0, `Sitemap is missing ${missing.length} expected URL(s): ${missing.join(', ')}`);
+  assert.strictEqual(extra.length, 0, `Sitemap contains ${extra.length} unexpected URL(s): ${extra.join(', ')}`);
+  assert.strictEqual(locs.length, expected.size, `Sitemap must have exactly ${expected.size} URLs (found: ${locs.length})`);
 
   const badHtml = locs.filter(u => u.endsWith('.html') && !u.includes('course-detail.html'));
   assert.strictEqual(badHtml.length, 0, `Sitemap contains non-course .html URLs: ${badHtml.join(', ')}`);

@@ -26,11 +26,22 @@ function check(desc, condition, errDetails = '') {
 const masterCourses = masterMapping.courses;
 check('Master mapping count is 109', masterCourses.length === 109, `Found ${masterCourses.length}`);
 
-// 2. Count 48 active offers, 61 regular-only
+// 2. Launch offers vs regular-only: the mapping's offer_active flag is the approval record (e055f2e 48 offers,
+// d9d3cb7 49th offer APPROVED_2026-12-27). Verify the partition is internally consistent and that the live data
+// (NS_COURSES) carries exactly the approved number of offers — no hard-coded 48/61.
 const activeOffers = masterCourses.filter(m => m.offer_active);
 const regularOnly = masterCourses.filter(m => !m.offer_active);
-check('Master mapping has exactly 48 launch offers', activeOffers.length === 48, `Found ${activeOffers.length}`);
-check('Master mapping has exactly 61 regular-only courses', regularOnly.length === 61, `Found ${regularOnly.length}`);
+check(`Master mapping partitions into ${activeOffers.length} launch offers + ${regularOnly.length} regular-only = 109`, activeOffers.length + regularOnly.length === 109 && activeOffers.length > 0, `Found ${activeOffers.length} + ${regularOnly.length}`);
+const badOffers = activeOffers.filter(m => !(m.launch_fee < m.regular_fee && m.effective_fee === m.launch_fee && /^APPROVED_\d{4}-\d{2}-\d{2}$/.test(m.approval_status || '')));
+check(`Every launch offer (${activeOffers.length}) has launch_fee < regular_fee, effective_fee = launch_fee and an APPROVED_<date> status`, badOffers.length === 0, badOffers.map(m => m.stable_id).join(', '));
+// Mapping convention (`important`): "Blank launch_fee means no validated launch offer, not zero."
+const hasNoLaunchFee = m => m.launch_fee === '' || m.launch_fee === null || m.launch_fee === undefined;
+const badRegular = regularOnly.filter(m => !(m.effective_fee === m.regular_fee && hasNoLaunchFee(m)));
+check(`Every regular-only course (${regularOnly.length}) sells at its regular fee with a blank (unvalidated) launch fee`, badRegular.length === 0, badRegular.map(m => m.stable_id).join(', '));
+const dataOffers = NS_COURSES.filter(c => c.offer_active === true).length;
+check(`NS_COURSES carries exactly the ${activeOffers.length} approved launch offers`, dataOffers === activeOffers.length, `Found ${dataOffers}`);
+const dataRegular = NS_COURSES.filter(c => !c.offer_active).length;
+check(`NS_COURSES carries exactly the ${regularOnly.length} approved regular-only courses`, dataRegular === regularOnly.length, `Found ${dataRegular}`);
 
 // 3. NS_COURSES matches master mapping exactly
 check('NS_COURSES count is 109', NS_COURSES.length === 109, `Found ${NS_COURSES.length}`);
