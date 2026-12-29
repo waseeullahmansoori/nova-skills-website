@@ -231,7 +231,7 @@ class CareerSnapshot {
         <div class="spotlight-features">
           <span>⏱️ ${c.duration}</span>
           <span>💻 ${c.liveProjects} Live Projects</span>
-          <span>📜 ISO Certified</span>
+          <span>📜 Verifiable Certificate</span>
           ${c.placementSupport ? '<span style="color:var(--green-light); font-weight:700;">🎯 Placement Support</span>' : ''}
         </div>
 

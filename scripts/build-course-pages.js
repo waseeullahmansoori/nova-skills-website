@@ -7,6 +7,7 @@ const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(ROOT_DIR, '
 const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
 const NovaCredibility = require(path.join(ROOT_DIR, 'js', 'credibility-data.js'));
 const { rewriteAssetVersions } = require(path.join(ROOT_DIR, 'lib', 'build', 'asset-versions.js'));
+const FACTS = require(path.join(ROOT_DIR, 'lib', 'build', 'institutional-facts.js')).getPublicFacts();
 
 const NS_COURSES = NovaCourseData.getPublishedCourses();
 const NS_ACADEMIES = NovaCourseData.getAllAcademies();
@@ -267,9 +268,7 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
     "name": "Nova Skills",
     "url": "https://novaskills.in/",
     "logo": "https://novaskills.in/public/images/seo/og-banner.png?v=2026",
-    "sameAs": [
-      "https://novaskills.in/"
-    ],
+    "sameAs": FACTS.social.profiles.slice(),
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Nova Skills Institute Campus",
@@ -458,24 +457,22 @@ function generateStaticCourseHtml(courseId, templateHtml) {
           : '<div class="course-meta-item"><span class="meta-icon">💼</span> Practical Portfolio & Capstone Support</div>')}
   `.trim();
 
-  // Render Rating Row (Authentic Credibility / Verified Standards)
+  // Credibility row: no course-level star rating is published until the owner confirms the review source
+  // (data/institutional-facts.json → reviews). Genuine student feedback stays in the testimonials section.
   const courseTestimonials = NovaCredibility.getCourseTestimonials(baseCourse.id);
   let ratingRowHtml;
   if (courseTestimonials && courseTestimonials.length > 0) {
-    const t = courseTestimonials[0];
-    const score = (t.testimonial && t.testimonial.rating ? t.testimonial.rating.toFixed(1) : '5.0');
     ratingRowHtml = `
-    <span class="rating-stars">★★★★★</span>
-    <span class="rating-num">${score}</span>
-    <span class="rating-count">(Verified Course Review)</span>
-    <span class="student-count">• Portfolio Capstone Verified</span>
+    <span class="rating-stars" style="color:var(--teal);">💬</span>
+    <span class="rating-num" style="color:var(--teal);">Student Feedback</span>
+    <span class="rating-count"><a href="#testimonials-slot" style="color:inherit;">Read learner experiences</a></span>
+    <span class="student-count">• Portfolio Capstone Included</span>
   `.trim();
   } else {
     ratingRowHtml = `
     <span class="rating-stars" style="color:var(--teal);">🛡️</span>
-    <span class="rating-num" style="color:var(--teal);">Verified Quality</span>
-    <span class="rating-count">• Industry-Standard Curriculum</span>
-    <span class="student-count">• Practical Mentorship Capstone</span>
+    <span class="rating-num" style="color:var(--teal);">Project-Based Curriculum</span>
+    <span class="rating-count">• Verifiable Certificate</span>
   `.trim();
   }
 
@@ -1356,7 +1353,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
         <ul class="cost-pillar-list">
           <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">${hours} hours of live online instruction across 36 modules (144 lessons)</div></li>
           <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">Reviews on 108 module practical tasks, 3 integrated industry projects &amp; final portfolio</div></li>
-          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">ISO 9001:2015 verified Nova Skills certificate with online QR verification</div></li>
+          <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">Nova Skills Certificate of Completion with online QR verification</div></li>
           <li class="cost-pillar-item"><span class="cost-item-bullet bullet-included">✓</span><div class="cost-item-text">Recorded session archive, project briefs &amp; portfolio presentation guidance</div></li>
         </ul>
         <div class="pillar-footer text-emerald"><span class="footer-icon">✓</span> Valid GST invoice with Input Tax Credit (ITC) provided</div>
@@ -1414,7 +1411,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
                 <li><span class="include-icon">🎥</span> Live Interactive Classes</li>
                 <li><span class="include-icon">💻</span> Hands-on Live Projects</li>
                 <li><span class="include-icon">👤</span> 1-on-1 Mentor Guidance</li>
-                <li><span class="include-icon">📜</span> Industry Recognized Certificate</li>
+                <li><span class="include-icon">📜</span> Verifiable Certificate of Completion</li>
                 ${placementIncludeItem}
                 <li><span class="include-icon">♾️</span> Lifetime Community Access</li>
               </ul>
@@ -1492,7 +1489,7 @@ function generateNotFoundHtml(templateHtml) {
           <h1 style="font-size:2rem; font-weight:800; color:var(--navy); margin-bottom:12px;">Course Not Found</h1>
           <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:24px; line-height:1.6;">
             The program you are looking for may have been modernized, renamed, or relocated.
-            Explore our catalog of 109+ industry-standard career courses across 12 academies.
+            Explore our catalog of ${FACTS.counts.coursesDisplay} industry-standard career courses across ${FACTS.counts.academies} academies.
           </p>
           <div class="course-error-actions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
             <a href="/courses" class="btn btn-primary">Browse All Courses →</a>
@@ -1601,8 +1598,8 @@ function runBuild() {
     console.log(`✔ BATCH ${batch.batchNum} VERIFIED: All ${batchCourses.length} courses passed validation.`);
   }
 
-  if (totalCoursesProcessed !== 109) {
-    throw new Error(`Expected 109 courses, but processed ${totalCoursesProcessed}!`);
+  if (totalCoursesProcessed !== FACTS.counts.courses) {
+    throw new Error(`Expected ${FACTS.counts.courses} published courses, but processed ${totalCoursesProcessed}!`);
   }
 
   // Generate 404 page

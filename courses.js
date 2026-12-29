@@ -233,7 +233,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
         ${toolsHTML}
         <div class="course-features">
           <span class="feature-item">💻 ${projectLabel}</span>
-          <span class="feature-item">📜 Verified Certificate</span>
+          <span class="feature-item">📜 Verifiable Certificate</span>
           ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
           ${(course.rating && course.reviews) ? `<span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>` : ''}
         </div>

@@ -37,6 +37,7 @@ function escapeHTML(str) {
 const fs = require('fs');
 const path = require('path');
 const { assetUrl, rewriteAssetVersions } = require('../lib/build/asset-versions');
+const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 const vm = require('vm');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -115,7 +116,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
         ${toolsHTML}
         <div class="course-features">
           <span class="feature-item">💻 ${projectLabel}</span>
-          <span class="feature-item">📜 Verified Certificate</span>
+          <span class="feature-item">📜 Verifiable Certificate</span>
           ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
           ${(course.rating && course.reviews) ? `<span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>` : ''}
         </div>
@@ -155,7 +156,7 @@ function generateCatalogSchema(courses) {
       "url": `https://novaskills.in/course-detail.html?id=${c.id}`,
       "provider": {
         "@type": "EducationalOrganization",
-        "name": "Nova Skills Education Institute",
+        "name": "Nova Skills",
         "url": "https://novaskills.in"
       },
       "offers": {
@@ -223,6 +224,18 @@ function updateCoursesPage() {
   html = html.replace(/<span class="canonical-courses-count">[^<]+<\/span>/g, `<span class="canonical-courses-count">${PUBLISHED_COURSES.length}+</span>`);
   html = html.replace(/<span class="canonical-academies-count">[^<]+<\/span>/g, `<span class="canonical-academies-count">${ACADEMIES.length}</span>`);
   html = html.replace(/All Programs \(\d+\)/g, `All Programs (${PUBLISHED_COURSES.length})`);
+  // Title and descriptions carry the live course/academy counts (approved wording, no superlatives)
+  const n = FACTS.counts.coursesDisplay, a = FACTS.counts.academies;
+  const title = `${n} Job-Oriented Courses Across ${a} Academies | Nova Skills`;
+  const desc = `Explore ${n} job-oriented courses across ${a} academies at Nova Skills — Digital Marketing, Coding, AI, Design, and Video Editing with placement assistance on eligible courses.`;
+  const social = `${a} Academies, ${n} practical courses with placement assistance on eligible courses. Find your ideal program.`;
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`);
+  html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${social}$2`);
+  html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${social}$2`);
+  html = html.replace(/(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")/g, `$1Explore ${n} Career Courses — Nova Skills$2`);
+  html = html.replace(/("name": ")109\+ Job-Oriented Courses Across 12 Academies \| Nova Skills(")/, `$1${title}$2`);
+  html = html.replace(/("description": ")Explore 109\+ job-oriented courses across 12 academies at Nova Skills[^"]*(")/, `$1${desc}$2`);
 
   // 3. Inject JSON-LD schema into <head>
   const schemaTag = generateCatalogSchema(PUBLISHED_COURSES);

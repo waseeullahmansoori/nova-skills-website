@@ -25,7 +25,7 @@ const FEATURED_CARD_SPECS = [
     featureBullets: (c) => [
       `✅ ${CourseData.getCourseProjectLabel(c)}`,
       `✅ ${c.guidedHours} Guided Hours`,
-      '✅ Industry Certificate',
+      '✅ Verifiable Certificate',
       '✅ Placement Support'
     ]
   },
@@ -41,7 +41,7 @@ const FEATURED_CARD_SPECS = [
     featureBullets: (c) => [
       `✅ ${c.curriculum.length} Modules & ${c.guidedHours} Guided Hours`,
       `✅ ${c.liveProjects} Canonical Portfolio Builds`,
-      '✅ ISO Verified Credential',
+      '✅ Verifiable Certificate',
       '✅ Dedicated Placement Support'
     ]
   },
@@ -55,7 +55,7 @@ const FEATURED_CARD_SPECS = [
     hotTag: null,
     featureBullets: (c) => [
       `✅ ${CourseData.getCourseProjectLabel(c)}`,
-      '✅ Industry Certificate',
+      '✅ Verifiable Certificate',
       '✅ Placement Support',
       '✅ Code Reviews'
     ]
@@ -70,7 +70,7 @@ const FEATURED_CARD_SPECS = [
     hotTag: null,
     featureBullets: (c) => [
       `✅ ${CourseData.getCourseProjectLabel(c)}`,
-      '✅ Industry Certificate',
+      '✅ Verifiable Certificate',
       '✅ Placement Support',
       '✅ Portfolio Building'
     ]
@@ -85,7 +85,7 @@ const FEATURED_CARD_SPECS = [
     hotTag: null,
     featureBullets: (c) => [
       `✅ ${CourseData.getCourseProjectLabel(c)}`,
-      '✅ Industry Certificate',
+      '✅ Verifiable Certificate',
       '✅ Placement Support',
       '✅ Showreel Building'
     ]
@@ -100,7 +100,7 @@ const FEATURED_CARD_SPECS = [
     hotTag: null,
     featureBullets: (c) => [
       `✅ ${CourseData.getCourseProjectLabel(c)}`,
-      '✅ Industry Certificate',
+      '✅ Verifiable Certificate',
       '✅ Placement Support',
       '✅ Freelancing Module'
     ]

@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { assetUrl } = require('../lib/build/asset-versions');
+const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 
 const rootDir = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(rootDir, 'js', 'icon-system.js'));
@@ -211,7 +212,7 @@ const ACADEMIES_DATA = {
       { q: 'What is covered in the Digital Marketing Course?', a: 'The curriculum covers Search Engine Optimization (SEO), Generative Engine Optimization (GEO), Google Ads, Meta Ads Manager, GA4 Analytics, Content Marketing, and AI marketing workflows.' },
       { q: 'Are classes available online for students outside Siddharth Nagar?', a: 'Yes! We offer live interactive online batches with dedicated doubt-clearing sessions and portfolio reviews for students across Pan-India.' },
       { q: 'Do you provide placement assistance?', a: 'Yes, our career and professional programs include dedicated placement assistance, resume preparation, mock interviews, and industry hiring connections.' },
-      { q: 'Will I receive an industry-recognized certificate?', a: 'Yes, upon completing your live projects and practical assessments, you will receive an official certification from Nova Skills Education Institute.' }
+      { q: 'Will I receive a certificate?', a: 'Yes, upon completing your live projects and practical assessments, you will receive an official certification from Nova Skills Education Institute.' }
     ]
   },
   '3d': {
@@ -281,7 +282,7 @@ const ACADEMIES_DATA = {
     h1: 'No-Code Web Academy: Webflow, WordPress & E-Commerce Development',
     faqs: [
       { q: 'What platforms are covered in No-Code Web Academy?', a: 'You will build real production websites using Webflow, WordPress & Elementor, Shopify for e-commerce, and Framer for high-conversion landing pages.' },
-      { q: 'How fast can I start taking client projects?', a: 'Most students complete their first client-ready website in 30 days and start bidding for freelance gigs by month two.' },
+      { q: 'How fast can I start taking client projects?', a: 'Many learners build their first client-ready website during the course and can start bidding for freelance work once their portfolio is ready; the pace varies by learner.' },
       { q: 'Is hosting and domain setup taught?', a: 'Yes, DNS configuration, SSL setup, custom domains, and client CMS handoff are thoroughly covered in practical labs.' }
     ]
   },
@@ -317,7 +318,7 @@ const ACADEMIES_DATA = {
   },
   'career-freelancing': {
     title: 'Career & Freelancing Academy — Upwork, Fiverr & Agency Growth | Nova Skills',
-    metaDesc: 'Learn how to get high-paying freelance clients on Upwork, Fiverr, and LinkedIn. Master international client pitching, proposals, pricing, and scaling.',
+    metaDesc: 'Learn how to win freelance clients on Upwork, Fiverr, and LinkedIn. Master international client pitching, proposals, pricing, and scaling.',
     h1: 'Career & Freelancing Academy: High-Income Client Acquisition & Agency Growth',
     faqs: [
       { q: 'How does this academy help me earn online?', a: 'We teach you how to build a 5-star profile on Upwork and Fiverr, write winning proposals, conduct client discovery calls, and receive international payments.' },
@@ -487,7 +488,7 @@ function generateAcademySectionsHTML(academy, academyCourses, seoData) {
             <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px;">
               <li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>100% Practical Training on Real Projects</span></li>
               <li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>Live Mentor Guidance & Code/Design Reviews</span></li>
-              <li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>Industry-Recognized Professional Certification</span></li>
+              <li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>Verifiable Professional Certificate</span></li>
               ${slug === 'kids-tech'
                 ? '<li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>Young Creator Showcase & Safe Mentorship</span></li>'
                 : '<li style="display:flex; gap:10px; font-size:0.95rem; color:#334155; align-items:flex-start;"><span style="color:#0599a8; font-weight:800;">✓</span> <span>Dedicated Placement Support & Interview Prep (Career Tracks)</span></li>'}
@@ -552,7 +553,7 @@ function generateAcademySectionsHTML(academy, academyCourses, seoData) {
             <div style="font-size: 1.5rem; margin-bottom: 8px;">📜</div>
             <span style="font-size: 0.75rem; background: rgba(234,179,8,0.2); color: #facc15; padding: 2px 8px; border-radius: 50px; font-weight: 700; display: inline-block; margin-bottom: 8px;">STEP 5</span>
             <h4 style="font-size: 0.95rem; font-weight: 700; color: white; margin: 0 0 6px;">Certification</h4>
-            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">ISO Verified Credential</p>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin: 0;">Online QR Verification</p>
           </div>
           <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 20px; border-radius: 14px; text-align: center;">
             <div style="font-size: 1.5rem; margin-bottom: 8px;">🎯</div>
@@ -752,7 +753,7 @@ function generateAcademySectionsHTML(academy, academyCourses, seoData) {
         </div>
 
         <div style="display: flex; gap: 20px; justify-content: center; font-size: 0.92rem; opacity: 0.9; flex-wrap: wrap;">
-          <a href="/courses" style="color: white; text-decoration: underline;">Explore All 109 Courses →</a>
+          <a href="/courses" style="color: white; text-decoration: underline;">Explore All ${FACTS.counts.courses} Courses →</a>
           <span>•</span>
           <a href="/contact/" style="color: white; text-decoration: underline;">Contact Admissions →</a>
         </div>
@@ -836,7 +837,7 @@ ACADEMIES_LIST.forEach(acad => {
         "description": metaDesc,
         "provider": {
           "@type": "EducationalOrganization",
-          "name": "Nova Skills Education Institute",
+          "name": "Nova Skills",
           "url": "https://novaskills.in/",
           "logo": "https://novaskills.in/public/images/seo/og-banner.png?v=2026",
           "address": {
