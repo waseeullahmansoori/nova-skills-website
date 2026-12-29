@@ -15,7 +15,12 @@ vm.createContext(dataSb); vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.
 const NS_COURSES = dataSb.NS_COURSES || dataSb.window.NS_COURSES; const NS_ACADEMIES = dataSb.NS_ACADEMIES || dataSb.window.NS_ACADEMIES;
 const store = {};
 const sandbox = { NS_COURSES, NS_ACADEMIES, window: { NS_COURSES, NS_ACADEMIES }, sessionStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, document: { addEventListener() {}, getElementById() { return null; }, querySelectorAll() { return []; } }, console: { log() {}, error() {} } };
-vm.createContext(sandbox); vm.runInContext(fs.readFileSync(path.join(ROOT, 'courses.js'), 'utf8'), sandbox);
+vm.createContext(sandbox);
+// Phase 05A: the catalogue searches through js/course-search.js over the generated js/course-search-index.js
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'course-search-index.js'), 'utf8'), sandbox);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'course-search.js'), 'utf8'), sandbox);
+sandbox.window.NS_SEARCH_INDEX = sandbox.window.NS_SEARCH_INDEX || sandbox.NS_SEARCH_INDEX; sandbox.window.NovaCourseSearch = sandbox.NovaCourseSearch;
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'courses.js'), 'utf8'), sandbox);
 const run = (over) => sandbox.filterAndSortCourses(Object.assign({ search: '', academies: [], programLevels: [], levels: [], durations: [], maxPrice: 100000, placement: false, sort: 'featured' }, over));
 const total = NS_COURSES.length;
 const nonDecreasing = (arr) => arr.every((v, i) => i === 0 || v >= arr[i - 1]);

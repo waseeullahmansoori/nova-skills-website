@@ -1,0 +1,2178 @@
+{
+  "version": "1.0.0",
+  "description": "Student-language search intent map for the course catalogue (Phase 05A). Each entry maps everyday English, Hinglish and Hindi phrases to catalogue concepts: taxonomy interests and goals (data/course-taxonomy.json), tool names (canonical course tools), audiences, coding/level/device/mode constraints and extra vocabulary tokens. Edit this file, then run `npm run build:intelligence` (or `npm run build`) to regenerate js/course-search-index.js. Labels are shown to students in 'why this matched' lines, so keep them neutral: no earnings, placement or job promises.",
+  "stopwords": {
+    "en": [
+      "a",
+      "an",
+      "the",
+      "of",
+      "in",
+      "on",
+      "for",
+      "to",
+      "and",
+      "or",
+      "with",
+      "i",
+      "me",
+      "my",
+      "we",
+      "our",
+      "you",
+      "your",
+      "want",
+      "wants",
+      "wanted",
+      "need",
+      "needs",
+      "learn",
+      "learning",
+      "learned",
+      "study",
+      "studies",
+      "course",
+      "courses",
+      "class",
+      "classes",
+      "training",
+      "program",
+      "programme",
+      "programs",
+      "programmes",
+      "institute",
+      "best",
+      "top",
+      "good",
+      "near",
+      "nearby",
+      "please",
+      "how",
+      "what",
+      "which",
+      "is",
+      "are",
+      "do",
+      "does",
+      "can",
+      "about",
+      "into",
+      "from",
+      "by",
+      "at",
+      "be",
+      "this",
+      "that",
+      "it",
+      "its",
+      "get",
+      "help",
+      "find",
+      "looking",
+      "know",
+      "like",
+      "new",
+      "full",
+      "complete",
+      "certificate",
+      "certification",
+      "certified",
+      "diploma",
+      "skill",
+      "skills",
+      "online",
+      "free",
+      "am",
+      "as",
+      "so",
+      "very",
+      "any",
+      "some",
+      "all",
+      "also",
+      "after",
+      "start",
+      "starting",
+      "no",
+      "not",
+      "non",
+      "without",
+      "vs",
+      "etc",
+      "ok",
+      "okay",
+      "such",
+      "than",
+      "rs",
+      "inr",
+      "rupees",
+      "rupee",
+      "only"
+    ],
+    "hinglish": [
+      "hai",
+      "hain",
+      "ho",
+      "hu",
+      "hoon",
+      "hun",
+      "mai",
+      "main",
+      "mein",
+      "me",
+      "mujhe",
+      "mujhko",
+      "ko",
+      "ka",
+      "ki",
+      "ke",
+      "se",
+      "par",
+      "pe",
+      "liye",
+      "lie",
+      "kya",
+      "kaise",
+      "kaun",
+      "konsa",
+      "kaunsa",
+      "sa",
+      "si",
+      "chahiye",
+      "chahta",
+      "chahti",
+      "chahte",
+      "karna",
+      "karne",
+      "karo",
+      "kare",
+      "karen",
+      "karu",
+      "karun",
+      "sikhna",
+      "seekhna",
+      "sikhe",
+      "sikhen",
+      "seekhe",
+      "sikhao",
+      "sikhaiye",
+      "sikhne",
+      "sikne",
+      "banana",
+      "banane",
+      "banao",
+      "bana",
+      "wala",
+      "wali",
+      "wale",
+      "ache",
+      "acha",
+      "achha",
+      "accha",
+      "sabse",
+      "aur",
+      "ya",
+      "bhi",
+      "hi",
+      "toh",
+      "abhi",
+      "kors",
+      "klass",
+      "padhai",
+      "padhna",
+      "padhe",
+      "lena",
+      "le",
+      "lo",
+      "lu",
+      "lun",
+      "kar",
+      "matlab",
+      "kuch",
+      "koi",
+      "baad",
+      "mere",
+      "meri",
+      "mera",
+      "apna",
+      "apni",
+      "apne",
+      "tak",
+      "andar",
+      "zyada",
+      "upar"
+    ],
+    "hi": [
+      "है",
+      "हैं",
+      "हूँ",
+      "हूं",
+      "मैं",
+      "मुझे",
+      "को",
+      "का",
+      "की",
+      "के",
+      "से",
+      "पर",
+      "लिए",
+      "क्या",
+      "कैसे",
+      "कौन",
+      "कौनसा",
+      "चाहिए",
+      "चाहता",
+      "चाहती",
+      "करना",
+      "करने",
+      "सीखना",
+      "सीखनी",
+      "सिखना",
+      "बनाना",
+      "बनाने",
+      "बनाओ",
+      "वाला",
+      "वाली",
+      "वाले",
+      "अच्छा",
+      "अच्छी",
+      "सबसे",
+      "और",
+      "या",
+      "भी",
+      "ही",
+      "तो",
+      "अभी",
+      "कोर्स",
+      "क्लास",
+      "पढ़ाई",
+      "पढ़ना",
+      "लेना",
+      "कर",
+      "कुछ",
+      "कोई",
+      "बाद",
+      "मेरा",
+      "मेरी",
+      "मेरे",
+      "अपना",
+      "अपनी",
+      "अपने"
+    ]
+  },
+  "entries": [
+    {
+      "id": "job",
+      "label": "job-oriented learning",
+      "terms": [
+        "job",
+        "jobs",
+        "naukri",
+        "nokri",
+        "naukari",
+        "rozgar",
+        "rojgar",
+        "job oriented",
+        "job ready",
+        "placement",
+        "employment",
+        "career course",
+        "नौकरी",
+        "जॉब",
+        "रोज़गार",
+        "रोजगार",
+        "प्लेसमेंट"
+      ],
+      "goals": [
+        "get_job"
+      ],
+      "interests": [
+        "job_readiness"
+      ],
+      "tokens": [
+        "job",
+        "placement",
+        "interview",
+        "resume",
+        "hiring"
+      ],
+      "placement": true
+    },
+    {
+      "id": "freelancing",
+      "label": "freelancing",
+      "terms": [
+        "freelancing",
+        "freelance",
+        "freelancer",
+        "freelancers",
+        "fiverr",
+        "upwork",
+        "client",
+        "clients",
+        "gig",
+        "gigs",
+        "फ्रीलांसिंग",
+        "फ्रीलांस",
+        "फ्रीलांसर"
+      ],
+      "goals": [
+        "start_freelancing"
+      ],
+      "interests": [
+        "freelancing_skills"
+      ],
+      "tokens": [
+        "freelancing",
+        "freelancer",
+        "freelance",
+        "fiverr",
+        "upwork",
+        "client",
+        "clients"
+      ]
+    },
+    {
+      "id": "work_from_home",
+      "label": "work-from-home skills",
+      "terms": [
+        "work from home",
+        "wfh",
+        "ghar se kaam",
+        "ghar se",
+        "ghar baithe",
+        "ghar baithe kaam",
+        "remote work",
+        "remote",
+        "online kaam",
+        "घर से काम",
+        "घर बैठे",
+        "वर्क फ्रॉम होम",
+        "रिमोट"
+      ],
+      "goals": [
+        "work_from_home"
+      ],
+      "interests": [
+        "freelancing_skills"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "online_earning",
+      "label": "freelancing and work-from-home skills (we show training options, not income promises)",
+      "terms": [
+        "online earning",
+        "earn online",
+        "online paise",
+        "paise kamana",
+        "paisa kamana",
+        "paise kamane",
+        "kamai",
+        "kamaai",
+        "earn money",
+        "earning",
+        "income",
+        "side income",
+        "part time income",
+        "ऑनलाइन कमाई",
+        "पैसे कमाना",
+        "कमाई",
+        "इनकम"
+      ],
+      "goals": [
+        "start_freelancing",
+        "work_from_home"
+      ],
+      "interests": [
+        "freelancing_skills"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "beginner",
+      "label": "beginner-friendly",
+      "terms": [
+        "beginner",
+        "beginners",
+        "basic",
+        "basics",
+        "starter",
+        "from zero",
+        "from scratch",
+        "no experience",
+        "zero se",
+        "shuru se",
+        "shuruaat",
+        "शुरुआत",
+        "बेसिक",
+        "नया",
+        "नए"
+      ],
+      "level": [
+        "complete_beginner"
+      ],
+      "tokens": [
+        "beginner",
+        "foundation",
+        "foundations",
+        "basics",
+        "fundamentals",
+        "essentials",
+        "everyday"
+      ]
+    },
+    {
+      "id": "no_coding",
+      "label": "no coding required",
+      "exclusive": true,
+      "terms": [
+        "without coding",
+        "no coding",
+        "no code",
+        "non coding",
+        "non-coding",
+        "bina coding",
+        "coding ke bina",
+        "bina programming",
+        "coding nahi",
+        "बिना कोडिंग",
+        "कोडिंग के बिना",
+        "बिना प्रोग्रामिंग"
+      ],
+      "coding": [
+        "none",
+        "optional"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "after_12th",
+      "label": "beginner-friendly options after school (no formal qualification is published; eligibility is confirmed by the counsellor)",
+      "terms": [
+        "after 12th",
+        "12th pass",
+        "after 12",
+        "12th ke baad",
+        "12th",
+        "12वीं के बाद",
+        "12वीं",
+        "बारहवीं",
+        "intermediate pass",
+        "after school",
+        "school ke baad",
+        "plus two"
+      ],
+      "audiences": [
+        "school_student",
+        "college_student"
+      ],
+      "level": [
+        "complete_beginner"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "after_10th",
+      "label": "beginner-friendly options after school (no formal qualification is published; eligibility is confirmed by the counsellor)",
+      "terms": [
+        "after 10th",
+        "10th pass",
+        "10th ke baad",
+        "10th",
+        "10वीं के बाद",
+        "10वीं",
+        "दसवीं",
+        "high school"
+      ],
+      "audiences": [
+        "school_student"
+      ],
+      "level": [
+        "complete_beginner"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "graduation",
+      "label": "courses commonly taken by graduates",
+      "terms": [
+        "graduation",
+        "graduate",
+        "graduates",
+        "after graduation",
+        "graduation ke baad",
+        "b com",
+        "bcom",
+        "b.com",
+        "bsc",
+        "b.sc",
+        "ba",
+        "b.a",
+        "btech",
+        "b tech",
+        "b.tech",
+        "mba",
+        "ग्रेजुएशन",
+        "ग्रेजुएट",
+        "स्नातक"
+      ],
+      "audiences": [
+        "graduate"
+      ],
+      "goals": [
+        "get_job"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "ai",
+      "label": "artificial intelligence",
+      "terms": [
+        "ai",
+        "artificial intelligence",
+        "a i",
+        "chatgpt",
+        "chat gpt",
+        "gen ai",
+        "generative ai",
+        "genai",
+        "ai seekhna",
+        "ai sikhna",
+        "ai course",
+        "एआई",
+        "ए आई",
+        "आर्टिफिशियल इंटेलिजेंस",
+        "चैटजीपीटी",
+        "चैट जीपीटी"
+      ],
+      "interests": [
+        "artificial_intelligence",
+        "ai_content_creation"
+      ],
+      "goals": [
+        "learn_ai_automation"
+      ],
+      "tools": [
+        "ChatGPT",
+        "Claude",
+        "Google Gemini",
+        "Gemini",
+        "Microsoft 365 Copilot",
+        "Microsoft Copilot"
+      ],
+      "tokens": [
+        "ai",
+        "chatgpt",
+        "gemini",
+        "claude",
+        "copilot",
+        "llm",
+        "prompt",
+        "prompts",
+        "generative"
+      ]
+    },
+    {
+      "id": "automation",
+      "label": "automation",
+      "terms": [
+        "automation",
+        "automate",
+        "ai automation",
+        "workflow automation",
+        "business automation",
+        "n8n",
+        "zapier",
+        "make.com",
+        "agents",
+        "ai agents",
+        "ai agent",
+        "automations",
+        "ऑटोमेशन",
+        "ऑटोमेट"
+      ],
+      "interests": [
+        "business_automation"
+      ],
+      "goals": [
+        "learn_ai_automation"
+      ],
+      "tools": [
+        "n8n",
+        "Make",
+        "Zapier"
+      ],
+      "tokens": [
+        "automation",
+        "automations",
+        "workflow",
+        "workflows",
+        "n8n",
+        "zapier",
+        "agent",
+        "agents",
+        "agentic"
+      ]
+    },
+    {
+      "id": "digital_marketing",
+      "label": "digital marketing",
+      "terms": [
+        "digital marketing",
+        "digitel marketing",
+        "digital marketting",
+        "online marketing",
+        "marketing",
+        "internet marketing",
+        "performance marketing",
+        "growth marketing",
+        "डिजिटल मार्केटिंग",
+        "मार्केटिंग"
+      ],
+      "interests": [
+        "digital_marketing",
+        "paid_ads",
+        "seo_search"
+      ],
+      "tokens": [
+        "marketing",
+        "campaign",
+        "campaigns",
+        "funnel"
+      ]
+    },
+    {
+      "id": "seo",
+      "label": "search visibility (SEO)",
+      "terms": [
+        "seo",
+        "search engine optimization",
+        "search engine optimisation",
+        "google ranking",
+        "website ranking",
+        "ranking",
+        "geo",
+        "एसईओ",
+        "रैंकिंग"
+      ],
+      "interests": [
+        "seo_search"
+      ],
+      "tools": [
+        "Google Search Console"
+      ],
+      "tokens": [
+        "seo",
+        "geo",
+        "search",
+        "ranking",
+        "keywords"
+      ]
+    },
+    {
+      "id": "ads",
+      "label": "online advertising",
+      "terms": [
+        "google ads",
+        "meta ads",
+        "facebook ads",
+        "fb ads",
+        "instagram ads",
+        "paid ads",
+        "ppc",
+        "ad campaign",
+        "advertising",
+        "ads",
+        "विज्ञापन",
+        "ऐड्स",
+        "एड्स"
+      ],
+      "interests": [
+        "paid_ads"
+      ],
+      "tools": [
+        "Google Ads",
+        "Meta Ads Manager"
+      ],
+      "tokens": [
+        "ads",
+        "advertising",
+        "ppc",
+        "campaigns",
+        "performance"
+      ]
+    },
+    {
+      "id": "social_media",
+      "label": "social media",
+      "terms": [
+        "social media",
+        "social media marketing",
+        "smm",
+        "instagram",
+        "instagram marketing",
+        "insta",
+        "facebook",
+        "facebook marketing",
+        "linkedin marketing",
+        "सोशल मीडिया",
+        "इंस्टाग्राम",
+        "फेसबुक"
+      ],
+      "interests": [
+        "social_media",
+        "personal_branding"
+      ],
+      "tools": [
+        "Meta Business Suite"
+      ],
+      "tokens": [
+        "social",
+        "instagram",
+        "facebook",
+        "linkedin",
+        "smm",
+        "followers"
+      ]
+    },
+    {
+      "id": "graphic_design",
+      "label": "graphic design",
+      "terms": [
+        "graphic design",
+        "graphics design",
+        "graphic designing",
+        "graphics designing",
+        "grafic design",
+        "grafics design",
+        "graphik design",
+        "grafix",
+        "graphics",
+        "poster",
+        "posters",
+        "poster banana",
+        "poster design",
+        "poster making",
+        "logo",
+        "logo design",
+        "logo banana",
+        "logo making",
+        "banner",
+        "banner design",
+        "flyer",
+        "brochure",
+        "designing",
+        "ग्राफिक डिज़ाइन",
+        "ग्राफिक डिजाइन",
+        "ग्राफिक्स",
+        "पोस्टर",
+        "लोगो",
+        "डिज़ाइन",
+        "डिजाइन",
+        "बैनर"
+      ],
+      "interests": [
+        "graphic_design"
+      ],
+      "goals": [
+        "creative_skills"
+      ],
+      "tools": [
+        "Adobe Photoshop",
+        "Canva",
+        "Adobe Illustrator",
+        "Adobe InDesign"
+      ],
+      "tokens": [
+        "graphic",
+        "graphics",
+        "design",
+        "poster",
+        "posters",
+        "logo",
+        "brand",
+        "branding",
+        "canva",
+        "photoshop",
+        "illustrator",
+        "indesign",
+        "creatives",
+        "print"
+      ]
+    },
+    {
+      "id": "ui_ux",
+      "label": "app and website design (UI/UX)",
+      "terms": [
+        "ui ux",
+        "ui/ux",
+        "ui-ux",
+        "ux design",
+        "ui design",
+        "ux",
+        "ui",
+        "app design",
+        "website design",
+        "web design",
+        "figma",
+        "product design",
+        "यूआई",
+        "यूएक्स",
+        "ऐप डिज़ाइन",
+        "फिग्मा"
+      ],
+      "interests": [
+        "ui_ux_design"
+      ],
+      "tools": [
+        "Figma"
+      ],
+      "tokens": [
+        "ui",
+        "ux",
+        "figma",
+        "prototype",
+        "prototyping",
+        "wireframe",
+        "wireframes",
+        "interface"
+      ]
+    },
+    {
+      "id": "video_editing",
+      "label": "video editing",
+      "terms": [
+        "video editing",
+        "video edit",
+        "video editor",
+        "vidio editing",
+        "vedio editing",
+        "video banana",
+        "video banane",
+        "video banao",
+        "video making",
+        "reels",
+        "reel",
+        "reel editing",
+        "reels editing",
+        "reel banana",
+        "reel banane",
+        "short video",
+        "short videos",
+        "shorts",
+        "shorts editing",
+        "premiere",
+        "premiere pro",
+        "capcut",
+        "davinci",
+        "editing",
+        "वीडियो एडिटिंग",
+        "वीडियो",
+        "विडियो",
+        "रील",
+        "रील्स",
+        "एडिटिंग",
+        "प्रीमियर"
+      ],
+      "interests": [
+        "video_editing",
+        "motion_graphics"
+      ],
+      "goals": [
+        "creative_skills"
+      ],
+      "tools": [
+        "Adobe Premiere Pro",
+        "CapCut",
+        "DaVinci Resolve",
+        "Adobe After Effects"
+      ],
+      "tokens": [
+        "video",
+        "videos",
+        "reels",
+        "reel",
+        "editing",
+        "edit",
+        "premiere",
+        "capcut",
+        "davinci",
+        "motion",
+        "footage",
+        "shorts"
+      ]
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "terms": [
+        "youtube",
+        "you tube",
+        "youtuber",
+        "yt",
+        "youtube channel",
+        "channel",
+        "vlog",
+        "vlogging",
+        "vlogger",
+        "यूट्यूब",
+        "यूट्यूबर",
+        "चैनल",
+        "व्लॉग"
+      ],
+      "interests": [
+        "youtube_content"
+      ],
+      "goals": [
+        "become_creator"
+      ],
+      "tools": [
+        "YouTube Studio",
+        "YouTube Analytics"
+      ],
+      "tokens": [
+        "youtube",
+        "channel",
+        "thumbnail",
+        "thumbnails",
+        "vlog",
+        "subscribers"
+      ]
+    },
+    {
+      "id": "content_creation",
+      "label": "content creation",
+      "terms": [
+        "content creation",
+        "content creator",
+        "content creators",
+        "creator",
+        "creators",
+        "influencer",
+        "influencers",
+        "content banana",
+        "content writing",
+        "copywriting",
+        "podcast",
+        "podcasting",
+        "कंटेंट",
+        "कंटेंट क्रिएशन",
+        "क्रिएटर",
+        "इन्फ्लुएंसर",
+        "पॉडकास्ट"
+      ],
+      "interests": [
+        "ai_content_creation",
+        "youtube_content",
+        "podcasting",
+        "personal_branding"
+      ],
+      "goals": [
+        "become_creator"
+      ],
+      "tokens": [
+        "content",
+        "creator",
+        "creators",
+        "influencer",
+        "podcast",
+        "copywriting",
+        "storytelling"
+      ]
+    },
+    {
+      "id": "excel",
+      "label": "Excel and spreadsheets",
+      "terms": [
+        "excel",
+        "exel",
+        "ms excel",
+        "microsoft excel",
+        "spreadsheet",
+        "spreadsheets",
+        "google sheets",
+        "sheets",
+        "excel course",
+        "एक्सेल",
+        "स्प्रेडशीट"
+      ],
+      "tools": [
+        "Microsoft Excel"
+      ],
+      "tokens": [
+        "excel",
+        "spreadsheet",
+        "spreadsheets",
+        "pivot",
+        "formulas",
+        "vlookup"
+      ]
+    },
+    {
+      "id": "accounting",
+      "label": "accounting",
+      "terms": [
+        "accounting",
+        "accounts",
+        "accountant",
+        "account",
+        "tally",
+        "tally prime",
+        "tallyprime",
+        "gst",
+        "bookkeeping",
+        "book keeping",
+        "hisab",
+        "hisaab",
+        "hisab kitab",
+        "अकाउंटिंग",
+        "अकाउंट",
+        "अकाउंट्स",
+        "टैली",
+        "जीएसटी",
+        "हिसाब",
+        "हिसाब किताब"
+      ],
+      "interests": [
+        "accounting"
+      ],
+      "tools": [
+        "TallyPrime"
+      ],
+      "tokens": [
+        "accounting",
+        "accounts",
+        "tally",
+        "tallyprime",
+        "gst",
+        "bookkeeping",
+        "invoicing",
+        "invoice",
+        "payroll",
+        "ledger",
+        "compliance"
+      ]
+    },
+    {
+      "id": "business_growth",
+      "label": "business growth",
+      "terms": [
+        "business growth",
+        "grow business",
+        "grow my business",
+        "business badhana",
+        "business badhao",
+        "business badhaye",
+        "business badhane",
+        "vyapar",
+        "vyapaar",
+        "dukaan",
+        "dukan",
+        "shop",
+        "small business",
+        "business owner",
+        "business owners",
+        "startup",
+        "start business",
+        "start a business",
+        "apna business",
+        "business",
+        "बिज़नेस",
+        "बिजनेस",
+        "व्यापार",
+        "दुकान",
+        "बिज़नेस बढ़ाना",
+        "स्टार्टअप"
+      ],
+      "goals": [
+        "grow_business",
+        "start_business"
+      ],
+      "interests": [
+        "digital_marketing",
+        "business_automation",
+        "ecommerce",
+        "business_operations"
+      ],
+      "audiences": [
+        "business_owner"
+      ],
+      "tokens": [
+        "business",
+        "sales",
+        "growth",
+        "customers",
+        "leads",
+        "crm"
+      ]
+    },
+    {
+      "id": "ecommerce",
+      "label": "e-commerce",
+      "terms": [
+        "ecommerce",
+        "e-commerce",
+        "e commerce",
+        "online store",
+        "online shop",
+        "online selling",
+        "shopify",
+        "amazon selling",
+        "amazon seller",
+        "flipkart",
+        "meesho",
+        "woocommerce",
+        "dropshipping",
+        "ऑनलाइन स्टोर",
+        "ई-कॉमर्स",
+        "ईकॉमर्स",
+        "ऑनलाइन बेचना"
+      ],
+      "interests": [
+        "ecommerce"
+      ],
+      "tools": [
+        "Shopify",
+        "WooCommerce"
+      ],
+      "tokens": [
+        "ecommerce",
+        "shopify",
+        "woocommerce",
+        "store",
+        "amazon",
+        "flipkart",
+        "marketplace",
+        "d2c"
+      ]
+    },
+    {
+      "id": "office_work",
+      "label": "office and computer skills",
+      "terms": [
+        "office work",
+        "office",
+        "ms office",
+        "microsoft office",
+        "computer course",
+        "basic computer",
+        "computer basics",
+        "computer class",
+        "computer sikhna",
+        "computer",
+        "data entry",
+        "typing",
+        "office job",
+        "clerk",
+        "back office",
+        "word",
+        "ms word",
+        "powerpoint",
+        "ppt",
+        "ऑफिस",
+        "ऑफ़िस",
+        "कंप्यूटर कोर्स",
+        "कंप्यूटर",
+        "कम्प्यूटर",
+        "डाटा एंट्री",
+        "डेटा एंट्री",
+        "टाइपिंग",
+        "ऑफिस का काम",
+        "ऑफ़िस का काम"
+      ],
+      "interests": [
+        "office_administration",
+        "data_analytics"
+      ],
+      "goals": [
+        "workplace_productivity"
+      ],
+      "tools": [
+        "Microsoft Excel",
+        "Microsoft Word",
+        "Microsoft PowerPoint",
+        "Google Workspace",
+        "Microsoft 365 Copilot"
+      ],
+      "tokens": [
+        "office",
+        "excel",
+        "word",
+        "powerpoint",
+        "workplace",
+        "productivity",
+        "documents",
+        "presentations",
+        "reports",
+        "admin",
+        "administration"
+      ]
+    },
+    {
+      "id": "web_dev",
+      "label": "websites",
+      "terms": [
+        "website development",
+        "web development",
+        "website banana",
+        "website banane",
+        "website banao",
+        "website making",
+        "website",
+        "websites",
+        "web developer",
+        "website developer",
+        "full stack",
+        "fullstack",
+        "frontend",
+        "front end",
+        "backend",
+        "back end",
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "वेबसाइट",
+        "वेब डेवलपमेंट",
+        "वेबसाइट बनाना",
+        "वेब"
+      ],
+      "interests": [
+        "web_development",
+        "no_code_websites"
+      ],
+      "tools": [
+        "WordPress",
+        "HTML5",
+        "CSS3",
+        "React"
+      ],
+      "tokens": [
+        "website",
+        "websites",
+        "web",
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "wordpress",
+        "frontend",
+        "backend",
+        "stack",
+        "responsive"
+      ]
+    },
+    {
+      "id": "coding",
+      "label": "coding and programming",
+      "terms": [
+        "coding",
+        "programming",
+        "programing",
+        "developer",
+        "software",
+        "software developer",
+        "python",
+        "java",
+        "javascript",
+        "c++",
+        "c plus plus",
+        "app development",
+        "app developer",
+        "coder",
+        "code",
+        "कोडिंग",
+        "प्रोग्रामिंग",
+        "पाइथन",
+        "डेवलपर",
+        "सॉफ्टवेयर"
+      ],
+      "interests": [
+        "programming",
+        "web_development"
+      ],
+      "tools": [
+        "Python",
+        "Visual Studio Code",
+        "Node.js",
+        "GitHub"
+      ],
+      "tokens": [
+        "coding",
+        "programming",
+        "python",
+        "javascript",
+        "typescript",
+        "developer",
+        "software",
+        "code",
+        "node",
+        "api",
+        "apis",
+        "database",
+        "sql"
+      ]
+    },
+    {
+      "id": "no_code_web",
+      "label": "no-code website building",
+      "terms": [
+        "no code website",
+        "nocode",
+        "no-code",
+        "no code",
+        "wordpress",
+        "wix",
+        "webflow",
+        "framer",
+        "elementor",
+        "shopify website",
+        "वर्डप्रेस",
+        "नो कोड"
+      ],
+      "interests": [
+        "no_code_websites"
+      ],
+      "tools": [
+        "WordPress",
+        "Webflow",
+        "Framer",
+        "Elementor"
+      ],
+      "tokens": [
+        "wordpress",
+        "webflow",
+        "framer",
+        "elementor",
+        "wix",
+        "no-code",
+        "nocode"
+      ]
+    },
+    {
+      "id": "english",
+      "label": "English and communication",
+      "terms": [
+        "english",
+        "spoken english",
+        "english speaking",
+        "english bolna",
+        "english bolne",
+        "angreji",
+        "angrezi",
+        "communication",
+        "communication skills",
+        "personality development",
+        "interview",
+        "interview preparation",
+        "public speaking",
+        "soft skills",
+        "इंग्लिश",
+        "अंग्रेज़ी",
+        "अंग्रेजी",
+        "स्पोकन इंग्लिश",
+        "बोलना",
+        "कम्युनिकेशन",
+        "इंटरव्यू",
+        "पर्सनालिटी"
+      ],
+      "interests": [
+        "communication",
+        "job_readiness"
+      ],
+      "tokens": [
+        "english",
+        "spoken",
+        "communication",
+        "speaking",
+        "interview",
+        "personality",
+        "presentation",
+        "writing",
+        "conversation",
+        "fluency"
+      ]
+    },
+    {
+      "id": "kids",
+      "label": "courses for children",
+      "terms": [
+        "kids",
+        "kid",
+        "children",
+        "child",
+        "bacche",
+        "bachche",
+        "bachon",
+        "bachon ke liye",
+        "bacchon",
+        "for kids",
+        "school kids",
+        "class 6",
+        "class 7",
+        "class 8",
+        "class 9",
+        "class 10",
+        "my son",
+        "my daughter",
+        "beta",
+        "beti",
+        "बच्चे",
+        "बच्चों",
+        "बच्चों के लिए",
+        "बेटा",
+        "बेटी"
+      ],
+      "kids": true,
+      "interests": [
+        "kids_coding"
+      ],
+      "goals": [
+        "learn_for_kids"
+      ],
+      "audiences": [
+        "child"
+      ],
+      "tokens": [
+        "kids",
+        "children",
+        "young",
+        "junior",
+        "scratch"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "3d",
+      "label": "3D and visualisation",
+      "terms": [
+        "3d",
+        "3 d",
+        "3d design",
+        "3d modeling",
+        "3d modelling",
+        "3d animation",
+        "interior",
+        "interior design",
+        "architecture",
+        "architectural",
+        "architectural visualisation",
+        "archviz",
+        "blender",
+        "3ds max",
+        "3d max",
+        "sketchup",
+        "vray",
+        "v-ray",
+        "autocad",
+        "cinema 4d",
+        "unreal",
+        "थ्रीडी",
+        "3डी",
+        "इंटीरियर",
+        "इंटीरियर डिज़ाइन",
+        "आर्किटेक्चर",
+        "ब्लेंडर"
+      ],
+      "interests": [
+        "3d_visualisation"
+      ],
+      "tools": [
+        "Blender",
+        "3ds Max",
+        "V-Ray",
+        "Cinema 4D",
+        "Unreal Engine",
+        "SketchUp"
+      ],
+      "tokens": [
+        "3d",
+        "interior",
+        "architectural",
+        "architecture",
+        "blender",
+        "render",
+        "rendering",
+        "visualisation",
+        "visualization",
+        "modeling",
+        "modelling",
+        "sketchup",
+        "unreal",
+        "max"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "data and analytics",
+      "terms": [
+        "data analytics",
+        "data analysis",
+        "data analyst",
+        "analytics",
+        "power bi",
+        "powerbi",
+        "dashboard",
+        "dashboards",
+        "mis",
+        "business intelligence",
+        "reporting",
+        "डाटा",
+        "डेटा",
+        "डेटा एनालिटिक्स",
+        "एनालिटिक्स",
+        "डैशबोर्ड"
+      ],
+      "interests": [
+        "data_analytics"
+      ],
+      "tools": [
+        "Power BI",
+        "Looker Studio",
+        "Google Analytics 4"
+      ],
+      "tokens": [
+        "data",
+        "analytics",
+        "analysis",
+        "dashboard",
+        "dashboards",
+        "bi",
+        "mis",
+        "reporting",
+        "insights"
+      ]
+    },
+    {
+      "id": "project_management",
+      "label": "project management",
+      "terms": [
+        "project management",
+        "project manager",
+        "agile",
+        "scrum",
+        "operations",
+        "प्रोजेक्ट मैनेजमेंट",
+        "मैनेजमेंट"
+      ],
+      "interests": [
+        "project_management",
+        "business_operations"
+      ],
+      "tokens": [
+        "project",
+        "management",
+        "agile",
+        "scrum",
+        "operations",
+        "planning"
+      ]
+    },
+    {
+      "id": "upgrade_skills",
+      "label": "upgrading professional skills",
+      "terms": [
+        "upskill",
+        "upskilling",
+        "skill upgrade",
+        "professional development",
+        "working professional",
+        "working professionals",
+        "career growth",
+        "promotion",
+        "अपग्रेड",
+        "स्किल अपग्रेड",
+        "प्रोफेशनल"
+      ],
+      "goals": [
+        "upgrade_skills",
+        "workplace_productivity"
+      ],
+      "audiences": [
+        "working_professional"
+      ],
+      "tokens": [
+        "professional",
+        "workplace"
+      ]
+    },
+    {
+      "id": "career_change",
+      "label": "changing career",
+      "terms": [
+        "career change",
+        "switch career",
+        "change career",
+        "new career",
+        "career switch",
+        "career options",
+        "explore careers",
+        "which course",
+        "konsa course",
+        "kaunsa course",
+        "करियर बदलना",
+        "करियर",
+        "कौनसा कोर्स"
+      ],
+      "goals": [
+        "change_career",
+        "explore_options"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "homemaker",
+      "label": "learning options popular with homemakers",
+      "terms": [
+        "housewife",
+        "housewives",
+        "homemaker",
+        "homemakers",
+        "mothers",
+        "moms",
+        "mom",
+        "gharelu",
+        "gharelu mahila",
+        "women",
+        "ladies",
+        "mahila",
+        "mahilaon ke liye",
+        "गृहिणी",
+        "हाउसवाइफ",
+        "महिलाओं के लिए",
+        "महिला",
+        "माँ"
+      ],
+      "audiences": [
+        "homemaker"
+      ],
+      "goals": [
+        "work_from_home"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "mobile_only",
+      "label": "courses verified as workable on a smartphone",
+      "terms": [
+        "smartphone",
+        "mobile se",
+        "phone se",
+        "mobile se kaam",
+        "mobile se sikhna",
+        "only mobile",
+        "sirf mobile",
+        "without laptop",
+        "bina laptop",
+        "no laptop",
+        "laptop nahi",
+        "मोबाइल से",
+        "फोन से",
+        "बिना लैपटॉप",
+        "सिर्फ मोबाइल"
+      ],
+      "device": [
+        "smartphone"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "canva",
+      "label": "Canva",
+      "terms": [
+        "canva",
+        "कैनवा"
+      ],
+      "tools": [
+        "Canva"
+      ],
+      "tokens": [
+        "canva"
+      ]
+    },
+    {
+      "id": "photoshop",
+      "label": "Adobe Photoshop",
+      "terms": [
+        "photoshop",
+        "photo shop",
+        "photo editing",
+        "photo edit",
+        "फोटोशॉप",
+        "फोटो एडिटिंग"
+      ],
+      "tools": [
+        "Adobe Photoshop"
+      ],
+      "tokens": [
+        "photoshop",
+        "photo",
+        "retouching",
+        "compositing"
+      ]
+    },
+    {
+      "id": "short_course",
+      "label": "short courses (up to one month)",
+      "terms": [
+        "short course",
+        "short term",
+        "short-term",
+        "crash course",
+        "quick course",
+        "1 month",
+        "one month",
+        "15 days",
+        "2 weeks",
+        "two weeks",
+        "chota course",
+        "chhota course",
+        "jaldi",
+        "छोटा कोर्स",
+        "शॉर्ट टर्म",
+        "एक महीने"
+      ],
+      "duration": [
+        "u1"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "classroom",
+      "label": "classroom learning at the Siddharth Nagar campus",
+      "terms": [
+        "classroom",
+        "offline",
+        "offline class",
+        "offline classes",
+        "siddharth nagar",
+        "siddharthnagar",
+        "siddharthanagar",
+        "campus",
+        "face to face",
+        "कक्षा",
+        "ऑफलाइन",
+        "सिद्धार्थ नगर",
+        "सिद्धार्थनगर"
+      ],
+      "mode": [
+        "classroom"
+      ],
+      "tokens": [],
+      "exclusive": true
+    },
+    {
+      "id": "online_mode",
+      "label": "live online learning",
+      "terms": [
+        "online class",
+        "online classes",
+        "live online",
+        "live class",
+        "live classes",
+        "ऑनलाइन क्लास",
+        "लाइव क्लास",
+        "ऑनलाइन"
+      ],
+      "mode": [
+        "online"
+      ],
+      "tokens": []
+    },
+    {
+      "id": "hindi_medium",
+      "label": "language of instruction is confirmed by the counsellor for each batch, so all courses are shown",
+      "terms": [
+        "hindi",
+        "hindi medium",
+        "hindi me",
+        "hindi mein",
+        "in hindi",
+        "हिंदी",
+        "हिंदी में",
+        "हिन्दी"
+      ],
+      "hint": "language",
+      "tokens": []
+    },
+    {
+      "id": "weekend",
+      "label": "batch timings are confirmed by the counsellor, so all courses are shown",
+      "terms": [
+        "weekend",
+        "weekend batch",
+        "weekend classes",
+        "evening",
+        "evening batch",
+        "evening classes",
+        "part time",
+        "part-time",
+        "night",
+        "morning batch",
+        "वीकेंड",
+        "शाम",
+        "पार्ट टाइम",
+        "रात"
+      ],
+      "hint": "schedule",
+      "tokens": []
+    },
+    {
+      "id": "low_fees",
+      "label": "lower-fee courses first",
+      "terms": [
+        "cheap",
+        "cheapest",
+        "low fees",
+        "low fee",
+        "kam fees",
+        "kam fee",
+        "sasta",
+        "sasti",
+        "saste",
+        "affordable",
+        "budget",
+        "low cost",
+        "fees",
+        "fee",
+        "price",
+        "कम फीस",
+        "सस्ता",
+        "सस्ती",
+        "फीस",
+        "बजट"
+      ],
+      "sort": "price-asc",
+      "tokens": []
+    },
+    {
+      "id": "free",
+      "label": "all courses are paid; a 2-day free demo and free career counselling are available",
+      "terms": [
+        "free course",
+        "free courses",
+        "free",
+        "muft",
+        "mufat",
+        "फ्री",
+        "मुफ्त",
+        "मुफ़्त",
+        "फ्री कोर्स"
+      ],
+      "hint": "free",
+      "tokens": []
+    },
+    {
+      "id": "email_marketing",
+      "label": "email marketing",
+      "terms": [
+        "email marketing",
+        "email",
+        "emails",
+        "newsletter",
+        "mailchimp",
+        "brevo",
+        "ईमेल",
+        "ईमेल मार्केटिंग"
+      ],
+      "interests": [
+        "digital_marketing"
+      ],
+      "tools": [
+        "Brevo",
+        "Klaviyo"
+      ],
+      "tokens": [
+        "email",
+        "newsletter",
+        "brevo",
+        "klaviyo",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "personal_branding",
+      "label": "personal branding",
+      "terms": [
+        "linkedin",
+        "linked in",
+        "personal brand",
+        "personal branding",
+        "profile",
+        "profile optimisation",
+        "profile optimization",
+        "लिंक्डइन",
+        "पर्सनल ब्रांडिंग"
+      ],
+      "interests": [
+        "personal_branding",
+        "social_media"
+      ],
+      "tokens": [
+        "linkedin",
+        "brand",
+        "branding",
+        "profile"
+      ]
+    },
+    {
+      "id": "agency",
+      "label": "running a digital agency",
+      "terms": [
+        "agency",
+        "digital agency",
+        "start agency",
+        "marketing agency",
+        "एजेंसी"
+      ],
+      "goals": [
+        "start_business"
+      ],
+      "interests": [
+        "freelancing_skills",
+        "digital_marketing"
+      ],
+      "tokens": [
+        "agency",
+        "agencies",
+        "retainer",
+        "clients"
+      ]
+    },
+    {
+      "id": "prompting",
+      "label": "prompt engineering",
+      "terms": [
+        "prompt",
+        "prompts",
+        "prompt engineering",
+        "prompting",
+        "प्रॉम्प्ट",
+        "प्रॉम्प्ट इंजीनियरिंग"
+      ],
+      "interests": [
+        "artificial_intelligence"
+      ],
+      "tokens": [
+        "prompt",
+        "prompts",
+        "prompting",
+        "engineering"
+      ]
+    },
+    {
+      "id": "jewellery",
+      "label": "jewellery design",
+      "terms": [
+        "jewellery",
+        "jewelry",
+        "jewellery design",
+        "jewelry design",
+        "cad",
+        "matrixgold",
+        "rhino",
+        "ज्वेलरी",
+        "ज्वैलरी",
+        "गहने"
+      ],
+      "interests": [
+        "3d_visualisation"
+      ],
+      "tokens": [
+        "jewellery",
+        "jewelry",
+        "cad",
+        "rhino",
+        "matrixgold"
+      ]
+    },
+    {
+      "id": "copilot",
+      "label": "Microsoft 365 Copilot",
+      "terms": [
+        "copilot",
+        "microsoft copilot",
+        "microsoft 365",
+        "m365",
+        "office 365",
+        "कोपायलट"
+      ],
+      "tools": [
+        "Microsoft 365 Copilot"
+      ],
+      "tokens": [
+        "copilot",
+        "365"
+      ]
+    },
+    {
+      "id": "motion",
+      "label": "motion graphics and animation",
+      "terms": [
+        "motion graphics",
+        "after effects",
+        "animation",
+        "2d animation",
+        "animated video",
+        "मोशन ग्राफिक्स",
+        "एनिमेशन",
+        "आफ्टर इफेक्ट्स"
+      ],
+      "interests": [
+        "motion_graphics",
+        "video_editing"
+      ],
+      "tools": [
+        "Adobe After Effects"
+      ],
+      "tokens": [
+        "motion",
+        "animation",
+        "animated",
+        "effects",
+        "titles"
+      ]
+    },
+    {
+      "id": "thumbnail",
+      "label": "thumbnail design",
+      "terms": [
+        "thumbnail",
+        "thumbnails",
+        "थंबनेल"
+      ],
+      "interests": [
+        "graphic_design",
+        "youtube_content"
+      ],
+      "tokens": [
+        "thumbnail",
+        "thumbnails"
+      ]
+    },
+    {
+      "id": "ga4",
+      "label": "analytics setup and measurement",
+      "terms": [
+        "ga4",
+        "google analytics",
+        "analytics setup",
+        "tag manager",
+        "gtm",
+        "looker",
+        "looker studio",
+        "गूगल एनालिटिक्स"
+      ],
+      "tools": [
+        "Google Analytics 4",
+        "Google Tag Manager",
+        "Looker Studio"
+      ],
+      "tokens": [
+        "ga4",
+        "analytics",
+        "tag",
+        "looker",
+        "measurement",
+        "tracking"
+      ]
+    },
+    {
+      "id": "app_dev",
+      "label": "app building",
+      "terms": [
+        "app",
+        "apps",
+        "app development",
+        "mobile app",
+        "android app",
+        "app banana",
+        "app banane",
+        "ios app",
+        "ऐप",
+        "एप",
+        "ऐप बनाना"
+      ],
+      "interests": [
+        "programming",
+        "no_code_websites",
+        "ui_ux_design"
+      ],
+      "tokens": [
+        "app",
+        "apps",
+        "android",
+        "flutter",
+        "application",
+        "applications"
+      ]
+    },
+    {
+      "id": "wordpress_tool",
+      "label": "WordPress",
+      "terms": [
+        "wordpress",
+        "word press",
+        "वर्डप्रेस"
+      ],
+      "tools": [
+        "WordPress"
+      ],
+      "tokens": [
+        "wordpress",
+        "woocommerce",
+        "elementor"
+      ]
+    },
+    {
+      "id": "python_tool",
+      "label": "Python",
+      "terms": [
+        "python",
+        "phyton",
+        "pyhton",
+        "पाइथन",
+        "पायथन"
+      ],
+      "tools": [
+        "Python"
+      ],
+      "tokens": [
+        "python",
+        "pandas",
+        "django",
+        "flask"
+      ]
+    },
+    {
+      "id": "resume",
+      "label": "job applications and interviews",
+      "terms": [
+        "resume",
+        "cv",
+        "biodata",
+        "job application",
+        "job applications",
+        "ats",
+        "रिज्यूमे",
+        "रिज़्यूमे",
+        "बायोडाटा"
+      ],
+      "interests": [
+        "job_readiness"
+      ],
+      "goals": [
+        "get_job"
+      ],
+      "tokens": [
+        "resume",
+        "cv",
+        "ats",
+        "application",
+        "applications",
+        "interview"
+      ]
+    }
+  ]
+}

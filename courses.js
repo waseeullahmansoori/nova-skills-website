@@ -9,9 +9,11 @@ function escapeHTML(str) {
 }
 
 /* ============================================================
-   NOVA SKILLS — Courses Page Logic
-   Handles: Filtering, Sorting, URL Query Params, Rendering,
-            Mobile Filter Toolbar & Bottom Sheet UI (2026/2027)
+   NOVA SKILLS — Courses Page Logic (Phase 05A)
+   Handles: intelligent search (js/course-search.js over js/course-search-index.js),
+            smart filters (OR within a group, AND between groups), URL state with
+            back/forward support, accessible autocomplete, zero-result recovery,
+            sorting, rendering, mobile filter toolbar & bottom sheet.
    ============================================================ */
 
 'use strict';
@@ -47,6 +49,208 @@ function getAcademiesData() {
   return [];
 }
 
+/* ---- search engine (optional: the page degrades to a plain text filter if the index failed to load) ---- */
+let _searchEngine = null;
+function getSearchEngine() {
+  if (_searchEngine) return _searchEngine;
+  try {
+    const lib = (typeof window !== 'undefined' && window.NovaCourseSearch) || null;
+    const idx = (typeof window !== 'undefined' && window.NS_SEARCH_INDEX) || null;
+    if (lib && idx) _searchEngine = lib.create(idx);
+  } catch (e) { _searchEngine = null; }
+  return _searchEngine;
+}
+window.getSearchEngine = getSearchEngine;
+
+let _courseById = null;
+function courseById(id) {
+  if (!_courseById) { _courseById = {}; getCoursesData().forEach(c => { _courseById[c.id] = c; }); }
+  return _courseById[id] || null;
+}
+
+/* ---- analytics (never the raw query: lengths and counts only) ---- */
+function emitCatalogueEvent(name, params) {
+  try {
+    if (typeof window !== 'undefined' && window.NovaAnalytics && typeof window.NovaAnalytics.trackEvent === 'function') {
+      window.NovaAnalytics.trackEvent(name, Object.assign({ page: 'courses' }, params || {}));
+    }
+  } catch (e) { /* analytics must never break the page */ }
+}
+
+/* ============================================================
+   FILTER MODEL
+   One definition drives the desktop sidebar, the mobile sheet, the chips and the URL.
+   Static groups keep their original input names so existing tests and links keep working.
+   ============================================================ */
+const FILTER_GROUPS = [
+  { key: 'goals', param: 'goal', label: 'Career goal', dynamic: true, labelKind: 'goals' },
+  { key: 'interests', param: 'interest', label: 'Interest area', dynamic: true, labelKind: 'interests', showTop: 8 },
+  { key: 'budgets', param: 'budget', label: 'Budget', dynamic: true, labelKind: 'bands' },
+  { key: 'durations', param: 'duration', label: 'Duration', inputName: 'duration', labelKind: 'durationBands' },
+  { key: 'experience', param: 'exp', label: 'Experience level', inputName: 'level', labelKind: 'experience' },
+  { key: 'modes', param: 'mode', label: 'Learning mode', inputName: 'mode', labelKind: 'modes' },
+  { key: 'devices', param: 'device', label: 'Device you have', dynamic: true, labelKind: 'devices' },
+  { key: 'coding', param: 'coding', label: 'Coding', dynamic: true, labelKind: 'coding' },
+  { key: 'tools', param: 'tool', label: 'Tools', dynamic: true, labelKind: 'tools', showTop: 10 },
+  { key: 'academies', param: 'academy', label: 'Academy', dynamic: true, labelKind: 'academies' },
+  { key: 'programLevels', param: 'type', label: 'Programme type', inputName: 'programLevel', labelKind: 'programLevels' }
+];
+const GROUP_BY_KEY = {};
+FILTER_GROUPS.forEach(g => { GROUP_BY_KEY[g.key] = g; });
+const MODE_LABELS = { 'online-live': 'Live online (across India)', classroom: 'Classroom (Siddharth Nagar)', hybrid: 'Hybrid (online + classroom)' };
+const DEVICE_LABELS = { smartphone: 'Smartphone is enough (verified)', basic_computer: 'Any working laptop or desktop', standard_computer: 'Laptop or desktop with 8 GB RAM', performance_computer: 'Higher-performance computer', workstation: 'Workstation-class computer', unknown: 'Device needs not yet verified' };
+const EXPERIENCE_LABELS = { complete_beginner: 'Complete beginner', basic_knowledge: 'Some basics needed', intermediate: 'Intermediate', experienced: 'Experienced' };
+const CODING_LABELS = { none: 'No coding', optional: 'Coding optional', light: 'Some light coding or formulas', core: 'Coding is the core skill' };
+const PROGRAM_LEVEL_LABELS = { 'Career Program': 'Career programme', 'Professional Program': 'Professional programme', 'Certification Course': 'Certification course' };
+
+function inputName(group, scope) { const base = group.inputName || group.key; return scope === 'sheet' ? 'sheet-' + base : base; }
+function scopeRoot(scope) { return document.getElementById(scope === 'sheet' ? 'mobile-filter-sheet' : 'filters-sidebar'); }
+function priceInput(scope) { return document.getElementById(scope === 'sheet' ? 'sheet-price-range' : 'filter-price-range'); }
+function placementInput(scope) { return document.getElementById(scope === 'sheet' ? 'sheet-placement-support' : 'filter-placement'); }
+function demoInput(scope) { return document.getElementById(scope === 'sheet' ? 'sheet-free-demo' : 'filter-demo'); }
+function searchInput(scope) { return document.getElementById(scope === 'sheet' ? 'sheet-search-input' : 'filter-search-input'); }
+const PRICE_CEILING = 90000;
+const PRICE_UNSET = 85000;
+
+function valueLabel(group, value) {
+  const eng = getSearchEngine();
+  const L = eng ? eng.labels : {};
+  switch (group.labelKind) {
+    case 'goals': return ((L.goals || {})[value] || {}).en || value;
+    case 'interests': return ((L.interests || {})[value] || {}).en || value;
+    case 'bands': { const b = eng ? eng.bands.find(x => x.id === value) : null; return b ? b.en : value; }
+    case 'durationBands': { const b = eng ? eng.durationBands.find(x => x.id === value) : null; return b ? b.en : ({ '1-2': '1–2 months', '3-6': '3–6 months', '6-12': '6–12 months' })[value] || value; }
+    case 'experience': return EXPERIENCE_LABELS[value] || value;
+    case 'modes': return MODE_LABELS[value] || value;
+    case 'devices': return DEVICE_LABELS[value] || value;
+    case 'coding': return CODING_LABELS[value] || value;
+    case 'academies': { const a = getAcademiesData().find(x => x.id === value); return a ? a.name : value; }
+    case 'programLevels': return PROGRAM_LEVEL_LABELS[normalizeProgramLevel(value)] || value;
+    default: return value;
+  }
+}
+
+function emptyState() {
+  const s = { search: '', budgetMax: null, placement: false, demo: false, sort: 'featured' };
+  FILTER_GROUPS.forEach(g => { s[g.key] = []; });
+  return s;
+}
+
+/* Read the applied (desktop) or draft (sheet) state from the DOM */
+function readStateFrom(scope) {
+  const root = scopeRoot(scope);
+  const s = emptyState();
+  if (!root) return s;
+  s.search = (searchInput(scope)?.value || '').trim();
+  FILTER_GROUPS.forEach(g => {
+    s[g.key] = Array.from(root.querySelectorAll(`input[name="${inputName(g, scope)}"]:checked`)).map(cb => cb.value);
+  });
+  const price = priceInput(scope);
+  const pv = price ? parseInt(price.value, 10) : NaN;
+  s.budgetMax = Number.isFinite(pv) && pv < PRICE_UNSET ? pv : null;
+  s.placement = !!placementInput(scope)?.checked;
+  s.demo = !!demoInput(scope)?.checked;
+  s.sort = document.getElementById('sort-select')?.value || document.getElementById('mobile-sort-select')?.value || 'featured';
+  return s;
+}
+
+/* Write a state into the DOM for one scope (desktop applied filters or sheet draft) */
+function applyStateTo(scope, s) {
+  const root = scopeRoot(scope);
+  if (!root) return;
+  const inp = searchInput(scope);
+  if (inp) inp.value = s.search || '';
+  if (scope === 'sheet') { const clr = document.getElementById('sheet-search-clear'); if (clr) clr.style.display = s.search ? 'flex' : 'none'; }
+  FILTER_GROUPS.forEach(g => {
+    const vals = (s[g.key] || []).map(String);
+    root.querySelectorAll(`input[name="${inputName(g, scope)}"]`).forEach(cb => { cb.checked = vals.includes(cb.value); });
+  });
+  const price = priceInput(scope);
+  if (price) { price.value = s.budgetMax != null ? s.budgetMax : PRICE_CEILING; updatePriceDisplay(scope); }
+  const pl = placementInput(scope); if (pl) pl.checked = !!s.placement;
+  const dm = demoInput(scope); if (dm) dm.checked = !!s.demo;
+}
+
+function updatePriceDisplay(scope) {
+  const price = priceInput(scope);
+  if (!price) return;
+  const v = parseInt(price.value, 10);
+  const text = v >= PRICE_UNSET ? 'Any fee' : `Up to ₹${v.toLocaleString('en-IN')}`;
+  const el = document.getElementById(scope === 'sheet' ? 'sheet-price-badge' : 'price-max-display');
+  if (el) el.textContent = text;
+}
+
+function stateHasFilters(s) {
+  return FILTER_GROUPS.some(g => (s[g.key] || []).length) || s.budgetMax != null || s.placement || s.demo;
+}
+function stateIsEmpty(s) { return !s.search && !stateHasFilters(s); }
+
+/* ============================================================
+   URL STATE  (?q=…&goal=…&budget=…  — never personal data, only catalogue facets)
+   ============================================================ */
+const URL_DEFAULT_SORT = 'featured';
+function stateToParams(s) {
+  const p = new URLSearchParams();
+  if (s.search) p.set('q', s.search);
+  FILTER_GROUPS.forEach(g => { if ((s[g.key] || []).length) p.set(g.param, s[g.key].join(',')); });
+  if (s.budgetMax != null) p.set('maxfee', String(s.budgetMax));
+  if (s.placement) p.set('placement', '1');
+  if (s.demo) p.set('demo', '1');
+  if (s.sort && s.sort !== URL_DEFAULT_SORT && s.sort !== 'relevance') p.set('sort', s.sort);
+  return p;
+}
+const LEGACY_DURATION = { '1-2': ['u1', 'm1_3'], '2': ['u1', 'm1_3'], '3-6': ['m3_6'], '3': ['m3_6'], '6-12': ['m6p'], '6': ['m6p'] };
+const LEGACY_LEVEL = { beginner: ['complete_beginner'], intermediate: ['basic_knowledge', 'intermediate'], advanced: ['experienced', 'intermediate'] };
+const LEGACY_MODE = { online: 'online-live', 'online live': 'online-live', offline: 'classroom', hybrid: 'hybrid' };
+function paramsToState(p) {
+  const s = emptyState();
+  const list = (k) => (p.get(k) || '').split(',').map(x => x.trim()).filter(Boolean);
+  s.search = (p.get('q') || p.get('search') || '').trim();
+  FILTER_GROUPS.forEach(g => { s[g.key] = list(g.param); });
+  // legacy links: ?programLevel=Career Program, ?level=Beginner, ?duration=1-2, ?mode=Online
+  const legacyLevel = p.get('programLevel') || p.get('program_level') || p.get('level');
+  if (legacyLevel) {
+    const norm = normalizeProgramLevel(legacyLevel);
+    if (['Career Program', 'Professional Program', 'Certification Course'].includes(norm)) { if (!s.programLevels.includes(norm)) s.programLevels.push(norm); }
+    else if (LEGACY_LEVEL[legacyLevel.toLowerCase()]) LEGACY_LEVEL[legacyLevel.toLowerCase()].forEach(v => { if (!s.experience.includes(v)) s.experience.push(v); });
+  }
+  s.durations = s.durations.flatMap(v => LEGACY_DURATION[v] || [v]);
+  s.experience = s.experience.flatMap(v => LEGACY_LEVEL[v.toLowerCase()] || [v]);
+  s.modes = s.modes.map(v => LEGACY_MODE[v.toLowerCase()] || v);
+  s.programLevels = s.programLevels.map(normalizeProgramLevel);
+  const maxfee = parseInt(p.get('maxfee') || p.get('maxPrice') || '', 10);
+  s.budgetMax = Number.isFinite(maxfee) && maxfee > 0 && maxfee < PRICE_UNSET ? maxfee : null;
+  s.placement = p.get('placement') === '1' || p.get('placement') === 'true';
+  s.demo = p.get('demo') === '1' || p.get('demo') === 'true';
+  s.sort = p.get('sort') || URL_DEFAULT_SORT;
+  return s;
+}
+let _lastPushedUrl = null;
+function syncUrl(mode) {
+  if (typeof history === 'undefined' || !history.replaceState) return;
+  try {
+    const s = readStateFrom('desktop');
+    const qs = stateToParams(s).toString();
+    const url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+    const current = location.pathname + location.search + location.hash;
+    if (url === current) return;
+    if (mode === 'push' && _lastPushedUrl !== url) { history.pushState({ nsCatalogue: true }, '', url); _lastPushedUrl = url; }
+    else history.replaceState({ nsCatalogue: true }, '', url);
+  } catch (e) { /* ignore */ }
+}
+function readUrlParamsAndApply() {
+  const s = paramsToState(new URLSearchParams(window.location.search));
+  applyStateTo('desktop', s);
+  const sel = document.getElementById('sort-select');
+  const mob = document.getElementById('mobile-sort-select');
+  if (sel && sel.querySelector(`option[value="${s.sort}"]`)) sel.value = s.sort;
+  if (mob && mob.querySelector(`option[value="${s.sort}"]`)) mob.value = s.sort;
+  if (s.sort && s.sort !== URL_DEFAULT_SORT) _userPickedSort = true;
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof window !== 'undefined' && window.NovaCourseData && typeof window.NovaCourseData.hydrateDOM === 'function') {
     window.NovaCourseData.hydrateDOM();
@@ -57,15 +261,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const allTrackBtn = document.querySelector('.quick-track-btn[data-track="all"]');
   if (allTrackBtn) allTrackBtn.textContent = `All Programs (${currentCourses.length})`;
   initAcademyFilterOptions();
+  initDynamicFilterOptions('desktop');
+  initDynamicFilterOptions('sheet');
   readUrlParamsAndApply();
   initQuickTrackTabs();
   initMobileSortSync();
   initMobileFilterSheet();
   bindFilterEvents();
-  renderCourses();
+  initAutocomplete();
+  window.addEventListener('popstate', () => {
+    const s = paramsToState(new URLSearchParams(window.location.search));
+    applyStateTo('desktop', s);
+    const sel = document.getElementById('sort-select'); if (sel && sel.querySelector(`option[value="${s.sort}"]`)) sel.value = s.sort;
+    const mob = document.getElementById('mobile-sort-select'); if (mob) mob.value = sel ? sel.value : s.sort;
+    renderCourses({ history: 'none' });
+  });
+  renderCourses({ history: 'replace' });
 });
 
-/* Dynamically build academy filter checkboxes for desktop & mobile bottom sheet */
+/* Academy checkboxes for desktop & sheet (counts from canonical data) */
 function initAcademyFilterOptions() {
   const desktopContainer = document.getElementById('filter-academy-options');
   const sheetContainer = document.getElementById('sheet-academy-options');
@@ -77,8 +291,8 @@ function initAcademyFilterOptions() {
       const count = courses.filter(c => c.academyId === acad.id).length;
       return `
         <label class="filter-option">
-          <input type="checkbox" name="academy" value="${acad.id}" />
-          <span>${acad.icon} ${acad.name}</span>
+          <input type="checkbox" name="academies" value="${acad.id}" />
+          <span>${acad.icon} ${escapeHTML(acad.name)}</span>
           <span class="filter-badge">${count}</span>
         </label>
       `;
@@ -90,10 +304,10 @@ function initAcademyFilterOptions() {
       const count = courses.filter(c => c.academyId === acad.id).length;
       return `
         <label class="sheet-academy-item">
-          <input type="checkbox" name="sheet-academy" value="${acad.id}" />
+          <input type="checkbox" name="sheet-academies" value="${acad.id}" />
           <span class="sheet-academy-box">
             <span class="sheet-acad-icon">${acad.icon}</span>
-            <span class="sheet-acad-name">${acad.name}</span>
+            <span class="sheet-acad-name">${escapeHTML(acad.name)}</span>
             <span class="sheet-acad-badge">${count}</span>
           </span>
         </label>
@@ -102,59 +316,129 @@ function initAcademyFilterOptions() {
   }
 }
 
-/* Parse URL query params (e.g. ?academy=ai or ?search=digital or ?programLevel=Career Program) */
-function readUrlParamsAndApply() {
-  const params = new URLSearchParams(window.location.search);
-  const academy = params.get('academy');
-  const search = params.get('search');
-  const levelParam = params.get('programLevel') || params.get('program_level') || params.get('level');
-  const duration = params.get('duration');
-
-  if (academy) {
-    const cb = document.querySelector(`input[name="academy"][value="${academy}"]`);
-    if (cb) cb.checked = true;
-  }
-  if (search) {
-    const searchInput = document.getElementById('filter-search-input');
-    if (searchInput) searchInput.value = search;
-  }
-  if (levelParam) {
-    const norm = normalizeProgramLevel(levelParam);
-    document.querySelectorAll('input[name="programLevel"]').forEach(cb => {
-      const cbNorm = normalizeProgramLevel(cb.value);
-      if (cbNorm === norm) cb.checked = true;
+/* Options for the index-driven groups (goal, interest, budget, device, coding, tools), with live counts */
+function dynamicOptionValues(group) {
+  const eng = getSearchEngine();
+  if (!eng) return [];
+  const facets = eng.facetValues();
+  const vals = facets[group.key] || [];
+  const counts = eng.optionCounts(group.key, vals, {});
+  let items = vals.map(v => ({ value: v, label: valueLabel(group, v), count: counts[v] || 0 }));
+  if (group.key === 'interests' || group.key === 'tools') items = items.filter(i => i.count > 0).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  if (group.key === 'goals') items = items.filter(i => i.count > 0);
+  return items;
+}
+function initDynamicFilterOptions(scope) {
+  const root = scopeRoot(scope);
+  if (!root) return;
+  FILTER_GROUPS.filter(g => g.dynamic && g.key !== 'academies').forEach(group => {
+    const box = root.querySelector(`[data-filter-group="${group.key}"]`);
+    if (!box) return;
+    const items = dynamicOptionValues(group);
+    const name = inputName(group, scope);
+    if (!items.length) { box.closest('.filter-group, .sheet-filter-group')?.setAttribute('hidden', ''); return; }
+    const top = group.showTop || items.length;
+    const html = items.map((it, i) => scope === 'sheet'
+      ? `<label class="sheet-tag-item${i >= top ? ' is-extra' : ''}"><input type="checkbox" name="${name}" value="${escapeHTML(it.value)}" /><span class="tag-box">${escapeHTML(it.label)} <span class="tag-count">${it.count}</span></span></label>`
+      : `<label class="filter-option${i >= top ? ' is-extra' : ''}"><input type="checkbox" name="${name}" value="${escapeHTML(it.value)}" /><span>${escapeHTML(it.label)}</span><span class="filter-badge">${it.count}</span></label>`
+    ).join('');
+    const more = items.length > top ? `<button type="button" class="filter-show-more" data-expanded="false" aria-expanded="false">Show all ${items.length} ${group.label.toLowerCase()}</button>` : '';
+    box.innerHTML = html + more;
+    if (items.length > top) box.classList.add('has-extra');
+    const btn = box.querySelector('.filter-show-more');
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('data-expanded') !== 'true';
+      btn.setAttribute('data-expanded', String(open)); btn.setAttribute('aria-expanded', String(open));
+      box.classList.toggle('is-expanded', open);
+      btn.textContent = open ? 'Show fewer' : `Show all ${items.length} ${group.label.toLowerCase()}`;
     });
-  }
-  if (duration) {
-    const durCb = document.querySelector(`input[name="duration"][value="${duration}"]`);
-    if (durCb) durCb.checked = true;
-  }
+  });
 }
 
-/* Render Course Cards */
-function renderCourses() {
+/* ============================================================
+   RENDER
+   ============================================================ */
+let _lastRender = { state: null, search: null, count: 0 };
+window.getCatalogueState = () => _lastRender;
+
+function renderCourses(opts) {
+  opts = opts || {};
   const grid = document.getElementById('courses-grid-page');
   const countDesktop = document.getElementById('courses-showing-count');
   const countMobile = document.getElementById('mobile-results-number');
   const noResults = document.getElementById('no-results');
 
+  syncSortWithSearch();
   const filtered = filterAndSortCourses();
+  const meta = _lastRender;
 
   if (countDesktop) countDesktop.textContent = filtered.length;
   if (countMobile) countMobile.textContent = filtered.length;
+  renderResultsSummary(filtered.length, meta);
+  renderNotices(meta);
 
   if (filtered.length === 0) {
     if (grid) grid.innerHTML = '';
-    if (noResults) { noResults.removeAttribute('hidden'); renderNoResultsSuggestions(); }
+    if (noResults) { noResults.removeAttribute('hidden'); renderZeroResults(meta); }
+    emitCatalogueEvent('catalogue_zero_results', { has_search: !!(meta.state && meta.state.search), filter_groups: meta.state ? activeGroupKeys(meta.state).length : 0 });
   } else {
     if (noResults) noResults.setAttribute('hidden', '');
     if (grid) {
-      grid.innerHTML = filtered.map((c, idx) => buildCourseCardHTML(c, idx)).join('');
+      const whyById = {};
+      if (meta.search && meta.search.results) meta.search.results.forEach(r => { whyById[r.id] = r; });
+      grid.innerHTML = filtered.map((c, idx) => buildCourseCardHTML(c, idx, whyById[c.id])).join('');
     }
   }
 
   updateActiveFilterChips();
   syncQuickTrackTabState();
+  if (opts.history !== 'none') syncUrl(opts.history === 'push' ? 'push' : 'replace');
+}
+
+function activeGroupKeys(s) {
+  const keys = FILTER_GROUPS.filter(g => (s[g.key] || []).length).map(g => g.key);
+  if (s.budgetMax != null) keys.push('budget');
+  if (s.placement) keys.push('placement');
+  if (s.demo) keys.push('demo');
+  return keys;
+}
+
+function renderResultsSummary(count, meta) {
+  const el = document.getElementById('catalogue-results-summary');
+  if (!el) return;
+  const s = meta.state || emptyState();
+  if (!s.search && !stateHasFilters(s)) { el.textContent = ''; el.setAttribute('hidden', ''); return; }
+  el.removeAttribute('hidden');
+  let text = `${count} ${count === 1 ? 'course' : 'courses'}`;
+  if (s.search) text += ` for “${s.search}”`;
+  const groups = activeGroupKeys(s);
+  if (groups.length) text += ` with ${groups.length} ${groups.length === 1 ? 'filter' : 'filters'} applied`;
+  el.textContent = text;
+}
+
+function renderNotices(meta) {
+  const box = document.getElementById('catalogue-notices');
+  if (!box) return;
+  const notes = [];
+  const r = meta.search;
+  if (r && r.partial && r.uncovered && r.uncovered.length) {
+    notes.push({ kind: 'partial', text: `We couldn't find an exact match for “${r.uncovered.join(' ')}”. Showing the closest courses for the rest of your search.` });
+  }
+  if (r && r.budgetHint) {
+    const b = r.budgetHint;
+    notes.push({ kind: 'budget', text: b.max != null ? `Showing courses with a fee up to ₹${b.max.toLocaleString('en-IN')} because your search mentioned a budget. Remove the amount from the search to see every fee.` : `Showing courses with a fee above ₹${b.min.toLocaleString('en-IN')} because your search mentioned a budget.` });
+  }
+  if (r && r.sortHint && !_userPickedSort) notes.push({ kind: 'sort', text: 'Sorted by fee, low to high, because your search asked for lower fees.' });
+  (r && r.notices || []).forEach(n => {
+    const text = n.type === 'free' ? 'All courses are paid programmes. A 2-day free demo and free career counselling are available for eligible courses.'
+      : n.type === 'language' ? 'The language of instruction is confirmed by the counsellor for each batch, so all matching courses are shown.'
+      : n.type === 'schedule' ? 'Batch timings are confirmed by the counsellor, so all matching courses are shown.'
+      : n.text;
+    notes.push({ kind: n.type, text });
+  });
+  if (!notes.length) { box.innerHTML = ''; box.setAttribute('hidden', ''); return; }
+  box.removeAttribute('hidden');
+  box.innerHTML = notes.map(n => `<p class="catalogue-notice catalogue-notice-${escapeHTML(n.kind)}">${escapeHTML(n.text)}</p>`).join('');
 }
 
 function getCourseUrl(course) {
@@ -180,7 +464,7 @@ function renderCourseCardMediaHtml(course, bannerIconHtml, cardIndex) {
   };
 }
 
-function buildCourseCardHTML(course, cardIndex = 0) {
+function buildCourseCardHTML(course, cardIndex = 0, match) {
   const courseUrl = getCourseUrl(course);
   
   let trackClass = 'track-cert';
@@ -210,9 +494,12 @@ function buildCourseCardHTML(course, cardIndex = 0) {
     : `${course.academy || 'Academy'}`;
 
   const cardMedia = renderCourseCardMediaHtml(course, bannerIconHtml, cardIndex);
+  const eng = getSearchEngine();
+  const whyText = match && eng ? eng.explain(match) : '';
+  const whyHtml = whyText ? `<p class="course-match-why">${escapeHTML(whyText)}</p>` : '';
 
   return `
-    <div class="course-card" data-category="${course.academyId}">
+    <div class="course-card" data-category="${course.academyId}" data-course-id="${escapeHTML(course.id)}">
       ${course.featured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
       <div class="course-thumbnail${cardMedia.wrapperClass}">
         <div class="course-thumb-bg${cardMedia.bgClass}" style="background:${course.color}">
@@ -230,6 +517,7 @@ function buildCourseCardHTML(course, cardIndex = 0) {
         </div>
         <h3 class="course-title"><a href="${courseUrl}">${course.name}</a></h3>
         <p class="course-desc">${course.shortDesc}</p>
+        ${whyHtml}
         ${toolsHTML}
         <div class="course-features">
           <span class="feature-item">💻 ${projectLabel}</span>
@@ -242,8 +530,8 @@ function buildCourseCardHTML(course, cardIndex = 0) {
             ? window.NovaCourseData.isCourseDemoEligible(course)
             : (typeof isCourseDemoEligible === 'function' ? isCourseDemoEligible(course) : true)) ? `
           <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${course.id}', courseName:'${safeName}', academyName:'${safeAcademy}', sourceCta:'catalogue_card_demo'});}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
+            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${course.id}', courseName:'${safeName}', academyName:'${safeAcademy}', sourceCta:'catalog_card_demo'});}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               <span class="demo-chip-text">2-Day Free Demo Available</span>
             </button>
           </div>` : ''}
@@ -263,10 +551,10 @@ function buildCourseCardHTML(course, cardIndex = 0) {
     </div>`;
 }
 
-/* Filter and Sort Logic supporting optional draft state override */
-
-/* ---- Sorting helpers (Phase 04C): transparent and stable. The data holds no popularity or rating figures,
-   so no sort may imply them. 'popular'/'latest'/'rating' are legacy keys kept as aliases for old links. ---- */
+/* ============================================================
+   SORTING (Phase 04C): transparent and stable. The data holds no popularity or rating figures,
+   so no sort may imply them. 'popular'/'latest'/'rating' are legacy keys kept as aliases for old links.
+   ============================================================ */
 const SORT_ALIASES = { popular: 'featured', latest: 'name-asc', rating: 'featured' };
 function normaliseSortKey(v) { v = String(v || 'featured'); return SORT_ALIASES[v] || v; }
 function courseFee(c) { const n = Number(c && c.price); return Number.isFinite(n) && n > 0 ? n : null; }
@@ -307,195 +595,176 @@ const SORTERS = {
   }
 };
 function sortCourses(list, sortVal) {
-  const cmp = SORTERS[normaliseSortKey(sortVal)] || SORTERS.featured;
+  const key = normaliseSortKey(sortVal);
+  if (key === 'relevance') return list.slice();
+  const cmp = SORTERS[key] || SORTERS.featured;
   return list.map((c, i) => ({ c, i })).sort((x, y) => cmp(x.c, y.c) || x.i - y.i).map(x => x.c);
 }
 
-/* ---- Search phrase expansion (Phase 04C): common student phrases map to catalogue vocabulary.
-   A course is never presented as a job vacancy; 'job' finds job-oriented programmes and placement-assistance courses. ---- */
-const SEARCH_PHRASES = [
-  [/\b(jobs?|naukri|job oriented|job ready|placement|rozgar)\b/, ['job', 'placement', 'career program', 'interview']],
-  [/\b(freelanc\w*|fiverr|upwork|clients?)\b/, ['freelanc', 'client', 'upwork', 'fiverr']],
-  [/\b(work from home|wfh|ghar se kaam|ghar se|ghar baithe|remote)\b/, ['work from home', 'remote', 'freelanc', 'canva', 'social media', 'content', 'excel', 'data entry', 'video edit']],
-  [/\b(beginners?|basics?|starter|from zero|from scratch|no experience)\b/, ['beginner', 'foundation', 'basic']],
-  [/\b(without coding|no coding|no code|non coding|bina coding|coding ke bina)\b/, ['no-code', 'no code', 'without coding', 'canva', 'excel', 'digital marketing', 'graphic design', 'video edit', 'social media'], 'exclusive'],
-  [/\b(after 12th|12th pass|after 10th|10th pass|school students?)\b/, ['beginner', 'foundation', '12th', 'school']],
-  [/\b(ai|artificial intelligence|chatgpt|gen ai|generative)\b/, ['ai', 'artificial intelligence', 'chatgpt', 'gemini', 'copilot']],
-  [/\b(automation|automate|n8n|zapier|make\.com|workflow)\b/, ['automation', 'n8n', 'zapier', 'make.com', 'workflow']],
-  [/\b(digital marketing|marketing|ads|seo|social media)\b/, ['marketing', 'seo', 'ads', 'social media']],
-  [/\b(graphic design|graphics|poster|logo|canva|photoshop|designing)\b/, ['graphic', 'design', 'canva', 'photoshop', 'illustrator', 'logo']],
-  [/\b(video editing|video|editing|reels?|shorts|youtube)\b/, ['video', 'reels', 'premiere', 'capcut', 'davinci', 'youtube', 'editing']],
-  [/\b(business growth|grow business|business|dukaan|shop)\b/, ['business', 'marketing', 'sales', 'automation', 'ecommerce', 'shopify']],
-  [/\b(excel|spreadsheets?|sheets)\b/, ['excel', 'spreadsheet', 'sheets', 'data']],
-  [/\b(office|office work|ms office|computer course|basic computer|data entry|typing)\b/, ['office', 'excel', 'word', 'powerpoint', 'workplace', 'computer']],
-  [/\b(coding|programming|developer|python|javascript|web development|website)\b/, ['coding', 'programming', 'python', 'javascript', 'web', 'html', 'css', 'react', 'website']],
-  [/\b(accounting|tally|gst|accounts)\b/, ['tally', 'accounting', 'gst', 'bookkeeping']],
-  [/\b(english|speaking|communication|interview)\b/, ['english', 'communication', 'speaking', 'interview', 'resume']],
-  [/\b(kids|children|child|bacche|bachon)\b/, ['kids', 'scratch', 'young', 'children']],
-  [/\b(3d|interior|architecture|sketchup|blender|vray|v-ray)\b/, ['3d', 'interior', 'architect', 'sketchup', 'blender', 'render']],
-  [/\b(content creator|creator|influencer|podcast)\b/, ['creator', 'youtube', 'podcast', 'content', 'personal brand']]
-];
-const SEARCH_SUGGESTIONS = ['job', 'work from home', 'without coding', 'after 12th', 'AI', 'Excel', 'video editing', 'digital marketing'];
-function expandSearchTerms(q) {
-  const terms = [q];
-  const exclusive = SEARCH_PHRASES.find(pair => pair[2] === 'exclusive' && pair[0].test(q));
-  (exclusive ? [exclusive] : SEARCH_PHRASES).forEach(pair => { if (pair[0].test(q)) pair[1].forEach(t => { if (terms.indexOf(t) < 0) terms.push(t); }); });
-  return terms;
+/* ============================================================
+   FILTER + SEARCH PIPELINE
+   filterAndSortCourses(overrideState) — override keys (all optional):
+     search, goals, interests, budgets, budgetMax | maxPrice, durations, experience | levels,
+     modes, devices, coding, tools, academies, programLevels, placement, demo, sort
+   ============================================================ */
+function canonicaliseOverride(o) {
+  const s = emptyState();
+  s.search = String(o.search || '').trim();
+  FILTER_GROUPS.forEach(g => { s[g.key] = Array.isArray(o[g.key]) ? o[g.key].slice() : []; });
+  if (Array.isArray(o.levels)) o.levels.forEach(v => (LEGACY_LEVEL[String(v).toLowerCase()] || [v]).forEach(x => { if (!s.experience.includes(x)) s.experience.push(x); }));
+  s.modes = s.modes.map(v => LEGACY_MODE[String(v).toLowerCase()] || v);
+  s.durations = s.durations.flatMap(v => LEGACY_DURATION[v] || [v]);
+  s.programLevels = s.programLevels.map(normalizeProgramLevel);
+  if (typeof o.budgetMax === 'number' && o.budgetMax > 0) s.budgetMax = o.budgetMax;
+  if (typeof o.maxPrice === 'number' && o.maxPrice > 0 && o.maxPrice < PRICE_UNSET) s.budgetMax = s.budgetMax == null ? o.maxPrice : Math.min(s.budgetMax, o.maxPrice);
+  s.placement = !!o.placement;
+  s.demo = !!o.demo;
+  s.sort = o.sort || 'featured';
+  return s;
 }
-// terms of three characters or fewer ("ai", "seo") match whole words only, so "ai" does not hit "email" or "training"
-function termTester(term) {
-  if (term.length > 3) return h => h.includes(term);
-  const re = new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])', 'i');
-  return h => re.test(h);
+
+/* plain fallback when the search module is unavailable: substring over name, descriptions, academy and tools */
+function fallbackSearchMatch(c, q) {
+  const hay = [c.name, c.shortDesc, c.fullDesc, c.academy, c.programLevel, c.level].concat(c.tools || []).map(v => String(v || '').toLowerCase()).join(' | ');
+  return q.split(/\s+/).filter(Boolean).every(t => hay.includes(t));
 }
-function courseMatchesTerm(c, term) {
-  if (term === 'placement' && c.placementSupport) return true;
-  if (term === 'kids' && c.academyId === 'kids') return true;
-  const test = termTester(term);
-  const hay = [c.name, c.shortDesc, c.fullDesc, c.academy, c.programLevel, c.level].map(v => String(v || '').toLowerCase());
-  if (hay.some(test)) return true;
-  if ((c.tools || []).some(t => test(String(t).toLowerCase()))) return true;
-  return (c.curriculum || []).some(m => test(String((m && m.title) || '').toLowerCase()));
-}
-// relevance tier for a search: 0 = literal query in the course name, 1 = literal query elsewhere, 2 = matched only through phrase expansion
-function searchTier(c, query, terms) {
-  const test = termTester(query);
-  if (test(String(c.name || '').toLowerCase())) return 0;
-  if (courseMatchesTerm(c, query)) return 1;
-  return terms.some(term => courseMatchesTerm(c, term)) ? 2 : -1;
+function fallbackFilter(c, s) {
+  if (s.academies.length && !s.academies.includes(c.academyId)) return false;
+  if (s.programLevels.length && !s.programLevels.includes(normalizeProgramLevel(c.programLevel))) return false;
+  if (s.budgetMax != null && !(c.price <= s.budgetMax)) return false;
+  if (s.placement && !c.placementSupport) return false;
+  if (s.demo && !c.freeDemo) return false;
+  if (s.modes.length && !s.modes.some(m => (c.deliveryModes || []).includes(m))) return false;
+  return true;
 }
 
 function filterAndSortCourses(overrideState) {
-  let searchVal = '';
-  let selectedAcademies = [];
-  let selectedProgramLevels = [];
-  let selectedModes = [];
-  let selectedLevels = [];
-  let selectedDurations = [];
-  let maxPrice = 100000;
-  let placementOnly = false;
-  let sortVal = 'popular';
+  const s = overrideState ? canonicaliseOverride(overrideState) : readStateFrom('desktop');
+  const eng = getSearchEngine();
+  let searchRes = null;
+  let result;
 
-  if (overrideState) {
-    searchVal = (overrideState.search || '').toLowerCase().trim();
-    selectedAcademies = overrideState.academies || [];
-    selectedProgramLevels = (overrideState.programLevels || []).map(normalizeProgramLevel);
-    selectedModes = overrideState.modes || [];
-    selectedLevels = overrideState.levels || [];
-    selectedDurations = overrideState.durations || [];
-    maxPrice = (overrideState.maxPrice >= 85000) ? 100000 : (overrideState.maxPrice || 100000);
-    placementOnly = !!overrideState.placement;
-    sortVal = overrideState.sort || 'popular';
+  if (eng) {
+    const filters = Object.assign({}, s);
+    if (s.search) {
+      searchRes = eng.search(s.search);
+      if (searchRes.budgetHint) {
+        if (searchRes.budgetHint.max != null && filters.budgetMax == null && !filters.budgets.length) filters.budgetMax = searchRes.budgetHint.max;
+        if (searchRes.budgetHint.min != null && !filters.budgets.length) filters.budgetMin = searchRes.budgetHint.min;
+      }
+    }
+    let records = eng.filter(filters);
+    if (searchRes) {
+      if (searchRes.empty) records = [];
+      else {
+        const rank = {};
+        searchRes.results.forEach((r, i) => { rank[r.id] = i; });
+        records = records.filter(r => rank[r.id] !== undefined);
+      }
+    }
+    result = records.map(r => courseById(r.id)).filter(Boolean);
   } else {
-    searchVal = document.getElementById('filter-search-input')?.value.toLowerCase().trim() || '';
-    selectedAcademies = Array.from(document.querySelectorAll('#filters-sidebar input[name="academy"]:checked')).map(cb => cb.value);
-    selectedProgramLevels = Array.from(document.querySelectorAll('#filters-sidebar input[name="programLevel"]:checked')).map(cb => normalizeProgramLevel(cb.value));
-    selectedModes = Array.from(document.querySelectorAll('#filters-sidebar input[name="mode"]:checked')).map(cb => cb.value);
-    selectedLevels = Array.from(document.querySelectorAll('#filters-sidebar input[name="level"]:checked')).map(cb => cb.value);
-    selectedDurations = Array.from(document.querySelectorAll('#filters-sidebar input[name="duration"]:checked')).map(cb => cb.value);
-    const priceInput = document.getElementById('filter-price-range');
-    maxPrice = (priceInput && parseInt(priceInput.value, 10) >= 85000)
-      ? 100000
-      : parseInt(priceInput?.value || '100000', 10);
-    placementOnly = document.getElementById('filter-placement')?.checked || false;
-    sortVal = document.getElementById('sort-select')?.value || document.getElementById('mobile-sort-select')?.value || 'popular';
+    const q = s.search.toLowerCase();
+    result = getCoursesData().filter(c => (!q || fallbackSearchMatch(c, q)) && fallbackFilter(c, s));
   }
 
-  const searchTiers = new Map();
-  let result = getCoursesData().filter(c => {
-    const courseLevelNorm = normalizeProgramLevel(c.programLevel);
-
-    // Search across name, descriptions, academy, programme level, level, tools and curriculum titles,
-    // with student-phrase expansion (job, work from home, without coding, after 12th, ...)
-    if (searchVal) {
-      const tier = searchTier(c, searchVal, expandSearchTerms(searchVal));
-      if (tier < 0) return false;
-      searchTiers.set(c.id, tier);
+  let sortKey = normaliseSortKey(s.sort);
+  if (searchRes && !searchRes.empty) {
+    if (sortKey === 'featured' && !overrideState) sortKey = 'relevance';
+    if (searchRes.sortHint && !_userPickedSort && (sortKey === 'relevance' || sortKey === 'featured')) sortKey = searchRes.sortHint;
+    if (sortKey === 'relevance') {
+      const rank = {}; searchRes.results.forEach((r, i) => { rank[r.id] = i; });
+      result = result.slice().sort((a, b) => rank[a.id] - rank[b.id]);
     }
-    // Academy filter
-    if (selectedAcademies.length > 0 && !selectedAcademies.includes(c.academyId)) return false;
+  } else if (sortKey === 'relevance') sortKey = 'featured';
+  result = sortCourses(result, sortKey);
 
-    // Program Level filter
-    if (selectedProgramLevels.length > 0) {
-      const matchLevel = selectedProgramLevels.some(selectedNorm => {
-        return selectedNorm === courseLevelNorm ||
-               (c.programLevel && c.programLevel.toLowerCase().includes(selectedNorm.toLowerCase())) ||
-               (selectedNorm && selectedNorm.toLowerCase().includes((c.programLevel || '').toLowerCase()));
-      });
-      if (!matchLevel) return false;
-    }
-
-    // Mode filter
-    if (selectedModes.length > 0 && !selectedModes.includes(c.mode)) return false;
-
-    // Skill Level filter
-    if (selectedLevels.length > 0) {
-      const courseLevelLower = (c.level || '').toLowerCase();
-      const matchSkill = selectedLevels.some(lvl => {
-        const selLower = lvl.toLowerCase();
-        if (selLower.includes('begin')) {
-          return courseLevelLower.includes('begin') || courseLevelLower.includes('found') || courseLevelLower.includes('basic') || courseLevelLower.includes('junior');
-        }
-        if (selLower.includes('inter')) {
-          return courseLevelLower.includes('inter') || courseLevelLower.includes('applied') || courseLevelLower.includes('specialist');
-        }
-        if (selLower.includes('adv')) {
-          return courseLevelLower.includes('adv') || courseLevelLower.includes('pro') || courseLevelLower.includes('master') || courseLevelLower.includes('career');
-        }
-        return courseLevelLower.includes(selLower);
-      });
-      if (!matchSkill) return false;
-    }
-
-    // Duration filter
-    if (selectedDurations.length > 0) {
-      const weeks = c.duration_weeks || (c.durationMonths ? Math.round(c.durationMonths * 4.33) : 4);
-      const months = c.durationMonths || Math.round(weeks / 4.33);
-      const matchDur = selectedDurations.some(val => {
-        if (val === '1-2' || val === '2') {
-          return weeks <= 10 || months <= 2;
-        }
-        if (val === '3-6' || val === '3') {
-          return (weeks >= 8 && weeks <= 26) || (months >= 2 && months <= 6);
-        }
-        if (val === '6-12' || val === '6') {
-          return weeks >= 24 || months >= 6;
-        }
-        return parseInt(val, 10) === months;
-      });
-      if (!matchDur) return false;
-    }
-
-    // Price filter
-    if (c.price > maxPrice) return false;
-
-    // Placement support filter
-    if (placementOnly && !c.placementSupport) return false;
-
-    return true;
-  });
-
-  // Sorting (stable; see SORTERS)
-  result = sortCourses(result, sortVal);
-  // while searching, literal name matches come first, then other literal matches, then phrase-expanded matches (stable within each tier)
-  if (searchVal) result = result.map((c, i) => [c, i]).sort((a, b) => (searchTiers.get(a[0].id) - searchTiers.get(b[0].id)) || (a[1] - b[1])).map(x => x[0]);
-
+  if (!overrideState) _lastRender = { state: s, search: searchRes, count: result.length, sortKey };
   return result;
 }
 
-/* Zero-result state: related phrases + advisor entry point (never a job listing) */
-function renderNoResultsSuggestions() {
-  const box = document.getElementById('no-results-suggestions');
-  if (!box || box.childElementCount) return;
-  box.innerHTML = SEARCH_SUGGESTIONS.map(p => `<button type="button" class="no-results-chip" data-search="${escapeHTML(p)}">${escapeHTML(p)}</button>`).join('');
-  box.addEventListener('click', e => {
-    const btn = e.target.closest('[data-search]');
-    if (!btn) return;
-    const input = document.getElementById('filter-search-input');
-    if (input) { input.value = btn.getAttribute('data-search'); renderCourses(); input.focus(); }
-  });
+/* ============================================================
+   ZERO-RESULT RECOVERY — every option says what it changes and how many courses that gives.
+   Budget is never dropped silently.
+   ============================================================ */
+function renderZeroResults(meta) {
+  const s = meta.state || readStateFrom('desktop');
+  const eng = getSearchEngine();
+  const title = document.getElementById('no-results-title');
+  const lead = document.getElementById('no-results-lead');
+  const options = document.getElementById('no-results-options');
+  if (title) title.textContent = s.search ? 'We couldn\'t find an exact match.' : 'No courses match this combination of filters.';
+  if (lead) {
+    lead.textContent = s.search
+      ? `Nothing in the catalogue matches “${s.search}”${stateHasFilters(s) ? ' together with your filters' : ''}. Try one of these:`
+      : 'Loosen one filter at a time, or search by what you want to do:';
+  }
+  if (options) {
+    options.innerHTML = '';
+    if (eng) {
+      const rec = eng.recovery(s.search, s);
+      options.innerHTML = rec.options.map((o, i) => `<button type="button" class="recovery-option" data-action="${escapeHTML(o.action)}" data-group="${escapeHTML(o.group || '')}" data-index="${i}"><span>${escapeHTML(o.label)}</span><span class="recovery-count">${o.count} ${o.count === 1 ? 'course' : 'courses'}</span></button>`).join('');
+      options.onclick = (e) => {
+        const btn = e.target.closest('.recovery-option');
+        if (!btn) return;
+        applyRecovery(btn.getAttribute('data-action'), btn.getAttribute('data-group'));
+      };
+    }
+  }
+  renderNoResultsSuggestions(s.search);
+}
+function clearGroup(group) {
+  const s = readStateFrom('desktop');
+  if (group === 'budget') { s.budgetMax = null; s.budgets = []; }
+  else if (group === 'placement' || group === 'demo') s[group] = false;
+  else if (group === 'budgets') s.budgets = [];
+  else if (s[group]) s[group] = [];
+  applyStateTo('desktop', s);
+}
+function applyRecovery(action, group) {
+  emitCatalogueEvent('catalogue_recovery_action', { action: action, group: group || '' });
+  if (action === 'remove-filter') clearGroup(group);
+  else if (action === 'clear-filters') { const s = readStateFrom('desktop'); const q = s.search; const e = emptyState(); e.search = q; e.sort = s.sort; applyStateTo('desktop', e); }
+  else if (action === 'clear-search') { const inp = searchInput('desktop'); if (inp) inp.value = ''; }
+  renderCourses({ history: 'push' });
+  document.getElementById('courses-grid-page')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* Related phrases + advisor entry point (never a job listing) */
+function renderNoResultsSuggestions(query) {
+  const box = document.getElementById('no-results-suggestions');
+  if (!box) return;
+  const eng = getSearchEngine();
+  const list = eng ? eng.suggestionsFor(query || '') : ['job', 'work from home', 'without coding', 'after 12th', 'AI', 'Excel', 'video editing', 'digital marketing'];
+  box.innerHTML = list.map(p => `<button type="button" class="no-results-chip" data-search="${escapeHTML(p)}">${escapeHTML(p)}</button>`).join('');
+  if (!box._bound) {
+    box._bound = true;
+    box.addEventListener('click', e => {
+      const btn = e.target.closest('[data-search]');
+      if (!btn) return;
+      const s = emptyState(); s.search = btn.getAttribute('data-search'); s.sort = readStateFrom('desktop').sort;
+      applyStateTo('desktop', s);
+      renderCourses({ history: 'push' });
+      searchInput('desktop')?.focus();
+    });
+  }
+}
+
+/* ============================================================
+   SORT CONTROLS
+   ============================================================ */
+let _userPickedSort = false;
+function syncSortWithSearch() {
+  const q = (searchInput('desktop')?.value || '').trim();
+  ['sort-select', 'mobile-sort-select'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const rel = sel.querySelector('option[value="relevance"]');
+    if (rel) { rel.disabled = !q; rel.hidden = !q; }
+    if (q && !_userPickedSort && sel.value === 'featured' && rel) sel.value = 'relevance';
+    if (!q && sel.value === 'relevance') sel.value = 'featured';
+  });
+}
 /* "Recommended for You" appears only when a Career Advisor ranking exists in this browser session */
 function initRecommendedSort() {
   const ids = getAdvisorRanking();
@@ -507,229 +776,127 @@ function initRecommendedSort() {
     opt.value = 'recommended';
     opt.textContent = 'Recommended for You';
     sel.insertBefore(opt, sel.firstChild);
-    sel.value = 'recommended';
+    if (!_userPickedSort && !new URLSearchParams(location.search).get('sort')) sel.value = 'recommended';
   });
 }
 
-/* Event listeners for inputs */
+/* ============================================================
+   EVENTS
+   ============================================================ */
 function bindFilterEvents() {
   initRecommendedSort();
-  document.getElementById('filter-search-input')?.addEventListener('input', renderCourses);
+  const desk = searchInput('desktop');
+  let typingTimer = null;
+  desk?.addEventListener('input', () => {
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => renderCourses({ history: 'replace' }), 160);
+  });
+  desk?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); commitSearch('desktop'); } });
+  desk?.addEventListener('blur', () => { if (desk.value.trim()) commitSearch('desktop', true); });
+  document.getElementById('filter-search-clear')?.addEventListener('click', () => { if (desk) { desk.value = ''; desk.focus(); } renderCourses({ history: 'push' }); });
+
   document.getElementById('sort-select')?.addEventListener('change', (e) => {
+    _userPickedSort = true;
     const mobSort = document.getElementById('mobile-sort-select');
     if (mobSort) mobSort.value = e.target.value;
-    renderCourses();
+    emitCatalogueEvent('catalogue_sort_change', { sort: e.target.value });
+    renderCourses({ history: 'push' });
   });
 
   document.querySelectorAll('#filters-sidebar input').forEach(input => {
-    input.addEventListener('change', () => {
-      if (input.id === 'filter-price-range') {
-        const display = document.getElementById('price-max-display');
-        if (display) display.textContent = `₹${parseInt(input.value,10).toLocaleString('en-IN')}`;
-      }
-      renderCourses();
+    if (input.type === 'text' || input.type === 'search') return;
+    const evt = input.type === 'range' ? 'input' : 'change';
+    input.addEventListener(evt, () => {
+      if (input.id === 'filter-price-range') updatePriceDisplay('desktop');
+      renderCourses({ history: input.type === 'range' ? 'replace' : 'push' });
+      const group = FILTER_GROUPS.find(g => inputName(g, 'desktop') === input.name);
+      emitCatalogueEvent('catalogue_filter_change', { group: group ? group.key : (input.id || 'other'), result_count: _lastRender.count });
     });
+    if (input.type === 'range') input.addEventListener('change', () => syncUrl('push'));
   });
 
   document.getElementById('clear-all-filters')?.addEventListener('click', resetAllFilters);
   document.getElementById('mobile-clear-all')?.addEventListener('click', resetAllFilters);
+}
+let _lastCommittedSearch = '';
+function commitSearch(scope, soft) {
+  const q = (searchInput(scope)?.value || '').trim();
+  if (q === _lastCommittedSearch && soft) return;
+  _lastCommittedSearch = q;
+  renderCourses({ history: 'push' });
+  const r = _lastRender.search;
+  if (q) emitCatalogueEvent('catalogue_search', { query_length: q.length, token_count: r ? r.tokens.length : 0, result_count: _lastRender.count, exact: r ? !!r.exact : null, partial: r ? !!r.partial : null, concept_count: r ? r.concepts.length : 0, has_filters: stateHasFilters(_lastRender.state || emptyState()) });
 }
 
 /* Synchronize Mobile and Desktop Sort Selects */
 function initMobileSortSync() {
   const mobSort = document.getElementById('mobile-sort-select');
   const deskSort = document.getElementById('sort-select');
-
   if (mobSort) {
     mobSort.addEventListener('change', () => {
+      _userPickedSort = true;
       if (deskSort) deskSort.value = mobSort.value;
-      renderCourses();
+      renderCourses({ history: 'push' });
     });
   }
 }
 
 function resetAllFilters() {
-  const search = document.getElementById('filter-search-input');
-  if (search) search.value = '';
-
-  const sheetSearch = document.getElementById('sheet-search-input');
-  if (sheetSearch) sheetSearch.value = '';
-
-  document.querySelectorAll('#filters-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
-  document.querySelectorAll('#mobile-filter-sheet input[type="checkbox"]').forEach(cb => cb.checked = false);
-
-  const priceRange = document.getElementById('filter-price-range');
-  if (priceRange) {
-    priceRange.value = 90000;
-    const display = document.getElementById('price-max-display');
-    if (display) display.textContent = '₹90,000';
-  }
-
-  const sheetPrice = document.getElementById('sheet-price-range');
-  if (sheetPrice) {
-    sheetPrice.value = 90000;
-    const sheetBadge = document.getElementById('sheet-price-badge');
-    if (sheetBadge) sheetBadge.textContent = 'Up to ₹90,000+';
-  }
-
-  const placement = document.getElementById('filter-placement');
-  if (placement) placement.checked = false;
-
+  const keepSort = readStateFrom('desktop').sort;
+  const e = emptyState(); e.sort = keepSort;
+  applyStateTo('desktop', e);
+  applyStateTo('sheet', e);
   const quickTracks = document.getElementById('courses-quick-tracks');
   if (quickTracks) {
     quickTracks.querySelectorAll('.quick-track-btn').forEach(b => b.classList.remove('active'));
     quickTracks.querySelector('.quick-track-btn[data-track="all"]')?.classList.add('active');
   }
-
-  renderCourses();
+  emitCatalogueEvent('catalogue_filters_cleared', {});
+  renderCourses({ history: 'push' });
 }
 window.resetAllFilters = resetAllFilters;
 
-/* Active Filter Chips for Desktop and Mobile */
+/* ============================================================
+   ACTIVE FILTER CHIPS (desktop + mobile), generated from the state model
+   ============================================================ */
 function updateActiveFilterChips() {
   const desktopBar = document.getElementById('active-filters-bar');
   const mobileBar = document.getElementById('mobile-active-chips');
   const mobileClearBtn = document.getElementById('mobile-clear-all');
   const badge = document.getElementById('mobile-filter-count-badge');
-
+  const s = readStateFrom('desktop');
   const chips = [];
-  const searchVal = document.getElementById('filter-search-input')?.value.trim();
-  if (searchVal) {
-    chips.push({
-      label: `"${searchVal}"`,
-      clear: () => {
-        const s1 = document.getElementById('filter-search-input');
-        if (s1) s1.value = '';
-        renderCourses();
-      }
-    });
-  }
+  const rerender = () => renderCourses({ history: 'push' });
 
-  document.querySelectorAll('#filters-sidebar input[name="academy"]:checked').forEach(cb => {
-    const name = cb.closest('label').querySelector('span')?.textContent || cb.value;
-    chips.push({
-      label: name,
-      clear: () => {
-        cb.checked = false;
-        renderCourses();
-      }
+  if (s.search) chips.push({ label: `“${s.search}”`, clear: () => { const i = searchInput('desktop'); if (i) i.value = ''; rerender(); } });
+  FILTER_GROUPS.forEach(g => {
+    (s[g.key] || []).forEach(v => {
+      chips.push({ label: valueLabel(g, v), group: g.label, clear: () => { const cb = scopeRoot('desktop')?.querySelector(`input[name="${inputName(g, 'desktop')}"][value="${typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(v) : v}"]`); if (cb) cb.checked = false; rerender(); } });
     });
   });
-
-  document.querySelectorAll('#filters-sidebar input[name="programLevel"]:checked').forEach(cb => {
-    const labelText = cb.closest('label')?.textContent.trim() || cb.value;
-    chips.push({
-      label: labelText,
-      clear: () => {
-        cb.checked = false;
-        renderCourses();
-      }
-    });
-  });
-
-  document.querySelectorAll('#filters-sidebar input[name="mode"]:checked').forEach(cb => {
-    chips.push({
-      label: cb.value,
-      clear: () => {
-        cb.checked = false;
-        renderCourses();
-      }
-    });
-  });
-
-  document.querySelectorAll('#filters-sidebar input[name="level"]:checked').forEach(cb => {
-    chips.push({
-      label: cb.value,
-      clear: () => {
-        cb.checked = false;
-        renderCourses();
-      }
-    });
-  });
-
-  document.querySelectorAll('#filters-sidebar input[name="duration"]:checked').forEach(cb => {
-    const labelText = cb.closest('label')?.textContent.trim() || cb.value;
-    chips.push({
-      label: labelText,
-      clear: () => {
-        cb.checked = false;
-        renderCourses();
-      }
-    });
-  });
-
-  const priceInput = document.getElementById('filter-price-range');
-  if (priceInput && parseInt(priceInput.value, 10) < 85000) {
-    const valFormatted = parseInt(priceInput.value, 10).toLocaleString('en-IN');
-    chips.push({
-      label: `Under ₹${valFormatted}`,
-      clear: () => {
-        priceInput.value = 90000;
-        const display = document.getElementById('price-max-display');
-        if (display) display.textContent = '₹90,000';
-        renderCourses();
-      }
-    });
-  }
-
-  const placementCb = document.getElementById('filter-placement');
-  if (placementCb && placementCb.checked) {
-    chips.push({
-      label: '🎯 Placement Support',
-      clear: () => {
-        placementCb.checked = false;
-        renderCourses();
-      }
-    });
-  }
+  if (s.budgetMax != null) chips.push({ label: `Up to ₹${s.budgetMax.toLocaleString('en-IN')}`, group: 'Budget', clear: () => { const p = priceInput('desktop'); if (p) { p.value = PRICE_CEILING; updatePriceDisplay('desktop'); } rerender(); } });
+  if (s.placement) chips.push({ label: '🎯 Placement assistance', clear: () => { const cb = placementInput('desktop'); if (cb) cb.checked = false; rerender(); } });
+  if (s.demo) chips.push({ label: '2-Day free demo', clear: () => { const cb = demoInput('desktop'); if (cb) cb.checked = false; rerender(); } });
 
   window._activeChips = chips;
+  const chipHtml = (cls, removeCls) => chips.map((c, i) => `
+        <span class="${cls}">
+          <span>${escapeHTML(c.label)}</span>
+          <button type="button" class="${removeCls}" onclick="removeChip(${i})" aria-label="Remove filter ${escapeHTML(c.label)}">✕</button>
+        </span>`).join('');
 
-  // Update Desktop Chips
   if (desktopBar) {
-    if (chips.length === 0) {
-      desktopBar.innerHTML = '';
-      desktopBar.setAttribute('hidden', '');
-    } else {
-      desktopBar.removeAttribute('hidden');
-      desktopBar.innerHTML = chips.map((c, i) => `
-        <span class="filter-chip">
-          ${c.label}
-          <button type="button" class="filter-chip-remove" onclick="removeChip(${i})" aria-label="Remove filter ${c.label}">✕</button>
-        </span>
-      `).join('');
-    }
+    if (chips.length === 0) { desktopBar.innerHTML = ''; desktopBar.setAttribute('hidden', ''); }
+    else { desktopBar.removeAttribute('hidden'); desktopBar.innerHTML = chipHtml('filter-chip', 'filter-chip-remove') + (chips.length > 1 ? '<button type="button" class="filter-chip filter-chip-clear" onclick="resetAllFilters()">Clear all</button>' : ''); }
   }
-
-  // Update Mobile Chips
   if (mobileBar) {
-    if (chips.length === 0) {
-      mobileBar.innerHTML = '';
-      mobileBar.style.display = 'none';
-    } else {
-      mobileBar.style.display = 'flex';
-      mobileBar.innerHTML = chips.map((c, i) => `
-        <span class="mobile-chip">
-          <span>${c.label}</span>
-          <button type="button" class="mobile-chip-remove" onclick="removeChip(${i})" aria-label="Remove filter ${c.label}">✕</button>
-        </span>
-      `).join('');
-    }
+    if (chips.length === 0) { mobileBar.innerHTML = ''; mobileBar.style.display = 'none'; }
+    else { mobileBar.style.display = 'flex'; mobileBar.innerHTML = chipHtml('mobile-chip', 'mobile-chip-remove'); }
   }
-
-  // Update Mobile Results Clear All Button
-  if (mobileClearBtn) {
-    mobileClearBtn.style.display = chips.length > 0 ? 'inline-block' : 'none';
-  }
-
-  // Update Mobile Filter Badge
+  if (mobileClearBtn) mobileClearBtn.style.display = chips.length > 0 ? 'inline-block' : 'none';
   if (badge) {
-    if (chips.length > 0) {
-      badge.textContent = chips.length;
-      badge.style.display = 'inline-flex';
-    } else {
-      badge.style.display = 'none';
-    }
+    const n = chips.length - (s.search ? 1 : 0);
+    if (n > 0) { badge.textContent = n; badge.style.display = 'inline-flex'; } else badge.style.display = 'none';
   }
 }
 
@@ -740,8 +907,101 @@ window.removeChip = (index) => {
 };
 
 /* ============================================================
+   AUTOCOMPLETE — accessible combobox over the search engine's suggestions,
+   grouped Courses / Skills / Tools / Career goals / Academies.
+   ============================================================ */
+function initAutocomplete() {
+  const eng = getSearchEngine();
+  if (!eng) return;
+  attachAutocomplete(searchInput('desktop'), 'desktop');
+  attachAutocomplete(searchInput('sheet'), 'sheet');
+}
+function attachAutocomplete(input, scope) {
+  if (!input) return;
+  const wrap = input.parentElement;
+  if (!wrap) return;
+  wrap.classList.add('has-suggest');
+  const listId = `${input.id}-listbox`;
+  const list = document.createElement('ul');
+  list.id = listId; list.className = 'search-suggest'; list.setAttribute('role', 'listbox'); list.hidden = true;
+  wrap.appendChild(list);
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-controls', listId);
+  input.setAttribute('aria-haspopup', 'listbox');
+  input.setAttribute('autocomplete', 'off');
+  let items = [], active = -1, timer = null;
+
+  const close = () => { list.hidden = true; list.innerHTML = ''; items = []; active = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+  const setActive = (i) => {
+    active = i;
+    list.querySelectorAll('[role="option"]').forEach((el, k) => { el.classList.toggle('is-active', k === i); el.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+    if (i >= 0) { const el = list.querySelector(`#${listId}-opt-${i}`); if (el) { input.setAttribute('aria-activedescendant', el.id); el.scrollIntoView({ block: 'nearest' }); } }
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const render = () => {
+    const q = input.value.trim();
+    if (q.length < 2) { close(); return; }
+    const eng = getSearchEngine();
+    const g = eng.suggest(q, { courses: 5, skills: 4, tools: 4, goals: 3, academies: 2 });
+    items = [];
+    const groups = [
+      ['Courses', g.courses.map(c => ({ kind: 'course', id: c.id, label: c.n, sub: c.academy, why: c.why, href: `/course-detail.html?id=${encodeURIComponent(c.id)}` }))],
+      ['Skills', g.skills.map(x => ({ kind: 'skill', label: x.label, apply: x.apply }))],
+      ['Tools', g.tools.map(x => ({ kind: 'tool', label: x.name, sub: `${x.count} ${x.count === 1 ? 'course' : 'courses'}`, apply: x.apply }))],
+      ['Career goals', g.goals.map(x => ({ kind: 'goal', label: x.label, apply: x.apply }))],
+      ['Academies', g.academies.map(x => ({ kind: 'academy', label: x.label, apply: x.apply }))]
+    ];
+    let html = '';
+    groups.forEach(([title, arr]) => {
+      if (!arr.length) return;
+      html += `<li role="presentation" class="search-suggest-group">${title}</li>`;
+      arr.forEach(it => {
+        const i = items.length; items.push(it);
+        html += `<li role="option" id="${listId}-opt-${i}" class="search-suggest-item search-suggest-${it.kind}" data-index="${i}" aria-selected="false"><span class="search-suggest-label">${escapeHTML(it.label)}</span>${it.sub ? `<span class="search-suggest-sub">${escapeHTML(it.sub)}</span>` : ''}${it.why ? `<span class="search-suggest-why">${escapeHTML(it.why)}</span>` : ''}</li>`;
+      });
+    });
+    if (!items.length) { close(); return; }
+    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true'); setActive(-1);
+  };
+  const choose = (i) => {
+    const it = items[i];
+    if (!it) return;
+    emitCatalogueEvent('catalogue_suggestion_select', { kind: it.kind, scope });
+    if (it.kind === 'course') { close(); window.location.href = it.href; return; }
+    const apply = it.apply || {};
+    if (apply.search) { input.value = apply.search; close(); if (scope === 'desktop') commitSearch('desktop'); else input.dispatchEvent(new Event('input', { bubbles: true })); return; }
+    const s = readStateFrom(scope);
+    s.search = '';
+    Object.keys(apply).forEach(k => { if (Array.isArray(apply[k]) && s[k]) apply[k].forEach(v => { if (!s[k].includes(v)) s[k].push(v); }); });
+    applyStateTo(scope, s);
+    close();
+    if (scope === 'desktop') { renderCourses({ history: 'push' }); announce(`Filtered by ${it.label}: ${_lastRender.count} courses`); }
+    else input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+  input.addEventListener('focus', () => { if (input.value.trim().length >= 2) render(); });
+  input.addEventListener('keydown', (e) => {
+    if (list.hidden) { if (e.key === 'ArrowDown' && input.value.trim().length >= 2) { render(); e.preventDefault(); } return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(items.length - 1, active + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(-1, active - 1)); }
+    else if (e.key === 'Enter') { if (active >= 0) { e.preventDefault(); e.stopPropagation(); choose(active); } else close(); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'Tab') close();
+  });
+  list.addEventListener('mousedown', (e) => { e.preventDefault(); });
+  list.addEventListener('click', (e) => { const li = e.target.closest('[role="option"]'); if (li) choose(parseInt(li.getAttribute('data-index'), 10)); });
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+}
+function announce(text) {
+  const el = document.getElementById('catalogue-live');
+  if (el) { el.textContent = ''; setTimeout(() => { el.textContent = text; }, 30); }
+}
+
+/* ============================================================
    MOBILE FILTER BOTTOM SHEET CONTROLLER
-   Draft state management, live preview count, apply, reset, trap focus
+   Draft state, live preview count, apply, reset, focus trap
    ============================================================ */
 function initMobileFilterSheet() {
   const openBtn = document.getElementById('open-mobile-filters');
@@ -754,83 +1014,15 @@ function initMobileFilterSheet() {
   const sheetSearch = document.getElementById('sheet-search-input');
   const sheetSearchClear = document.getElementById('sheet-search-clear');
   const sheetPriceRange = document.getElementById('sheet-price-range');
-  const sheetPriceBadge = document.getElementById('sheet-price-badge');
 
   if (!openBtn || !sheet) return;
 
-  function computeDraftStateFromSheet() {
-    const academies = Array.from(sheet.querySelectorAll('input[name="sheet-academy"]:checked')).map(cb => cb.value);
-    const programLevels = Array.from(sheet.querySelectorAll('input[name="sheet-programLevel"]:checked')).map(cb => cb.value);
-    const levels = Array.from(sheet.querySelectorAll('input[name="sheet-level"]:checked')).map(cb => cb.value);
-    const durations = Array.from(sheet.querySelectorAll('input[name="sheet-duration"]:checked')).map(cb => cb.value);
-    const priceVal = parseInt(sheetPriceRange?.value || '90000', 10);
-    const placement = document.getElementById('sheet-placement-support')?.checked || false;
-    const search = sheetSearch?.value.trim() || '';
-
-    return {
-      search,
-      academies,
-      programLevels,
-      levels,
-      durations,
-      maxPrice: priceVal,
-      placement
-    };
-  }
-
   function updateSheetPreviewCount() {
     if (!previewCountEl) return;
-    const draft = computeDraftStateFromSheet();
-    const matches = filterAndSortCourses(draft);
-    previewCountEl.textContent = matches.length;
+    const draft = readStateFrom('sheet');
+    previewCountEl.textContent = filterAndSortCourses(draft).length;
   }
-
-  function syncDraftFromApplied() {
-    // 1. Search
-    const appliedSearch = document.getElementById('filter-search-input')?.value || '';
-    if (sheetSearch) {
-      sheetSearch.value = appliedSearch;
-      if (sheetSearchClear) sheetSearchClear.style.display = appliedSearch ? 'flex' : 'none';
-    }
-
-    // 2. Academies
-    const appliedAcademies = Array.from(document.querySelectorAll('#filters-sidebar input[name="academy"]:checked')).map(cb => cb.value);
-    sheet.querySelectorAll('input[name="sheet-academy"]').forEach(cb => {
-      cb.checked = appliedAcademies.includes(cb.value);
-    });
-
-    // 3. Program Levels
-    const appliedLevels = Array.from(document.querySelectorAll('#filters-sidebar input[name="programLevel"]:checked')).map(cb => normalizeProgramLevel(cb.value));
-    sheet.querySelectorAll('input[name="sheet-programLevel"]').forEach(cb => {
-      cb.checked = appliedLevels.includes(normalizeProgramLevel(cb.value));
-    });
-
-    // 4. Skill Levels
-    const appliedSkills = Array.from(document.querySelectorAll('#filters-sidebar input[name="level"]:checked')).map(cb => cb.value);
-    sheet.querySelectorAll('input[name="sheet-level"]').forEach(cb => {
-      cb.checked = appliedSkills.includes(cb.value);
-    });
-
-    // 5. Durations
-    const appliedDurs = Array.from(document.querySelectorAll('#filters-sidebar input[name="duration"]:checked')).map(cb => cb.value);
-    sheet.querySelectorAll('input[name="sheet-duration"]').forEach(cb => {
-      cb.checked = appliedDurs.includes(cb.value);
-    });
-
-    // 6. Price
-    const appliedPrice = parseInt(document.getElementById('filter-price-range')?.value || '90000', 10);
-    if (sheetPriceRange) sheetPriceRange.value = appliedPrice;
-    if (sheetPriceBadge) {
-      sheetPriceBadge.textContent = appliedPrice >= 85000 ? 'Up to ₹90,000+' : `Up to ₹${appliedPrice.toLocaleString('en-IN')}`;
-    }
-
-    // 7. Placement
-    const appliedPlacement = document.getElementById('filter-placement')?.checked || false;
-    const sheetPlacement = document.getElementById('sheet-placement-support');
-    if (sheetPlacement) sheetPlacement.checked = appliedPlacement;
-
-    updateSheetPreviewCount();
-  }
+  function syncDraftFromApplied() { applyStateTo('sheet', readStateFrom('desktop')); updateSheetPreviewCount(); }
 
   function openSheet() {
     syncDraftFromApplied();
@@ -840,14 +1032,8 @@ function initMobileFilterSheet() {
     sheet.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     document.body.classList.add('filter-sheet-open');
-
-    // Focus first interactive element in sheet
-    setTimeout(() => {
-      const first = sheet.querySelector('input, button');
-      first?.focus();
-    }, 100);
+    setTimeout(() => { sheet.querySelector('input, button')?.focus(); }, 100);
   }
-
   function closeSheet() {
     backdrop?.classList.remove('open');
     sheet?.classList.remove('open');
@@ -857,93 +1043,30 @@ function initMobileFilterSheet() {
     document.body.classList.remove('filter-sheet-open');
     openBtn.focus();
   }
-
   function applyDraftFilters() {
-    const draft = computeDraftStateFromSheet();
-
-    // 1. Sync Search to Desktop
-    const deskSearch = document.getElementById('filter-search-input');
-    if (deskSearch) deskSearch.value = draft.search;
-
-    // 2. Sync Academies
-    document.querySelectorAll('#filters-sidebar input[name="academy"]').forEach(cb => {
-      cb.checked = draft.academies.includes(cb.value);
-    });
-
-    // 3. Sync Program Levels
-    document.querySelectorAll('#filters-sidebar input[name="programLevel"]').forEach(cb => {
-      cb.checked = draft.programLevels.includes(cb.value);
-    });
-
-    // 4. Sync Skill Levels
-    document.querySelectorAll('#filters-sidebar input[name="level"]').forEach(cb => {
-      cb.checked = draft.levels.includes(cb.value);
-    });
-
-    // 5. Sync Durations
-    document.querySelectorAll('#filters-sidebar input[name="duration"]').forEach(cb => {
-      cb.checked = draft.durations.includes(cb.value);
-    });
-
-    // 6. Sync Price
-    const deskPrice = document.getElementById('filter-price-range');
-    if (deskPrice) {
-      deskPrice.value = draft.maxPrice;
-      const display = document.getElementById('price-max-display');
-      if (display) display.textContent = `₹${draft.maxPrice.toLocaleString('en-IN')}`;
-    }
-
-    // 7. Sync Placement
-    const deskPlacement = document.getElementById('filter-placement');
-    if (deskPlacement) deskPlacement.checked = draft.placement;
-
+    const draft = readStateFrom('sheet');
+    applyStateTo('desktop', draft);
     closeSheet();
-    renderCourses();
+    emitCatalogueEvent('catalogue_sheet_apply', { filter_groups: activeGroupKeys(draft).length, has_search: !!draft.search });
+    renderCourses({ history: 'push' });
   }
-
   function resetDraftFilters() {
-    sheet.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-      if (cb.id === 'sheet-verified-certificate') cb.checked = true;
-      else cb.checked = false;
-    });
-    if (sheetPriceRange) {
-      sheetPriceRange.value = 90000;
-      if (sheetPriceBadge) sheetPriceBadge.textContent = 'Up to ₹90,000+';
-    }
-    if (sheetSearch) {
-      sheetSearch.value = '';
-      if (sheetSearchClear) sheetSearchClear.style.display = 'none';
-    }
+    applyStateTo('sheet', emptyState());
     updateSheetPreviewCount();
   }
 
-  // Event Listeners for Sheet controls
   openBtn.addEventListener('click', openSheet);
   closeBtn?.addEventListener('click', closeSheet);
   backdrop?.addEventListener('click', closeSheet);
   resetBtn?.addEventListener('click', resetDraftFilters);
   applyBtn?.addEventListener('click', applyDraftFilters);
 
-  // Live input changes in sheet
-  sheet.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener('change', updateSheetPreviewCount);
-  });
-
-  sheetPriceRange?.addEventListener('input', (e) => {
-    const val = parseInt(e.target.value, 10);
-    if (sheetPriceBadge) {
-      sheetPriceBadge.textContent = val >= 85000 ? 'Up to ₹90,000+' : `Up to ₹${val.toLocaleString('en-IN')}`;
-    }
-    updateSheetPreviewCount();
-  });
-
+  sheet.addEventListener('change', (e) => { if (e.target && e.target.matches('input[type="checkbox"]')) updateSheetPreviewCount(); });
+  sheetPriceRange?.addEventListener('input', () => { updatePriceDisplay('sheet'); updateSheetPreviewCount(); });
   sheetSearch?.addEventListener('input', (e) => {
-    if (sheetSearchClear) {
-      sheetSearchClear.style.display = e.target.value ? 'flex' : 'none';
-    }
+    if (sheetSearchClear) sheetSearchClear.style.display = e.target.value ? 'flex' : 'none';
     updateSheetPreviewCount();
   });
-
   sheetSearchClear?.addEventListener('click', () => {
     if (sheetSearch) sheetSearch.value = '';
     sheetSearchClear.style.display = 'none';
@@ -954,30 +1077,14 @@ function initMobileFilterSheet() {
   // Keyboard accessibility (ESC closes, focus trap)
   document.addEventListener('keydown', (e) => {
     if (!sheet.classList.contains('open')) return;
-
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeSheet();
-      return;
-    }
-
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
     if (e.key === 'Tab') {
       const focusables = Array.from(sheet.querySelectorAll('button, input, [tabindex="0"]')).filter(el => !el.disabled && el.offsetParent !== null);
       if (focusables.length === 0) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
-
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      if (e.shiftKey) { if (document.activeElement === first) { e.preventDefault(); last.focus(); } }
+      else if (document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 }
@@ -990,38 +1097,30 @@ function initQuickTrackTabs() {
   container.addEventListener('click', (e) => {
     const btn = e.target.closest('.quick-track-btn');
     if (!btn) return;
-
     container.querySelectorAll('.quick-track-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-
     const track = btn.dataset.track;
-
     document.querySelectorAll('#filters-sidebar input[name="programLevel"]').forEach(cb => cb.checked = false);
     const placementCb = document.getElementById('filter-placement');
     if (placementCb) placementCb.checked = false;
-
     if (track === 'all') {
-      // Nothing checked -> shows all 109 programs
+      // nothing checked → every programme
     } else if (track === 'placement') {
       if (placementCb) placementCb.checked = true;
     } else {
       const matchCb = Array.from(document.querySelectorAll('#filters-sidebar input[name="programLevel"]')).find(cb => cb.value.includes(track) || track.includes(cb.value));
       if (matchCb) matchCb.checked = true;
     }
-
-    renderCourses();
+    renderCourses({ history: 'push' });
   });
 }
 
 function syncQuickTrackTabState() {
   const container = document.getElementById('courses-quick-tracks');
   if (!container) return;
-
   const checkedLevels = Array.from(document.querySelectorAll('#filters-sidebar input[name="programLevel"]:checked')).map(cb => cb.value);
   const placementChecked = document.getElementById('filter-placement')?.checked || false;
-
   container.querySelectorAll('.quick-track-btn').forEach(b => b.classList.remove('active'));
-
   if (placementChecked && checkedLevels.length === 0) {
     container.querySelector('.quick-track-btn[data-track="placement"]')?.classList.add('active');
   } else if (checkedLevels.length === 1) {
