@@ -89,7 +89,9 @@ assert(
   'Trust section contains ZERO corrupted characters'
 );
 const trustSvgs = trustMatch ? (trustMatch[1].match(/<svg/g) || []).length : 0;
-assert(trustSvgs === 6, `Trust section contains exactly 6 vector SVGs (got ${trustSvgs})`);
+// One vector icon per trust indicator; the indicator list is driven by the approved facts (Phase 03B), so derive the count.
+const trustItems = trustMatch ? (trustMatch[1].match(/class="trust-item(?:\s|")/g) || []).length : 0;
+assert(trustItems >= 6 && trustSvgs === trustItems, `Trust section has one vector SVG per trust indicator (${trustSvgs} SVGs for ${trustItems} indicators)`);
 
 // 5. Check Footer Contact Section
 console.log('\n--- 5. Testing Footer Contact Section ---');

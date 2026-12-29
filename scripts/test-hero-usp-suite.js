@@ -61,8 +61,14 @@ if (heroStatsMatch) {
 
 // 2. Check Other Legitimate Website Sections Retain Counts
 console.log('\n--- 2. Testing Non-Regression of Other Legit Sections ---');
-assert(html.includes('5,000+ Students'), 'Announcement bar retains 5,000+ Students count');
-assert(html.includes('Students Trained') && html.includes('5,000+'), 'Stats section retains 5,000+ Students Trained count');
+// Expectations derive from the approved institutional record (data/institutional-facts.json), never from a literal.
+const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
+const trained = FACTS.students.trained;
+assert(new RegExp(`<span class="canonical-students-trained"[^>]*>${trained.display.replace('+', '\\+')}</span>\\s*Students Trained`).test(html), `Announcement bar carries the approved ${trained.display} Students Trained count`);
+const studentsCard = html.match(/<div class="stat-card"[^>]*data-count="(\d+)"[^>]*>[\s\S]{0,900}?Students Trained/);
+assert(studentsCard && Number(studentsCard[1]) === trained.value, `Stats section counter settles on the approved figure (${trained.value})`);
+assert(!/\b5,000\+|\b5000\+/.test(html), 'No superseded 5,000+ student figure remains anywhere on the homepage');
+assert(!/data-stat="rating"|Average Rating/.test(html), 'No unsupported aggregate rating card on the homepage');
 
 // 3. Check CSS Styling Rules
 console.log('\n--- 3. Testing CSS Architecture (styles.css) ---');

@@ -123,7 +123,8 @@ if (blogPosting) {
   check(blogPosting.headline && blogPosting.headline.includes('Will Your Skills Still Be Valuable'), 'BlogPosting headline is correct');
   check(blogPosting.author && blogPosting.author.name === 'Waseeullah Mansoori', 'BlogPosting author is Waseeullah Mansoori');
   check(blogPosting.datePublished === '2026-10-18T12:00:00+05:30', 'BlogPosting datePublished is set to actual 18 Oct 2026 date');
-  check(blogPosting.publisher && blogPosting.publisher.name === 'Nova Skills Education Institute', 'BlogPosting publisher is Nova Skills');
+  const BRAND = require('../lib/build/institutional-facts').getPublicFacts().brand;
+  check(blogPosting.publisher && blogPosting.publisher.name === BRAND.name, `BlogPosting publisher is the approved business name (${BRAND.name})`);
   check(Array.isArray(blogPosting.citation) && blogPosting.citation.length >= 8, `BlogPosting citations present (${blogPosting.citation ? blogPosting.citation.length : 0} citations)`);
 }
 

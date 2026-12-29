@@ -125,7 +125,11 @@ if (jsonLdMatch) {
     assert(schema['@context'] === 'https://schema.org', 'Schema @context is https://schema.org');
     const types = Array.isArray(schema['@type']) ? schema['@type'] : [schema['@type']];
     assert(types.includes('Organization') && types.includes('EducationalOrganization') && types.includes('LocalBusiness'), 'Schema @type includes Organization, EducationalOrganization & LocalBusiness');
-    assert(schema.name === 'Nova Skills Education Institute', 'Schema name is accurate');
+    const BRAND = require('../lib/build/institutional-facts').getPublicFacts().brand;
+    assert(schema.name === BRAND.name, `Schema name is the approved business name (${BRAND.name})`);
+    assert(schema.alternateName === BRAND.alternateName, `Schema alternateName is the approved trading name (${BRAND.alternateName})`);
+    assert(!schema.foundingDate, 'Schema carries no unconfirmed foundingDate');
+    assert(!schema.aggregateRating, 'Schema carries no unsupported aggregateRating');
     assert(schema.url === 'https://novaskills.in/', 'Schema URL uses absolute HTTPS');
     assert(schema.logo && schema.logo.startsWith('https://novaskills.in/'), 'Schema logo uses absolute HTTPS');
     assert(schema.image && schema.image.startsWith('https://novaskills.in/'), 'Schema image uses absolute HTTPS');
@@ -342,7 +346,9 @@ assert(headersContent.includes('X-DNS-Prefetch-Control: on'), '_headers enables 
 
 // 12. META DESCRIPTION LENGTH VALIDATION (140-160 CHARACTERS)
 console.log('\n--- 12. Meta Description Length Validation ---');
-const pageDescMatch = indexHtml.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+// Attribute order is not significant in HTML; the description tag also carries a data-fact-attr marker since Phase 03B.
+const pageDescTag = (indexHtml.match(/<meta\b[^>]*\bname="description"[^>]*>/i) || [''])[0];
+const pageDescMatch = pageDescTag.match(/\bcontent="([^"]+)"/i);
 assert(pageDescMatch && pageDescMatch[1].length >= 140 && pageDescMatch[1].length <= 160, `index.html meta description length is within 140–160 chars (${pageDescMatch ? pageDescMatch[1].length : 0} chars)`);
 
 // 13. ZERO BROKEN LINKS & 404 ERROR VALIDATION

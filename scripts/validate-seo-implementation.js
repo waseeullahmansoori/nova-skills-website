@@ -74,7 +74,8 @@ assert(cdHtml.includes('canUrl = \'https://novaskills.in/course-detail.html?id='
 // 3. Validate courses.html
 console.log('\n--- 3. Validating courses.html ---');
 const cHtml = fs.readFileSync(path.join(ROOT_DIR, 'courses.html'), 'utf8');
-assert(cHtml.includes('<title>109+ Job-Oriented Courses Across 12 Academies | Nova Skills</title>'), 'courses.html title updated to 109+ standard');
+const liveCounts = require('../lib/build/institutional-facts').counts();
+assert(cHtml.includes(`<title>${liveCounts.courses}+ Job-Oriented Courses Across ${liveCounts.academies} Academies | Nova Skills</title>`), `courses.html title carries the live counts (${liveCounts.courses}+ / ${liveCounts.academies})`);
 assert(cHtml.includes('<link rel="canonical" href="https://novaskills.in/courses" />') || cHtml.includes('<link rel="canonical" href="https://novaskills.in/courses.html" />'), 'courses.html has strict canonical');
 
 // 4. Validate n8n static blog post

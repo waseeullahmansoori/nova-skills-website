@@ -140,7 +140,9 @@ renderedFiles.forEach(file => {
   if (!course) return;
 
   // Check that rating row does NOT have manufactured strings
-  if (content.includes('student reviews) •') && !content.includes('Verified Course Review')) {
+  // A course-level star score or a verification label is unsupported until the review source is confirmed (Phase 03B).
+  const ratingRow = (content.match(/<div class="course-rating-row"[\s\S]*?<\/div>/) || [''])[0];
+  if (/rating-num"[^>]*>\s*\d(?:\.\d)?\s*</.test(ratingRow) || /\(\s*\d+\s*(?:student )?reviews?\)/i.test(ratingRow) || content.includes('Verified Course Review') || content.includes('Google Verified')) {
     bogusRatingFound++;
     console.error(`  ❌ Fabricated rating row found in ${file}`);
   }
