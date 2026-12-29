@@ -6,6 +6,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(ROOT_DIR, 'js', 'icon-system.js'));
 const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
 const NovaCredibility = require(path.join(ROOT_DIR, 'js', 'credibility-data.js'));
+const { rewriteAssetVersions } = require(path.join(ROOT_DIR, 'lib', 'build', 'asset-versions.js'));
 
 const NS_COURSES = NovaCourseData.getPublishedCourses();
 const NS_ACADEMIES = NovaCourseData.getAllAcademies();
@@ -153,6 +154,20 @@ const ACADEMY_SLUG_MAP = {
 
 function getAcademySlug(id) {
   return ACADEMY_SLUG_MAP[id] || id || '';
+}
+
+/** Curricula store module assignments either as a string or as { title, description, deliverables } (NEW-19). */
+function formatAssignmentText(assignment) {
+  if (!assignment) return '';
+  if (typeof assignment === 'string') return assignment;
+  if (typeof assignment === 'object') {
+    const parts = [assignment.title, assignment.description || assignment.task || assignment.brief].filter(Boolean);
+    const deliverables = Array.isArray(assignment.deliverables) ? assignment.deliverables.filter(Boolean) : [];
+    let text = parts.join(': ');
+    if (deliverables.length) text += (text ? ' Deliverables: ' : 'Deliverables: ') + deliverables.join('; ');
+    return text;
+  }
+  return String(assignment);
 }
 
 function escapeHTML(str) {
@@ -359,10 +374,10 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
       "@id": `${canonicalUrl}#faq`,
       "mainEntity": detailData.faq.map(item => ({
         "@type": "Question",
-        "name": item.question,
+        "name": item.question || item.q,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": item.answer
+          "text": item.answer || item.a
         }
       }))
     };
@@ -736,7 +751,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
 
           <div class="module-footer-meta">
             ${mod.hands_on_practice ? `<div><strong>🛠️ Hands-on Lab:</strong> ${escapeHTML(mod.hands_on_practice)}</div>` : ''}
-            ${mod.assignment ? `<div><strong>📝 Practical Assignment:</strong> ${escapeHTML(mod.assignment)}</div>` : ''}
+            ${mod.assignment ? `<div><strong>📝 Practical Assignment:</strong> ${escapeHTML(formatAssignmentText(mod.assignment))}</div>` : ''}
             ${mod.business_application ? `<div><strong>💼 Commercial Application:</strong> ${escapeHTML(mod.business_application)}</div>` : ''}
             ${mod.expected_outcome ? `<div><strong>🎯 Expected Outcome:</strong> ${escapeHTML(mod.expected_outcome)}</div>` : ''}
           </div>
@@ -935,11 +950,13 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     else if (Array.isArray(detailData.portfolio)) buildsArray = detailData.portfolio;
     const buildTitles = buildsArray.map(b => (typeof b === 'object' && b !== null) ? (b.title || b.name || '') : String(b));
     faqHtml = detailData.faq.map((item, fIdx) => {
-      let answer = item.answer || (buildTitles.length > 0 ? `You will build production-grade projects: ${buildTitles.slice(0, 2).join(' and ')}, resulting in portfolio-ready case studies.` : '');
+      // Some curricula use short keys (q/a) for FAQ entries (archviz-mastery, microsoft-copilot, tally-gst)
+      const question = item.question || item.q || '';
+      let answer = item.answer || item.a || (buildTitles.length > 0 ? `You will build production-grade projects: ${buildTitles.slice(0, 2).join(' and ')}, resulting in portfolio-ready case studies.` : '');
       return `
         <div class="faq-item">
           <button class="faq-question" aria-expanded="${fIdx === 0 ? 'true' : 'false'}">
-            <span>${escapeHTML(item.question)}</span>
+            <span>${escapeHTML(question)}</span>
             <span class="faq-icon">${fIdx === 0 ? '−' : '+'}</span>
           </button>
           <div class="faq-answer" ${fIdx === 0 ? '' : 'hidden'}>
@@ -1546,7 +1563,8 @@ function validateCourseHtml(baseCourse, html) {
 function runBuild() {
   console.log('=== FULL 109-COURSE SEO ROLLOUT (12 BATCHES) ===\n');
 
-  const templateHtml = fs.readFileSync(path.join(ROOT_DIR, 'course-detail.html'), 'utf8');
+  const TEMPLATE_PATH = path.join(ROOT_DIR, 'course-detail.html');
+  const templateHtml = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   const renderedMap = {};
   const staticOutDir = path.join(ROOT_DIR, '_rendered_courses');
   fs.mkdirSync(staticOutDir, { recursive: true });
@@ -1569,7 +1587,7 @@ function runBuild() {
     console.log(`------------------------------------------------------------`);
 
     for (const course of batchCourses) {
-      const html = generateStaticCourseHtml(course.id, templateHtml);
+      const html = rewriteAssetVersions(generateStaticCourseHtml(course.id, templateHtml), TEMPLATE_PATH).html;
       validateCourseHtml(course, html);
 
       renderedMap[course.id] = html;
@@ -1588,7 +1606,7 @@ function runBuild() {
   }
 
   // Generate 404 page
-  const notFoundHtml = generateNotFoundHtml(templateHtml);
+  const notFoundHtml = rewriteAssetVersions(generateNotFoundHtml(templateHtml), TEMPLATE_PATH).html;
   fs.writeFileSync(path.join(staticOutDir, '404.html'), notFoundHtml, 'utf8');
 
   // Build functions/ directory for Cloudflare Pages Functions
@@ -1601,7 +1619,7 @@ function runBuild() {
   const renderedJsPath = path.join(functionsDir, '_rendered_courses.js');
   const renderedJsContent = `/**
  * Pre-rendered Course HTML Dictionary for Cloudflare Pages Edge Middleware
- * Generated at ${new Date().toISOString()}
+ * Generated by scripts/build-course-pages.js from data/courses.json (deterministic: no build timestamp)
  * Total Pre-rendered Courses: ${totalCoursesProcessed}
  */
 

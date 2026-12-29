@@ -102,3 +102,156 @@
   X-Robots-Tag: noindex, follow
   Cache-Control: public, max-age=86400, must-revalidate
 
+
+# 12. Internal and development files that live in the repository root (Phase 03A, NEW-12).
+#     Cloudflare Pages serves the whole repository, so keep these out of search indexes until a
+#     dedicated build output directory is configured in the Pages dashboard (Phase 13).
+/docs/*
+  X-Robots-Tag: noindex, nofollow
+
+/scripts/*
+  X-Robots-Tag: noindex, nofollow
+
+/lib/*
+  X-Robots-Tag: noindex, nofollow
+
+/worker/*
+  X-Robots-Tag: noindex, nofollow
+
+/cloudflare-worker/*
+  X-Robots-Tag: noindex, nofollow
+
+/supabase/*
+  X-Robots-Tag: noindex, nofollow
+
+/database/*
+  X-Robots-Tag: noindex, nofollow
+
+/google-apps-script/*
+  X-Robots-Tag: noindex, nofollow
+
+/artifacts/*
+  X-Robots-Tag: noindex, nofollow
+
+/COURSE-IMAGE-INTEGRATION-REPORT.csv
+  X-Robots-Tag: noindex, nofollow
+
+/Code.gs
+  X-Robots-Tag: noindex, nofollow
+
+/README.md
+  X-Robots-Tag: noindex, nofollow
+
+/deep_clean_encoding.py
+  X-Robots-Tag: noindex, nofollow
+
+/fix_index_corruptions.py
+  X-Robots-Tag: noindex, nofollow
+
+/nova-city-image-relevance-audit.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-final-93-id-image-production-release-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-image-fix-228-file-manifest.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-image-fix-city-pathways.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-image-fix-legacy-assets.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-image-fix-regression.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-image-fix-responsive-qa.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-phase09-production-release-manifest.json
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-audit.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-content-matrix.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-content-specificity.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-content.json
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-curriculum.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-master-inventory.json
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-qa-scorecard.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-research.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-course-research.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-final-architecture.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-global-audit.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-implementation-validation.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-109-seo-geo-validation.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-content-architecture-framework.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-course-architecture.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-course-content-specs.json
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-course-dependency-map.json
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-global-course-content-fix-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-production-release-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step02-academy-banner-correction-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step10-production-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step10-production-scorecard.csv
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step11-release-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step6-implementation-summary.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step7-global-qa-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step8-seo-geo-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step9-final-predeployment-report.md
+  X-Robots-Tag: noindex, nofollow
+
+/nova-skills-step9-final-scorecard.csv
+  X-Robots-Tag: noindex, nofollow

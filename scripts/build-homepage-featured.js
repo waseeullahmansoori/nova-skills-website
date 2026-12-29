@@ -190,11 +190,12 @@ function updateHomepage() {
 
   // 2. Sync all 6 Featured Course cards from canonical records
   const cardsHtml = FEATURED_CARD_SPECS.map(renderFeaturedCard).join('\n\n');
-  const gridRegex = /(<div class="courses-grid" id="courses-grid">)[\s\S]*?(?=\s*<\/div>\s*\r?\n\s*<!-- View All CTA -->)/;
+  // Consume the trailing whitespace before the closing </div> so repeated builds do not accumulate blank lines
+  const gridRegex = /(<div class="courses-grid" id="courses-grid">)[\s\S]*?(?=<\/div>\s*\r?\n\s*<!-- View All CTA -->)/;
   if (!gridRegex.test(html)) {
     throw new Error('Could not locate #courses-grid inside index.html');
   }
-  html = html.replace(gridRegex, `$1\n\n${cardsHtml}\n`);
+  html = html.replace(gridRegex, `$1\n\n${cardsHtml}\n        `);
 
   // 3. Sync canonical global count spans + View All link
   const totalCount = CourseData.getGlobalCourseCount();

@@ -34,13 +34,49 @@ const EXCLUDED_FILES = new Set([
   'blog-detail.html'
 ]);
 
-function getFormattedDate(filePath) {
+/**
+ * <lastmod> source (deterministic):
+ *   - a file that is committed and unmodified → date of the last commit that touched it;
+ *   - a file with uncommitted changes, an untracked file, or no git available → today.
+ * Filesystem mtimes were used before; they are the checkout time on every fresh clone, so each
+ * build rewrote all 212 dates and the sitemap could never be reproduced (Phase 03A, NEW-15).
+ */
+const { execFileSync } = require('child_process');
+let gitDateMap = null;
+let gitDirtySet = null;
+
+function loadGitState() {
+  if (gitDateMap !== null) return;
+  gitDateMap = new Map();
+  gitDirtySet = new Set();
   try {
-    const stats = fs.statSync(filePath);
-    return stats.mtime.toISOString().split('T')[0];
+    const log = execFileSync('git', ['log', '--format=%x00%cs', '--name-only', '--no-renames'], {
+      cwd: ROOT_DIR, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore']
+    });
+    let current = null;
+    for (const line of log.split('\n')) {
+      if (line.charCodeAt(0) === 0) { current = line.slice(1).trim(); continue; }
+      const file = line.trim();
+      if (file && current && !gitDateMap.has(file)) gitDateMap.set(file, current);
+    }
+    const status = execFileSync('git', ['status', '--porcelain', '-z', '--untracked-files=all'], {
+      cwd: ROOT_DIR, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore']
+    });
+    for (const entry of status.split('\0')) {
+      if (entry.length > 3) gitDirtySet.add(entry.slice(3));
+    }
   } catch (err) {
-    return new Date().toISOString().split('T')[0];
+    gitDateMap = new Map();
+    gitDirtySet = new Set();
   }
+}
+
+function getFormattedDate(filePath) {
+  loadGitState();
+  const today = new Date().toISOString().split('T')[0];
+  const rel = path.relative(ROOT_DIR, filePath).split(path.sep).join('/');
+  if (gitDirtySet.has(rel)) return today;
+  return gitDateMap.get(rel) || today;
 }
 
 function escapeXml(str) {
@@ -145,11 +181,12 @@ function generateSitemap() {
     console.error('Error loading published courses for sitemap:', err);
   }
 
+  // The served course page is the pre-rendered snapshot, so its own last change is the honest lastmod
   const courseTemplateDate = getFormattedDate(path.join(ROOT_DIR, 'course-detail.html'));
   courses.forEach((course) => {
-    const courseJsonPath = path.join(ROOT_DIR, 'data', 'courses', `${course.id}.json`);
-    const courseLastMod = fs.existsSync(courseJsonPath)
-      ? getFormattedDate(courseJsonPath)
+    const snapshotPath = path.join(ROOT_DIR, '_rendered_courses', `${course.id}.html`);
+    const courseLastMod = fs.existsSync(snapshotPath)
+      ? getFormattedDate(snapshotPath)
       : courseTemplateDate;
 
     urlEntries.push({

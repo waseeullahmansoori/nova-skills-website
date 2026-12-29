@@ -3639,7 +3639,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
 
           <div class="module-footer-meta">
             ${mod.hands_on_practice ? `<div><strong>🛠️ Hands-on Lab:</strong> ${escapeHTML(mod.hands_on_practice)}</div>` : ''}
-            ${mod.assignment ? `<div><strong>📝 Practical Assignment:</strong> ${escapeHTML(mod.assignment)}</div>` : ''}
+            ${mod.assignment ? `<div><strong>📝 Practical Assignment:</strong> ${escapeHTML(formatAssignmentText(mod.assignment))}</div>` : ''}
             ${mod.business_application ? `<div><strong>💼 Commercial Application:</strong> ${escapeHTML(mod.business_application)}</div>` : ''}
             ${mod.expected_outcome ? `<div><strong>🎯 Expected Outcome:</strong> ${escapeHTML(mod.expected_outcome)}</div>` : ''}
           </div>
@@ -4596,6 +4596,20 @@ function injectCourseSchema(course, courseImg, canonicalUrl, detailData = null) 
   scriptTag.type = 'application/ld+json';
   scriptTag.textContent = JSON.stringify(rootSchema, null, 2);
   document.head.appendChild(scriptTag);
+}
+
+/** Curricula store module assignments either as a string or as { title, description, deliverables } (NEW-19). */
+function formatAssignmentText(assignment) {
+  if (!assignment) return '';
+  if (typeof assignment === 'string') return assignment;
+  if (typeof assignment === 'object') {
+    const parts = [assignment.title, assignment.description || assignment.task || assignment.brief].filter(Boolean);
+    const deliverables = Array.isArray(assignment.deliverables) ? assignment.deliverables.filter(Boolean) : [];
+    let text = parts.join(': ');
+    if (deliverables.length) text += (text ? ' Deliverables: ' : 'Deliverables: ') + deliverables.join('; ');
+    return text;
+  }
+  return String(assignment);
 }
 
 function escapeHTML(str) {
