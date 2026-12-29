@@ -154,9 +154,12 @@
           uiDisplayLabel: NEUTRAL_TAX_DISCLOSURE
         },
         installment: c.pricing.installment,
-        rating: ui.rating === null ? null : (ui.rating || 4.8),
-        reviews: ui.reviews === null ? null : (ui.reviews || 120),
-        students: ui.students === null ? null : (ui.students || 500),
+        // No fabricated defaults: a course without a recorded rating/review/enrolment value stays null (Phase 03B).
+        // Per-course ratings, review counts and enrolment numbers are published only when
+        // data/institutional-facts.json allows it (owner has not confirmed their source).
+        rating: (_publish.rating && typeof ui.rating === 'number') ? ui.rating : null,
+        reviews: (_publish.rating && typeof ui.reviews === 'number') ? ui.reviews : null,
+        students: (_publish.students && typeof ui.students === 'number') ? ui.students : null,
         featured: Boolean(ui.featured),
         tags: Array.isArray(ui.tags) ? ui.tags : [],
         liveProjects: typeof proj.primaryCount === 'number' ? proj.primaryCount : null,
@@ -182,12 +185,38 @@
     return c;
   }
 
+  /** Node only: minimal public institutional facts (browser builds receive them inside NS_CANONICAL_META). */
+  function readInstitutionNode(rootDir, fs, path) {
+    try {
+      var f = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'institutional-facts.json'), 'utf8'));
+      return {
+        name: f.brand.name,
+        studentsTrained: f.students.trained.display,
+        studentsTrainedLabel: f.students.trained.label,
+        msmeLabel: f.msme.label,
+        msmePageUrl: f.msme.pageUrl,
+        classroomCity: f.delivery.classroom.city,
+        classroomState: f.delivery.classroom.state,
+        aggregateRatingPublishable: f.reviews.aggregateRatingPublishable === true,
+        perCourseRatingPublishable: f.reviews.perCourseRatingPublishable === true,
+        perCourseEnrolmentCountsPublishable: f.students.perCourseEnrolmentCountsPublishable === true
+      };
+    } catch (e) { return null; }
+  }
+
+  var _publish = { rating: false, students: false };
+
   function loadStore() {
     if (isNode) {
       if (!_nodeCache) {
         var fs = require('fs');
         var path = require('path');
         var rootDir = path.resolve(__dirname, '..');
+        var institutionNode = readInstitutionNode(rootDir, fs, path);
+        _publish = {
+          rating: !!(institutionNode && institutionNode.perCourseRatingPublishable),
+          students: !!(institutionNode && institutionNode.perCourseEnrolmentCountsPublishable)
+        };
         var coursesDoc = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'courses.json'), 'utf8'));
         var academiesDoc = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'academies.json'), 'utf8'));
         var runtimeCourses = (coursesDoc.courses || []).map(toRuntimeCourse);
@@ -199,7 +228,8 @@
         _nodeCache = {
           meta: {
             version: coursesDoc.version,
-            approvedStartingPrice: coursesDoc.approvedStartingPrice || APPROVED_STARTING_PRICE
+            approvedStartingPrice: coursesDoc.approvedStartingPrice || APPROVED_STARTING_PRICE,
+            institution: institutionNode
           },
           courses: runtimeCourses,
           academies: runtimeAcademies
@@ -331,6 +361,27 @@
     document.querySelectorAll('.canonical-starting-price').forEach(function (el) {
       el.textContent = formatPriceINR(getCanonicalStartingPrice());
     });
+    var inst = getInstitution();
+    if (inst && inst.studentsTrained) {
+      document.querySelectorAll('.canonical-students-trained').forEach(function (el) {
+        el.textContent = inst.studentsTrained;
+      });
+    }
+  }
+
+  /** Approved public institutional facts (owner-confirmed; see data/institutional-facts.json). */
+  function getInstitution() {
+    return loadStore().meta.institution || null;
+  }
+
+  /** Per-course rating / review / enrolment numbers are only rendered when the facts file allows it. */
+  function isCourseStatsPublishable(kind) {
+    var inst = getInstitution();
+    if (!inst) return false;
+    if (kind === 'rating') return inst.perCourseRatingPublishable === true;
+    if (kind === 'students') return inst.perCourseEnrolmentCountsPublishable === true;
+    if (kind === 'aggregate') return inst.aggregateRatingPublishable === true;
+    return false;
   }
 
   function getCanonicalStartingPrice() {
@@ -559,6 +610,8 @@
     getTotalCoursesCount: getTotalCoursesCount,
     getTotalAcademiesCount: getTotalAcademiesCount,
     hydrateDOM: hydrateDOM,
+    getInstitution: getInstitution,
+    isCourseStatsPublishable: isCourseStatsPublishable,
     getCanonicalStartingPrice: getCanonicalStartingPrice,
     isCourseDemoEligible: isCourseDemoEligible,
     getCourseDetailUrl: getCourseDetailUrl,

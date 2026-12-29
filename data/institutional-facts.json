@@ -1,0 +1,276 @@
+{
+  "version": "2026-12-29",
+  "notes": [
+    "Single approved source of public institutional facts consumed by generators, templates (data-fact markers), the runtime data bundle (NS_CANONICAL_META.institution) and scripts/validate-institutional-claims.js.",
+    "Every claim carries publishable, sourceCategory and (where known) confirmedOn. A claim with publishable=false must never reach generated HTML; the build only exposes the public projection from lib/build/institutional-facts.js.",
+    "Private supporting evidence, registration documents, consent records and verification notes live outside this repository (NovaSkills-Audit-2027/PHASE_03B/_private). Do not add them here."
+  ],
+  "brand": {
+    "name": "Nova Skills",
+    "legalName": "Nova Skills",
+    "alternateName": "Nova Skills Education Institute",
+    "tagline": "LEARN • GROW • ACHIEVE",
+    "website": "https://novaskills.in/",
+    "logo": "https://novaskills.in/branding%20content/Logo.svg",
+    "sourceCategory": "udyam_registration_public_record",
+    "publishable": true
+  },
+  "msme": {
+    "status": "registered",
+    "label": "MSME Registered Enterprise",
+    "linkText": "View MSME Registration",
+    "pageUrl": "/msme-registration/",
+    "udyamRegistrationNumber": "UDYAM-UP-70-0042099",
+    "enterpriseType": "Micro (Services)",
+    "nicClassification": "85499 — Other educational services n.e.c.",
+    "dateOfRegistration": "2026-11-17",
+    "dateOfCommencement": "2026-11-15",
+    "issuingAuthority": "Ministry of Micro, Small and Medium Enterprises, Government of India",
+    "verifyUrl": "https://udyamregistration.gov.in/Udyam_Verify.aspx",
+    "certificateImage": "/public/images/msme/nova-skills-msme-udyam-certificate.webp",
+    "certificateThumbnail": "/public/images/msme/nova-skills-msme-certificate-thumbnail.webp",
+    "certificatePdf": "/public/documents/nova-skills-msme-udyam-certificate.pdf",
+    "disclaimer": "Udyam registration is an enterprise registration under the Ministry of Micro, Small and Medium Enterprises, Government of India. It does not constitute academic accreditation, government approval of courses or a government-issued qualification.",
+    "sourceCategory": "udyam_registration_public_record",
+    "publishable": true
+  },
+  "iso": {
+    "status": "application_submitted",
+    "certified": false,
+    "publicClaimAllowed": false,
+    "approvedWording": null,
+    "reason": "Owner confirmed on 2026-12-29 that an ISO certification application has been submitted and certification is not yet confirmed. No certificate on file.",
+    "sourceCategory": "owner_confirmed",
+    "confirmedOn": "2026-12-29",
+    "publishable": false
+  },
+  "skillIndia": {
+    "ownerStatedDesignation": "Skill India Registered Training Partner",
+    "verificationStatus": "unverified",
+    "publicClaimAllowed": false,
+    "requiredEvidence": [
+      "legal entity named on the registration",
+      "exact programme and designation",
+      "registration identifier",
+      "validity / active status",
+      "scope of affiliation",
+      "permission to use official branding",
+      "official verification URL"
+    ],
+    "reason": "No supporting document, identifier or verification URL exists in the repository or the authorised project materials. The public claim stays unpublished until the evidence above is verified.",
+    "sourceCategory": "owner_confirmed",
+    "confirmedOn": "2026-12-29",
+    "publishable": false
+  },
+  "students": {
+    "trained": {
+      "value": 500,
+      "display": "500+",
+      "label": "500+ Students Trained",
+      "sentence": "More than 500 students trained.",
+      "scope": "institution-wide",
+      "notPermittedAs": [
+        "placed students",
+        "successful careers",
+        "verified reviews",
+        "students earning income",
+        "guaranteed outcomes",
+        "per-course or per-city enrolment"
+      ],
+      "sourceCategory": "owner_confirmed",
+      "confirmedOn": "2026-12-29",
+      "publishable": true
+    },
+    "perCourseEnrolmentCountsPublishable": false,
+    "perCourseEnrolmentNote": "data/courses.json carries per-course `students` values that sum to more than 100,000 and contradict the approved institution-wide figure; they are not rendered until a verified source exists."
+  },
+  "reviews": {
+    "genuine": true,
+    "sources": "multiple (platform, rating, date and verification method not yet confirmed by the owner)",
+    "aggregateRatingPublishable": false,
+    "perCourseRatingPublishable": false,
+    "platformAttributionAllowed": false,
+    "neutralHeadings": [
+      "Student Feedback",
+      "Student Experiences",
+      "What Our Students Say",
+      "Learning Experiences at Nova Skills"
+    ],
+    "neutralSourceLabel": "Student feedback",
+    "sourceCategory": "owner_confirmed",
+    "confirmedOn": "2026-12-29",
+    "publishable": true
+  },
+  "testimonials": {
+    "genuine": true,
+    "newIdentifiableContentRequiresConsent": true,
+    "sourceCategory": "owner_confirmed",
+    "confirmedOn": "2026-12-29",
+    "publishable": true
+  },
+  "delivery": {
+    "classroom": {
+      "available": true,
+      "campusName": "Nova Skills Institute Campus",
+      "city": "Siddharth Nagar",
+      "state": "Uttar Pradesh",
+      "postalCode": "272153",
+      "country": "IN",
+      "statement": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+      "sourceCategory": "owner_confirmed",
+      "confirmedOn": "2026-12-29",
+      "publishable": true
+    },
+    "online": {
+      "available": true,
+      "statement": "Live online training across India, subject to individual course availability.",
+      "cityStatement": "Attend live online classes from your city. Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+      "sourceCategory": "owner_confirmed",
+      "confirmedOn": "2026-12-29",
+      "publishable": true
+    },
+    "otherPhysicalLocations": false
+  },
+  "contact": {
+    "phone": "+91 9695904440",
+    "phoneE164": "+91-9695904440",
+    "whatsapp": "https://wa.me/919695904440",
+    "email": "novaskills.official@gmail.com",
+    "openingHours": {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "19:00"
+    },
+    "googleMaps": "https://maps.app.goo.gl/tgHGkJ2NXf1ckZwS8",
+    "googleBusinessProfile": "https://share.google/ltSK5FfbuJ7U0kegw",
+    "sourceCategory": "existing_site_content",
+    "publishable": true
+  },
+  "social": {
+    "note": "Filled from the footer links that visitors can actually follow; JSON-LD sameAs must equal this list. Ownership of each profile is a pending business confirmation (item 22).",
+    "profiles": [
+      "https://www.facebook.com/NovaSkillsOfficial/",
+      "https://www.instagram.com/NovaSkillsOfficial/",
+      "https://www.linkedin.com/company/novaskillsofficial",
+      "https://www.youtube.com/@novaskillsofficial",
+      "https://x.com/NovaSkillsPro",
+      "https://in.pinterest.com/novaskillsofficial/",
+      "https://www.tumblr.com/blog/novaskillsofficial"
+    ],
+    "sourceCategory": "existing_site_content",
+    "reviewRequired": "Owner to confirm ownership of each profile and whether @novaskills_in (previously in twitter:site meta) is an owned account.",
+    "publishable": true,
+    "twitterHandle": "@NovaSkillsPro",
+    "evidence": "Footer links in components.js and index.html (the only profile URLs linked from the live site); founder Person sameAs uses the same five social URLs."
+  },
+  "founder": {
+    "name": "Waseeullah Mansoori",
+    "role": "Founder & Chief Learning Officer",
+    "profileUrl": "/blog/waseeullah-mansoori/",
+    "experienceStatement": "11+ years of professional experience in multimedia design, marketing and AI-assisted training",
+    "experienceScope": "personal professional experience, not the institution's operating history",
+    "sourceCategory": "existing_site_content",
+    "reviewRequired": true,
+    "publishable": true
+  },
+  "history": {
+    "foundingDatePublishable": false,
+    "reason": "Conflicting values on the site (founder timeline 2021, schema foundingDate 2024, Udyam commencement 15 Nov 2026). Suppressed until the owner confirms; the Udyam registration date remains published on the MSME page as a registration fact, not as a founding date.",
+    "sourceCategory": "unresolved"
+  },
+  "courseSelection": {
+    "policy": "independent",
+    "heading": "Explore Our Professional Courses",
+    "supportingCopy": "Choose a course that fits your interests, career goals, available time and budget. You can enrol in any one of these courses independently.",
+    "clarification": "You do not need to enrol in all four courses.",
+    "cardBadge": "Professional Course",
+    "decisionSupport": {
+      "heading": "Not Sure Which Course Is Right for You?",
+      "text": "Tell us about your interests, education and career goals. Our counsellors can help you understand your options before you enrol.",
+      "primaryCta": {
+        "label": "Help Me Choose a Course",
+        "href": "/contact/"
+      },
+      "secondaryCta": {
+        "label": "Explore All Courses",
+        "href": "/courses"
+      }
+    },
+    "sourceCategory": "owner_confirmed",
+    "confirmedOn": "2026-12-29",
+    "publishable": true
+  },
+  "careerSupport": {
+    "label": "Career Guidance and Placement Assistance",
+    "availability": "on eligible courses",
+    "description": "Resume and portfolio guidance, mock interviews and introductions to hiring connections on eligible courses. Enrolment does not guarantee a job offer, salary or employment outcome.",
+    "guaranteeAllowed": false,
+    "sourceCategory": "existing_site_content (Terms & Conditions section 8, data/placement-support.json)",
+    "publishable": true
+  },
+  "claims": {
+    "approvedTrustIndicators": [
+      "500+ Students Trained",
+      "{courseCount}+ Courses",
+      "{academyCount} Academies",
+      "Live Online Training",
+      "Classroom Training in Siddharth Nagar",
+      "MSME Registered Enterprise",
+      "Project-Based Learning",
+      "Career Guidance and Placement Assistance"
+    ],
+    "prohibitedPublicPhrases": [
+      "ISO Certified",
+      "ISO Accredited",
+      "ISO Approved",
+      "ISO Compliant",
+      "ISO 9001",
+      "ISO Verified",
+      "India's #1",
+      "India’s #1",
+      "India's No. 1",
+      "No. 1 Institute",
+      "Leading Institute",
+      "Most Trusted Institute",
+      "Best Institute",
+      "Government Recognised",
+      "Government Recognized",
+      "Government Approved",
+      "Government Certified",
+      "Government-Recognised",
+      "Govt. Recognised",
+      "Govt Recognised",
+      "Recognised Globally",
+      "Recognized Globally",
+      "Globally Accredited",
+      "Internationally Recognised",
+      "Internationally Recognized",
+      "Industry Certified",
+      "Industry-Certified",
+      "Guaranteed Placement",
+      "Guaranteed Job",
+      "Guaranteed Salary",
+      "Guaranteed Income",
+      "Placement Guarantee",
+      "Job Guarantee",
+      "100% Placement",
+      "100% Job",
+      "100% Success",
+      "Skill India Registered Training Partner",
+      "NSDC",
+      "Compulsory Professional",
+      "Compulsory Programs",
+      "Compulsory Courses",
+      "Mandatory Programs"
+    ],
+    "sourceCategory": "owner_confirmed + Phase 03B brief",
+    "publishable": false
+  }
+}

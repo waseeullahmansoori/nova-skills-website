@@ -32,6 +32,28 @@ for (const post of blogPostsRaw) {
 }
 
 const runtimeCourses = courseDataLayer.getAllCourses();
+// Public institutional facts for runtime components (footer, announcement bar, AI widget, counters).
+// Source: data/institutional-facts.json via lib/build/institutional-facts.js (public projection only).
+const institutionalFacts = require('../lib/build/institutional-facts').getPublicFacts();
+const runtimeInstitution = {
+  name: institutionalFacts.brand.name,
+  website: institutionalFacts.brand.website,
+  studentsTrained: institutionalFacts.students.trained.display,
+  studentsTrainedLabel: institutionalFacts.students.trained.label,
+  msmeLabel: institutionalFacts.msme.label,
+  msmePageUrl: institutionalFacts.msme.pageUrl,
+  classroomCity: institutionalFacts.delivery.classroom.city,
+  classroomState: institutionalFacts.delivery.classroom.state,
+  classroomStatement: institutionalFacts.delivery.classroom.statement,
+  onlineStatement: institutionalFacts.delivery.online.statement,
+  courseSelectionClarification: institutionalFacts.courseSelection.clarification,
+  careerSupportLabel: institutionalFacts.careerSupport.label,
+  phone: institutionalFacts.contact.phone,
+  email: institutionalFacts.contact.email,
+  aggregateRatingPublishable: institutionalFacts.reviews.aggregateRatingPublishable,
+  perCourseRatingPublishable: institutionalFacts.reviews.perCourseRatingPublishable,
+  perCourseEnrolmentCountsPublishable: institutionalFacts.perCourseEnrolmentCountsPublishable
+};
 const academyMetaList = (academiesJson.academies || []).map(a => ({ ...a }));
 
 const headerComment = `// ============================================================================
@@ -46,7 +68,8 @@ const NS_CANONICAL_META = ${JSON.stringify({
   version: canonicalMeta.version,
   schemaVersion: canonicalMeta.schemaVersion,
   totalCourses: runtimeCourses.length,
-  approvedStartingPrice: canonicalMeta.approvedStartingPrice
+  approvedStartingPrice: canonicalMeta.approvedStartingPrice,
+  institution: runtimeInstitution
 })};
 
 const NS_COURSES = ${JSON.stringify(runtimeCourses, null, 2)};
