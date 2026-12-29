@@ -1502,8 +1502,8 @@ function buildNavLinksHTML(page) {
 
     <!-- 3. ✨ AI CAREER ADVISOR -->
     <li>
-      <a href="/assessment.html" class="nav-link nav-ai-pill ${page === 'assessment' ? 'active' : ''}"${activeAria('assessment')} id="nav-link-ai">
-        <span class="ai-sparkle">✨</span> Career Advisor
+      <a href="/assessment.html" class="nav-link nav-advisor-pill ${page === 'assessment' ? 'active' : ''}"${activeAria('assessment')} id="nav-link-advisor">
+        Career Advisor
       </a>
     </li>
 

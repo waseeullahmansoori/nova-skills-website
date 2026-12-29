@@ -6281,7 +6281,7 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
    ============================================================ */
 
 /* AI Sparkle Pill */
-.nav-ai-pill {
+.nav-advisor-pill {
   background: rgba(5, 153, 168, 0.08);
   border: 1px solid rgba(5, 153, 168, 0.25) !important;
   color: #036b76 !important;
@@ -6289,23 +6289,10 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
   box-shadow: 0 2px 8px rgba(5, 153, 168, 0.12);
 }
 
-.nav-ai-pill:hover, .nav-ai-pill.active {
+.nav-advisor-pill:hover, .nav-advisor-pill.active {
   background: rgba(5, 153, 168, 0.16) !important;
   border-color: #036b76 !important;
   box-shadow: 0 4px 14px rgba(5, 153, 168, 0.2);
-}
-
-.ai-sparkle {
-  display: inline-block;
-  font-size: 1rem;
-  margin-right: 2px;
-  animation: sparkleGlow 2.5s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-@keyframes sparkleGlow {
-  0% { transform: scale(1) rotate(0deg); opacity: 0.85; }
-  100% { transform: scale(1.2) rotate(15deg); opacity: 1; }
 }
 
 /* Mega Menu Dropdown */
