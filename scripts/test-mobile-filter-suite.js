@@ -104,10 +104,10 @@ const defaultResults = filterAndSortCourses({
   durations: [],
   maxPrice: 100000,
   placement: false,
-  sort: 'popular'
+  sort: 'featured'
 });
 assert(defaultResults.length === 109, `TEST 01: Default state returns all 109 courses (got ${defaultResults.length})`);
-assert(defaultResults[0].featured === true, 'TEST 01: Default sort returns popular featured courses first');
+assert(defaultResults[0].featured === true, 'TEST 01: Default sort returns featured courses first (transparent default, no popularity metric)');
 
 // TEST 02 — ONE ACADEMY (digital-marketing)
 const dmResults = filterAndSortCourses({

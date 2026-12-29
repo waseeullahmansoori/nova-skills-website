@@ -124,7 +124,7 @@ async function run() {
       { name: 'course_graphic_design', url: 'http://127.0.0.1:8097/_rendered_courses/graphic-design-pro.html', active: 'Courses', snap: 'after_header_course_graphic_design_1440px.png' },
       { name: 'course_video_pro', url: 'http://127.0.0.1:8097/_rendered_courses/video-pro.html', active: 'Courses' },
       { name: 'course_detail_dyn', url: 'http://127.0.0.1:8097/course-detail.html?id=dm-professional', active: 'Courses' },
-      { name: 'assessment', url: 'http://127.0.0.1:8097/assessment.html', active: '✨ AI Career Advisor', snap: 'after_header_assessment_1440px.png' },
+      { name: 'assessment', url: 'http://127.0.0.1:8097/assessment.html', active: '✨ Career Advisor', snap: 'after_header_assessment_1440px.png' },
       { name: 'placements', url: 'http://127.0.0.1:8097/placements.html', active: 'Placements', snap: 'after_header_placements_1440px.png' },
       { name: 'contact', url: 'http://127.0.0.1:8097/contact/', active: 'Contact' },
       { name: 'blog_list', url: 'http://127.0.0.1:8097/blog.html', active: 'About' },
@@ -171,7 +171,7 @@ async function run() {
 
       assert(stats.annCount === 1 && stats.hdrCount === 1, `[${r.name}] Single global announcement + header container (zero duplicates)`);
       assert(stats.slide0 && stats.slide0.includes('Admissions Open for Upcoming Batches'), `[${r.name}] Announcement Slide 0 matches Homepage copy`);
-      assert(JSON.stringify(stats.topTexts) === JSON.stringify(['Home', 'Courses', 'Learning Locations', '✨ AI Career Advisor', 'Placements', 'About', 'Contact']), `[${r.name}] Exact 7-item top-nav hierarchy`);
+      assert(JSON.stringify(stats.topTexts) === JSON.stringify(['Home', 'Courses', 'Learning Locations', '✨ Career Advisor', 'Placements', 'About', 'Contact']), `[${r.name}] Exact 7-item top-nav hierarchy`);
       assert(stats.megaCount === 8, `[${r.name}] Courses mega-menu includes all 8 Homepage items`);
       const expActive = r.active ? [r.active] : [];
       assert(JSON.stringify(stats.activeTexts) === JSON.stringify(expActive), `[${r.name}] Active state === [${expActive.join(',')}] (got [${stats.activeTexts.join(',')}])`);

@@ -182,7 +182,7 @@ async function runTests() {
       const texts = links.map(a => a.innerText.trim());
       const locIdx = texts.findIndex(t => t === 'Learning Locations');
       const coursesIdx = texts.findIndex(t => t.startsWith('Courses'));
-      const aiIdx = texts.findIndex(t => t.includes('AI Career Advisor'));
+      const aiIdx = texts.findIndex(t => t.includes('Career Advisor'));
       const locEl = links[locIdx];
       const rect = locEl ? locEl.getBoundingClientRect() : null;
       const footerLink = Array.from(document.querySelectorAll('.footer-links a')).find(a => a.innerText.trim() === 'Learning Locations');
