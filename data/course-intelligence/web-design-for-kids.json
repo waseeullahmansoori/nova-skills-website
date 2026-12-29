@@ -1,0 +1,671 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "web-design-for-kids",
+  "canonicalName": "Web Design for Kids — HTML & CSS Foundations",
+  "simpleDisplayName": {
+   "value": "Web Design for Kids",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Children build their first web pages with HTML and CSS.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "kids",
+  "academyName": "Kids Tech Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=web-design-for-kids",
+  "coursePath": "/course-detail.html?id=web-design-for-kids",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Junior Web Designer",
+  "forChildren": true
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "learn_for_kids"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "kids_coding",
+    "web_development"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "short_skill",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "child"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Personal web page",
+    "Hobby website with images",
+    "Styled multi-page site"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Explaining what a webpage is.",
+    "Distinguishing a browser from a website.",
+    "Understanding what HTML does.",
+    "Understanding what CSS does.",
+    "Creating an HTML document.",
+    "Using headings and paragraphs.",
+    "Creating ordered and unordered lists.",
+    "Adding hyperlinks.",
+    "Adding images.",
+    "Managing local project files."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "children's courses: no career directions are presented"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": "Age 8–16 with guardian consent",
+   "evidence": "VERIFIED",
+   "source": "canonical eligibility.minimumAge/maximumAge",
+   "note": "curriculum text says \"Basic keyboard familiarity and ability to open and save file\" — age range needs business confirmation"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic keyboard familiarity and ability to open and save files.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Curiosity about websites, colors, and digital creation.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior coding experience, HTML/CSS knowledge, graphic design background, or paid software.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "No prerequisites. A great first step into typing code and creating digital web projects.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Creative children aged 10–16 interested in learning how websites work",
+    "Young artists and storytellers who want to publish their own digital projects",
+    "Students curious about coding who want to write genuine HTML and CSS",
+    "Young beginners transitioning from block coding to text-based markup and styling"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Students seeking professional full-stack or commercial web development",
+    "Learners wanting advanced JavaScript frameworks (React, Angular, Vue)",
+    "Anyone seeking production database, backend server, or e-commerce training"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior coding experience, HTML/CSS knowledge, graphic design background, or paid \""
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Laptop or desktop computer (Windows, macOS, or Linux) with keyboard and mouse/trackpad.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, macOS, or Linux",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "Visual Studio Code",
+    "Web Browser DevTools",
+    "Raspberry Pi Projects",
+    "Canva (Optional)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [
+    "Canva (Optional)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 4,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "4 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Modern web browser (Google Chrome, Microsoft Edge, or Mozilla Firefox) and a suitable local code editor (such as VS Code). No paid software or public cloud accounts required.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "weeks",
+    "displayLabel": "6 Weeks",
+    "weeksEquivalent": 6
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 32,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 5.3,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 4900,
+    "regularPrice": 4900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Explaining what a webpage is.",
+    "Distinguishing a browser from a website.",
+    "Understanding what HTML does.",
+    "Understanding what CSS does.",
+    "Creating an HTML document.",
+    "Using headings and paragraphs.",
+    "Creating ordered and unordered lists.",
+    "Adding hyperlinks.",
+    "Adding images.",
+    "Managing local project files."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 1,
+   "evidence": "VERIFIED",
+   "source": "1 Project"
+  },
+  "firstPracticalTask": {
+   "value": "Write a page with a heading, picture and favourite things",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "toolsUsed": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "Visual Studio Code",
+    "Web Browser DevTools",
+    "Raspberry Pi Projects",
+    "Canva (Optional)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic keyboard familiarity and ability to open and save files.",
+    "Curiosity about websites, colors, and digital creation."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "How Websites Work",
+     "lessons": 16
+    },
+    {
+     "module": "Module 02",
+     "title": "Creative CSS & Visual Design",
+     "lessons": 23
+    },
+    {
+     "module": "Module 03",
+     "title": "Layouts & Responsive Design",
+     "lessons": 23
+    },
+    {
+     "module": "Module 04",
+     "title": "Accessibility & Web Quality",
+     "lessons": 20
+    },
+    {
+     "module": "Module 05",
+     "title": "Original Website Capstone",
+     "lessons": 16
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "html-css"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "complementary": [
+    "scratch-programming",
+    "young-coders"
+   ],
+   "advanced": [
+    "html-css"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [],
+   "advancedAlternatives": [
+    "young-coders",
+    "kids-mastery"
+   ],
+   "similarCourses": [
+    "scratch-programming",
+    "ai-for-kids",
+    "python-for-kids",
+    "robotics-basics"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "scratch-programming",
+    "ai-for-kids",
+    "python-for-kids",
+    "robotics-basics"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [],
+   "advanced": [
+    "html-css",
+    "young-coders",
+    "kids-mastery"
+   ],
+   "foundation": [],
+   "complementary": [
+    "scratch-programming",
+    "young-coders"
+   ],
+   "nextSteps": [
+    "html-css"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/web-design-for-kids.json",
+   "data/course-editorial/kids.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.freelanceServiceExamples",
+   "careerMapping.businessApplications",
+   "careerMapping.portfolioOutputs",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.actualProjects",
+   "practicalLearning.practicalAssignments",
+   "practicalLearning.expectedPortfolioWork",
+   "practicalLearning.learningJourney",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "UNKNOWN",
+   "careerMapping.portfolioOutputs": "UNKNOWN",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "VERIFIED",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "UNKNOWN",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "UNKNOWN",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

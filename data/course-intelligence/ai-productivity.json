@@ -1,0 +1,783 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "ai-productivity",
+  "canonicalName": "AI Productivity Professional",
+  "simpleDisplayName": {
+   "value": "AI Productivity Professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to use ChatGPT, Claude, Gemini and Copilot to do office work, documents, research and presentations faster.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "ai",
+  "academyName": "AI Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=ai-productivity",
+  "coursePath": "/course-detail.html?id=ai-productivity",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Beginner to Professional Workplace Proficiency",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Professional Skill",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "workplace_productivity",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "learn_ai_automation",
+    "get_job",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "artificial_intelligence",
+    "ai_content_creation",
+    "office_administration"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "working_professional",
+    "graduate",
+    "homemaker",
+    "business_owner"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "AI-assisted document and report workflows",
+    "Custom GPT or assistant for a repeat task",
+    "Presentation and data analysis with AI"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Engineer structured, constraint-bounded business prompts using the PREP and CREATE frameworks with zero conversational filler.",
+    "Synthesize multi-document libraries (up to 50 sources) into grounded research briefs with verified citation anchors using Gemini Notebook (formerly NotebookLM).",
+    "Draft, de-escalate, and calibrate high-stakes business communications, executive memos, and standard operating procedures across diverse stakeholder personas.",
+    "Produce professional slide decks and executive visual documents in Gamma, Microsoft PowerPoint Copilot, and Canva Magic Studio within minutes.",
+    "Clean messy tabular business datasets and construct advanced Excel formulas (XLOOKUP, dynamic arrays) using conversational AI assistance.",
+    "Conduct exploratory spreadsheet data analysis, identify operational variance trends, and write C-suite financial summary memos.",
+    "Extract actionable task matrices from multi-speaker meeting recordings and architect a searchable personal knowledge workspace in Notion AI.",
+    "Build and deploy functional no-code automated business workflows connecting emails, cloud storage, and task trackers with human approval gates."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "AI Productivity Specialist",
+    "AI-Enabled Administrative Executive",
+    "AI Office Productivity Associate",
+    "AI Workflow Consultant for Small Business",
+    "Executive Research & Presentation Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "AI Research/Documentation Assistant",
+    "AI-Enabled Operations Coordinator",
+    "Workplace AI Lead"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Executive Research & Briefing Service: Delivering grounded industry dossiers with verified citation anchors for corporate executives and consultants.",
+    "Pitch Deck & Presentation Modernization: Converting messy client briefs into interactive, publication-grade slide decks using Gamma and PowerPoint Copilot.",
+    "Spreadsheet Clean-Up & MIS Reporting: Structuring raw client operational spreadsheets, implementing dynamic lookup formulas, and writing variance memos.",
+    "Small Business No-Code Automation Setup: Implementing automated email triage, customer inquiry routing, and cloud document filing using Power Automate or Zapier."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Executive Support & Administration",
+    "Calendar and inbox overload, multi-stakeholder meeting minutes, and travel logistics.",
+    "AI-assisted email triage sequences, automated meeting transcription action matrices in Notion, and Gemini Notebook briefing documents.",
+    "Finance & Business Operations"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Executive Intelligence & Research Dossier",
+    "Multimodal Business Proposal Package",
+    "AI-Driven Business Analytics Dossier",
+    "Connected Personal Workflow Automation",
+    "360° Department Operations Overhaul Capstone"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy: comfortable using a modern web browser, managing files and folders, and working with standard office software (Word, Excel, or Google Docs/Sheets).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Active day-to-day office, administrative, analytical, or project coordination responsibilities where coursework can be applied directly.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Zero coding, programming, Python, terminal, or computer science background assumed or required.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners without basic digital literacy (familiarity with web browsing, managing files/folders, and working with standard office applications) should complete foundational computer literacy first.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Executive assistants, administrative managers, and office operations coordinators seeking to eliminate 15+ hours of weekly clerical friction.",
+    "Business analysts, financial associates, and project managers wanting to accelerate spreadsheet data cleaning, formula creation, and variance reporting.",
+    "Marketing, HR, sales, and customer operations professionals drafting high-stakes communications, SOPs, and visual decks.",
+    "Consultants, freelancers, and knowledge workers seeking to master frontier AI tools (ChatGPT, Claude, Gemini Notebook, Copilot, Gamma) for professional service delivery."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Software developers looking for Python AI programming, REST APIs, or autonomous agent coding (take AI Solutions Engineering & Agentic AI Mastery instead).",
+    "Data engineers seeking advanced SQL database tuning, deep learning math, or machine learning model training.",
+    "Individuals looking for passive theory or unverified '10x overnight' productivity shortcuts."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Zero coding, programming, Python, terminal, or computer science background assum\""
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard desktop or laptop computer (Windows 10/11 or macOS 12+) with 8GB RAM and reliable high-speed broadband internet.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows 10/11 or macOS 12+",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "ChatGPT (GPT-4o, Canvas, Voice, Search, Custom GPTs)",
+    "Claude (Sonnet 3.5/3.7, Artifacts, Claude Projects)",
+    "Google Gemini (Gemini 2.0 / 1.5 Pro multimodal)",
+    "Gemini Notebook (formerly NotebookLM) (Grounded Q&A & Audio)",
+    "Microsoft 365 Copilot (Word, Excel, PowerPoint) [Primary Assessed Suite]",
+    "Microsoft Excel (Desktop & Online with AI formula assistance)",
+    "Google Workspace with Gemini (Docs, Sheets, Slides) [Comparative Suite]",
+    "Gamma (AI presentation generation & interactive one-pagers)",
+    "Canva Magic Studio (Infographics, visual collateral, brand templates)",
+    "Notion AI (Personal knowledge systems, team wikis, meeting notes)",
+    "Microsoft Teams & Google Meet (AI meeting transcription & recaps)",
+    "Microsoft Power Automate Desktop / Zapier (No-code workflow automation)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 3,
+    "toolsWithoutRegistryEntry": 9,
+    "premiumToolsListed": [
+     "Claude (Sonnet 3.5/3.7, Artifacts, Claude Projects)"
+    ],
+    "zeroCostAlternatives": [
+     "Google Gemini 1.5 Pro / 2.0 Flash via AI Studio (₹0)"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "9 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free accounts on ChatGPT, Claude, Google (for Gemini & Gemini Notebook), Canva, Gamma, and Notion. Access to Microsoft 365 (Desktop or Web) or Google Workspace. Microsoft 365 Copilot demonstrated with complete free-tier fallbacks provided.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Standard desktop or laptop computer (Windows 10/11 or macOS 12+) with 8GB RAM and reliable high-speed broadband internet",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 120,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 16900,
+    "regularPrice": 19900,
+    "offerActive": true,
+    "discountPercent": 15
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Engineer structured, constraint-bounded business prompts using the PREP and CREATE frameworks with zero conversational filler.",
+    "Synthesize multi-document libraries (up to 50 sources) into grounded research briefs with verified citation anchors using Gemini Notebook (formerly NotebookLM).",
+    "Draft, de-escalate, and calibrate high-stakes business communications, executive memos, and standard operating procedures across diverse stakeholder personas.",
+    "Produce professional slide decks and executive visual documents in Gamma, Microsoft PowerPoint Copilot, and Canva Magic Studio within minutes.",
+    "Clean messy tabular business datasets and construct advanced Excel formulas (XLOOKUP, dynamic arrays) using conversational AI assistance.",
+    "Conduct exploratory spreadsheet data analysis, identify operational variance trends, and write C-suite financial summary memos.",
+    "Extract actionable task matrices from multi-speaker meeting recordings and architect a searchable personal knowledge workspace in Notion AI.",
+    "Build and deploy functional no-code automated business workflows connecting emails, cloud storage, and task trackers with human approval gates."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Executive Intelligence & Research Dossier",
+    "Multimodal Business Proposal Package",
+    "AI-Driven Business Analytics Dossier",
+    "Connected Personal Workflow Automation",
+    "360° Department Operations Overhaul Capstone"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 8,
+   "evidence": "VERIFIED",
+   "source": "8 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Write effective prompts for a real work task",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "1. Verified Business Research Dossier (Gemini Notebook with direct citation anchors and Audio Overview briefing)",
+    "2. Professional Business Communication Toolkit (Executive emails, de-escalation scripts, Minto memos, and SOPs)",
+    "3. Multimodal Document & Presentation Package (Formatted Word/Docs proposal, 10-slide Gamma deck, Canva visual)",
+    "4. Audited Excel Analytics Workbook & Dashboard (Dynamic formulas, pivot analysis, and executive variance memo)",
+    "5. Meeting Intelligence & Knowledge Workspace (Teams/Meet transcription extraction matrix in Notion AI wiki)",
+    "6. Functional No-Code AI Workflow Automation (Working Power Automate/Zapier flow with recorded verification)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Executive Intelligence & Research Dossier",
+    "Multimodal Business Proposal Package",
+    "AI-Driven Business Analytics Dossier",
+    "Connected Personal Workflow Automation",
+    "360° Department Operations Overhaul Capstone"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "ChatGPT (GPT-4o, Canvas, Voice, Search, Custom GPTs)",
+    "Claude (Sonnet 3.5/3.7, Artifacts, Claude Projects)",
+    "Google Gemini (Gemini 2.0 / 1.5 Pro multimodal)",
+    "Gemini Notebook (formerly NotebookLM) (Grounded Q&A & Audio)",
+    "Microsoft 365 Copilot (Word, Excel, PowerPoint) [Primary Assessed Suite]",
+    "Microsoft Excel (Desktop & Online with AI formula assistance)",
+    "Google Workspace with Gemini (Docs, Sheets, Slides) [Comparative Suite]",
+    "Gamma (AI presentation generation & interactive one-pagers)",
+    "Canva Magic Studio (Infographics, visual collateral, brand templates)",
+    "Notion AI (Personal knowledge systems, team wikis, meeting notes)",
+    "Microsoft Teams & Google Meet (AI meeting transcription & recaps)",
+    "Microsoft Power Automate Desktop / Zapier (No-code workflow automation)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy: comfortable using a modern web browser, managing files and folders, and working with standard office software (Word, Excel, or Google Docs/Sheets).",
+    "Active day-to-day office, administrative, analytical, or project coordination responsibilities where coursework can be applied directly."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "AI Fundamentals, Prompting & Context Engineering",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "AI Research, Fact-Checking & Knowledge Management",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Professional Communication & Content Workflows",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "AI Documents, Presentations & Visual Communication",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Excel, Data Analysis & Business Reporting with AI",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Meetings, Collaboration & Personal Knowledge Systems",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "AI Workflow Automation & Connected Apps",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Workplace Productivity Portfolio & Assessment",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Month 1: Prompt Engineering, Grounded Research & Executive Writing",
+     "focus": "Modules 01–03: Master LLM fundamentals, PREP/CREATE prompt frameworks, Custom Instructions, Claude Projects, Gemini Notebook (formerly NotebookLM) source-grounded research, fact-checking protocols, and professional executive communications."
+    },
+    {
+     "stage": "Month 2: Visual Storytelling, Presentation Decks & Spreadsheet Analytics",
+     "focus": "Modules 04–05: Create multimodal business proposals in Word/Docs, generate presentation decks in Gamma and PowerPoint Copilot, design infographics in Canva Magic Studio, master advanced Excel formulas, data cleaning, and executive variance reporting."
+    },
+    {
+     "stage": "Month 3: Meeting Intelligence, Connected Automations & Capstone Defense",
+     "focus": "Modules 06–08: Implement meeting transcription and action-item tracking in Teams/Meet, build team wikis in Notion AI, deploy no-code automations in Power Automate/Zapier, and execute the final 360° Department Operations Overhaul Capstone."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Python, JavaScript, or any programming/coding languages; REST APIs, SDK integrations, JSON schema writing, or developer terminal workflows; Self-hosted server administration, Docker containerization, or cloud DevOps; Custom Model Context Protocol (MCP) server development (conceptual desktop awareness only); Custom vector database construction, mathematical embeddings, or LLM fine-tuning; Advanced enterprise data engineering, Power BI DAX modeling, or data warehouse architecture",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "ai-for-business-pro"
+    ],
+    "statement": "ai-mastery; AI Solutions Engineering & Agentic AI Mastery; 9-month advanced engineering track: Python, FastAPI, PostgreSQL, RAG with pgvector, LangGraph multi-agent teams, and Docker deployment."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "chatgpt-mastery",
+    "ai-for-business-pro"
+   ],
+   "lowerCost": [
+    "chatgpt-mastery",
+    "prompt-engineering",
+    "gemini-mastery",
+    "claude-productivity"
+   ],
+   "complementary": [
+    "microsoft-copilot",
+    "office-pro"
+   ],
+   "advanced": [
+    "ai-for-business-pro"
+   ]
+  },
+  "differenceNote": "Broader and longer than the single-tool AI courses (ChatGPT, Gemini, Claude); it covers several assistants and workplace workflows together.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "ai-agents-fundamentals",
+    "ai-automation-n8n",
+    "ai-research-tools",
+    "chatgpt-mastery"
+   ],
+   "advancedAlternatives": [
+    "ai-assisted-full-stack-web-development",
+    "ai-mastery"
+   ],
+   "similarCourses": [
+    "python-developer",
+    "ai-for-business-pro",
+    "generative-ai-video-production-professional",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "chatgpt-mastery",
+    "ai-for-business-pro",
+    "python-developer",
+    "generative-ai-video-production-professional",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "beginnerAlternatives": [
+    "chatgpt-mastery",
+    "prompt-engineering",
+    "gemini-mastery",
+    "claude-productivity"
+   ],
+   "lowerCost": [
+    "chatgpt-mastery",
+    "prompt-engineering",
+    "gemini-mastery",
+    "claude-productivity",
+    "ai-agents-fundamentals"
+   ],
+   "advanced": [
+    "ai-for-business-pro",
+    "ai-assisted-full-stack-web-development",
+    "ai-mastery"
+   ],
+   "foundation": [],
+   "complementary": [
+    "microsoft-copilot",
+    "office-pro"
+   ],
+   "nextSteps": [
+    "ai-for-business-pro"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/ai-productivity.json",
+   "data/course-editorial/ai.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

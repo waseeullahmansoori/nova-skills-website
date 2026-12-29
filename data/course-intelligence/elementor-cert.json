@@ -1,0 +1,685 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "elementor-cert",
+  "canonicalName": "Elementor Website Design & Landing Pages",
+  "simpleDisplayName": {
+   "value": "Elementor Website Design",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to design WordPress pages and landing pages visually with Elementor.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "nocode",
+  "academyName": "No-Code Web Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=elementor-cert",
+  "coursePath": "/course-detail.html?id=elementor-cert",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Applied Visual Design",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Elementor Website Designer & Landing Page Specialist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "grow_business",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "no_code_websites",
+    "digital_marketing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "single_tool",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "freelancer",
+    "homemaker",
+    "business_owner"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Landing page with forms",
+    "Responsive multi-section page",
+    "Template kit"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Understand the Elementor visual editing workflow.",
+    "Apply typography, colour, spacing and hierarchy.",
+    "Design with modern Flexbox containers.",
+    "Control responsive direction, width and element ordering.",
+    "Create reusable design patterns and global styles.",
+    "Customize supported site templates.",
+    "Understand the purpose and licensing requirements of Theme Builder.",
+    "Build responsive business website pages.",
+    "Create conversion-focused landing pages.",
+    "Configure or integrate a working lead form."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "basic_knowledge",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic WordPress knowledge (dashboard navigation, pages, menus) or completion of Course 62 (WordPress Website Design & Management).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": "Advanced coding (PHP, JavaScript) or prior professional design background.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Designers, marketers, and WordPress builders wanting to master modern Flexbox containers, reusable design systems, and conversion-focused landing pages.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "WordPress users looking to elevate page design and visual appeal",
+    "Freelance website designers seeking to deliver fast-loading client sites",
+    "Small business website creators and marketing teams",
+    "Landing-page designers and conversion optimization specialists",
+    "Digital marketers building campaign funnels and lead forms",
+    "Website administrators maintaining corporate WordPress portals"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Developers looking for advanced PHP plugin programming, custom theme code development, full-stack JavaScript, or enterprise e-commerce platform engineering."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Advanced coding (PHP, JavaScript) or prior professional design background.\""
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Computer with modern web browser, local WordPress environment (LocalWP) or live WordPress hosting staging environment, Elementor Free installed.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "WordPress",
+    "Elementor",
+    "Elementor Pro (where licensed)",
+    "Figma",
+    "Google PageSpeed Insights",
+    "Compatible Form Plugins"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [
+    "Elementor Pro (where licensed)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 4,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "4 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 5,
+    "unit": "weeks",
+    "displayLabel": "5 Weeks",
+    "weeksEquivalent": 5
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 40,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 5900,
+    "regularPrice": 5900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Understand the Elementor visual editing workflow.",
+    "Apply typography, colour, spacing and hierarchy.",
+    "Design with modern Flexbox containers.",
+    "Control responsive direction, width and element ordering.",
+    "Create reusable design patterns and global styles.",
+    "Customize supported site templates.",
+    "Understand the purpose and licensing requirements of Theme Builder.",
+    "Build responsive business website pages.",
+    "Create conversion-focused landing pages.",
+    "Configure or integrate a working lead form."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Rebuild an existing page with Elementor widgets",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "toolsUsed": {
+   "value": [
+    "WordPress",
+    "Elementor",
+    "Elementor Pro (where licensed)",
+    "Figma",
+    "Google PageSpeed Insights",
+    "Compatible Form Plugins"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic WordPress knowledge (dashboard navigation, pages, menus) or completion of Course 62 (WordPress Website Design & Management)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Elementor & Visual Design Foundations",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "Responsive Containers & Components",
+     "lessons": 6
+    },
+    {
+     "module": "Module 03",
+     "title": "Templates & Site Design",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "Landing Pages & Conversion UX",
+     "lessons": 7
+    },
+    {
+     "module": "Module 05",
+     "title": "Performance, Testing & Capstone",
+     "lessons": 7
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "nocode-web-pro"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "foundation": [
+    "wordpress-cert"
+   ],
+   "advanced": [
+    "nocode-web-pro"
+   ],
+   "complementary": [
+    "meta-ads",
+    "google-ads"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [],
+   "advancedAlternatives": [
+    "webflow-cert",
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "similarCourses": [
+    "wordpress-cert",
+    "framer-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "wordpress-cert",
+    "framer-cert"
+   ],
+   "beginnerAlternatives": [
+    "wordpress-cert"
+   ],
+   "lowerCost": [],
+   "advanced": [
+    "nocode-web-pro",
+    "webflow-cert",
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "foundation": [
+    "wordpress-cert"
+   ],
+   "complementary": [
+    "meta-ads",
+    "google-ads"
+   ],
+   "nextSteps": [
+    "nocode-web-pro"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/elementor-cert.json",
+   "data/course-editorial/nocode.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.possibleCareerDirections",
+   "careerMapping.freelanceServiceExamples",
+   "careerMapping.businessApplications",
+   "careerMapping.portfolioOutputs",
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.actualProjects",
+   "practicalLearning.practicalAssignments",
+   "practicalLearning.expectedPortfolioWork",
+   "practicalLearning.learningJourney",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "UNKNOWN",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "UNKNOWN",
+   "careerMapping.portfolioOutputs": "UNKNOWN",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "UNKNOWN",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "UNKNOWN",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

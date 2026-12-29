@@ -1,0 +1,894 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "ai-jewellery-design-cad-pro",
+  "canonicalName": "AI-Powered Jewellery Design & 3D CAD Professional",
+  "simpleDisplayName": {
+   "value": "Jewellery Design & 3D CAD",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to design jewellery pieces in 3D CAD software (Rhino, MatrixGold) ready for manufacturing, with AI-assisted concepting.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "3d",
+  "academyName": "3D Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=ai-jewellery-design-cad-pro",
+  "coursePath": "/course-detail.html?id=ai-jewellery-design-cad-pro",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Beginner to Professional",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_business"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "change_career",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "3d_visualisation",
+    "graphic_design"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "business_owner",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Ring and pendant CAD models",
+    "Manufacturing-ready files",
+    "Rendered jewellery catalogue"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "ACHIEVE: Classify jewellery by category, style and making method and explain its design logic.",
+    "ACHIEVE: Specify metals, purity, gemstone cuts and sizes for a design.",
+    "ACHIEVE: Produce dimensioned multi-view technical drawings with correct ring, bangle and necklace sizing.",
+    "ACHIEVE: Write structured prompts that give controlled, repeatable AI research and concept results.",
+    "ACHIEVE: Build verified trend reports, customer personas and collection briefs.",
+    "ACHIEVE: Generate original AI jewellery concepts and reject those that cannot be manufactured.",
+    "ACHIEVE: Draw clean, closed, millimetre-accurate vector curves in CorelDRAW.",
+    "ACHIEVE: Create stone-setting layouts with numbered stones and size schedules.",
+    "ACHIEVE: Design complete Western and Indian jewellery ranges in 2D.",
+    "ACHIEVE: Render gold, platinum, diamonds, coloured stones, pearls and enamel in Photoshop."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Jewellery CAD Designer",
+    "MatrixGold / Rhino Jewellery Modeller",
+    "Jewellery Designer",
+    "Jewellery Illustrator & Retoucher",
+    "AI Jewellery Concept Designer",
+    "Jewellery Production & Costing Coordinator",
+    "Jewellery Rendering Artist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Custom jewellery CAD modelling",
+    "3D print file preparation and repair",
+    "2D design and stone-layout sheets",
+    "Photoreal rendering and turntables",
+    "Jewellery photo retouching",
+    "Catalogue and collection launch design"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "01 · CUSTOM BESPOKE",
+    "02 · BRIDAL HERITAGE",
+    "03 · COMMERCIAL SIZING",
+    "04 · DIGITAL COMMERCE"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Production Project 1 — Diamond Engagement Ring & Matching Band",
+    "Production Project 2 — Seven-Piece Indian Bridal Collection",
+    "Production Project 3 — 12-Piece Commercial Brand Collection",
+    "Production Project 4 — CorelDRAW 2D Production Package",
+    "Production Project 5 — Parametric Lattice Bangle Collection"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "01 · CUSTOM BESPOKE",
+    "02 · BRIDAL HERITAGE",
+    "03 · COMMERCIAL SIZING",
+    "04 · DIGITAL COMMERCE",
+    "05 · JEWELLERY RETAILERS",
+    "06 · FREELANCE STUDIO"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer skills and a computer that can run Rhino 3D. No prior jewellery or CAD experience is required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "An interest in drawing, design or jewellery helps. Familiarity with any design software is useful but not expected.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginners who want a complete route into jewellery design, from fundamentals to production CAD.",
+    "Working CAD operators and karigars who want to add AI, parametric and MatrixGold workflows.",
+    "Jewellery business owners and family-business successors who want to design and cost in-house.",
+    "Fashion, fine-arts and design students adding a specialised, employable skill.",
+    "Graphic designers and 3D artists moving into the jewellery industry.",
+    "Freelancers who want to offer jewellery CAD, rendering and catalogue services."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Learners looking for gemmology grading or diamond certification training.",
+    "Those who want hands-on bench work such as soldering, casting or manual stone setting.",
+    "Anyone expecting AI tools to replace learning CAD and manufacturing rules.",
+    "Learners who cannot commit regular weekly practice time on a computer.",
+    "Those who want a short single-software crash course."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Rhino 3D, MatrixGold, CorelDRAW"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Rhino 3D, MatrixGold, CorelDRAW"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Rhino 3D, MatrixGold, CorelDRAW"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Rhino 3D",
+    "MatrixGold",
+    "CorelDRAW",
+    "Adobe Photoshop",
+    "Grasshopper"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 0,
+    "toolsWithoutRegistryEntry": 5,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "5 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "months",
+    "displayLabel": "6 Months",
+    "weeksEquivalent": 24
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 240,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 45000,
+    "regularPrice": 49900,
+    "offerActive": true,
+    "discountPercent": 10
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "ACHIEVE: Classify jewellery by category, style and making method and explain its design logic.",
+    "ACHIEVE: Specify metals, purity, gemstone cuts and sizes for a design.",
+    "ACHIEVE: Produce dimensioned multi-view technical drawings with correct ring, bangle and necklace sizing.",
+    "ACHIEVE: Write structured prompts that give controlled, repeatable AI research and concept results.",
+    "ACHIEVE: Build verified trend reports, customer personas and collection briefs.",
+    "ACHIEVE: Generate original AI jewellery concepts and reject those that cannot be manufactured.",
+    "ACHIEVE: Draw clean, closed, millimetre-accurate vector curves in CorelDRAW.",
+    "ACHIEVE: Create stone-setting layouts with numbered stones and size schedules.",
+    "ACHIEVE: Design complete Western and Indian jewellery ranges in 2D.",
+    "ACHIEVE: Render gold, platinum, diamonds, coloured stones, pearls and enamel in Photoshop."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Production Project 1 — Diamond Engagement Ring & Matching Band",
+    "Production Project 2 — Seven-Piece Indian Bridal Collection",
+    "Production Project 3 — 12-Piece Commercial Brand Collection",
+    "Production Project 4 — CorelDRAW 2D Production Package",
+    "Production Project 5 — Parametric Lattice Bangle Collection"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Model a simple band ring in Rhino",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Production Project 1 — Diamond Engagement Ring & Matching Band",
+    "Production Project 2 — Seven-Piece Indian Bridal Collection",
+    "Production Project 3 — 12-Piece Commercial Brand Collection",
+    "Production Project 4 — CorelDRAW 2D Production Package",
+    "Production Project 5 — Parametric Lattice Bangle Collection"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Rhino 3D",
+    "MatrixGold",
+    "CorelDRAW",
+    "Adobe Photoshop",
+    "Grasshopper"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer skills and a computer that can run Rhino 3D. No prior jewellery or CAD experience is required.",
+    "An interest in drawing, design or jewellery helps. Familiarity with any design software is useful but not expected."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Jewellery Design Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Precious Metals, Gemstones & Jewellery Materials",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Jewellery Technical Drawing & Measurement",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "AI-Assisted Jewellery Research – ChatGPT, Gemini & Pinterest",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "AI Jewellery Concept Generation – ChatGPT & Gemini",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "CorelDRAW – Interface & Vector Design Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "CorelDRAW – Advanced Jewellery Construction Tools",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "CorelDRAW – Gemstone Drawing & Stone Setting Layouts",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "CorelDRAW – Professional 2D Jewellery Designing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Adobe Photoshop – Jewellery Illustration Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Adobe Photoshop – Metal Rendering & Gemstone Illustration",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Adobe Photoshop – Jewellery Photography, Retouching & AI Editing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 13",
+     "title": "Rhino 3D – CAD Fundamentals & Workspace Navigation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 14",
+     "title": "Rhino 3D – Precision Curve Modelling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 15",
+     "title": "Rhino 3D – Transformations & Pattern Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 16",
+     "title": "Rhino 3D – Surface & Solid Modelling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 17",
+     "title": "Rhino 3D – SubD & Organic Jewellery Modelling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 18",
+     "title": "Rhino 3D – Advanced Jewellery Product Modelling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 19",
+     "title": "Rhino 3D – Grasshopper & Parametric Jewellery Design",
+     "lessons": 4
+    },
+    {
+     "module": "Module 20",
+     "title": "MatrixGold – Professional Jewellery CAD Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 21",
+     "title": "MatrixGold – Ring Construction & Parametric Builders",
+     "lessons": 4
+    },
+    {
+     "module": "Module 22",
+     "title": "MatrixGold – Gemstone Management & Placement",
+     "lessons": 4
+    },
+    {
+     "module": "Module 23",
+     "title": "MatrixGold – Professional Stone Setting & Cutter Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 24",
+     "title": "MatrixGold – Pavé, Micro-Pavé & Advanced Stone Layouts",
+     "lessons": 4
+    },
+    {
+     "module": "Module 25",
+     "title": "MatrixGold – Advanced Jewellery Construction & Decorative Tools",
+     "lessons": 4
+    },
+    {
+     "module": "Module 26",
+     "title": "Jewellery Manufacturing & Design for Production",
+     "lessons": 4
+    },
+    {
+     "module": "Module 27",
+     "title": "Rhino 3D & MatrixGold – Mesh Repair and 3D Printing Preparation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 28",
+     "title": "Jewellery Weight Calculation, Costing & Estimation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 29",
+     "title": "Jewellery Rendering & Photorealistic Visualization",
+     "lessons": 4
+    },
+    {
+     "module": "Module 30",
+     "title": "Jewellery Technical Documentation & Production Handover",
+     "lessons": 4
+    },
+    {
+     "module": "Module 31",
+     "title": "Canva & AI – Jewellery Catalogue and Brand Presentation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 32",
+     "title": "Professional Jewellery Collection Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 33",
+     "title": "Jewellery Design Portfolio & Professional Workflow Management",
+     "lessons": 4
+    },
+    {
+     "module": "Module 34",
+     "title": "Integrated Industry Project – Diamond Engagement Jewellery",
+     "lessons": 4
+    },
+    {
+     "module": "Module 35",
+     "title": "Integrated Industry Project – Indian Bridal Jewellery",
+     "lessons": 4
+    },
+    {
+     "module": "Module 36",
+     "title": "Integrated Industry Project – Commercial Jewellery Brand Collection",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "1. Foundations & AI Research",
+     "focus": "Modules 1–5"
+    },
+    {
+     "stage": "2. 2D Design & Illustration (CorelDRAW, Photoshop)",
+     "focus": "Modules 6–12"
+    },
+    {
+     "stage": "3. Rhino 3D & Parametric CAD",
+     "focus": "Modules 13–19"
+    },
+    {
+     "stage": "4. MatrixGold Professional Jewellery CAD",
+     "focus": "Modules 20–25"
+    },
+    {
+     "stage": "5. Production, Costing, Rendering & Presentation",
+     "focus": "Modules 26–31"
+    },
+    {
+     "stage": "6. Collections, Portfolio & Industry Projects",
+     "focus": "Modules 32–36"
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Not covered in this program: gemmology grading and diamond certification; hallmarking and assay procedures; hands-on bench work (soldering, filing, manual stone setting); casting-machine and 3D-printer operation as a technician; CNC and CAM machine programming; trademark, design registration and legal filing; retail store operations; unreviewed AI-generated designs submitted as final work.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "3D Visualisation Professional or Cinema 4D Motion Graphics & Product Animation"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "complementary": [
+    "adobe-photoshop",
+    "blender-cert"
+   ]
+  },
+  "differenceNote": "A specialised manufacturing-design path; the curriculum notes the computer must be able to run Rhino 3D and that no prior jewellery or CAD experience is needed.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "archviz-mastery",
+    "3d-viz-pro",
+    "3ds-max-cert",
+    "blender-cert"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "archviz-mastery",
+    "3d-viz-pro",
+    "v-ray-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "archviz-mastery",
+    "3d-viz-pro",
+    "v-ray-cert"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "archviz-mastery",
+    "3d-viz-pro",
+    "3ds-max-cert",
+    "blender-cert"
+   ],
+   "advanced": [],
+   "foundation": [],
+   "complementary": [
+    "adobe-photoshop",
+    "blender-cert"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/ai-jewellery-design-cad-pro.json",
+   "data/course-editorial/3d.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.practicalAssignments"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-12-27"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.laptopRequirement": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

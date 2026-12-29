@@ -1,0 +1,793 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "career-launch-placement-readiness-professional",
+  "canonicalName": "Career Launch & Placement Readiness Professional",
+  "simpleDisplayName": {
+   "value": "Career Launch & Placement Readiness",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Prepare to apply for jobs in your chosen field: resume, LinkedIn, job search strategy, interviews and professional communication.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "career",
+  "academyName": "Career & Freelancing Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=career-launch-placement-readiness-professional",
+  "coursePath": "/course-detail.html?id=career-launch-placement-readiness-professional",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Career Specialization",
+   "normalised": "applied_or_specialised",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career-Ready Job Seeker",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "change_career",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "job_readiness",
+    "communication",
+    "personal_branding"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "college_student",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "ATS-ready resume and portfolio",
+    "Job-search tracker and applications",
+    "Recorded mock interviews"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "RESEARCH appropriate job opportunities across startup, agency, enterprise, and remote employment tiers.",
+    "SELECT primary and secondary target roles aligned with validated personal skills and market demand.",
+    "ASSESS individual technical and soft-skill gaps honestly against live employer job descriptions.",
+    "BUILD single-column, ATS-compatible resumes that parse cleanly across Workday, Greenhouse, and Lever.",
+    "TAILOR application documents and value-add cover notes to address specific employer requirements.",
+    "OPTIMIZE professional LinkedIn profiles with All-Star completion, targeted headlines, and proof-of-work showcases.",
+    "BUILD role-specific digital portfolios on industry-standard platforms (GitHub, Behance, Figma, Notion, Web).",
+    "PRESENT verified project case studies using the structured Problem-Action-Result (PAR) methodology.",
+    "SEARCH, qualify, and vet legitimate job opportunities while avoiding recruitment scams and fee traps.",
+    "USE AI responsibly in career preparation for bullet refinement, interview simulation, and company intelligence."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Track A",
+    "Graphic & Brand Design",
+    "Junior Graphic Designer",
+    "Brand Identity Specialist",
+    "Visual Designer",
+    "Marketing Collateral Artist",
+    "Track B",
+    "UI/UX & Product Design"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Career Development"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Career Launch Portfolio Hub: A centralized digital showcase housing all 14 verified evidence categories.",
+    "ATS-Compatible Resume Suite: One master resume plus two customized, role-tailored versions with Google X-Y-Z metrics.",
+    "All-Star LinkedIn Profile: Completely optimized with custom branding, target role keywords, and featured case studies.",
+    "Two Commercial Project Case Studies: Documented in Problem-Action-Result (PAR) format with live working deliverables.",
+    "30-Employer CRM Job Tracker: Multi-channel pipeline tracking outreach, applications, follow-ups, and recruiter stages.",
+    "Employer Technical Assessment Deliverable: Completed 48-hour hiring challenge in student's chosen specialization."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Career Development"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "basic_knowledge",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Relevant foundational technical skills in your chosen career discipline (Graphic Design, UI/UX Design, Video Editing, Generative AI Video, Digital Marketing, Web Development, Python Development, or AI Automation) OR concurrent technical training. The program does not replace required technical expertise.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic computer literacy, active web browsing skills, English reading comprehension, and willingness to participate in live recorded mock interviews.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "No prior corporate employment experience required. Freshers and career changers are fully supported.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required demands an existing marketable skill"
+  },
+  "optionalPreparation": {
+   "value": "Individuals without foundational technical or creative skills should first complete a domain-specific technical training program (e.g., Web Development, UI/UX Design, Python, Digital Marketing) or enroll concurrently.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Fresh graduates preparing for corporate, startup, or agency recruitment.",
+    "Final-year college students seeking structured placement readiness and verifiable portfolios before graduation.",
+    "Students completing technical training in design, development, marketing, video, or automation who need commercial hiring proof of work.",
+    "Entry-level job seekers struggling to pass automated ATS filters or get responses from online job portals.",
+    "Career switchers transitioning from non-technical backgrounds needing repositioned professional branding and defensible case studies.",
+    "Skilled learners with limited interview experience seeking structured behavioral and technical interview preparation."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking guaranteed job placements, direct hiring promises, or effortless employment shortcuts.",
+    "Learners expecting foundational coding, design, or video editing training from scratch (technical prerequisites apply).",
+    "Senior C-suite executives seeking specialized executive search or headhunting services."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "A desktop or laptop computer (Windows/macOS) with minimum 8GB RAM, working webcam, microphone, and reliable broadband internet.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows/macOS",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "LinkedIn / LinkedIn Jobs",
+    "Naukri.com",
+    "Indeed / National Career Service",
+    "Company Career Portals",
+    "Google Docs",
+    "Microsoft Word",
+    "Google Workspace",
+    "LinkedIn Job Tracker / Sheets",
+    "ChatGPT",
+    "Claude / Gemini",
+    "GitHub / Behance / Figma",
+    "Google Meet / Zoom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 3,
+    "toolsWithoutRegistryEntry": 11,
+    "premiumToolsListed": [
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "11 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free accounts on LinkedIn, Google Workspace (Docs/Sheets), GitHub/Behance/Figma (discipline dependent), Loom, and Zoom/Google Meet.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and reliable broadband internet",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [
+    "webcam",
+    "microphone"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "tool list / hardware statement",
+   "note": "whether the institute provides this equipment is not stated"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 120,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 14900,
+    "regularPrice": 19900,
+    "offerActive": true,
+    "discountPercent": 25
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry",
+    "hardware equipment (kit) provision"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "RESEARCH appropriate job opportunities across startup, agency, enterprise, and remote employment tiers.",
+    "SELECT primary and secondary target roles aligned with validated personal skills and market demand.",
+    "ASSESS individual technical and soft-skill gaps honestly against live employer job descriptions.",
+    "BUILD single-column, ATS-compatible resumes that parse cleanly across Workday, Greenhouse, and Lever.",
+    "TAILOR application documents and value-add cover notes to address specific employer requirements.",
+    "OPTIMIZE professional LinkedIn profiles with All-Star completion, targeted headlines, and proof-of-work showcases.",
+    "BUILD role-specific digital portfolios on industry-standard platforms (GitHub, Behance, Figma, Notion, Web).",
+    "PRESENT verified project case studies using the structured Problem-Action-Result (PAR) methodology.",
+    "SEARCH, qualify, and vet legitimate job opportunities while avoiding recruitment scams and fee traps.",
+    "USE AI responsibly in career preparation for bullet refinement, interview simulation, and company intelligence."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Career Launch Portfolio Hub: A centralized digital showcase housing all 14 verified evidence categories.",
+    "ATS-Compatible Resume Suite: One master resume plus two customized, role-tailored versions with Google X-Y-Z metrics.",
+    "All-Star LinkedIn Profile: Completely optimized with custom branding, target role keywords, and featured case studies.",
+    "Two Commercial Project Case Studies: Documented in Problem-Action-Result (PAR) format with live working deliverables.",
+    "30-Employer CRM Job Tracker: Multi-channel pipeline tracking outreach, applications, follow-ups, and recruiter stages.",
+    "Employer Technical Assessment Deliverable: Completed 48-hour hiring challenge in student's chosen specialization."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Define your target role and map its requirements",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Complete 14-Deliverable Career Launch Portfolio Hub (Verified live links, source repositories, and PDF documents).",
+    "Placement Readiness Scorecard & Certificate of Completion: Career Launch & Placement Readiness Professional."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Career Launch Portfolio Hub: A centralized digital showcase housing all 14 verified evidence categories.",
+    "ATS-Compatible Resume Suite: One master resume plus two customized, role-tailored versions with Google X-Y-Z metrics.",
+    "All-Star LinkedIn Profile: Completely optimized with custom branding, target role keywords, and featured case studies.",
+    "Two Commercial Project Case Studies: Documented in Problem-Action-Result (PAR) format with live working deliverables.",
+    "30-Employer CRM Job Tracker: Multi-channel pipeline tracking outreach, applications, follow-ups, and recruiter stages.",
+    "Employer Technical Assessment Deliverable: Completed 48-hour hiring challenge in student's chosen specialization."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "LinkedIn / LinkedIn Jobs",
+    "Naukri.com",
+    "Indeed / National Career Service",
+    "Company Career Portals",
+    "Google Docs",
+    "Microsoft Word",
+    "Google Workspace",
+    "LinkedIn Job Tracker / Sheets",
+    "ChatGPT",
+    "Claude / Gemini",
+    "GitHub / Behance / Figma",
+    "Google Meet / Zoom",
+    "Loom",
+    "Canva / Notion"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Relevant foundational technical skills in your chosen career discipline (Graphic Design, UI/UX Design, Video Editing, Generative AI Video, Digital Marketing, Web Development, Python Development, or AI Automation) OR concurrent technical training. The program does not replace required technical expertise.",
+    "Basic computer literacy, active web browsing skills, English reading comprehension, and willingness to participate in live recorded mock interviews."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Career Discovery & Job-Market Intelligence",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Skills-Gap Assessment & Individual Career Roadmap",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "ATS-Compatible Resumes & Professional Applications",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "LinkedIn & Professional Personal Branding",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Industry Portfolio & Project Case-Study Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Job Search Strategy, Applications & Networking",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Business Communication & Behavioral Interview Preparation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Recruitment Screening & Aptitude Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Industry-Specific Technical & Creative Assessments",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Advanced Interviews, Portfolio Defense & AI Coaching",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Salary Negotiation, Employment Offers & Workplace Readiness",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Career Launch & Final Placement Readiness Lab",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Asset Creation",
+     "focus": "Building resumes, portfolios, and LinkedIn profiles."
+    },
+    {
+     "stage": "Market Strategy",
+     "focus": "Job search tactics and networking."
+    },
+    {
+     "stage": "Interviewing",
+     "focus": "Preparation, mock interviews, and communication."
+    },
+    {
+     "stage": "Closing",
+     "focus": "Offer evaluation and salary negotiation."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Foundational technical skill instruction from scratch (programming syntax, graphic design basics, video editing fundamentals must be learned in respective domain courses or concurrent technical training). Guaranteed job placements, direct hiring quotas, or salary promises. Individualized binding legal counsel, employment litigation, or formal tax advisory. Paid subscriptions to third-party premium platforms.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Interview Preparation"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "lowerCost": [
+    "resume-building",
+    "interview-preparation",
+    "linkedin-optimisation"
+   ],
+   "foundation": [
+    "resume-building"
+   ],
+   "complementary": [
+    "soft-skills",
+    "business-communication"
+   ]
+  },
+  "differenceNote": "Curriculum expects foundational technical skills in a chosen discipline; it does not teach the job skill itself. The three short courses (resume, LinkedIn, interview) cover single pieces.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "interview-preparation",
+    "soft-skills",
+    "linkedin-optimisation",
+    "resume-building"
+   ],
+   "advancedAlternatives": [
+    "business-english"
+   ],
+   "similarCourses": [
+    "business-english"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "business-english"
+   ],
+   "beginnerAlternatives": [
+    "resume-building",
+    "interview-preparation",
+    "linkedin-optimisation"
+   ],
+   "lowerCost": [
+    "resume-building",
+    "interview-preparation",
+    "linkedin-optimisation",
+    "soft-skills"
+   ],
+   "advanced": [
+    "business-english"
+   ],
+   "foundation": [
+    "resume-building"
+   ],
+   "complementary": [
+    "soft-skills",
+    "business-communication"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/career-launch-placement-readiness-professional.json",
+   "data/course-editorial/career.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.freelanceServiceExamples",
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "deviceAndSoftware.equipmentRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "VERIFIED",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

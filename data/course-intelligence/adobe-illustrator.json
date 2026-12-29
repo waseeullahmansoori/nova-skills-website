@@ -1,0 +1,700 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "adobe-illustrator",
+  "canonicalName": "Adobe Illustrator — Vector Graphics & Print Design",
+  "simpleDisplayName": {
+   "value": "Adobe Illustrator",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to draw logos, icons and print graphics as vector artwork in Illustrator.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "design",
+  "academyName": "Design Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=adobe-illustrator",
+  "coursePath": "/course-detail.html?id=adobe-illustrator",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner to Applied",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Vector Graphic Designer & Print Production Specialist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "creative_skills",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "graphic_design"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "single_tool",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "freelancer",
+    "creator"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Vector logo",
+    "Icon set",
+    "Print-ready flyer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Construct precise, scalable vector shapes using the Pen Tool, Curvature Tool, and Direct Selection with minimal anchor points",
+    "Execute complex Boolean shape operations using the Pathfinder panel, Shape Builder, compound paths, and clipping masks",
+    "Apply non-destructive vector appearances with multiple fills, strokes, Offset Path, and Appearance panel hierarchy",
+    "Design typography-led layouts and custom lettering foundations with advanced kerning, tracking, leading, and Type on Path",
+    "Build a coherent 12-icon design system governed by standardized grid alignment, stroke weights, corner radii, and optical balance",
+    "Create original vector illustrations utilizing custom gradients, Gradient Mesh, Blend Tool, custom brushes, and repeating patterns",
+    "Direct Adobe Firefly Text to Vector Graphic and Generative Shape Fill, and manually clean up AI-generated geometry and anchor points",
+    "Manage multi-artboard commercial documents with accurate physical dimensions, margins, and 3mm print bleeds",
+    "Manage digital and prepress color workflows across sRGB, CMYK, spot colors, rich black, and transparency flattening",
+    "Deliver professional client handover packages containing native editable .ai files, production print PDFs, and clean web SVGs"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Vector Graphic Designer",
+    "Adobe Illustrator Designer",
+    "Vector Illustration Assistant",
+    "Icon Designer — Junior",
+    "Print Artwork Production Assistant",
+    "Advertising Artwork Assistant",
+    "Digital Asset Designer",
+    "Junior Typography Designer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Professional Vector Icon System",
+    "Commercial Vector Illustration",
+    "Editorial Typography Poster",
+    "Print & Digital Production Artwork"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy, file navigation and operating system proficiency; Ability to use a mouse or digital drawing tablet and keyboard comfortably; General interest in vector graphics, typography, illustration or graphic design; No advanced vector design experience required — structured from fundamentals to applied commercial production",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginner graphic designers and visual communication students",
+    "Aspiring vector illustrators, icon designers and digital asset creators",
+    "Print-design learners, advertising creatives and packaging artwork assistants",
+    "Digital marketing designers and social media creative executives",
+    "Design professionals looking to refine precision vector drawing and print prepress skills"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Adobe Illustrator"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Adobe Illustrator"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Adobe Illustrator"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Adobe Illustrator",
+    "Adobe Firefly Vector Features (Text to Vector Graphic, Generative Shape Fill)",
+    "Adobe Acrobat"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 0,
+    "toolsWithoutRegistryEntry": 3,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "3 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "weeks",
+    "displayLabel": "6 Weeks",
+    "weeksEquivalent": 6
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 48,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 6900,
+    "regularPrice": 6900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Construct precise, scalable vector shapes using the Pen Tool, Curvature Tool, and Direct Selection with minimal anchor points",
+    "Execute complex Boolean shape operations using the Pathfinder panel, Shape Builder, compound paths, and clipping masks",
+    "Apply non-destructive vector appearances with multiple fills, strokes, Offset Path, and Appearance panel hierarchy",
+    "Design typography-led layouts and custom lettering foundations with advanced kerning, tracking, leading, and Type on Path",
+    "Build a coherent 12-icon design system governed by standardized grid alignment, stroke weights, corner radii, and optical balance",
+    "Create original vector illustrations utilizing custom gradients, Gradient Mesh, Blend Tool, custom brushes, and repeating patterns",
+    "Direct Adobe Firefly Text to Vector Graphic and Generative Shape Fill, and manually clean up AI-generated geometry and anchor points",
+    "Manage multi-artboard commercial documents with accurate physical dimensions, margins, and 3mm print bleeds",
+    "Manage digital and prepress color workflows across sRGB, CMYK, spot colors, rich black, and transparency flattening",
+    "Deliver professional client handover packages containing native editable .ai files, production print PDFs, and clean web SVGs"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Professional Vector Icon System",
+    "Commercial Vector Illustration",
+    "Editorial Typography Poster",
+    "Print & Digital Production Artwork"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Trace a simple shape with the Pen tool",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Professional Vector Icon System",
+    "Commercial Vector Illustration",
+    "Editorial Typography Poster",
+    "Print & Digital Production Artwork"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Adobe Illustrator",
+    "Adobe Firefly Vector Features (Text to Vector Graphic, Generative Shape Fill)",
+    "Adobe Acrobat"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy, file navigation and operating system proficiency; Ability to use a mouse or digital drawing tablet and keyboard comfortably; General interest in vector graphics, typography, illustration or graphic design; No advanced vector design experience required — structured from fundamentals to applied commercial production"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Vector Design Foundations",
+     "lessons": 7
+    },
+    {
+     "module": "Module 02",
+     "title": "Precision Vector Construction",
+     "lessons": 9
+    },
+    {
+     "module": "Module 03",
+     "title": "Typography & Layout Systems",
+     "lessons": 8
+    },
+    {
+     "module": "Module 04",
+     "title": "Illustration & AI-Assisted Vectors",
+     "lessons": 7
+    },
+    {
+     "module": "Module 05",
+     "title": "Commercial Artwork & Production",
+     "lessons": 8
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "graphic-design-pro"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "Awarded upon successful completion of all 5 curriculum modules, supervised laboratory evaluations, and verified submission of the 4 commercial portfolio deliverable groups including organized editable .ai master packages.",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "adobe-photoshop",
+    "logo-design"
+   ],
+   "advanced": [
+    "graphic-design-pro"
+   ],
+   "complementary": [
+    "logo-design",
+    "packaging-design"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [
+    "canva-pro"
+   ],
+   "advancedAlternatives": [
+    "thumbnail-design",
+    "logo-design",
+    "motion-graphics-essentials"
+   ],
+   "similarCourses": [
+    "adobe-photoshop",
+    "figma-ui-design",
+    "logo-design",
+    "motion-graphics-essentials"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "adobe-photoshop",
+    "logo-design",
+    "figma-ui-design",
+    "motion-graphics-essentials"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "canva-pro"
+   ],
+   "advanced": [
+    "graphic-design-pro",
+    "thumbnail-design",
+    "logo-design",
+    "motion-graphics-essentials"
+   ],
+   "foundation": [],
+   "complementary": [
+    "logo-design",
+    "packaging-design"
+   ],
+   "nextSteps": [
+    "graphic-design-pro"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/adobe-illustrator.json",
+   "data/course-editorial/design.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.freelanceServiceExamples",
+   "careerMapping.businessApplications",
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.practicalAssignments",
+   "practicalLearning.learningJourney",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "UNKNOWN",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.laptopRequirement": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

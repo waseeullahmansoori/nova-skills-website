@@ -1,0 +1,745 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "content-marketing",
+  "canonicalName": "AI-Powered Content Marketing",
+  "simpleDisplayName": {
+   "value": "AI-Powered Content Marketing",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to plan and write blogs, web copy and content campaigns with AI help, and measure what works.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "digital-marketing",
+  "academyName": "Digital Marketing Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=content-marketing",
+  "coursePath": "/course-detail.html?id=content-marketing",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner to Intermediate",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Content Marketing Strategist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "get_job",
+    "grow_business"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "digital_marketing",
+    "ai_content_creation",
+    "seo_search"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "short_skill",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "homemaker",
+    "graduate",
+    "freelancer",
+    "business_owner"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Content strategy and calendar",
+    "SEO blog articles published on WordPress",
+    "Content performance report"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Develop a comprehensive, audience-informed content marketing strategy aligned with commercial business goals.",
+    "Conduct deep content research, competitive gap analysis, and author professional editorial briefs with verified sources.",
+    "Execute an 11-step AI editorial workflow combining ChatGPT/Gemini productivity with human fact-checking and brand voice styling.",
+    "Produce 6 polished, production-grade business content assets: educational article, landing page, case study, newsletter, lead magnet, and social/video pack.",
+    "Format and manage publishing workflows inside WordPress or comparable CMS platforms adhering to on-page readability best practices.",
+    "Engineer a 30-day multi-channel editorial calendar in Google Sheets with complete workflow, ownership, and repurposing metadata.",
+    "Design a multi-channel content distribution and repurposing plan spanning owned, earned, and shared media.",
+    "Analyze content performance using Google Analytics 4, Search Console, and Google Sheets to extract actionable editorial optimization recommendations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Content Marketing Executive",
+    "Junior Content Strategist",
+    "Content Writer & Copywriter",
+    "AI-Assisted Content Specialist",
+    "Editorial Content Coordinator",
+    "Inbound Marketing Assistant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Offering monthly content marketing packages (strategy brief, 4 educational articles, and a monthly newsletter) to SMBs.",
+    "Writing high-converting website copy and service landing pages for agencies and independent consultants.",
+    "Developing downloadable lead magnet guides and checklist kits that help clients grow their email subscriber lists.",
+    "Conducting content audits and editorial calendar planning for brands transitioning to AI-assisted workflows."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "B2B Inbound Lead Generation: Establishing authority through research-backed educational guides that convert search visitors into qualified sales inquiries.",
+    "SaaS Customer Acquisition: Creating conversion-optimized landing pages and relatable customer case studies that accelerate free-trial signups.",
+    "D2C Brand Affinity & Retention: Publishing engaging editorial email newsletters and problem-solving blog articles that build long-term subscriber trust.",
+    "Professional Services Differentiation: Repurposing client success stories into educational LinkedIn articles and downloadable lead magnets."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Audience-Led Content Marketing Strategy",
+    "Multi-Format Content Production Portfolio (6 Polished Assets)",
+    "Professional Editorial Operations Calendar",
+    "Content Distribution & Repurposing Strategy",
+    "Editorial Performance & Business Impact Dashboard"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Familiarity with standard web browsing, typing, and word processing applications (Google Docs or Microsoft Word).; Basic computer literacy including file management, creating spreadsheets, and uploading images.; A free Google account for Google Docs/Sheets and free tier access to ChatGPT and Google Gemini for classroom exercises.; No prior marketing experience, professional writing background, or technical coding knowledge required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners who have never navigated a standard word processor or basic web browsing interface.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring content marketers, writers, and copywriters wanting to master modern AI-assisted editorial workflows.",
+    "Digital marketing beginners seeking practical, portfolio-backed training in multi-format business content creation.",
+    "Marketing executives, freelancers, and entrepreneurs looking to produce high-value content that drives organic leads.",
+    "Website content managers and editorial coordinators responsible for maintaining publishing calendars and quality standards.",
+    "Professionals aiming to combine generative AI speed with high-caliber human editing, fact-checking, and brand storytelling."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals looking to generate low-effort, mass AI articles to manipulate search engines or create affiliate spam sites.",
+    "Learners seeking full technical SEO auditing, crawl budget engineering, or Core Web Vitals optimization (covered in Course 33).",
+    "Students looking for email server infrastructure, SMTP routing, or automated email deliverability engineering (covered in Course 36)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "unknown",
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no evidence either way; smartphone-only learners must confirm with a counsellor"
+  },
+  "laptopRequirement": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Google Docs",
+    "WordPress CMS",
+    "ChatGPT",
+    "Google Gemini",
+    "Canva",
+    "Google Trends",
+    "Google Search Console",
+    "Google Analytics 4",
+    "Google Sheets"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 5,
+    "toolsWithoutRegistryEntry": 4,
+    "premiumToolsListed": [
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "4 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "weeks",
+    "displayLabel": "6 Weeks",
+    "weeksEquivalent": 6
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 48,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 6900,
+    "regularPrice": 6900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Develop a comprehensive, audience-informed content marketing strategy aligned with commercial business goals.",
+    "Conduct deep content research, competitive gap analysis, and author professional editorial briefs with verified sources.",
+    "Execute an 11-step AI editorial workflow combining ChatGPT/Gemini productivity with human fact-checking and brand voice styling.",
+    "Produce 6 polished, production-grade business content assets: educational article, landing page, case study, newsletter, lead magnet, and social/video pack.",
+    "Format and manage publishing workflows inside WordPress or comparable CMS platforms adhering to on-page readability best practices.",
+    "Engineer a 30-day multi-channel editorial calendar in Google Sheets with complete workflow, ownership, and repurposing metadata.",
+    "Design a multi-channel content distribution and repurposing plan spanning owned, earned, and shared media.",
+    "Analyze content performance using Google Analytics 4, Search Console, and Google Sheets to extract actionable editorial optimization recommendations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Audience-Led Content Marketing Strategy",
+    "Multi-Format Content Production Portfolio (6 Polished Assets)",
+    "Professional Editorial Operations Calendar",
+    "Content Distribution & Repurposing Strategy",
+    "Editorial Performance & Business Impact Dashboard"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 5,
+   "evidence": "VERIFIED",
+   "source": "5 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Write and structure one search-friendly article",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Portfolio Project 01: Audience-Led Content Marketing Strategy Brief",
+    "Portfolio Project 02: Multi-Format Content Production Portfolio (6 Polished Assets)",
+    "Portfolio Project 03: Professional Editorial Operations Calendar (30-Day Google Sheets Schedule)",
+    "Portfolio Project 04: Content Distribution & Repurposing Strategy",
+    "Portfolio Project 05: Editorial Performance & Business Impact Dashboard"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Audience-Led Content Marketing Strategy",
+    "Multi-Format Content Production Portfolio (6 Polished Assets)",
+    "Professional Editorial Operations Calendar",
+    "Content Distribution & Repurposing Strategy",
+    "Editorial Performance & Business Impact Dashboard"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Google Docs",
+    "WordPress CMS",
+    "ChatGPT",
+    "Google Gemini",
+    "Canva",
+    "Google Trends",
+    "Google Search Console",
+    "Google Analytics 4",
+    "Google Sheets"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Familiarity with standard web browsing, typing, and word processing applications (Google Docs or Microsoft Word).; Basic computer literacy including file management, creating spreadsheets, and uploading images.; A free Google account for Google Docs/Sheets and free tier access to ChatGPT and Google Gemini for classroom exercises.; No prior marketing experience, professional writing background, or technical coding knowledge required."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Audience Research & Content Strategy",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Content Research & Editorial Briefing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "AI-Assisted Content Production & Human Editing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Multi-Format Business Content Creation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Editorial Planning, Governance & Distribution",
+     "lessons": 3
+    },
+    {
+     "module": "Module 06",
+     "title": "Content Performance & Optimization",
+     "lessons": 3
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Technical SEO audits, robots.txt, canonicalization, or Core Web Vitals engineering (covered in Course 33: SEO & AI Search Optimization).; Organic social media platform management, daily community moderation, or creator outreach (covered in Course 34: Social Media Marketing & Growth).; Email marketing infrastructure, SMTP server configuration, domain authentication, or automated workflow routing (covered in Course 36: Email Marketing).; Paid search or paid social media advertising campaign setup (covered in Courses 31 & 32).; Mass automated AI article spinning or spam generation intended to manipulate search engines.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "dm-professional"
+    ],
+    "statement": "/course-detail.html?id=email-marketing"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "social-media-marketing",
+    "seo-geo"
+   ],
+   "complementary": [
+    "seo-geo",
+    "email-marketing"
+   ],
+   "advanced": [
+    "dm-professional"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [
+    "elementor-cert",
+    "email-marketing",
+    "local-seo",
+    "social-media-marketing"
+   ],
+   "advancedAlternatives": [
+    "dm-professional",
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "similarCourses": [
+    "youtube-marketing",
+    "elementor-cert",
+    "email-marketing",
+    "google-ads"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "social-media-marketing",
+    "seo-geo",
+    "youtube-marketing",
+    "elementor-cert",
+    "email-marketing"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "elementor-cert",
+    "email-marketing",
+    "local-seo",
+    "social-media-marketing"
+   ],
+   "advanced": [
+    "dm-professional",
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "foundation": [],
+   "complementary": [
+    "seo-geo",
+    "email-marketing"
+   ],
+   "nextSteps": [
+    "dm-professional"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/content-marketing.json",
+   "data/course-editorial/digital-marketing.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "deviceAndSoftware.minimumDevice",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.mobileCompatibility",
+   "deviceAndSoftware.laptopRequirement",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.learningJourney"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "UNKNOWN",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "UNKNOWN",
+   "deviceAndSoftware.laptopRequirement": "UNKNOWN",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

@@ -1,0 +1,801 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "performance-marketing-specialist",
+  "canonicalName": "Performance Marketing Specialist",
+  "simpleDisplayName": {
+   "value": "Performance Marketing (paid ads) Specialist",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn how to plan, run and measure paid advertising campaigns on Google and Meta so every rupee spent can be tracked.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "digital-marketing",
+  "academyName": "Digital Marketing Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=performance-marketing-specialist",
+  "coursePath": "/course-detail.html?id=performance-marketing-specialist",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "BEGINNER+",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "grow_business",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "paid_ads",
+    "digital_marketing",
+    "data_analytics"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional",
+    "business_owner",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Full-funnel Google Ads account structure",
+    "Meta conversion campaigns with pixel events",
+    "Performance reporting dashboard"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Plan comprehensive performance marketing campaigns aligned with commercial unit economics, customer journey funnels, and business acquisition goals.",
+    "Build and optimize high-intent Google Search campaigns in Google Ads Editor using Single-Theme Ad Groups, keyword match types, and negative sculpting.",
+    "Configure Google AI Max search capabilities, automatically created assets, and enforce strict negative keyword and brand safety controls.",
+    "Plan and structure Performance Max and Google Shopping campaigns with optimized product feeds, segmented asset groups, and layered audience signals.",
+    "Build full-funnel Meta lead and sales acquisition campaigns utilizing ODAX objectives, Advantage+ automation, customer budget caps, and 3x3 creative testing matrices.",
+    "Analyze cross-channel paid advertising performance, diagnose placement and device efficiency, and evaluate conversion quality metrics.",
+    "Implement end-to-end GA4 and Google Tag Manager (GTM) event tracking using custom dataLayer triggers, parameters, and e-commerce schemas.",
+    "Configure and validate primary conversion events, Google Ads Enhanced Conversions for web and leads, and offline data connections in Data Manager.",
+    "Explain Meta Pixel and Conversions API (CAPI) architecture, browser-to-server matching, and Event ID deduplication mechanisms.",
+    "Diagnose and resolve campaign tracking problems, tag firing errors, duplicate conversion fires, and attribution discrepancies using Tag Assistant and Meta Test Events."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "PPC Executive",
+    "Paid Media Executive",
+    "Junior Performance Marketer",
+    "Google Ads Executive",
+    "Meta Ads Executive",
+    "Paid Acquisition Associate",
+    "Independent Paid Media Consultant",
+    "Freelance PPC Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Performance Marketing Specialist",
+    "Senior Media Buyer",
+    "Paid Search Strategist",
+    "Paid Social Lead"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Google Ads Search & Performance Max Setup and Optimization",
+    "Meta Paid Social Full-Funnel Campaign Architecture",
+    "Google Tag Manager & GA4 Conversion Measurement Engineering",
+    "Meta Pixel & Conversions API (CAPI) Deduplication Setup",
+    "Landing Page CRO Heuristic Audits & A/B Test Design",
+    "Interactive Looker Studio Executive Dashboard Development"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Project 01: High-Intent Google Search & AI Max Campaign Build Package (STAG architecture, 60+ keywords, RSAs, negative lists, and Ads Editor archive).",
+    "Project 02: Google Merchant Center Product Feed & Performance Max Strategy (validated 50-SKU feed TSV, GMC error matrix, and PMax asset groups).",
+    "Project 03: Full-Funnel Meta Lead Generation & Advantage+ Sales Acquisition Blueprint (Instant Form, ASC setup, customer budget cap, and 3x3 creative matrix).",
+    "Project 04: Production-Ready GA4 & Google Tag Manager Measurement Container (custom dataLayer pushes, GA4 Key Events, Enhanced Conversions, and Tag Assistant log).",
+    "Project 05: Meta Pixel & Conversions API (CAPI) Event Deduplication Setup (matching event_id generator, EMQ diagnostic report, and Test Events verification log).",
+    "Project 06: Heuristic Landing Page CRO Audit & Statistically Validated A/B Test Plan (20-point LIFT model, Microsoft Clarity heatmaps, and mobile wireframe)."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer and internet literacy, familiarity with web browsing, file management, and spreadsheet fundamentals (Google Sheets or Microsoft Excel).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Familiarity with general social media platforms and basic commercial business concepts. Marketing knowledge is helpful but not mandatory.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior marketing degree, coding or web development experience, advanced mathematics, or personal advertising media budget.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners who lack basic computer literacy, internet navigation skills, or fundamental spreadsheet familiarity (Google Sheets or Microsoft Excel) should complete foundational computer literacy training first.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring paid media professionals, PPC executives, and performance marketers seeking specialized, hands-on execution skills across Google Ads and Meta Ads.",
+    "Marketing coordinators, digital generalists, and social media managers looking to transition into high-demand paid acquisition and performance media buying roles.",
+    "Analytical graduates and professionals from technical, quantitative, or business backgrounds aiming to enter data-driven digital media buying.",
+    "E-commerce store operators, growth associates, and agency media buyers needing to scale paid advertising profitably without risking personal ad spend."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking passive, theoretical lecture courses without mandatory hands-on campaign builds, tracking container exports, and practical laboratories.",
+    "Students seeking organic search engine optimization (SEO), organic social media posting, or full-stack web development (covered in dedicated specialized courses).",
+    "Learners expecting get-rich-quick schemes, automated push-button client acquisition, or guaranteed job placements without demonstrated technical portfolio evidence."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior marketing degree, coding or web development experience, advanced mathemati\""
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Laptop or desktop computer (Windows or macOS) with 8GB+ RAM, modern multi-core processor, and reliable broadband internet connection.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows or macOS",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Google Ads",
+    "Google Ads Editor",
+    "Google Ads Data Manager",
+    "Meta Ads Manager",
+    "Meta Events Manager",
+    "Google Analytics 4",
+    "Google Tag Manager",
+    "Google Merchant Center",
+    "Looker Studio",
+    "Google Sheets",
+    "Google Keyword Planner",
+    "Microsoft Clarity"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 6,
+    "toolsWithoutRegistryEntry": 12,
+    "premiumToolsListed": [
+     "Shopify Demo Environment",
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "WooCommerce on WordPress (100% free open-source e-commerce)",
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "12 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Access to free educational/sandbox accounts across Google Ads (expert draft mode), Google Ads Editor (free desktop application), Meta Ads Manager (draft mode), Google Analytics 4, Google Tag Manager, Microsoft Clarity, Looker Studio, and Canva.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and reliable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 4,
+    "unit": "months",
+    "displayLabel": "4 Months",
+    "weeksEquivalent": 16
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 160,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 24900,
+    "regularPrice": 34900,
+    "offerActive": true,
+    "discountPercent": 29
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Plan comprehensive performance marketing campaigns aligned with commercial unit economics, customer journey funnels, and business acquisition goals.",
+    "Build and optimize high-intent Google Search campaigns in Google Ads Editor using Single-Theme Ad Groups, keyword match types, and negative sculpting.",
+    "Configure Google AI Max search capabilities, automatically created assets, and enforce strict negative keyword and brand safety controls.",
+    "Plan and structure Performance Max and Google Shopping campaigns with optimized product feeds, segmented asset groups, and layered audience signals.",
+    "Build full-funnel Meta lead and sales acquisition campaigns utilizing ODAX objectives, Advantage+ automation, customer budget caps, and 3x3 creative testing matrices.",
+    "Analyze cross-channel paid advertising performance, diagnose placement and device efficiency, and evaluate conversion quality metrics.",
+    "Implement end-to-end GA4 and Google Tag Manager (GTM) event tracking using custom dataLayer triggers, parameters, and e-commerce schemas.",
+    "Configure and validate primary conversion events, Google Ads Enhanced Conversions for web and leads, and offline data connections in Data Manager.",
+    "Explain Meta Pixel and Conversions API (CAPI) architecture, browser-to-server matching, and Event ID deduplication mechanisms.",
+    "Diagnose and resolve campaign tracking problems, tag firing errors, duplicate conversion fires, and attribution discrepancies using Tag Assistant and Meta Test Events."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Project 01: High-Intent Google Search & AI Max Campaign Build Package (STAG architecture, 60+ keywords, RSAs, negative lists, and Ads Editor archive).",
+    "Project 02: Google Merchant Center Product Feed & Performance Max Strategy (validated 50-SKU feed TSV, GMC error matrix, and PMax asset groups).",
+    "Project 03: Full-Funnel Meta Lead Generation & Advantage+ Sales Acquisition Blueprint (Instant Form, ASC setup, customer budget cap, and 3x3 creative matrix).",
+    "Project 04: Production-Ready GA4 & Google Tag Manager Measurement Container (custom dataLayer pushes, GA4 Key Events, Enhanced Conversions, and Tag Assistant log).",
+    "Project 05: Meta Pixel & Conversions API (CAPI) Event Deduplication Setup (matching event_id generator, EMQ diagnostic report, and Test Events verification log).",
+    "Project 06: Heuristic Landing Page CRO Audit & Statistically Validated A/B Test Plan (20-point LIFT model, Microsoft Clarity heatmaps, and mobile wireframe)."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 8,
+   "evidence": "VERIFIED",
+   "source": "8 Core & Capstone Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Map a customer funnel and define campaign goals",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Validated Google Ads Editor Campaign Archive (.csv/.aea) with 5 STAGs, 60+ mapped keywords, and negative lists.",
+    "Cleaned 50-SKU Google Merchant Center TSV Product Feed passing feed validation with Custom Margin Labels.",
+    "Performance Max Master Campaign Blueprint with segmented asset groups and audience signals.",
+    "Meta Ads Full-Funnel Campaign Blueprint with Advantage+ Shopping setup and 15% existing customer cap.",
+    "High-Intent Native Meta Instant Lead Form Specification with qualifying questions and CRM mapping.",
+    "3x3 Creative Testing Matrix Deck with 9 production ad mockups (video scripts, carousels, static banners)."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Project 01: High-Intent Google Search & AI Max Campaign Build Package (STAG architecture, 60+ keywords, RSAs, negative lists, and Ads Editor archive).",
+    "Project 02: Google Merchant Center Product Feed & Performance Max Strategy (validated 50-SKU feed TSV, GMC error matrix, and PMax asset groups).",
+    "Project 03: Full-Funnel Meta Lead Generation & Advantage+ Sales Acquisition Blueprint (Instant Form, ASC setup, customer budget cap, and 3x3 creative matrix).",
+    "Project 04: Production-Ready GA4 & Google Tag Manager Measurement Container (custom dataLayer pushes, GA4 Key Events, Enhanced Conversions, and Tag Assistant log).",
+    "Project 05: Meta Pixel & Conversions API (CAPI) Event Deduplication Setup (matching event_id generator, EMQ diagnostic report, and Test Events verification log).",
+    "Project 06: Heuristic Landing Page CRO Audit & Statistically Validated A/B Test Plan (20-point LIFT model, Microsoft Clarity heatmaps, and mobile wireframe)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Google Ads",
+    "Google Ads Editor",
+    "Google Ads Data Manager",
+    "Meta Ads Manager",
+    "Meta Events Manager",
+    "Google Analytics 4",
+    "Google Tag Manager",
+    "Google Merchant Center",
+    "Looker Studio",
+    "Google Sheets",
+    "Google Keyword Planner",
+    "Microsoft Clarity",
+    "Meta Commerce Manager",
+    "WordPress",
+    "Shopify Demo Environment",
+    "Canva",
+    "ChatGPT",
+    "Google Gemini"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer and internet literacy, familiarity with web browsing, file management, and spreadsheet fundamentals (Google Sheets or Microsoft Excel).",
+    "Familiarity with general social media platforms and basic commercial business concepts. Marketing knowledge is helpful but not mandatory."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Performance Marketing Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Google Search Ads & AI Max",
+     "lessons": 6
+    },
+    {
+     "module": "Module 03",
+     "title": "Shopping, Performance Max, Demand Gen & YouTube",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Meta Ads Mastery",
+     "lessons": 6
+    },
+    {
+     "module": "Module 05",
+     "title": "Tracking & Conversion Engineering",
+     "lessons": 6
+    },
+    {
+     "module": "Module 06",
+     "title": "Landing Pages & CRO",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Campaign Optimization, Reporting & Budgeting",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "AI Advertising & Media Operations",
+     "lessons": 2
+    },
+    {
+     "module": "Module 09",
+     "title": "Paid Media Industry Capstone",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Fundamentals",
+     "focus": "Understanding platform mechanics and core concepts."
+    },
+    {
+     "stage": "Stage 2: Tool Mastery",
+     "focus": "Hands-on setup and navigation of key marketing software."
+    },
+    {
+     "stage": "Stage 3: Strategy & Execution",
+     "focus": "Launching live campaigns or building comprehensive strategies."
+    },
+    {
+     "stage": "Stage 4: Optimization",
+     "focus": "Analyzing data and refining assets for better performance."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Organic Search Engine Optimization (SEO), organic social media management, frontend software engineering, full-stack web development, and live financial budget gambling without supervised governance.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "AI Digital Marketing Strategist (for enterprise-level omnichannel growth architecture and agency leadership) or E-Commerce & Growth Marketing Specialist (for deep Shopify retail scaling)."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "dm-professional",
+    "google-ads",
+    "meta-ads"
+   ],
+   "foundation": [
+    "google-ads",
+    "meta-ads"
+   ],
+   "lowerCost": [
+    "google-ads",
+    "meta-ads"
+   ],
+   "complementary": [
+    "google-analytics-ga4",
+    "ecommerce-growth-marketing-specialist"
+   ]
+  },
+  "differenceNote": "Paid advertising only, in depth. The AI Digital Marketing Specialist covers ads more briefly alongside SEO, social and content.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "dm-professional",
+    "google-ads",
+    "meta-ads"
+   ],
+   "advancedAlternatives": [
+    "dm-mastery"
+   ],
+   "similarCourses": [
+    "ecommerce-growth-marketing-specialist",
+    "dm-professional",
+    "dm-mastery"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "dm-professional",
+    "google-ads",
+    "meta-ads",
+    "ecommerce-growth-marketing-specialist",
+    "dm-mastery"
+   ],
+   "beginnerAlternatives": [
+    "google-ads",
+    "meta-ads"
+   ],
+   "lowerCost": [
+    "google-ads",
+    "meta-ads",
+    "dm-professional"
+   ],
+   "advanced": [
+    "dm-mastery"
+   ],
+   "foundation": [
+    "google-ads",
+    "meta-ads"
+   ],
+   "complementary": [
+    "google-analytics-ga4",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/performance-marketing-specialist.json",
+   "data/course-editorial/digital-marketing.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

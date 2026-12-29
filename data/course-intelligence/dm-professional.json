@@ -1,0 +1,793 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "dm-professional",
+  "canonicalName": "AI Digital Marketing Specialist",
+  "simpleDisplayName": {
+   "value": "AI Digital Marketing Specialist (3-month programme)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to run the day-to-day digital marketing of a business: SEO basics, social content, Google and Meta ads set-up, a landing page and analytics.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "digital-marketing",
+  "academyName": "Digital Marketing Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=dm-professional",
+  "coursePath": "/course-detail.html?id=dm-professional",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "BEGINNER+",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "grow_business",
+    "change_career",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "digital_marketing",
+    "social_media",
+    "paid_ads",
+    "seo_search"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "college_student",
+    "business_owner",
+    "homemaker"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "SEO audit and keyword map",
+    "14-day social media content campaign",
+    "Draft Google Search and Meta lead campaigns"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "RESEARCH: Target audiences, ideal customer profiles, and competitor ad campaigns using data-driven intelligence tools.",
+    "OPTIMIZE: Perform foundational on-page SEO, keyword clustering, and local Google Business Profile visibility.",
+    "CREATE: Design original multi-format social media content, brand visual assets in Canva, and short-form video reels.",
+    "CONFIGURE: Structure basic Google Search and Meta lead-generation advertising campaigns using zero-spend draft modes.",
+    "BUILD: Construct conversion-focused landing pages in WordPress with embedded lead forms and thank-you funnels.",
+    "MEASURE: Instrument custom Google Tag Manager event tags and interpret GA4 traffic acquisition and Key Event reports.",
+    "AUTOMATE: Create introductory 3-part lead nurturing email sequences and automated welcome workflows in Brevo.",
+    "PRESENT: Compile, document, and present a complete digital marketing portfolio case study for employer evaluation."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Digital Marketing Executive",
+    "Junior SEO Executive",
+    "Social Media Marketing Executive",
+    "Junior Paid Ads Executive",
+    "Freelance Social Media Specialist",
+    "Local Business Marketing Consultant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Digital Marketing Specialist",
+    "Paid Search Specialist",
+    "SEO Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Local SEO audits & Google Business Profile optimization",
+    "Social media content calendar creation & Canva graphics",
+    "Google Search ad campaign structuring (draft/setup)",
+    "Meta lead-generation instant form setup",
+    "GA4 and Looker Studio performance dashboard reporting",
+    "Basic email welcome automation in Brevo"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "SEO Audit & Keyword Research Project — In-depth organic search audit, 15-keyword intent map, and local Google Business Profile plan.",
+    "Social Media Content Campaign — 14-day multi-channel editorial calendar, 8 Canva creatives, and short-form video concepts.",
+    "Google & Meta Advertising Setup — Google Search campaign build with RSAs and negative keywords, plus Meta lead-gen campaign with instant forms.",
+    "Conversion Landing Page & Tracking Exercise — Responsive WordPress landing page with working forms, thank-you funnel, GTM event tagging, and GA4 Key Events.",
+    "Integrated Local Business Digital Marketing Capstone — End-to-end client acquisition strategy, cross-channel execution, 30-day performance analysis, and viva defense."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer and internet literacy",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Familiarity with social media platforms",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior marketing degree or coding experience",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners lacking basic computer and internet literacy.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginners and junior marketing career aspirants seeking practical, job-ready digital marketing execution skills.",
+    "College students and career switchers entering digital marketing, SEO, paid ads, and social media roles.",
+    "Entrepreneurs and small business owners looking to execute and optimize their own campaigns."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Those looking for passive, theoretical lectures without hands-on implementation.",
+    "Students expecting get-rich-quick schemes or guaranteed senior management positions."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior marketing degree or coding experience\""
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard laptop/PC with 8GB+ RAM, stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Google Ads",
+    "Meta Ads Manager",
+    "Google Analytics 4",
+    "Google Search Console",
+    "Canva",
+    "ChatGPT",
+    "Google Gemini",
+    "Google Keyword Planner",
+    "Google Trends",
+    "Google Business Profile",
+    "WordPress",
+    "Google Tag Manager"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 6,
+    "toolsWithoutRegistryEntry": 9,
+    "premiumToolsListed": [
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "9 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free tiers of covered tools (Google, Meta, etc.)",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 120,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 19900,
+    "regularPrice": 24900,
+    "offerActive": true,
+    "discountPercent": 20
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "RESEARCH: Target audiences, ideal customer profiles, and competitor ad campaigns using data-driven intelligence tools.",
+    "OPTIMIZE: Perform foundational on-page SEO, keyword clustering, and local Google Business Profile visibility.",
+    "CREATE: Design original multi-format social media content, brand visual assets in Canva, and short-form video reels.",
+    "CONFIGURE: Structure basic Google Search and Meta lead-generation advertising campaigns using zero-spend draft modes.",
+    "BUILD: Construct conversion-focused landing pages in WordPress with embedded lead forms and thank-you funnels.",
+    "MEASURE: Instrument custom Google Tag Manager event tags and interpret GA4 traffic acquisition and Key Event reports.",
+    "AUTOMATE: Create introductory 3-part lead nurturing email sequences and automated welcome workflows in Brevo.",
+    "PRESENT: Compile, document, and present a complete digital marketing portfolio case study for employer evaluation."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "SEO Audit & Keyword Research Project — In-depth organic search audit, 15-keyword intent map, and local Google Business Profile plan.",
+    "Social Media Content Campaign — 14-day multi-channel editorial calendar, 8 Canva creatives, and short-form video concepts.",
+    "Google & Meta Advertising Setup — Google Search campaign build with RSAs and negative keywords, plus Meta lead-gen campaign with instant forms.",
+    "Conversion Landing Page & Tracking Exercise — Responsive WordPress landing page with working forms, thank-you funnel, GTM event tagging, and GA4 Key Events.",
+    "Integrated Local Business Digital Marketing Capstone — End-to-end client acquisition strategy, cross-channel execution, 30-day performance analysis, and viva defense."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 5,
+   "evidence": "VERIFIED",
+   "source": "5 Core Production Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Build buyer personas and a competitor campaign review",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Comprehensive SEO Audit Spreadsheet, URL-to-Keyword Intent Map & GBP Optimization Action Plan",
+    "14-Day Multi-Channel Editorial Calendar, 8 High-CTR Canva Creatives (Carousels/Stories) & 4 Video Scripts",
+    "Exported Google Search Campaign Blueprint (Ad Groups/RSAs) & Meta Instant Lead Form Campaign Build",
+    "Live WordPress Landing Page URL, GTM Container JSON Export, and Tag Assistant Event Debug Screenshots",
+    "Complete Integrated Client Portfolio Case Study Deck (PDF/Deck) & Evaluated Viva Voce Examination Record"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "SEO Audit & Keyword Research Project — In-depth organic search audit, 15-keyword intent map, and local Google Business Profile plan.",
+    "Social Media Content Campaign — 14-day multi-channel editorial calendar, 8 Canva creatives, and short-form video concepts.",
+    "Google & Meta Advertising Setup — Google Search campaign build with RSAs and negative keywords, plus Meta lead-gen campaign with instant forms.",
+    "Conversion Landing Page & Tracking Exercise — Responsive WordPress landing page with working forms, thank-you funnel, GTM event tagging, and GA4 Key Events.",
+    "Integrated Local Business Digital Marketing Capstone — End-to-end client acquisition strategy, cross-channel execution, 30-day performance analysis, and viva defense."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Google Ads",
+    "Meta Ads Manager",
+    "Google Analytics 4",
+    "Google Search Console",
+    "Canva",
+    "ChatGPT",
+    "Google Gemini",
+    "Google Keyword Planner",
+    "Google Trends",
+    "Google Business Profile",
+    "WordPress",
+    "Google Tag Manager",
+    "Looker Studio",
+    "Meta Business Suite",
+    "Brevo"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer and internet literacy",
+    "Familiarity with social media platforms"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Marketing Fundamentals & Customer Research",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "SEO, Local SEO & AI Search Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "Social Media Marketing, Content & AI Creatives",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "Google Ads & Meta Ads Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "Website, Landing Pages & Conversion Basics",
+     "lessons": 5
+    },
+    {
+     "module": "Module 06",
+     "title": "GA4, Analytics, Conversion Tracking & Reporting",
+     "lessons": 5
+    },
+    {
+     "module": "Module 07",
+     "title": "Email Marketing & Basic Automation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Industry Capstone, Portfolio & Final Assessment",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Research & Strategy",
+     "focus": "Customer psychology, persona synthesis, market research, and channel planning."
+    },
+    {
+     "stage": "Stage 2: Organic Visibility & Content",
+     "focus": "Search intent, keyword mapping, on-page SEO, Canva visual systems, and Reels production."
+    },
+    {
+     "stage": "Stage 3: Paid Acquisition & Conversion",
+     "focus": "Google Search campaigns, Meta lead ads, WordPress landing pages, and lead funnels in draft mode."
+    },
+    {
+     "stage": "Stage 4: Analytics & Capstone Defense",
+     "focus": "GTM event tagging, GA4 Key Events, Looker Studio dashboards, email nurturing, and portfolio defense."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Advanced web development, graphic design theory.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "performance-marketing-specialist",
+     "seo-geo",
+     "dm-mastery"
+    ],
+    "statement": "Cross-training in complementary digital marketing channels."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "dm-mastery",
+    "performance-marketing-specialist"
+   ],
+   "advanced": [
+    "dm-mastery"
+   ],
+   "lowerCost": [
+    "social-media-marketing",
+    "google-ads",
+    "meta-ads"
+   ],
+   "complementary": [
+    "google-analytics-ga4",
+    "content-marketing"
+   ],
+   "nextSteps": [
+    "performance-marketing-specialist",
+    "seo-geo"
+   ]
+  },
+  "differenceNote": "Covers every main channel at an execution level. Choose Performance Marketing if you only want paid advertising in depth; choose the Strategist programme if you want the full six-month career path.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "seo-geo",
+    "google-ads",
+    "google-analytics-ga4",
+    "meta-ads"
+   ],
+   "advancedAlternatives": [
+    "dm-mastery"
+   ],
+   "similarCourses": [
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist",
+    "dm-mastery"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "dm-mastery",
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "beginnerAlternatives": [
+    "social-media-marketing",
+    "google-ads",
+    "meta-ads"
+   ],
+   "lowerCost": [
+    "social-media-marketing",
+    "google-ads",
+    "meta-ads",
+    "seo-geo",
+    "google-analytics-ga4"
+   ],
+   "advanced": [
+    "dm-mastery"
+   ],
+   "foundation": [],
+   "complementary": [
+    "google-analytics-ga4",
+    "content-marketing"
+   ],
+   "nextSteps": [
+    "performance-marketing-specialist",
+    "seo-geo",
+    "dm-mastery"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/dm-professional.json",
+   "data/course-editorial/digital-marketing.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

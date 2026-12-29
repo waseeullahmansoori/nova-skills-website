@@ -1,0 +1,773 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "nocode-web-pro",
+  "canonicalName": "No-Code Website Professional",
+  "simpleDisplayName": {
+   "value": "No-Code Website Professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build business websites with WordPress, Elementor, Webflow and Framer without writing code.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "nocode",
+  "academyName": "No-Code Web Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=nocode-web-pro",
+  "coursePath": "/course-detail.html?id=nocode-web-pro",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Beginner to Applied Professional Foundation",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "get_job"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "work_from_home",
+    "start_business",
+    "grow_business"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "no_code_websites",
+    "ui_ux_design",
+    "ecommerce"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "freelancer",
+    "graduate",
+    "homemaker",
+    "business_owner"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Business website in WordPress and Elementor",
+    "Marketing site in Webflow or Framer",
+    "Client handover and maintenance plan"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Gather and decode website requirements from non-technical client briefs, discovery interviews, and competitor audits.",
+    "Prepare visual sitemaps, information architectures, and low-to-high fidelity wireframes for multi-page websites.",
+    "Apply core visual design principles: alignment, proximity, contrast, 60-30-10 color theory, and typographic hierarchy scales.",
+    "Use Figma to build code-compliant visual layouts, 12-column grids, design token libraries, and responsive Auto Layout components.",
+    "Build, configure, and maintain production-ready WordPress websites deployed via LocalWP local development environments.",
+    "Use the modern WordPress Block Editor / Site Editor (Full Site Editing) and Elementor visual containers appropriately without builder bloat.",
+    "Build high-performance, fluid responsive websites in Framer utilizing Stacks, Grids, and multi-breakpoint property inheritance.",
+    "Build enterprise-grade, semantic visual websites in Webflow using the Client-First naming methodology and relational CMS schemas.",
+    "Configure robust lead capture forms with client-side field validation, spam protection (honeypots, Turnstile), and automated webhook routing.",
+    "Create engaging, high-performance website micro-interactions, scroll-triggered reveals, parallax effects, and animated FAQ accordions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior No-Code Website Designer",
+    "WordPress Website Designer",
+    "Junior Webflow Designer",
+    "Web Content Associate",
+    "Freelance Website Builder",
+    "Turnkey No-Code Web Consultant",
+    "Webflow/Framer Retainer Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Framer Website Designer",
+    "Website Production Associate",
+    "Digital Agency Web Specialist",
+    "Visual Front-End Developer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Web design",
+    "Figma to Webflow",
+    "Site migration"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Marketing"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "WordPress Local Business Website",
+    "Framer Interactive Marketing Website",
+    "Webflow CMS-Driven Business Website"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Marketing"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy, comfortable web browsing, and familiarity with digital productivity tools. No programming or prior coding knowledge is required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic familiarity with visual tools like Figma or Canva is helpful, but not mandatory.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior programming experience (HTML/CSS/JavaScript/PHP), computer science degrees, or paid software subscriptions.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners with basic computer literacy can enroll directly. Prior coding or technical web development experience is not required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginners seeking an applied, industry-ready foundation in visual website development.",
+    "Freelancers looking to deliver high-converting marketing websites without writing custom backend code.",
+    "Digital agency professionals needing cross-platform agility across WordPress, Framer, and Webflow.",
+    "Marketing professionals and entrepreneurs wanting direct control over landing pages and CMS hubs.",
+    "Career switchers transitioning into modern visual design and website production roles."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Software engineers looking for full-stack custom coding (React, Node.js, SQL database architectures).",
+    "Learners seeking transactional e-commerce checkout engineering (Shopify, payment gateway APIs, Indian GST logistics)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior programming experience (HTML/CSS/JavaScript/PHP), computer science degrees\""
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard desktop PC or laptop (Windows 10/11 or macOS 12+) with at least 8GB RAM and a stable broadband internet connection.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows 10/11 or macOS 12+",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "WordPress",
+    "Elementor",
+    "Framer",
+    "Webflow",
+    "Figma",
+    "Google Analytics 4 (GA4)",
+    "Google Search Console",
+    "Google Lighthouse & WAVE",
+    "Google Sheets",
+    "Tally Forms & Native Website Forms",
+    "Make (with Zapier comparison)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 6,
+    "toolsWithoutRegistryEntry": 5,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "5 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "100% Free accounts: LocalWP (free local development), Framer Free Plan (free staging URL), Webflow Starter Workspace (2 free unhosted projects), and Figma Free Starter.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Standard desktop PC or laptop (Windows 10/11 or macOS 12+) with at least 8GB RAM and a stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 120,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 19900,
+    "regularPrice": 19900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Gather and decode website requirements from non-technical client briefs, discovery interviews, and competitor audits.",
+    "Prepare visual sitemaps, information architectures, and low-to-high fidelity wireframes for multi-page websites.",
+    "Apply core visual design principles: alignment, proximity, contrast, 60-30-10 color theory, and typographic hierarchy scales.",
+    "Use Figma to build code-compliant visual layouts, 12-column grids, design token libraries, and responsive Auto Layout components.",
+    "Build, configure, and maintain production-ready WordPress websites deployed via LocalWP local development environments.",
+    "Use the modern WordPress Block Editor / Site Editor (Full Site Editing) and Elementor visual containers appropriately without builder bloat.",
+    "Build high-performance, fluid responsive websites in Framer utilizing Stacks, Grids, and multi-breakpoint property inheritance.",
+    "Build enterprise-grade, semantic visual websites in Webflow using the Client-First naming methodology and relational CMS schemas.",
+    "Configure robust lead capture forms with client-side field validation, spam protection (honeypots, Turnstile), and automated webhook routing.",
+    "Create engaging, high-performance website micro-interactions, scroll-triggered reveals, parallax effects, and animated FAQ accordions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "WordPress Local Business Website",
+    "Framer Interactive Marketing Website",
+    "Webflow CMS-Driven Business Website"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Assessed Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Set up a WordPress site and its main pages",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Three fully functional, inspectable commercial website builds: 1) WordPress Local Business Site (LocalWP package), 2) Framer Interactive SaaS Marketing Website (live .framer.website staging link + remix link), and 3) Webflow Dynamic CMS Business Website (live .webflow.io staging link + read-only Designer link).",
+    "Agency-grade portfolio case study write-ups for all three projects detailing business challenge, platform selection justification, visual design systems, technical layout architecture, and live demo links.",
+    "Turnkey Client Handoff Package: comprehensive non-technical Client Operating Manuals (PDF) and recorded Loom video walkthroughs explaining content management, form lead retrieval, and maintenance hygiene.",
+    "Commercial freelance agency toolkit: Client Discovery Questionnaire, 3-Year TCO Comparison Model, Scope of Work (SOW) proposal template, and 30-Point Pre-Launch QA & Accessibility Audit Certificate."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "WordPress Local Business Website",
+    "Framer Interactive Marketing Website",
+    "Webflow CMS-Driven Business Website"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "WordPress",
+    "Elementor",
+    "Framer",
+    "Webflow",
+    "Figma",
+    "Google Analytics 4 (GA4)",
+    "Google Search Console",
+    "Google Lighthouse & WAVE",
+    "Google Sheets",
+    "Tally Forms & Native Website Forms",
+    "Make (with Zapier comparison)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy, comfortable web browsing, and familiarity with digital productivity tools. No programming or prior coding knowledge is required.",
+    "Basic familiarity with visual tools like Figma or Canva is helpful, but not mandatory."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Website Fundamentals, Design Principles & Client Briefs",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "Figma-to-Web & Responsive Design Foundations",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "WordPress, Site Editor & Elementor Website Production",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "Framer Website Design, Motion, CMS & Publishing",
+     "lessons": 6
+    },
+    {
+     "module": "Module 05",
+     "title": "Webflow Visual Development, CMS & Interactions",
+     "lessons": 6
+    },
+    {
+     "module": "Module 06",
+     "title": "Generative AI & Agent-Assisted Website Production",
+     "lessons": 5
+    },
+    {
+     "module": "Module 07",
+     "title": "Lead Forms, Integrations, SEO & Analytics",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Accessibility, QA, Security & Website Maintenance",
+     "lessons": 3
+    },
+    {
+     "module": "Module 09",
+     "title": "Industry Portfolio & Client Capstone",
+     "lessons": 3
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: The Box Model & Layouts",
+     "focus": "Understanding how the web works visually."
+    },
+    {
+     "stage": "Stage 2: WordPress & Elementor",
+     "focus": "Building robust sites on the world's most popular CMS."
+    },
+    {
+     "stage": "Stage 3: Framer Fundamentals",
+     "focus": "Rapid prototyping and React-based visual development."
+    },
+    {
+     "stage": "Stage 4: Webflow Mastery",
+     "focus": "Enterprise-grade visual development and CMS."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Custom backend software programming (Node.js, Express, Python backends, raw SQL/MongoDB database administration).; Hand-coded JavaScript front-end application development (React, Next.js, Vue, Angular, state management architectures).; Dedicated transactional e-commerce checkout engineering (Shopify Liquid/theme development, payment gateway API tokens, Indian GST invoicing, Shiprocket courier logistics).; Primary qualitative/quantitative user research methodologies (multi-week user interviews, usability testing labs, cognitive psychology).; Custom PHP plugin development or theme development from scratch via PHP/MySQL coding.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "E-Commerce Website Mastery (for transactional Shopify/WooCommerce store engineering and logistics) or UI/UX Design Professional (for advanced user research and design systems)."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "ecommerce-mastery",
+    "wordpress-cert"
+   ],
+   "lowerCost": [
+    "wordpress-cert",
+    "elementor-cert"
+   ],
+   "foundation": [
+    "wordpress-cert"
+   ],
+   "complementary": [
+    "seo-geo",
+    "figma-ui-design"
+   ]
+  },
+  "differenceNote": "Four website builders in one programme. If you want only WordPress, the 6-week WordPress course is enough; if you want online stores, see E-Commerce Website Mastery.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "shopify-cert",
+    "woocommerce-cert",
+    "webflow-cert",
+    "framer-cert"
+   ],
+   "advancedAlternatives": [
+    "ecommerce-mastery"
+   ],
+   "similarCourses": [
+    "shopify-cert",
+    "woocommerce-cert",
+    "webflow-cert",
+    "ecommerce-mastery"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "ecommerce-mastery",
+    "wordpress-cert",
+    "shopify-cert",
+    "woocommerce-cert",
+    "webflow-cert"
+   ],
+   "beginnerAlternatives": [
+    "wordpress-cert"
+   ],
+   "lowerCost": [
+    "wordpress-cert",
+    "elementor-cert",
+    "shopify-cert",
+    "woocommerce-cert",
+    "webflow-cert"
+   ],
+   "advanced": [
+    "ecommerce-mastery"
+   ],
+   "foundation": [
+    "wordpress-cert"
+   ],
+   "complementary": [
+    "seo-geo",
+    "figma-ui-design"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/nocode-web-pro.json",
+   "data/course-editorial/nocode.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

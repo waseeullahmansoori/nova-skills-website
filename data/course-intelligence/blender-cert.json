@@ -1,0 +1,697 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "blender-cert",
+  "canonicalName": "Blender 3D Modeling, Materials & Rendering",
+  "simpleDisplayName": {
+   "value": "Blender 3D Modeling & Rendering",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn the free Blender software to model objects, apply materials and render images.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "3d",
+  "academyName": "3D Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=blender-cert",
+  "coursePath": "/course-detail.html?id=blender-cert",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner to Applied",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Junior 3D Artist & Product Visualization Specialist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "creative_skills",
+    "explore_options"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "get_job",
+    "become_creator"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "3d_visualisation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "single_tool",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "school_student",
+    "creator",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Modelled everyday object",
+    "Textured and lit scene",
+    "Rendered product shot"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Navigate Blender's interface and 3D viewport with confidence.",
+    "Understand 3D coordinates, units and transforms (location, rotation, scale).",
+    "Organize scenes using collections, clean naming conventions and hierarchy.",
+    "Create and edit meshes with vertices, edges and faces.",
+    "Use professional modeling operations (extrude, inset, bevel, loop cut, knife).",
+    "Understand topology, edge flow and surface normals.",
+    "Apply non-destructive modifiers (Bevel, Mirror, Solidify, Subdivision Surface).",
+    "Build introductory hard-surface models with clean bevels and proportions.",
+    "Create and inspect clean UV maps with marked seams and proper unwrapping.",
+    "Understand texel density and maintain texture consistency across models."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior 3D Artist",
+    "3D Modeling Assistant",
+    "Junior Product Visualization Artist",
+    "3D Content Designer",
+    "Junior Rendering Assistant",
+    "Creative Production Assistant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Original 3D product models for e-commerce and digital catalogs",
+    "High-resolution product renders on white or studio backgrounds for Amazon/Shopify",
+    "Packaging 3D mockups and cosmetic bottle visualizations",
+    "360-degree product turntable animations for web and social marketing",
+    "3D promotional graphics and textured product hero assets for ad campaigns"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy (keyboard/mouse navigation, folder and file management); Ability to save, organize, and open files on Windows, macOS, or Linux",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": "No previous Blender experience required; No 3D modeling or CAD background required",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Anyone wanting structured, practical training in Blender from ground up; Designers wanting to create original hard-surface models without template dependence; Creatives seeking to master PBR materials, Cycles and EEVEE rendering",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginner 3D artists starting their digital creative journey",
+    "Graphic designers wanting to expand from 2D into 3D product visuals",
+    "Digital illustrators and visual content creators seeking 3D skills",
+    "Product visualization beginners and packaging designers",
+    "Creative freelancers offering 3D mockups and e-commerce renders",
+    "Students exploring professional careers as 3D generalists"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Learners seeking advanced character sculpting and creature design",
+    "Students seeking complex character rigging and organic character animation",
+    "Advanced architectural visualization specialists needing CAD/BIM building walkthroughs"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Computer meeting official Blender 5.2 system requirements (64-bit multi-core CPU, 8GB+ RAM, OpenGL 4.3 compatible GPU), Legitimate installation of Blender 5.2 LTS (free and open source), Adobe Photoshop (or free Krita) for supporting texture prep and image adjustment",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Blender 5.2 LTS",
+    "Blender Cycles",
+    "Blender EEVEE",
+    "Geometry Nodes",
+    "Photoshop / Krita"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 3,
+    "toolsWithoutRegistryEntry": 2,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "2 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "weeks",
+    "displayLabel": "8 Weeks",
+    "weeksEquivalent": 8
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 64,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 9900,
+    "regularPrice": 9900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Navigate Blender's interface and 3D viewport with confidence.",
+    "Understand 3D coordinates, units and transforms (location, rotation, scale).",
+    "Organize scenes using collections, clean naming conventions and hierarchy.",
+    "Create and edit meshes with vertices, edges and faces.",
+    "Use professional modeling operations (extrude, inset, bevel, loop cut, knife).",
+    "Understand topology, edge flow and surface normals.",
+    "Apply non-destructive modifiers (Bevel, Mirror, Solidify, Subdivision Surface).",
+    "Build introductory hard-surface models with clean bevels and proportions.",
+    "Create and inspect clean UV maps with marked seams and proper unwrapping.",
+    "Understand texel density and maintain texture consistency across models."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Model a mug with basic tools",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "toolsUsed": {
+   "value": [
+    "Blender 5.2 LTS",
+    "Blender Cycles",
+    "Blender EEVEE",
+    "Geometry Nodes",
+    "Photoshop / Krita"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy (keyboard/mouse navigation, folder and file management); Ability to save, organize, and open files on Windows, macOS, or Linux"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Blender & 3D Foundations",
+     "lessons": 8
+    },
+    {
+     "module": "Module 02",
+     "title": "Precision Mesh Modeling",
+     "lessons": 10
+    },
+    {
+     "module": "Module 03",
+     "title": "UV Mapping & Materials",
+     "lessons": 10
+    },
+    {
+     "module": "Module 04",
+     "title": "Lighting, Cameras & Rendering",
+     "lessons": 14
+    },
+    {
+     "module": "Module 05",
+     "title": "Procedural Modeling & Animation",
+     "lessons": 12
+    },
+    {
+     "module": "Module 06",
+     "title": "Commercial 3D Portfolio",
+     "lessons": 13
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "3d-viz-pro"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "advanced": [
+    "3d-viz-pro"
+   ],
+   "complementary": [
+    "unreal-engine-basics",
+    "cinema-4d-cert"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [
+    "unreal-engine-basics"
+   ],
+   "advancedAlternatives": [
+    "v-ray-cert",
+    "3d-viz-pro",
+    "archviz-mastery"
+   ],
+   "similarCourses": [
+    "cinema-4d-cert",
+    "3ds-max-cert",
+    "unreal-engine-basics"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "cinema-4d-cert",
+    "3ds-max-cert",
+    "unreal-engine-basics"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "unreal-engine-basics"
+   ],
+   "advanced": [
+    "3d-viz-pro",
+    "v-ray-cert",
+    "archviz-mastery"
+   ],
+   "foundation": [],
+   "complementary": [
+    "unreal-engine-basics",
+    "cinema-4d-cert"
+   ],
+   "nextSteps": [
+    "3d-viz-pro"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/blender-cert.json",
+   "data/course-editorial/3d.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.businessApplications",
+   "careerMapping.portfolioOutputs",
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.actualProjects",
+   "practicalLearning.practicalAssignments",
+   "practicalLearning.expectedPortfolioWork",
+   "practicalLearning.learningJourney",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "UNKNOWN",
+   "careerMapping.portfolioOutputs": "UNKNOWN",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "UNKNOWN",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "UNKNOWN",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

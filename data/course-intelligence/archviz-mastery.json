@@ -1,0 +1,813 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "archviz-mastery",
+  "canonicalName": "Architectural Visualisation Master",
+  "simpleDisplayName": {
+   "value": "Architectural Visualisation Master (8 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to turn building plans into photorealistic 3D images and walkthroughs with 3ds Max, V-Ray and Twinmotion. Needs a powerful computer.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "3d",
+  "academyName": "3D Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=archviz-mastery",
+  "coursePath": "/course-detail.html?id=archviz-mastery",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Career Mastery",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "change_career"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "3d_visualisation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Modelled interior from a plan",
+    "Photorealistic exterior render",
+    "Animated walkthrough"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Read architectural plans and elevations.",
+    "Draft and clean AutoCAD drawings.",
+    "Convert 2D references into accurate 3D scenes.",
+    "Model interiors, exteriors and furniture in 3ds Max.",
+    "Create organized reusable asset libraries.",
+    "Apply realistic PBR/V-Ray materials.",
+    "Set up natural and artificial lighting.",
+    "Create photographic interior/exterior views.",
+    "Optimize render performance.",
+    "Produce V-Ray render passes."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Architectural Visualizer",
+    "Architectural Visualization Artist",
+    "Interior 3D Artist",
+    "Junior Architectural Modeler",
+    "Architectural Rendering Artist",
+    "Real-Time Visualization Associate",
+    "ArchViz Production Assistant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Exterior Renders",
+    "Interior Renders",
+    "Real-time Walkthroughs"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Real Estate Marketing"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Photorealistic Residential Interior Suite (Living, Dining, Kitchen with Morning, Twilight, Night moods)",
+    "Commercial Architectural Exterior Complex (Office Tower Facade with Site Landscaping and Daylight/Twilight Renders)",
+    "Real-Time Architectural Walkthrough (30–60s 4K Video Film & Standalone Interactive Presenter in Twinmotion)",
+    "Advanced Real-Time / Procedural Showcase (Unreal Engine 5.8 Lumen Scene, Procedural Blender Asset, or Safe Python QA)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Real Estate Marketing"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic personal computer proficiency (file management, software installation, mouse navigation).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic interest in architecture, spatial design, or interior decor.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "No previous 3D modeling, AutoCAD, V-Ray, or architectural drafting experience required. Architectural drawing interpretation is taught from foundational principles within the course.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners lacking basic computer literacy or mouse precision should complete digital fundamentals first. Architectural drawing interpretation is taught directly within this course.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginners interested in entering the architectural visualization and 3D rendering industry.",
+    "Interior design students and professionals seeking commercial rendering mastery.",
+    "Architecture students and graduates wanting to translate CAD blueprints into client-ready presentations.",
+    "3D generalists and CAD drafters transitioning to high-end architectural visualization pipelines.",
+    "Creative design professionals wanting to add photorealistic and real-time visualization to their skill set."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking architectural licensure, civil/structural engineering, or municipal building sanction training.",
+    "Students wanting 3D character animation, creature design, or game character rigging.",
+    "Those looking for automated one-click 3D generators without learning professional modeling and lighting craft."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "workstation",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Windows 11 Pro PC with 8-Core CPU (Intel i7/i9 or Ryzen 7/9), 32GB+ RAM (64GB recommended), dedicated NVIDIA RTX GPU (RTX 3070/4070 or higher with 12GB+ VRAM), 1TB NVMe SSD.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "AutoCAD",
+    "Autodesk 3ds Max 2027",
+    "Chaos V-Ray 7",
+    "Twinmotion 2026.1",
+    "Adobe Photoshop",
+    "SketchUp",
+    "Chaos Corona"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 0,
+    "toolsWithoutRegistryEntry": 7,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "7 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Windows OS required for 3ds Max. Educational licenses and student accounts provided or guided for Autodesk, Chaos Group, Epic Games, and Adobe.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "months",
+    "displayLabel": "8 Months",
+    "weeksEquivalent": 32
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 320,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 44900,
+    "regularPrice": 69900,
+    "offerActive": true,
+    "discountPercent": 36
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Read architectural plans and elevations.",
+    "Draft and clean AutoCAD drawings.",
+    "Convert 2D references into accurate 3D scenes.",
+    "Model interiors, exteriors and furniture in 3ds Max.",
+    "Create organized reusable asset libraries.",
+    "Apply realistic PBR/V-Ray materials.",
+    "Set up natural and artificial lighting.",
+    "Create photographic interior/exterior views.",
+    "Optimize render performance.",
+    "Produce V-Ray render passes."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Photorealistic Residential Interior Suite (Living, Dining, Kitchen with Morning, Twilight, Night moods)",
+    "Commercial Architectural Exterior Complex (Office Tower Facade with Site Landscaping and Daylight/Twilight Renders)",
+    "Real-Time Architectural Walkthrough (30–60s 4K Video Film & Standalone Interactive Presenter in Twinmotion)",
+    "Advanced Real-Time / Procedural Showcase (Unreal Engine 5.8 Lumen Scene, Procedural Blender Asset, or Safe Python QA)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Model a simple room from a floor plan",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Comprehensive portfolio of 4 major industry-standard architectural visualization projects.",
+    "Suite of 8+ publication-grade 4K retouched presentation stills (interior and exterior).",
+    "30–60 Second 4K 60fps cinematic architectural walkthrough video (.mp4).",
+    "Standalone interactive client presenter package (.exe).",
+    "Complete editable source repositories: .dwg, .max, .psd, .tm, .uproject, and .blend files.",
+    "Executive 16:9 Client Presentation Pitch Deck (PDF) with clay and wireframe breakdowns."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Photorealistic Residential Interior Suite (Living, Dining, Kitchen with Morning, Twilight, Night moods)",
+    "Commercial Architectural Exterior Complex (Office Tower Facade with Site Landscaping and Daylight/Twilight Renders)",
+    "Real-Time Architectural Walkthrough (30–60s 4K Video Film & Standalone Interactive Presenter in Twinmotion)",
+    "Advanced Real-Time / Procedural Showcase (Unreal Engine 5.8 Lumen Scene, Procedural Blender Asset, or Safe Python QA)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "AutoCAD",
+    "Autodesk 3ds Max 2027",
+    "Chaos V-Ray 7",
+    "Twinmotion 2026.1",
+    "Adobe Photoshop",
+    "SketchUp",
+    "Chaos Corona"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic personal computer proficiency (file management, software installation, mouse navigation).",
+    "Basic interest in architecture, spatial design, or interior decor."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Architectural Fundamentals & Visualisation Standards",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "AutoCAD Drafting & CAD-to-3D Workflow",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "3ds Max Architectural Modeling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Advanced Furniture & Parametric Modeling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Asset Workflow, Topology & Scene Optimization",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "UV Mapping, PBR & V-Ray Materials",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "V-Ray Cameras & Physical Lighting",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "High-End Interior & Exterior Rendering",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "V-Ray Render Optimization & Passes",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Photoshop Architectural Post-Production",
+     "lessons": 3
+    },
+    {
+     "module": "Module 11",
+     "title": "Professional Rendering Production Lab",
+     "lessons": 2
+    },
+    {
+     "module": "Module 12",
+     "title": "Twinmotion Scene Development & Datasmith",
+     "lessons": 5
+    },
+    {
+     "module": "Module 13",
+     "title": "Real-Time Walkthrough & Presentation Delivery",
+     "lessons": 3
+    },
+    {
+     "module": "Module 14",
+     "title": "Unreal Engine 5.8 ArchViz Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 15",
+     "title": "Blender Procedural, Python & Secure MCP Workflows",
+     "lessons": 4
+    },
+    {
+     "module": "Module 16",
+     "title": "Industry Client Capstones",
+     "lessons": 4
+    },
+    {
+     "module": "Module 17",
+     "title": "Professional Portfolio & Studio Delivery",
+     "lessons": 3
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Month 1: Architectural Fundamentals & AutoCAD CAD-to-3D",
+     "focus": "Architectural drawing interpretation, dimension scaling, AutoCAD 2D drafting cleanup, layer standards, and CAD-to-3D preparation."
+    },
+    {
+     "stage": "Month 2: 3ds Max Architectural & Furniture Modeling",
+     "focus": "3ds Max polygon modeling, spline-based architecture, Smart Bevel, modular casework, and complex upholstered furniture construction."
+    },
+    {
+     "stage": "Month 3: Asset Optimization & V-Ray PBR Materials",
+     "focus": "Topology cleanup, V-Ray Proxies, XRefs, physically based rendering (PBR) shader authoring in Slate Editor, and custom architectural material library creation."
+    },
+    {
+     "stage": "Month 4: V-Ray Cameras, Physical Lighting & Rendering",
+     "focus": "V-Ray Physical Camera optics, 2-point vertical perspective correction, natural daylighting (Sun/Sky/HDRI), photometric IES fixtures, and multi-scenario lighting."
+    },
+    {
+     "stage": "Month 5: Optimization, Multipass OpenEXRs & Photoshop Post-Production",
+     "focus": "Adaptive sampling optimization, 32-bit multi-channel OpenEXR passes, Cryptomatte isolation, Camera Raw color grading, and architectural entourage compositing."
+    },
+    {
+     "stage": "Month 6: Real-Time Visualization & Twinmotion Walkthroughs",
+     "focus": "Datasmith Direct Link synchronization, real-time PBR shaders, procedural terrain, foliage scattering with wind physics, and 4K 60fps cinematic walkthrough video direction."
+    },
+    {
+     "stage": "Month 7: Advanced Engines: Unreal Engine 5.8 & Procedural Blender / MCP",
+     "focus": "Unreal Engine 5.8 Nanite/Lumen fundamentals, Cine Camera Sequencer, Blender Geometry Nodes parametric modeling, Python scene auditing, and sandboxed MCP security."
+    },
+    {
+     "stage": "Month 8: Industry Client Capstones & Professional Portfolio Delivery",
+     "focus": "Polishing four major commercial portfolio projects, studio documentation, Behance/ArtStation case study curation, and completing the 7-part Independent Practical Assessment."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Civil and structural engineering calculations or load-bearing analysis; Architectural licensure, building bye-law compliance, or municipal sanction drawings; HVAC, electrical, or MEP plumbing engineering drafting; Advanced C++ source code programming or game engine gameplay architecture; Character rigging, combat mechanics, or entertainment creature animation; Enterprise In-Camera Virtual Production (ICVFX LED wall cluster operation); Complex Procedural Content Generation (PCG) graph mastery; Live, unreviewed or autonomous execution of agent-generated code inside production software",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Unreal Engine Advanced for ArchViz"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "3d-viz-pro"
+   ],
+   "foundation": [
+    "3ds-max-cert"
+   ],
+   "lowerCost": [
+    "3ds-max-cert",
+    "v-ray-cert",
+    "blender-cert"
+   ],
+   "complementary": [
+    "v-ray-cert",
+    "unreal-engine-basics"
+   ]
+  },
+  "differenceNote": "Architecture-focused with the industry 3ds Max and V-Ray pipeline. 3D Visualisation Professional uses free Blender and covers products and scenes more broadly.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "3d-viz-pro",
+    "3ds-max-cert",
+    "blender-cert",
+    "cinema-4d-cert"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "ai-jewellery-design-cad-pro",
+    "3d-viz-pro",
+    "v-ray-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "3d-viz-pro",
+    "ai-jewellery-design-cad-pro",
+    "v-ray-cert"
+   ],
+   "beginnerAlternatives": [
+    "3ds-max-cert",
+    "blender-cert"
+   ],
+   "lowerCost": [
+    "3ds-max-cert",
+    "v-ray-cert",
+    "blender-cert",
+    "3d-viz-pro",
+    "cinema-4d-cert"
+   ],
+   "advanced": [],
+   "foundation": [
+    "3ds-max-cert"
+   ],
+   "complementary": [
+    "v-ray-cert",
+    "unreal-engine-basics"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/archviz-mastery.json",
+   "data/course-editorial/3d.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

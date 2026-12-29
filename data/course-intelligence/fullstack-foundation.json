@@ -1,0 +1,806 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "fullstack-foundation",
+  "canonicalName": "Full Stack Programming Foundation",
+  "simpleDisplayName": {
+   "value": "Full Stack Programming Foundation (6 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build complete websites and web apps from scratch with HTML, CSS, JavaScript, TypeScript and a backend. Coding is the core skill.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=fullstack-foundation",
+  "coursePath": "/course-detail.html?id=fullstack-foundation",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Beginner to Junior Full-Stack Development",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "change_career"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "learn_ai_automation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "programming"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Responsive multi-page website",
+    "Interactive JavaScript application",
+    "Full-stack project with database"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Build responsive, modern websites that adapt fluidly across smartphone, tablet, laptop, and desktop viewports without layout distortion.",
+    "Write clean, standards-compliant, semantic HTML5 documents that adhere to modern WCAG 2.2 AA accessibility standards.",
+    "Architect complex one-dimensional and two-dimensional page layouts using CSS Flexbox and CSS Grid layout engines.",
+    "Program independently in modern JavaScript (ES2024+) using algorithmic logic, functions, closures, and object-oriented paradigms.",
+    "Apply TypeScript static typing, interfaces, discriminated unions, and generics to build scalable, maintainable applications.",
+    "Build modular, interactive user interfaces using React 19 functional components, props, hooks, and component composition.",
+    "Consume external RESTful web APIs asynchronously using the Fetch API, managing loading, data, empty, and error states gracefully.",
+    "Create robust backend HTTP servers and REST APIs using Node.js 24 LTS and Express.js with modular routers and middleware pipelines.",
+    "Design normalized relational database schemas adhering to Third Normal Form (3NF) with primary and foreign key constraints.",
+    "Integrate PostgreSQL databases into backend applications using Prisma ORM with automated migrations, seeding, and type-safe queries."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Full-Stack Developer",
+    "Junior Frontend Developer",
+    "React Developer",
+    "Junior Node.js Developer",
+    "Web Application Developer",
+    "Software Development Intern",
+    "Freelance Web Developer",
+    "Responsive Business Website Developer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "End-to-end Full Stack Programming Foundation project delivery for international SMEs and agencies.",
+    "Audit, troubleshooting, and optimization of existing client assets.",
+    "Monthly recurring maintenance and performance scaling retainers."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Startups & SMEs"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Responsive Business Web Platform",
+    "React Frontend + REST API Multi-Tier Application",
+    "Database-Driven Full-Stack Enterprise Capstone"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Startups & SMEs"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy and general operating system navigation (file management, web browsing). No prior programming experience or degree required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Logical curiosity, problem-solving determination, and dedication of 10–15 hours weekly for instructional workshops and lab practice.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior knowledge of HTML, CSS, JavaScript, or previous university-level computer science coursework.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Absolute beginners lacking basic computer literacy, operating system navigation, or general web browsing skills should complete foundational digital literacy first.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring software developers and engineers seeking a rigorous, production-grade foundation in modern full-stack web development.",
+    "Computer science students and graduates wanting to bridge academic theory with industry-standard TypeScript, React 19, and Node.js practices.",
+    "Career switchers and professionals transitioning into technology with the dedication to commit 10–15 hours weekly to hands-on coding.",
+    "Frontend developers wanting to expand into backend architecture, relational databases, authentication, and cloud deployment.",
+    "Technical entrepreneurs and product builders who want to independently architect, build, and deploy commercial web applications."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking passive, lecture-only courses without mandatory hands-on programming labs and rigorous project defenses.",
+    "Those looking for visual, no-code website builders (Webflow, Shopify, WordPress) where zero code is authored.",
+    "Learners seeking native mobile app development (iOS Swift / Android Kotlin) rather than web platform engineering.",
+    "Individuals expecting immediate senior engineering roles or unsubstantiated job guarantees without public code proof-of-work."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "performance_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Laptop or desktop computer running Windows 10/11, macOS, or modern Linux, equipped with Intel Core i3/i5 or AMD Ryzen (or Apple Silicon M1/M2/M3/M4), minimum 8GB RAM, and reliable broadband internet.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Git + GitHub",
+    "Visual Studio Code",
+    "Next.js App Router",
+    "Prisma ORM"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 5,
+    "toolsWithoutRegistryEntry": 17,
+    "premiumToolsListed": [
+     "Cursor / GitHub Copilot"
+    ],
+    "zeroCostAlternatives": [
+     "VS Code + GitHub Copilot Student Pack (Free) or VS Code + Continue / Cline extension with free Gemini API"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "17 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Visual Studio Code (free), Git (free), Node.js 24 LTS (free), and free-tier developer accounts with GitHub, Vercel, Neon PostgreSQL, and Postman.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and reliable broadband internet",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "months",
+    "displayLabel": "6 Months",
+    "weeksEquivalent": 24
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 240,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 29999,
+    "regularPrice": 39999,
+    "offerActive": true,
+    "discountPercent": 25
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Build responsive, modern websites that adapt fluidly across smartphone, tablet, laptop, and desktop viewports without layout distortion.",
+    "Write clean, standards-compliant, semantic HTML5 documents that adhere to modern WCAG 2.2 AA accessibility standards.",
+    "Architect complex one-dimensional and two-dimensional page layouts using CSS Flexbox and CSS Grid layout engines.",
+    "Program independently in modern JavaScript (ES2024+) using algorithmic logic, functions, closures, and object-oriented paradigms.",
+    "Apply TypeScript static typing, interfaces, discriminated unions, and generics to build scalable, maintainable applications.",
+    "Build modular, interactive user interfaces using React 19 functional components, props, hooks, and component composition.",
+    "Consume external RESTful web APIs asynchronously using the Fetch API, managing loading, data, empty, and error states gracefully.",
+    "Create robust backend HTTP servers and REST APIs using Node.js 24 LTS and Express.js with modular routers and middleware pipelines.",
+    "Design normalized relational database schemas adhering to Third Normal Form (3NF) with primary and foreign key constraints.",
+    "Integrate PostgreSQL databases into backend applications using Prisma ORM with automated migrations, seeding, and type-safe queries."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Responsive Business Web Platform",
+    "React Frontend + REST API Multi-Tier Application",
+    "Database-Driven Full-Stack Enterprise Capstone"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "Portfolio Projects + Capstone"
+  },
+  "firstPracticalTask": {
+   "value": "Build and publish your first HTML/CSS page",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Project 01 (Responsive Business Website): Live production website on Vercel, public GitHub repository, and documented Axe/Lighthouse accessibility audit report.",
+    "Project 02 (React + REST API Application): Live frontend and backend applications, PostgreSQL database with Prisma migrations, and exported Postman/Bruno test collection JSON.",
+    "Project 03 (Enterprise Full-Stack Capstone): Production web application with secure authentication, RBAC, cloud database, passing GitHub Actions CI workflow, and recruiter-ready README.",
+    "Professional Developer Showcase: Pinned GitHub profile portfolio, 5-minute technical Loom video walk-through, and 1-page technical software developer resume.",
+    "Academic & Institutional Credential: Verified Certificate of Completion in Full Stack Programming Foundation with digital credential verification and Capstone Viva Voce defense transcript."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Responsive Business Web Platform",
+    "React Frontend + REST API Multi-Tier Application",
+    "Database-Driven Full-Stack Enterprise Capstone"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "Git + GitHub",
+    "Visual Studio Code",
+    "Next.js App Router",
+    "Prisma ORM",
+    "Tailwind CSS",
+    "Vite",
+    "Postman",
+    "Vitest",
+    "React Testing Library",
+    "Playwright",
+    "GitHub Actions",
+    "Vercel",
+    "Render / Neon",
+    "Cursor / GitHub Copilot"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy and general operating system navigation (file management, web browsing). No prior programming experience or degree required.",
+    "Logical curiosity, problem-solving determination, and dedication of 10–15 hours weekly for instructional workshops and lab practice."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Programming Fundamentals, Developer Tools & Git",
+     "lessons": 6
+    },
+    {
+     "module": "Module 02",
+     "title": "HTML5, CSS3, Responsive Design & Accessibility",
+     "lessons": 7
+    },
+    {
+     "module": "Module 03",
+     "title": "JavaScript Programming, DOM & Async APIs",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "TypeScript & Code Quality Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "React Frontend Development",
+     "lessons": 6
+    },
+    {
+     "module": "Module 06",
+     "title": "Node.js, Express & REST API Development",
+     "lessons": 6
+    },
+    {
+     "module": "Module 07",
+     "title": "SQL, PostgreSQL & Database Integration",
+     "lessons": 5
+    },
+    {
+     "module": "Module 08",
+     "title": "Authentication, Security & Testing",
+     "lessons": 5
+    },
+    {
+     "module": "Module 09",
+     "title": "Next.js, Full-Stack Integration & Deployment",
+     "lessons": 5
+    },
+    {
+     "module": "Module 10",
+     "title": "Industry Projects, Portfolio & Final Capstone",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Mental Model & Environment",
+     "focus": "Foundational vocabulary, toolchain installation, and workflow orientation."
+    },
+    {
+     "stage": "Stage 2: Core Mechanics & Best Practices",
+     "focus": "Standard operating procedures, essential techniques, and syntax/tool mastery."
+    },
+    {
+     "stage": "Stage 3: Guided Production Labs",
+     "focus": "Hands-on guided walkthroughs replicating real client briefs."
+    },
+    {
+     "stage": "Stage 4: Advanced Scenarios & Troubleshooting",
+     "focus": "Edge cases, performance optimization, security, and quality assurance."
+    },
+    {
+     "stage": "Stage 5: Portfolio Project Execution",
+     "focus": "Independent unguided project build matching commercial specifications."
+    },
+    {
+     "stage": "Stage 6: Major Capstone & Defense",
+     "focus": "End-to-end enterprise solution delivery and oral jury presentation."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Native mobile application development with Swift (iOS) or Kotlin (Android), enterprise cloud infrastructure orchestration (Kubernetes, Terraform), legacy web stacks (PHP, jQuery, Ruby on Rails), and advanced microservice service meshes.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "ai-assisted-full-stack-web-development"
+    ],
+    "statement": "Advance to ai-assisted-full-stack-web-development to specialize further."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "advanced": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "lowerCost": [
+    "html-css",
+    "javascript-cert",
+    "python-developer"
+   ],
+   "foundation": [
+    "html-css",
+    "javascript-cert"
+   ],
+   "complementary": [
+    "git-github",
+    "sql-basics"
+   ]
+  },
+  "differenceNote": "Starts from zero. The AI-Assisted Full Stack programme requires this course or React first and goes to production-ready level.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "node-js",
+    "react-cert",
+    "javascript-cert",
+    "html-css"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "ai-assisted-full-stack-web-development",
+    "node-js",
+    "react-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "ai-assisted-full-stack-web-development",
+    "node-js",
+    "react-cert"
+   ],
+   "beginnerAlternatives": [
+    "html-css",
+    "javascript-cert",
+    "python-developer"
+   ],
+   "lowerCost": [
+    "html-css",
+    "javascript-cert",
+    "python-developer",
+    "node-js",
+    "react-cert"
+   ],
+   "advanced": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "foundation": [
+    "html-css",
+    "javascript-cert"
+   ],
+   "complementary": [
+    "git-github",
+    "sql-basics"
+   ],
+   "nextSteps": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/fullstack-foundation.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability",
+   "practicalLearning.projectCount"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "review-required",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "REQUIRES_BUSINESS_CONFIRMATION",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

@@ -1,0 +1,751 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "node-js",
+  "canonicalName": "Node.js Backend Development with Express",
+  "simpleDisplayName": {
+   "value": "Node.js Backend Development",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build the server side of web apps with Node.js, Express and a PostgreSQL database.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=node-js",
+  "coursePath": "/course-detail.html?id=node-js",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Intermediate",
+   "normalised": "intermediate_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Junior Node.js Backend Developer",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "programming"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "advanced_specialisation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "REST API with authentication",
+    "Database-backed service",
+    "Deployed backend"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Master the Node.js runtime architecture, event loop phases, asynchronous non-blocking I/O, ES modules, and environment configuration.",
+    "Architect modular Express REST APIs featuring routers, controllers, request parsing, and centralized error middleware.",
+    "Design and query normalized PostgreSQL relational databases using connection pooling, schema migrations, and parameterized SQL statements.",
+    "Implement multi-statement ACID transactions using consistent client connections with automatic rollback on error.",
+    "Build secure authentication workflows with adaptive password hashing, server-managed sessions, and secure cookie/token policies.",
+    "Enforce robust role-based and object-level authorization ensuring authenticated users can only access and modify permitted records.",
+    "Validate incoming requests using strict Zod schemas and protect public endpoints against brute-force abuse using rate limiting.",
+    "Write automated backend unit and integration test suites, author comprehensive Postman documentation, and deploy to a production runtime."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Node.js Backend Developer",
+    "Junior Express.js API Developer",
+    "Server-Side JavaScript Developer",
+    "REST API Developer — Entry Level",
+    "PostgreSQL API Integration Assistant",
+    "Junior Full-Stack Developer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Building custom REST APIs and administrative backends for mobile and web applications.",
+    "Integrating PostgreSQL databases with Node.js applications for small and medium enterprises.",
+    "Refactoring insecure backend codebases to implement authentication, Zod validation, and parameterized SQL.",
+    "Creating multi-user booking, scheduling, and business record management services."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Internal Operations Portals: Multi-department workflows managing assignments, service requests, and team records.",
+    "SaaS Backend Engines: Multi-tenant platforms with user accounts, subscription roles, and isolated tenant data access.",
+    "Customer Support Platforms: Ticket management APIs with agent assignments, customer status updates, and audit logging.",
+    "Inventory & Order Management: Transaction-safe stock tracking, order creation, and status dispatch workflows."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Throughout the course, students build hands-on runtime utilities, Express REST APIs, PostgreSQL database migrations, authentication systems, and automated test suites, culminating in exactly ONE comprehensive commercial-style Business Operations REST API capstone.",
+    "Business Operations REST API — Node.js, Express & PostgreSQL",
+    "Modular Backend Architecture: src/app.js, src/server.js, routes/, controllers/, services/, db/, middleware/, validators/.",
+    "PostgreSQL Persistence: node-postgres (pg) connection pool, schema migrations, and zero string-concatenated SQL queries.",
+    "Object-Level Authorization: Server-enforced resource ownership checks derived strictly from verified authentication context.",
+    "Security Acceptance Tests: Verified passing automated tests proving User A cannot read, update, or delete User B's records."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "intermediate",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Intermediate JavaScript proficiency: functions, arrays, objects, ES modules (import/export), Promises, async/await, error handling, and basic debugging.; Fundamental understanding of HTTP and JSON: request/response cycle, status codes, HTTP methods, and JSON payloads.; SQL Readiness: Introductory SQL is taught just-in-time during the course, with Course 59 (Database Foundation) recommended for deeper study.; Completion of Course 56 (Modern JavaScript & TypeScript Foundations) or an equivalent technical evaluation.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Intermediate JavaScript learners seeking to transition into professional server-side backend engineering.",
+    "Frontend developers and React engineers expanding their skills to build complete, secure backend APIs and manage databases.",
+    "Web application students and freelance developers wanting to build reliable, authenticated multi-user business systems.",
+    "Graduates of Nova Skills Modern JavaScript & TypeScript Foundations or React Frontend Development courses."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Node.js, PostgreSQL, VS Code"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Node.js, PostgreSQL, VS Code"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Node.js, PostgreSQL, VS Code"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "VS Code",
+    "Postman",
+    "Git & GitHub",
+    "Zod",
+    "Node Test Runner"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 1,
+    "toolsWithoutRegistryEntry": 7,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "7 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "weeks",
+    "displayLabel": "8 Weeks",
+    "weeksEquivalent": 8
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 64,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 10900,
+    "regularPrice": 10900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Master the Node.js runtime architecture, event loop phases, asynchronous non-blocking I/O, ES modules, and environment configuration.",
+    "Architect modular Express REST APIs featuring routers, controllers, request parsing, and centralized error middleware.",
+    "Design and query normalized PostgreSQL relational databases using connection pooling, schema migrations, and parameterized SQL statements.",
+    "Implement multi-statement ACID transactions using consistent client connections with automatic rollback on error.",
+    "Build secure authentication workflows with adaptive password hashing, server-managed sessions, and secure cookie/token policies.",
+    "Enforce robust role-based and object-level authorization ensuring authenticated users can only access and modify permitted records.",
+    "Validate incoming requests using strict Zod schemas and protect public endpoints against brute-force abuse using rate limiting.",
+    "Write automated backend unit and integration test suites, author comprehensive Postman documentation, and deploy to a production runtime."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Throughout the course, students build hands-on runtime utilities, Express REST APIs, PostgreSQL database migrations, authentication systems, and automated test suites, culminating in exactly ONE comprehensive commercial-style Business Operations REST API capstone.",
+    "Business Operations REST API — Node.js, Express & PostgreSQL",
+    "Modular Backend Architecture: src/app.js, src/server.js, routes/, controllers/, services/, db/, middleware/, validators/.",
+    "PostgreSQL Persistence: node-postgres (pg) connection pool, schema migrations, and zero string-concatenated SQL queries.",
+    "Object-Level Authorization: Server-enforced resource ownership checks derived strictly from verified authentication context.",
+    "Security Acceptance Tests: Verified passing automated tests proving User A cannot read, update, or delete User B's records."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 5,
+   "evidence": "VERIFIED",
+   "source": "5 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Create a simple Express server with two routes",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Exactly ONE complete Business Operations REST API repository with clean modular source code, package.json, and migrations.",
+    "Reproducible PostgreSQL schema migration files and seed scripts for isolated development and test environments.",
+    "Automated test suite using Node.js test runner or equivalent verifying CRUD endpoints and all 10 security acceptance rules.",
+    "Comprehensive Postman collection (.json) documenting all endpoints, headers, request bodies, response schemas, and status codes.",
+    "Detailed README.md documenting project architecture, schema diagram, setup commands, test execution, and deployment verification."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Throughout the course, students build hands-on runtime utilities, Express REST APIs, PostgreSQL database migrations, authentication systems, and automated test suites, culminating in exactly ONE comprehensive commercial-style Business Operations REST API capstone.",
+    "Business Operations REST API — Node.js, Express & PostgreSQL",
+    "Modular Backend Architecture: src/app.js, src/server.js, routes/, controllers/, services/, db/, middleware/, validators/.",
+    "PostgreSQL Persistence: node-postgres (pg) connection pool, schema migrations, and zero string-concatenated SQL queries.",
+    "Object-Level Authorization: Server-enforced resource ownership checks derived strictly from verified authentication context.",
+    "Security Acceptance Tests: Verified passing automated tests proving User A cannot read, update, or delete User B's records."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "VS Code",
+    "Postman",
+    "Git & GitHub",
+    "Zod",
+    "Node Test Runner"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Intermediate JavaScript proficiency: functions, arrays, objects, ES modules (import/export), Promises, async/await, error handling, and basic debugging.; Fundamental understanding of HTTP and JSON: request/response cycle, status codes, HTTP methods, and JSON payloads.; SQL Readiness: Introductory SQL is taught just-in-time during the course, with Course 59 (Database Foundation) recommended for deeper study.; Completion of Course 56 (Modern JavaScript & TypeScript Foundations) or an equivalent technical evaluation."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Node.js Runtime & Core Concepts",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "HTTP Servers & Express",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "Database Integration",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "Authentication & Backend Security",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "Backend Testing & Reliability",
+     "lessons": 5
+    },
+    {
+     "module": "Module 06",
+     "title": "Backend Capstone & Deployment",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Runtime & Core Concepts",
+     "focus": "Understand Node.js runtime mechanics, V8 engine, event loop, asynchronous I/O, ES modules, process.env, and debugging."
+    },
+    {
+     "stage": "HTTP Servers & Express",
+     "focus": "Build structured REST APIs with Express 5, routing, middleware execution pipelines, controllers, and centralized error handling."
+    },
+    {
+     "stage": "Database Integration",
+     "focus": "Connect PostgreSQL with pg client, manage connection pools, run schema migrations, write parameterized SQL, and execute ACID transactions."
+    },
+    {
+     "stage": "Authentication & Security",
+     "focus": "Implement user registration, adaptive password hashing, authentication middleware, role checks, and object-level authorization."
+    },
+    {
+     "stage": "Testing & Reliability",
+     "focus": "Write automated integration tests, execute cross-user access denial tests, implement structured logging, and document APIs in Postman."
+    },
+    {
+     "stage": "Capstone & Deployment",
+     "focus": "Integrate, review, and deploy a complete Business Operations REST API with hosted PostgreSQL and verified health checks."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "foundation": [
+    "javascript-cert"
+   ],
+   "complementary": [
+    "react-cert",
+    "sql-basics",
+    "rest-apis"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [
+    "javascript-cert",
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advancedAlternatives": [
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "similarCourses": [
+    "react-cert",
+    "javascript-cert",
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "react-cert",
+    "javascript-cert",
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "beginnerAlternatives": [
+    "javascript-cert"
+   ],
+   "lowerCost": [
+    "javascript-cert",
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advanced": [
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "foundation": [
+    "javascript-cert"
+   ],
+   "complementary": [
+    "react-cert",
+    "sql-basics",
+    "rest-apis"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/node-js.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.laptopRequirement": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

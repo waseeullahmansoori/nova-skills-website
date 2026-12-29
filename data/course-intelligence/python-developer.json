@@ -1,0 +1,777 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "python-developer",
+  "canonicalName": "Python Developer Professional",
+  "simpleDisplayName": {
+   "value": "Python Developer Professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to program in Python from the beginning and build real applications, APIs and automation scripts.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=python-developer",
+  "coursePath": "/course-detail.html?id=python-developer",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Beginner to Career Applied Professional",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Professional Skill",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "change_career"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "learn_ai_automation",
+    "start_freelancing",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "programming",
+    "artificial_intelligence",
+    "data_analytics"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Command-line and automation scripts",
+    "Web API with FastAPI",
+    "Data-handling project"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Write clean, readable, standards-compliant Python programs independently using modern PEP 8 conventions and idiomatic syntax.",
+    "Select and utilize core Python data structures (lists, tuples, sets, dictionaries) and functions with optimal computational complexity.",
+    "Apply Object-Oriented Programming (OOP) architectures, encapsulation, inheritance, custom dunder methods, and PEP 484 static type hints.",
+    "Read and write diverse file formats (TXT, CSV, JSON) using pathlib, and automate tabular data manipulation using Pandas and openpyxl.",
+    "Integrate authorized external REST APIs over HTTP using modern asynchronous HTTPX with Bearer token authentication and retries.",
+    "Build reliable, idempotent Python automation scripts with environment variable configuration, automated error recovery, and logging.",
+    "Use Git and GitHub professionally: feature branching, atomic conventional commits, merge conflict resolution, and pull request reviews.",
+    "Debug Python applications systematically using tracebacks and interactive VS Code breakpoints, and author automated Pytest test suites.",
+    "Design normalized (1NF–3NF) relational database schemas and execute parameterized queries, joins, and aggregations in PostgreSQL.",
+    "Integrate modern SQLAlchemy 2.0 ORM with asynchronous sessions, typed Mapped attributes, and automated Alembic schema migrations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Python Developer",
+    "Python Developer Intern",
+    "Junior Python Backend Developer",
+    "Python Automation Associate",
+    "Junior API Developer",
+    "Software Development Intern",
+    "Freelance Python Scripting Specialist",
+    "Data Ingestion & Automation Pipeline Builder"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "End-to-end Python Developer Professional project delivery for international SMEs and agencies.",
+    "Audit, troubleshooting, and optimization of existing client assets.",
+    "Monthly recurring maintenance and performance scaling retainers."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Financial Services & FinTech",
+    "Enterprise SaaS & E-Commerce",
+    "Operations & Supply Chain Logistics"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Python Business Automation & Data Integration Toolkit",
+    "Secure FastAPI Backend & PostgreSQL Application (Final Capstone)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Financial Services & FinTech",
+    "Enterprise SaaS & E-Commerce",
+    "Operations & Supply Chain Logistics"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy and operating system navigation. No prior programming experience required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Logical curiosity, an interest in technology problem-solving, and dedication of 10–15 hours weekly.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior coding experience, computer science degree, or advanced mathematics background.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Absolute beginners lacking basic computer literacy or operating system navigation should complete basic digital literacy first.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginner programmers seeking a structured, rigorous foundation in modern Python software engineering.",
+    "Aspiring Python developers aiming to build a verified portfolio of backend APIs and automation pipelines.",
+    "Computer science and IT students seeking practical, industry-standard Python, SQL, and FastAPI capabilities.",
+    "Technical career switchers transitioning into backend development, data engineering, or automation roles.",
+    "Automation-oriented learners who want to script file processing, web scraping, and API integrations."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking passive, lecture-only courses without mandatory hands-on programming labs.",
+    "Those seeking full-stack JavaScript frontend development (React, Next.js, CSS layout engineering).",
+    "Learners expecting senior engineering roles or unsubstantiated job guarantees without public code proof-of-work."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior coding experience, computer science degree, or advanced mathematics backgr\""
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "performance_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard laptop or desktop computer running Windows 10/11, macOS, or modern Linux, equipped with Intel Core i3/i5 or AMD Ryzen (or Apple Silicon), minimum 8GB RAM, and reliable broadband internet.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Python 3.12 / 3.13 LTS",
+    "Visual Studio Code",
+    "Git & GitHub",
+    "FastAPI (0.115+)",
+    "PostgreSQL 17",
+    "SQLAlchemy 2.0+",
+    "Pytest 8.x",
+    "Pydantic v2.9+",
+    "uv (Astral)",
+    "Ruff",
+    "httpx",
+    "Postman / Bruno"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 6,
+    "toolsWithoutRegistryEntry": 12,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "12 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Python 3.12+ (free), VS Code (free), Git & GitHub (free), and free-tier accounts with Neon PostgreSQL and Render/Railway.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and reliable broadband internet",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 120,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 17999,
+    "regularPrice": 19999,
+    "offerActive": true,
+    "discountPercent": 10
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Write clean, readable, standards-compliant Python programs independently using modern PEP 8 conventions and idiomatic syntax.",
+    "Select and utilize core Python data structures (lists, tuples, sets, dictionaries) and functions with optimal computational complexity.",
+    "Apply Object-Oriented Programming (OOP) architectures, encapsulation, inheritance, custom dunder methods, and PEP 484 static type hints.",
+    "Read and write diverse file formats (TXT, CSV, JSON) using pathlib, and automate tabular data manipulation using Pandas and openpyxl.",
+    "Integrate authorized external REST APIs over HTTP using modern asynchronous HTTPX with Bearer token authentication and retries.",
+    "Build reliable, idempotent Python automation scripts with environment variable configuration, automated error recovery, and logging.",
+    "Use Git and GitHub professionally: feature branching, atomic conventional commits, merge conflict resolution, and pull request reviews.",
+    "Debug Python applications systematically using tracebacks and interactive VS Code breakpoints, and author automated Pytest test suites.",
+    "Design normalized (1NF–3NF) relational database schemas and execute parameterized queries, joins, and aggregations in PostgreSQL.",
+    "Integrate modern SQLAlchemy 2.0 ORM with asynchronous sessions, typed Mapped attributes, and automated Alembic schema migrations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Python Business Automation & Data Integration Toolkit",
+    "Secure FastAPI Backend & PostgreSQL Application (Final Capstone)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Portfolio Projects + Capstone"
+  },
+  "firstPracticalTask": {
+   "value": "Write your first Python program in VS Code",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Portfolio Project 01 (Business Automation Toolkit): Verified Python package repository, Pandas cleaning pipeline, live HTTPX API integration, openpyxl reports, and passing Pytest suite.",
+    "Portfolio Project 02 (Production Backend Capstone): Live deployed FastAPI REST API on Render/Railway, PostgreSQL database with Alembic migrations, JWT authentication, and Postman collection.",
+    "Automated Testing Suite: Comprehensive Pytest suite achieving >= 80% test coverage with reusable fixtures and integration endpoints.",
+    "Professional GitHub Engineering Portfolio: Pinned GitHub repositories featuring conventional commits, architecture diagrams, and recruiter-ready documentation.",
+    "Independent Coding Proof-of-Work: Verified completion of the 2-hour timed practical exam and passed 15-minute Capstone Viva Voce defense transcript.",
+    "Institutional Credential: Cryptographically verifiable Nova Skills Professional Certificate in Python Developer Professional."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Python Business Automation & Data Integration Toolkit",
+    "Secure FastAPI Backend & PostgreSQL Application (Final Capstone)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Python 3.12 / 3.13 LTS",
+    "Visual Studio Code",
+    "Git & GitHub",
+    "FastAPI (0.115+)",
+    "PostgreSQL 17",
+    "SQLAlchemy 2.0+",
+    "Pytest 8.x",
+    "Pydantic v2.9+",
+    "uv (Astral)",
+    "Ruff",
+    "httpx",
+    "Postman / Bruno",
+    "Pandas & OpenPyXL",
+    "Beautiful Soup (bs4)",
+    "Playwright for Python",
+    "Alembic",
+    "Docker (26+)",
+    "Render / Railway"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy and operating system navigation. No prior programming experience required.",
+    "Logical curiosity, an interest in technology problem-solving, and dedication of 10–15 hours weekly."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Python Programming Fundamentals & Problem Solving",
+     "lessons": 6
+    },
+    {
+     "module": "Module 02",
+     "title": "Intermediate Python, OOP & Type-Safe Development",
+     "lessons": 6
+    },
+    {
+     "module": "Module 03",
+     "title": "File Processing, Automation & API Integration",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "Git, Python Tooling, Debugging & Code Quality",
+     "lessons": 6
+    },
+    {
+     "module": "Module 05",
+     "title": "SQL, PostgreSQL & ORM Integration",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "FastAPI & Backend Application Development",
+     "lessons": 7
+    },
+    {
+     "module": "Module 07",
+     "title": "Authentication, Security, Testing & Deployment",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Professional Projects, Portfolio & Capstone",
+     "lessons": 2
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Mental Model & Environment",
+     "focus": "Foundational vocabulary, toolchain installation, and workflow orientation."
+    },
+    {
+     "stage": "Stage 2: Core Mechanics & Best Practices",
+     "focus": "Standard operating procedures, essential techniques, and syntax/tool mastery."
+    },
+    {
+     "stage": "Stage 3: Guided Production Labs",
+     "focus": "Hands-on guided walkthroughs replicating real client briefs."
+    },
+    {
+     "stage": "Stage 4: Advanced Scenarios & Troubleshooting",
+     "focus": "Edge cases, performance optimization, security, and quality assurance."
+    },
+    {
+     "stage": "Stage 5: Portfolio Project Execution",
+     "focus": "Independent unguided project build matching commercial specifications."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Full-Stack JavaScript Frontend Engineering (HTML/CSS layouts, React component design, and Next.js are taught in Full Stack Programming Foundation).; Autonomous Multi-Agent AI Engineering (Building autonomous agent teams and LangChain/LangGraph pipelines is taught in AI Mastery Program).; Native Mobile Development (iOS Swift or Android Kotlin app development).; Legacy Python 2.x maintenance and outdated monolithic Django template-heavy CMS development.; Unsubstantiated 100% job placement guarantees or fake senior engineering shortcuts.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "ai-mastery"
+    ],
+    "statement": "Full Stack Programming Foundation (for mastering frontend React 19, TypeScript, and full-stack web architecture); AI Mastery Program (for mastering LLM application engineering, RAG pipelines, OpenAI Agents SDK, and autonomous systems); Cloud DevOps & Kubernetes Engineering (for advanced CI/CD pipelines, container orchestration, and multi-region infrastructure)"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "fullstack-foundation",
+    "javascript-cert"
+   ],
+   "advanced": [
+    "ai-mastery"
+   ],
+   "complementary": [
+    "sql-basics",
+    "git-github"
+   ]
+  },
+  "differenceNote": "Python path (automation, data, AI back-ends). Full Stack Foundation is the JavaScript web path.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "node-js",
+    "react-cert",
+    "javascript-cert",
+    "rest-apis"
+   ],
+   "advancedAlternatives": [
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development",
+    "ai-mastery"
+   ],
+   "similarCourses": [
+    "node-js",
+    "react-cert",
+    "javascript-cert",
+    "fullstack-foundation"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "fullstack-foundation",
+    "javascript-cert",
+    "node-js",
+    "react-cert"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "node-js",
+    "react-cert",
+    "javascript-cert",
+    "rest-apis"
+   ],
+   "advanced": [
+    "ai-mastery",
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "foundation": [],
+   "complementary": [
+    "sql-basics",
+    "git-github"
+   ],
+   "nextSteps": [
+    "ai-mastery"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/python-developer.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

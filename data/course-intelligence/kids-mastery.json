@@ -1,0 +1,808 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "kids-mastery",
+  "canonicalName": "Future Tech Kids Mastery",
+  "simpleDisplayName": {
+   "value": "Future Tech Kids Mastery (8 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "A long programme for children covering coding with Scratch and Python, robotics with micro:bit and AI basics through projects.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "kids",
+  "academyName": "Kids Tech Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=kids-mastery",
+  "coursePath": "/course-detail.html?id=kids-mastery",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Foundation to Intermediate, Age-Adaptive",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "STEAM Mastery",
+  "forChildren": true
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "learn_for_kids"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "kids_coding",
+    "programming",
+    "artificial_intelligence"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "child"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Scratch games",
+    "Python projects",
+    "micro:bit inventions"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "COMPUTATIONAL THINKING: Decompose complex problems into structured, solvable algorithmic procedures.",
+    "CREATIVE CODING: Build interactive animations, multi-level games, and visual applications in Scratch and MakeCode.",
+    "TEXT-BASED PROGRAMMING: Write clean, indented Python programs utilizing variables, conditions, loops, and functions.",
+    "PHYSICAL COMPUTING: Interface microcontrollers with real-world buttons, LED matrices, sensors, and actuators.",
+    "CIRCUIT PROTOTYPING: Design and assemble safe low-voltage DC circuits on solderless breadboards.",
+    "WEB DEVELOPMENT: Construct semantic, styled multi-page websites using modern HTML5 and CSS3.",
+    "AI & ML LITERACY: Train and evaluate ethical machine learning classification models with nonpersonal data.",
+    "ENGINEERING PRESENTATION: Confidently demonstrate working hardware/software prototypes and articulate engineering decisions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "children's courses: no career directions are presented"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Education & Gamification",
+    "Smart Environment & IoT",
+    "Accessibility & Human-Computer Interaction"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Project 01: Logic & Algorithm Challenge (Smart Problem Solver Flowchart, Pseudocode & Trace Table)",
+    "Project 02: Interactive Scratch Game (Multi-Level Arcade Game, GDD & Bug Remediations)",
+    "Project 03: Python Creation (Turtle Algorithmic Art Generator & Interactive Console Application)",
+    "Project 04: Creative Website (Multi-Page Semantic HTML5 & Responsive CSS3 Website)",
+    "Project 05: Sensor Project (Smart Sensor Invention with micro:bit & Breadboard Telemetry)",
+    "Project 06: Robotics / Automation (Automated Mechanism with Servo Motors & Driver Shield)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Education & Gamification",
+    "Smart Environment & IoT",
+    "Accessibility & Human-Computer Interaction"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": "Age 8–16 with guardian consent",
+   "evidence": "VERIFIED",
+   "source": "canonical eligibility.minimumAge/maximumAge",
+   "note": "curriculum text says \"Age 9–16 years with verified guardian permission and enrollm\" — age range needs business confirmation"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Age 9–16 years with verified guardian permission and enrollment consent. Basic reading comprehension, mouse/trackpad control, and keyboard familiarity.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "A curious mind, willingness to experiment, and an interest in puzzles, games, and smart technology.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior coding experience, advanced mathematics, or specialized electronic equipment prior to session 1.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Children and young teenagers aged 9–16 eager to build games, code software, and invent smart gadgets",
+    "Young learners curious about how computers, electronics, robotics, and artificial intelligence work",
+    "Creative students seeking structured STEAM exploration beyond passive screen consumption",
+    "Young creators interested in developing computational thinking and scientific problem-solving skills",
+    "Parents and guardians seeking high-caliber, ethical, educator-supervised computer science education"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Adult career changers or professionals seeking employment qualifications",
+    "Students seeking immediate commercial freelancing, monetization, or job placement services",
+    "Learners expecting unmonitored access to third-party public AI chatbots or open social media platforms",
+    "Students seeking pure competitive coding or advanced university-level computer science theory"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior coding experience, advanced mathematics, or specialized electronic equipme\""
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Python + Thonny IDE, Visual Studio Code (Teen Pathway)"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Python + Thonny IDE, Visual Studio Code (Teen Pathway)"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Python + Thonny IDE, Visual Studio Code (Teen Pathway)"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "MIT Scratch",
+    "Python + Thonny IDE",
+    "Microsoft MakeCode",
+    "MakeCode Arcade",
+    "BBC micro:bit V2",
+    "micro:bit Python Editor",
+    "micro:bit CreateAI",
+    "Code.org",
+    "HTML5 & CSS3",
+    "Visual Studio Code (Teen Pathway)",
+    "Tinkercad Circuits",
+    "Google Teachable Machine"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 4,
+    "toolsWithoutRegistryEntry": 11,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "11 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free, educator-managed pseudonymous student accounts on MIT Scratch and Microsoft MakeCode. No credit cards or commercial personal accounts required.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [
+    "micro:bit V2",
+    "micro:bit Python Editor",
+    "micro:bit CreateAI"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "tool list / hardware statement",
+   "note": "whether the institute provides this equipment is not stated"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "months",
+    "displayLabel": "8 Months",
+    "weeksEquivalent": 32
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 128,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 4,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 24900,
+    "regularPrice": 29900,
+    "offerActive": true,
+    "discountPercent": 17
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry",
+    "hardware equipment (kit) provision"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "COMPUTATIONAL THINKING: Decompose complex problems into structured, solvable algorithmic procedures.",
+    "CREATIVE CODING: Build interactive animations, multi-level games, and visual applications in Scratch and MakeCode.",
+    "TEXT-BASED PROGRAMMING: Write clean, indented Python programs utilizing variables, conditions, loops, and functions.",
+    "PHYSICAL COMPUTING: Interface microcontrollers with real-world buttons, LED matrices, sensors, and actuators.",
+    "CIRCUIT PROTOTYPING: Design and assemble safe low-voltage DC circuits on solderless breadboards.",
+    "WEB DEVELOPMENT: Construct semantic, styled multi-page websites using modern HTML5 and CSS3.",
+    "AI & ML LITERACY: Train and evaluate ethical machine learning classification models with nonpersonal data.",
+    "ENGINEERING PRESENTATION: Confidently demonstrate working hardware/software prototypes and articulate engineering decisions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Project 01: Logic & Algorithm Challenge (Smart Problem Solver Flowchart, Pseudocode & Trace Table)",
+    "Project 02: Interactive Scratch Game (Multi-Level Arcade Game, GDD & Bug Remediations)",
+    "Project 03: Python Creation (Turtle Algorithmic Art Generator & Interactive Console Application)",
+    "Project 04: Creative Website (Multi-Page Semantic HTML5 & Responsive CSS3 Website)",
+    "Project 05: Sensor Project (Smart Sensor Invention with micro:bit & Breadboard Telemetry)",
+    "Project 06: Robotics / Automation (Automated Mechanism with Servo Motors & Driver Shield)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Build a first animated story in Scratch",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Verified 8-Category Educational STEAM Portfolio (8 Category Projects + 16 Milestone Artifacts)",
+    "Capstone Project Working Prototype Demonstration Video (Recorded under guardian supervision)",
+    "Digital Project Slide Deck Explaining Design, Code Architecture, and Real-World Impact",
+    "Certificate of STEAM Achievement: Future Tech Kids Mastery with Official Verification QR"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Project 01: Logic & Algorithm Challenge (Smart Problem Solver Flowchart, Pseudocode & Trace Table)",
+    "Project 02: Interactive Scratch Game (Multi-Level Arcade Game, GDD & Bug Remediations)",
+    "Project 03: Python Creation (Turtle Algorithmic Art Generator & Interactive Console Application)",
+    "Project 04: Creative Website (Multi-Page Semantic HTML5 & Responsive CSS3 Website)",
+    "Project 05: Sensor Project (Smart Sensor Invention with micro:bit & Breadboard Telemetry)",
+    "Project 06: Robotics / Automation (Automated Mechanism with Servo Motors & Driver Shield)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "MIT Scratch",
+    "Python + Thonny IDE",
+    "Microsoft MakeCode",
+    "MakeCode Arcade",
+    "BBC micro:bit V2",
+    "micro:bit Python Editor",
+    "micro:bit CreateAI",
+    "Code.org",
+    "HTML5 & CSS3",
+    "Visual Studio Code (Teen Pathway)",
+    "Tinkercad Circuits",
+    "Google Teachable Machine",
+    "Canva for Education",
+    "PowerPoint / Google Slides",
+    "Scratch Vector Drawing Tools"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Age 9–16 years with verified guardian permission and enrollment consent. Basic reading comprehension, mouse/trackpad control, and keyboard familiarity.",
+    "A curious mind, willingness to experiment, and an interest in puzzles, games, and smart technology."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Digital Literacy, Technology & Responsible Computing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Computational Thinking, Logic & Algorithms",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Scratch Visual Programming",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Game Design & Creative Storytelling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Introduction to Python Programming",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Python Creative Projects & Logic",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Introduction to Websites & HTML",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "CSS, User Experience & Creative Web Projects",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "BBC micro:bit & Microsoft MakeCode",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Circuits, Sensors & Data Collection",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Introduction to Robotics & Automation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Engineering Design & Smart Systems",
+     "lessons": 4
+    },
+    {
+     "module": "Module 13",
+     "title": "AI Literacy & Introductory Machine Learning",
+     "lessons": 4
+    },
+    {
+     "module": "Module 14",
+     "title": "Responsible Generative AI & Future Technology",
+     "lessons": 4
+    },
+    {
+     "module": "Module 15",
+     "title": "Integrated Technology Capstone Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 16",
+     "title": "Testing, Presentation & Innovation Showcase",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Month 1: Visual Programming & Interactive Stories",
+     "focus": "Algorithmic sequencing, events, loops, variables, and creative storytelling in Scratch."
+    },
+    {
+     "stage": "Month 2: Game Design & Logic Architecture",
+     "focus": "Game mechanics, sprite collision physics, score systems, and MakeCode Arcade fundamentals."
+    },
+    {
+     "stage": "Month 3: Physical Computing with BBC micro:bit",
+     "focus": "Microcontroller hardware, LED matrix animations, tactile buttons, sound, and radio communication."
+    },
+    {
+     "stage": "Month 4: Sensors, Inputs & Smart Inventions",
+     "focus": "Analog/digital inputs, accelerometers, temperature/light telemetry, and low-voltage breadboard circuits."
+    },
+    {
+     "stage": "Month 5: Creative Web Design & Digital Spaces",
+     "focus": "Semantic HTML5 structure, CSS3 visual styling, responsive cards, and personal digital portfolios."
+    },
+    {
+     "stage": "Month 6: Text-Based Coding with Python",
+     "focus": "Python syntax with Thonny IDE, Turtle algorithmic art, conditionals, loops, lists, and functions."
+    },
+    {
+     "stage": "Month 7: Artificial Intelligence & Machine Learning Literacy",
+     "focus": "Demystifying AI, training vision/gesture models in Teachable Machine and CreateAI, and DPDP digital ethics."
+    },
+    {
+     "stage": "Month 8: Capstone Invention Showcase & Community Presentation",
+     "focus": "End-to-end smart invention prototyping, debugging, slide preparation, and live guardian demonstration."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Professional software engineering certification or corporate job placement; Advanced AI engineering, deep learning model training, or commercial API development; Industrial robotics, high-voltage automation, or factory machinery operations; Advanced hardware engineering, electronic board soldering, or electrical mains wiring; Advanced university-level computer science mathematics or complex calculus; Professional 3D animation, commercial game studio rigging, or Blender rendering pipelines; Paid freelance capabilities, client monetization, or commercial gig work for minors; Guaranteed future employment, internships, or vocational recruitment promises",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Advanced Python & Game Architecture for Teens"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "young-coders"
+   ],
+   "lowerCost": [
+    "young-coders",
+    "scratch-programming",
+    "python-for-kids"
+   ],
+   "foundation": [
+    "scratch-programming"
+   ]
+  },
+  "differenceNote": "The widest kids programme (coding, robotics and AI). Young Coders (4 months) is coding only; the 6–8 week courses cover one topic each. Curriculum states age 9–16 with guardian consent.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "young-coders",
+    "robotics-basics",
+    "python-for-kids",
+    "ai-for-kids"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "young-coders"
+   ],
+   "beginnerAlternatives": [
+    "scratch-programming",
+    "young-coders"
+   ],
+   "lowerCost": [
+    "young-coders",
+    "scratch-programming",
+    "python-for-kids",
+    "robotics-basics",
+    "ai-for-kids"
+   ],
+   "advanced": [],
+   "foundation": [
+    "scratch-programming"
+   ],
+   "complementary": [],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/kids-mastery.json",
+   "data/course-editorial/kids.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.freelanceServiceExamples",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.optionalPreparation",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "deviceAndSoftware.equipmentRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "VERIFIED",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.laptopRequirement": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

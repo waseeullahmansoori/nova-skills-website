@@ -1,0 +1,719 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "email-marketing",
+  "canonicalName": "Email Marketing & Automation",
+  "simpleDisplayName": {
+   "value": "Email Marketing & Automation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build email lists, newsletters and automated welcome sequences for a business.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "digital-marketing",
+  "academyName": "Digital Marketing Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=email-marketing",
+  "coursePath": "/course-detail.html?id=email-marketing",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner to Intermediate",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Email Marketing & Automation Specialist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "upgrade_skills",
+    "grow_business"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "work_from_home",
+    "get_job"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "digital_marketing",
+    "business_automation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "short_skill",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "business_owner",
+    "freelancer",
+    "working_professional",
+    "homemaker"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Newsletter template and campaign",
+    "Automated welcome sequence",
+    "List segmentation and report"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Develop an ethical email marketing strategy and organize a permission-based subscriber database with clean segmentation.",
+    "Audit sending domains for SPF, DKIM, and DMARC alignment, ensuring compliance with Google sender guidelines and RFC 8058 one-click unsubscribe.",
+    "Design 3 responsive, brand-aligned email campaigns (Welcome, Educational/Nurture, Promotional) with high-converting copy and CTAs.",
+    "Build 2 visual lifecycle automation workflows (Welcome/Onboarding and Lead Nurture/Reactivation) using conditional branching in Mailchimp or Brevo.",
+    "Apply lightweight CRM concepts to manage contact lifecycle stages and connect subscriber engagement with sales outcomes.",
+    "Execute email A/B testing on subject lines, preview text, and send times while interpreting statistical significance.",
+    "Analyze campaign analytics (Deliverability, Clicks, Conversions, Unsubscribes) while understanding modern open-tracking limitations (Apple MPP).",
+    "Produce an executive email marketing performance dashboard in Google Sheets with data-backed optimization recommendations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Email Marketing Executive",
+    "Junior Email Marketing Specialist",
+    "Marketing Automation Assistant",
+    "Lifecycle Marketing Coordinator",
+    "CRM Marketing Assistant",
+    "Email Campaign Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Setting up and configuring Mailchimp or Brevo accounts with domain authentication (SPF/DKIM/DMARC) for small businesses.",
+    "Designing custom, mobile-responsive email template suites in Mailchimp or Brevo that align with client branding.",
+    "Building automated 4-part welcome and lead-nurture sequences for coaches, consultants, and ecommerce stores.",
+    "Conducting email deliverability and list hygiene audits to rescue senders landing in spam folders."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "D2C E-Commerce Retention: Automated welcome series with first-purchase incentives, abandoned cart reminders, and post-purchase care.",
+    "B2B Lead Nurturing: Delivering educational email sequences that warm up whitepaper leads into qualified sales conversations.",
+    "SaaS User Onboarding: Guiding new trial users through key product features with behavior-triggered tip emails.",
+    "Local Service Business Engagement: Monthly educational newsletters and seasonal appointment reactivation campaigns."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Permission-Based Subscriber Database & Segmentation",
+    "Responsive Email Campaign Design Portfolio (3 Emails)",
+    "Customer Lifecycle Email Automation (2 Workflows)",
+    "Email Campaign Analytics & Optimization"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Familiarity with standard web browsing, creating online accounts, and navigating basic email services (Gmail or Outlook).; Basic computer literacy including typing, file management, and using spreadsheets (Google Sheets or Microsoft Excel).; Access to a free account on the designated email marketing platform (Mailchimp or Brevo) for classroom practical exercises.; No prior marketing experience, copywriting background, or HTML coding skills required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners who have never navigated a standard web browser, web email client, or basic spreadsheet interface.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Digital marketing beginners seeking practical, in-demand email marketing and lifecycle automation skills.",
+    "Aspiring email marketing executives, CRM assistants, and marketing coordinators needing a verified portfolio.",
+    "Small business owners, freelancers, and entrepreneurs wanting to build permission-based subscriber audiences that convert.",
+    "E-commerce marketing coordinators looking to implement automated welcome, abandon, and post-purchase email workflows.",
+    "Growth and content marketing professionals wanting to master sender deliverability (SPF, DKIM, DMARC) and retention analytics."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking bulk unsolicited cold emailing, list scraping, or spam filter evasion tactics.",
+    "Learners seeking enterprise Salesforce Marketing Cloud engineering, advanced API development, or custom webhook programming.",
+    "Students looking for broad content marketing strategy (Course 35) or full-funnel paid advertising (Courses 31 & 32)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "unknown",
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no evidence either way; smartphone-only learners must confirm with a counsellor"
+  },
+  "laptopRequirement": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Mailchimp",
+    "Brevo",
+    "HubSpot CRM (Fundamentals)",
+    "Canva",
+    "Google Sheets",
+    "Gmail Postmaster Tools",
+    "ChatGPT"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 5,
+    "premiumToolsListed": [
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "5 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 5,
+    "unit": "weeks",
+    "displayLabel": "5 Weeks",
+    "weeksEquivalent": 5
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 40,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 5900,
+    "regularPrice": 5900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Develop an ethical email marketing strategy and organize a permission-based subscriber database with clean segmentation.",
+    "Audit sending domains for SPF, DKIM, and DMARC alignment, ensuring compliance with Google sender guidelines and RFC 8058 one-click unsubscribe.",
+    "Design 3 responsive, brand-aligned email campaigns (Welcome, Educational/Nurture, Promotional) with high-converting copy and CTAs.",
+    "Build 2 visual lifecycle automation workflows (Welcome/Onboarding and Lead Nurture/Reactivation) using conditional branching in Mailchimp or Brevo.",
+    "Apply lightweight CRM concepts to manage contact lifecycle stages and connect subscriber engagement with sales outcomes.",
+    "Execute email A/B testing on subject lines, preview text, and send times while interpreting statistical significance.",
+    "Analyze campaign analytics (Deliverability, Clicks, Conversions, Unsubscribes) while understanding modern open-tracking limitations (Apple MPP).",
+    "Produce an executive email marketing performance dashboard in Google Sheets with data-backed optimization recommendations."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Permission-Based Subscriber Database & Segmentation",
+    "Responsive Email Campaign Design Portfolio (3 Emails)",
+    "Customer Lifecycle Email Automation (2 Workflows)",
+    "Email Campaign Analytics & Optimization"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Set up a mailing list and sign-up form",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Portfolio Project 01: Permission-Based Subscriber Database & Segmentation (Synthetic Contact Dataset)",
+    "Portfolio Project 02: Responsive Email Campaign Design Portfolio (3 Complete Emails: Welcome, Nurture, Promo)",
+    "Portfolio Project 03: Customer Lifecycle Email Automation (2 Documented Workflows: Onboarding & Reactivation)",
+    "Portfolio Project 04: Email Campaign Analytics & Optimization (Google Sheets Performance Report)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Permission-Based Subscriber Database & Segmentation",
+    "Responsive Email Campaign Design Portfolio (3 Emails)",
+    "Customer Lifecycle Email Automation (2 Workflows)",
+    "Email Campaign Analytics & Optimization"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Mailchimp",
+    "Brevo",
+    "HubSpot CRM (Fundamentals)",
+    "Canva",
+    "Google Sheets",
+    "Gmail Postmaster Tools",
+    "ChatGPT"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Familiarity with standard web browsing, creating online accounts, and navigating basic email services (Gmail or Outlook).; Basic computer literacy including typing, file management, and using spreadsheets (Google Sheets or Microsoft Excel).; Access to a free account on the designated email marketing platform (Mailchimp or Brevo) for classroom practical exercises.; No prior marketing experience, copywriting background, or HTML coding skills required."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Email Strategy, Consent & Segmentation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Email Deliverability & Sender Authentication",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Campaign Design, Copywriting & Personalization",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Email Automation & Customer Lifecycle Journeys",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Email Testing, Analytics & Campaign Optimization",
+     "lessons": 3
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Bulk unsolicited cold emailing, list scraping, or spam filter evasion methods.; Enterprise CRM administration (Salesforce, Microsoft Dynamics) or custom API webhook engineering.; Email server administration, Linux SMTP postfix configuration, or custom IP rotation hosting.; Broad content strategy, multi-channel blogging, or video content creation (covered in Course 35).; Paid social advertising (Course 32) or paid search campaigns (Course 31).",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "dm-professional"
+    ],
+    "statement": "/course-detail.html?id=google-analytics-ga4"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "complementary": [
+    "content-marketing",
+    "ai-automation-n8n",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "advanced": [
+    "dm-professional"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [],
+   "advancedAlternatives": [
+    "dm-professional",
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "similarCourses": [
+    "elementor-cert",
+    "local-seo",
+    "social-media-marketing",
+    "content-marketing"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "elementor-cert",
+    "local-seo",
+    "social-media-marketing",
+    "content-marketing"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [],
+   "advanced": [
+    "dm-professional",
+    "performance-marketing-specialist",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "foundation": [],
+   "complementary": [
+    "content-marketing",
+    "ai-automation-n8n",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "nextSteps": [
+    "dm-professional"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/email-marketing.json",
+   "data/course-editorial/digital-marketing.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "deviceAndSoftware.minimumDevice",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.mobileCompatibility",
+   "deviceAndSoftware.laptopRequirement",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.learningJourney"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "UNKNOWN",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "UNKNOWN",
+   "deviceAndSoftware.laptopRequirement": "UNKNOWN",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

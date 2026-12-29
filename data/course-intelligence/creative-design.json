@@ -1,0 +1,790 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "creative-design",
+  "canonicalName": "Creative Design Master",
+  "simpleDisplayName": {
+   "value": "Creative Design Master (8-month career programme)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn professional graphic design end to end: Photoshop, Illustrator, InDesign and Figma, brand systems, print and digital work, with a full portfolio.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "design",
+  "academyName": "Design Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=creative-design",
+  "coursePath": "/course-detail.html?id=creative-design",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Beginner to Career Professional",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "change_career",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "graphic_design",
+    "ui_ux_design",
+    "ai_content_creation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Complete brand identity system",
+    "Print and packaging artwork",
+    "Digital design portfolio"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Apply professional design principles independently across composition, color, and typography.",
+    "Build cohesive commercial visual identities, logo suites, and corporate brand guidelines.",
+    "Produce premium advertising creative adapted across multi-platform aspect ratios and safe zones.",
+    "Deliver editable vector and raster artwork adhering strictly to non-destructive standards.",
+    "Prepare certified print and packaging files featuring structural dielines and spot color separations.",
+    "Design responsive interfaces, design token systems, and interactive prototypes in Figma.",
+    "Create practical animated brand assets, commercial logo stings, and social motion reels.",
+    "Integrate generative AI into production pipelines without losing artistic or creative control.",
+    "Critique designs constructively, defend design decisions, and iterate effectively on client feedback.",
+    "Deliver professional production-ready files and publish agency-grade portfolio case studies."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Creative Designer",
+    "Graphic Designer",
+    "Junior UI Designer",
+    "Freelance Brand & Digital Designer",
+    "Campaign Creative Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Creative Designer",
+    "Visual Designer",
+    "Brand Identity Designer",
+    "Campaign Designer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Freelance Visual Designer services"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Complete Brand Identity System",
+    "Integrated Advertising Campaign",
+    "Packaging & Editorial Production",
+    "Responsive Figma UI/UX Project",
+    "Motion Brand Identity",
+    "Integrated AI-Assisted Creative Agency Capstone"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "E-commerce"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy (operating system navigation, file management, and internet usage).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Drawing experience, visual curiosity, or creative aptitude is helpful but not mandatory.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "No prior graphic design software experience, art school degree, or coding skills required.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Beginners lacking basic computer literacy or file management experience.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginners, aspiring designers, career changers and creatives seeking cross-media portfolio skills.",
+    "Graphic designers seeking modern upskilling into responsive Figma UI systems, After Effects motion graphics, and commercial AI art direction.",
+    "Marketing specialists and agency creatives needing end-to-end visual campaign production skills."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Those seeking passive lectures without intensive hands-on creative studio projects.",
+    "Developers seeking full-stack web development or programming (covered in Web Development Academy).",
+    "Those seeking 3D character animation or visual effects (covered in 3D Animation & VFX Academy)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"No prior graphic design software experience, art school degree, or coding skills\""
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "performance_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Laptop or desktop computer (Windows 10/11 or macOS) with minimum 8GB RAM (16GB recommended for motion and composites) and dedicated or modern integrated GPU.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows 10/11 or macOS",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Figma",
+    "Adobe InDesign",
+    "Adobe After Effects",
+    "Adobe Firefly",
+    "ChatGPT",
+    "Google Gemini",
+    "Canva Enterprise",
+    "Figma AI",
+    "Adobe Acrobat Pro"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 4,
+    "toolsWithoutRegistryEntry": 7,
+    "premiumToolsListed": [
+     "ChatGPT"
+    ],
+    "zeroCostAlternatives": [
+     "ChatGPT Free, Claude.ai Free, Google Gemini Free"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "7 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Figma (free Education tier), Adobe Creative Cloud (Photoshop, Illustrator, InDesign, After Effects educational licenses), Midjourney and Adobe Firefly access.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "months",
+    "displayLabel": "8 Months",
+    "weeksEquivalent": 32
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 320,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 44900,
+    "regularPrice": 64900,
+    "offerActive": true,
+    "discountPercent": 31
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Apply professional design principles independently across composition, color, and typography.",
+    "Build cohesive commercial visual identities, logo suites, and corporate brand guidelines.",
+    "Produce premium advertising creative adapted across multi-platform aspect ratios and safe zones.",
+    "Deliver editable vector and raster artwork adhering strictly to non-destructive standards.",
+    "Prepare certified print and packaging files featuring structural dielines and spot color separations.",
+    "Design responsive interfaces, design token systems, and interactive prototypes in Figma.",
+    "Create practical animated brand assets, commercial logo stings, and social motion reels.",
+    "Integrate generative AI into production pipelines without losing artistic or creative control.",
+    "Critique designs constructively, defend design decisions, and iterate effectively on client feedback.",
+    "Deliver professional production-ready files and publish agency-grade portfolio case studies."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Complete Brand Identity System",
+    "Integrated Advertising Campaign",
+    "Packaging & Editorial Production",
+    "Responsive Figma UI/UX Project",
+    "Motion Brand Identity",
+    "Integrated AI-Assisted Creative Agency Capstone"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 6,
+   "evidence": "VERIFIED",
+   "source": "6 Portfolio Case Studies"
+  },
+  "firstPracticalTask": {
+   "value": "Recreate a layout to learn Photoshop and Illustrator basics",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Complete Brand Identity System & 20+ Page Corporate Brand Guidelines Manual (PDF & AI)",
+    "Master Campaign Key Visual & Omni-Channel Digital Advertising Suite (1:1, 9:16, 4:5, 16:9)",
+    "Retail Folding Carton Packaging with Structural Dielines & Specialty Spot Finish Plates",
+    "12-Page Editorial Lookbook / Catalog with Automated InDesign Stylesheets and PDF/X-4 Export",
+    "5-Screen Responsive Digital Product Landing Page & Interactive Figma Prototype with Design System",
+    "4-Second Commercial Logo Reveal Sting (MP4 & Lottie JSON) and 15-Second Kinetic Typography Reel"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Complete Brand Identity System",
+    "Integrated Advertising Campaign",
+    "Packaging & Editorial Production",
+    "Responsive Figma UI/UX Project",
+    "Motion Brand Identity",
+    "Integrated AI-Assisted Creative Agency Capstone"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Figma",
+    "Adobe InDesign",
+    "Adobe After Effects",
+    "Adobe Firefly",
+    "ChatGPT",
+    "Google Gemini",
+    "Canva Enterprise",
+    "Figma AI",
+    "Adobe Acrobat Pro"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy (operating system navigation, file management, and internet usage).",
+    "Drawing experience, visual curiosity, or creative aptitude is helpful but not mandatory."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Design Foundations, Visual Thinking & Typography",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Photoshop & Professional Image Compositing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Illustrator, Vector Art & Logo Engineering",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Brand Strategy, Identity & Visual Systems",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Advertising Campaigns & Digital Creative Production",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Editorial Design, InDesign & Print Production",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Packaging Design & Production Artwork",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Figma UI/UX Fundamentals & User-Centered Design",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Responsive UI, Design Systems & Prototyping",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Motion Graphics & Animated Brand Assets",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Generative AI for Creative Production & Art Direction",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Integrated Portfolio & Industry Capstone",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Tool Mastery",
+     "focus": "Learning the interface and core functions."
+    },
+    {
+     "stage": "Stage 2: Applied Techniques",
+     "focus": "Building real-world projects."
+    },
+    {
+     "stage": "Stage 3: Portfolio Polish",
+     "focus": "Refining assets for client presentation."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Advanced 3D modeling and complex backend coding.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Advanced Specialization in Design"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "graphic-design-pro"
+   ],
+   "foundation": [
+    "graphic-design-pro"
+   ],
+   "lowerCost": [
+    "graphic-design-pro",
+    "canva-pro"
+   ],
+   "complementary": [
+    "uiux-design-pro",
+    "motion-graphics-essentials"
+   ]
+  },
+  "differenceNote": "The longest design path: Graphic Design Professional covers the core tools in 4 months; this adds InDesign, Figma, advanced brand and print work and a bigger portfolio.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "uiux-design-pro",
+    "graphic-design-pro",
+    "brand-identity-design",
+    "packaging-design"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "ai-jewellery-design-cad-pro",
+    "uiux-design-pro",
+    "graphic-design-pro",
+    "brand-identity-design"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "graphic-design-pro",
+    "ai-jewellery-design-cad-pro",
+    "uiux-design-pro",
+    "brand-identity-design"
+   ],
+   "beginnerAlternatives": [
+    "graphic-design-pro",
+    "canva-pro"
+   ],
+   "lowerCost": [
+    "graphic-design-pro",
+    "canva-pro",
+    "uiux-design-pro",
+    "brand-identity-design",
+    "packaging-design"
+   ],
+   "advanced": [],
+   "foundation": [
+    "graphic-design-pro"
+   ],
+   "complementary": [
+    "uiux-design-pro",
+    "motion-graphics-essentials"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/creative-design.json",
+   "data/course-editorial/design.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

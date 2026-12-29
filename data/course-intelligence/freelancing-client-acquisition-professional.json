@@ -1,0 +1,802 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "freelancing-client-acquisition-professional",
+  "canonicalName": "Freelancing & Client Acquisition Professional",
+  "simpleDisplayName": {
+   "value": "Freelancing & Client Acquisition Professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to turn a skill you already have into a freelance business: positioning, finding clients on Upwork, Fiverr and LinkedIn, pricing and delivery.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "career",
+  "academyName": "Career & Freelancing Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=freelancing-client-acquisition-professional",
+  "coursePath": "/course-detail.html?id=freelancing-client-acquisition-professional",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Professional Specialization",
+   "normalised": "applied_or_specialised",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Independent Business Owner / Freelance Consultant",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_business",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "freelancing_skills",
+    "business_operations",
+    "personal_branding"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "freelancer",
+    "working_professional",
+    "graduate"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Service offer and pricing sheet",
+    "Optimised Upwork and Fiverr profiles",
+    "Client pipeline in a CRM"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "1. Identify viable freelance opportunities across global and domestic markets.",
+    "2. Choose a focused, defensible service niche with commercial demand.",
+    "3. Develop transparent, profitable 3-tier productized service packages.",
+    "4. Build credible, evidence-based portfolios with Problem-Action-Result case studies.",
+    "5. Research and screen marketplace job opportunities while filtering red flags.",
+    "6. Prepare tailored commercial proposals addressing unstated client needs.",
+    "7. Use LinkedIn professionally for personal branding and inbound client acquisition.",
+    "8. Identify and qualify prospective corporate and agency decision-makers.",
+    "9. Conduct structured mock client discovery calls using consultative diagnosis.",
+    "10. Negotiate project scope, revisions, and payment terms without cutting prices."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Specialized Freelancer",
+    "Independent Contractor",
+    "Boutique Agency Owner"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Premium Consultant",
+    "Top-Rated Talent"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Consulting",
+    "Done-for-you execution",
+    "Strategic auditing"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Professional Services"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "A validated Niche Statement and Ideal Customer Profile (ICP) dossier",
+    "A transparent, profitable 3-tier productized service menu",
+    "Conversion-optimized profiles across Upwork, Fiverr, and LinkedIn",
+    "A library of customized proposal, SOW, and legal agreement templates",
+    "An active HubSpot CRM pipeline with automated task reminders",
+    "A reusable Google Sheets project pricing and profitability calculator"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Professional Services"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "intermediate",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "A demonstrable marketable service skill OR concurrent technical training (e.g., Graphic Design, UI/UX, Video Editing, Generative AI Video, Web Development, No-Code Development, Digital Marketing, or AI Automation). Basic computer proficiency and professional communication readiness required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Familiarity with your chosen domain production software and a portfolio of past student/personal practice work.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior business ownership, formal sales background, or an existing roster of paying clients.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required demands an existing marketable skill"
+  },
+  "optionalPreparation": {
+   "value": "Absolute beginners without a core hard skill.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring freelancers",
+    "Professionals transitioning to independent work",
+    "Creative and technical specialists"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking traditional W2 corporate employment"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Modern standard laptop or desktop computer (Windows, macOS, or Linux) with reliable broadband internet access, functional webcam, and microphone for mock client discovery calls.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, macOS, or Linux",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Upwork",
+    "Fiverr",
+    "LinkedIn",
+    "HubSpot CRM",
+    "Notion",
+    "Google Workspace (Docs, Sheets, Drive, Gmail)",
+    "Google Meet",
+    "Loom",
+    "Google Calendar / Calendly",
+    "Canva / Figma",
+    "Zoho Books / Google Sheets",
+    "Eligible Payment Gateways & Banks"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 1,
+    "toolsWithoutRegistryEntry": 11,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "11 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free-tier accounts for Upwork, Fiverr, LinkedIn, HubSpot CRM (Free), Notion, Google Workspace (Personal), Google Meet, Loom (Free Starter), Calendly (Free), ChatGPT/Claude (Free Tiers), and Canva/Figma (Free). Zero mandatory paid subscriptions; classroom simulations provided for platform-ineligible learners.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "or Linux) with reliable broadband internet access",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [
+    "webcam",
+    "microphone"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "tool list / hardware statement",
+   "note": "whether the institute provides this equipment is not stated"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 4,
+    "unit": "months",
+    "displayLabel": "4 Months",
+    "weeksEquivalent": 16
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 160,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 19900,
+    "regularPrice": 29900,
+    "offerActive": true,
+    "discountPercent": 33
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry",
+    "hardware equipment (kit) provision"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "1. Identify viable freelance opportunities across global and domestic markets.",
+    "2. Choose a focused, defensible service niche with commercial demand.",
+    "3. Develop transparent, profitable 3-tier productized service packages.",
+    "4. Build credible, evidence-based portfolios with Problem-Action-Result case studies.",
+    "5. Research and screen marketplace job opportunities while filtering red flags.",
+    "6. Prepare tailored commercial proposals addressing unstated client needs.",
+    "7. Use LinkedIn professionally for personal branding and inbound client acquisition.",
+    "8. Identify and qualify prospective corporate and agency decision-makers.",
+    "9. Conduct structured mock client discovery calls using consultative diagnosis.",
+    "10. Negotiate project scope, revisions, and payment terms without cutting prices."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "A validated Niche Statement and Ideal Customer Profile (ICP) dossier",
+    "A transparent, profitable 3-tier productized service menu",
+    "Conversion-optimized profiles across Upwork, Fiverr, and LinkedIn",
+    "A library of customized proposal, SOW, and legal agreement templates",
+    "An active HubSpot CRM pipeline with automated task reminders",
+    "A reusable Google Sheets project pricing and profitability calculator"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 8,
+   "evidence": "VERIFIED",
+   "source": "8 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Define the service you will sell and who buys it",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Freelance Business Launch Portfolio (12 verified operational assets)",
+    "Published or vetted profiles on Upwork, Fiverr, and LinkedIn",
+    "Two documented Problem-Action-Result case studies",
+    "Three customized commercial proposals and asynchronous Loom walkthroughs",
+    "Master Services Agreement, SOW, and compliant international invoice templates",
+    "Configured HubSpot CRM workspace with active pipeline stages"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "A validated Niche Statement and Ideal Customer Profile (ICP) dossier",
+    "A transparent, profitable 3-tier productized service menu",
+    "Conversion-optimized profiles across Upwork, Fiverr, and LinkedIn",
+    "A library of customized proposal, SOW, and legal agreement templates",
+    "An active HubSpot CRM pipeline with automated task reminders",
+    "A reusable Google Sheets project pricing and profitability calculator"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Upwork",
+    "Fiverr",
+    "LinkedIn",
+    "HubSpot CRM",
+    "Notion",
+    "Google Workspace (Docs, Sheets, Drive, Gmail)",
+    "Google Meet",
+    "Loom",
+    "Google Calendar / Calendly",
+    "Canva / Figma",
+    "Zoho Books / Google Sheets",
+    "Eligible Payment Gateways & Banks"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "A demonstrable marketable service skill OR concurrent technical training (e.g., Graphic Design, UI/UX, Video Editing, Generative AI Video, Web Development, No-Code Development, Digital Marketing, or AI Automation). Basic computer proficiency and professional communication readiness required.",
+    "Familiarity with your chosen domain production software and a portfolio of past student/personal practice work."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Freelancing Industry & Business Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Market Research, Niche Selection & Ideal Clients",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Service Positioning, Packaging & Offers",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Personal Branding, Portfolio & Professional Credibility",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Upwork Professional Mastery",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Fiverr Gig Development & Marketplace Selling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "LinkedIn, Authority Building & Inbound Acquisition",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Direct Client Acquisition & AI-Assisted CRM",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Business Communication & Proposal Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Discovery Calls, Consultative Selling & Negotiation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Profitable Pricing & Financial Decision-Making",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Contracts, Payments, Compliance & Client Onboarding",
+     "lessons": 4
+    },
+    {
+     "module": "Module 13",
+     "title": "Professional Project Delivery & Client Management",
+     "lessons": 4
+    },
+    {
+     "module": "Module 14",
+     "title": "Client Retention, Upselling & Freelance Business Growth",
+     "lessons": 4
+    },
+    {
+     "module": "Module 15",
+     "title": "AI Business Operations, Analytics & Automation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 16",
+     "title": "Supervised Freelance Business Launch Lab",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Foundation",
+     "focus": "Niche selection, branding, and service packaging."
+    },
+    {
+     "stage": "Acquisition",
+     "focus": "Platform optimization and outbound lead generation."
+    },
+    {
+     "stage": "Operations",
+     "focus": "Client onboarding, CRM setup, and project delivery."
+    },
+    {
+     "stage": "Scaling",
+     "focus": "Retainers, outsourcing, and transition to agency."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Instruction on specific hard skills (e.g., how to write code or design graphics).",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Agency Building"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "upwork-success",
+    "fiverr-success",
+    "agency-building"
+   ],
+   "lowerCost": [
+    "upwork-success",
+    "fiverr-success",
+    "proposal-writing"
+   ],
+   "complementary": [
+    "client-communication",
+    "personal-branding"
+   ]
+  },
+  "differenceNote": "Curriculum requires a marketable service skill (or concurrent technical training). Upwork or Fiverr alone are 5-week single-platform courses; this covers the whole freelance business.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "agency-building",
+    "upwork-success",
+    "fiverr-success",
+    "proposal-writing"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "agency-building"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "upwork-success",
+    "fiverr-success",
+    "agency-building"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "upwork-success",
+    "fiverr-success",
+    "proposal-writing",
+    "agency-building"
+   ],
+   "advanced": [],
+   "foundation": [],
+   "complementary": [
+    "client-communication",
+    "personal-branding"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/freelancing-client-acquisition-professional.json",
+   "data/course-editorial/career.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "deviceAndSoftware.equipmentRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "VERIFIED",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

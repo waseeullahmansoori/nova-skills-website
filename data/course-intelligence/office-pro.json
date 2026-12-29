@@ -1,0 +1,805 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "office-pro",
+  "canonicalName": "Office Productivity Professional",
+  "simpleDisplayName": {
+   "value": "Office Productivity Professional (3 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn Excel, Word, PowerPoint and Outlook properly for office jobs and administration.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "office",
+  "academyName": "Office Productivity Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=office-pro",
+  "coursePath": "/course-detail.html?id=office-pro",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Professional Foundation",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Administrative Professional",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "workplace_productivity"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "upgrade_skills",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "office_administration",
+    "data_analytics"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "homemaker",
+    "working_professional",
+    "college_student"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Excel reports with formulas and charts",
+    "Professional Word documents",
+    "Business presentation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Navigate Windows 11/macOS file systems, implement standardized folder taxonomies, file naming conventions, and secure file compression.",
+    "Format professional corporate business documents in Microsoft Word utilizing styles, multi-section breaks, unlinked headers, automated Tables of Contents, and 50+ record automated Mail Merge campaigns.",
+    "Build auditable operational spreadsheets in Microsoft Excel incorporating structured tables, relative/absolute referencing ($A$1), and error-free basic functions.",
+    "Apply intermediate spreadsheet logic using SUMIFS, COUNTIFS, AVERAGEIF, nested IF, IFS, modern XLOOKUP, legacy VLOOKUP, text functions (TRIM, TEXTJOIN), and date math.",
+    "Enforce data hygiene using in-cell Data Validation dropdowns, custom error alerts, IFERROR error-trapping, and formula auditing with Trace Precedents and control totals.",
+    "Summarize operational datasets into dynamic PivotTables with date grouping, calculate percentages of totals, and deploy interactive Slicers.",
+    "Design publication-grade business charts (Column, Bar, Line, Doughnut) with truthful scales, data labels, and assemble print-ready 1-page executive management reports.",
+    "Create executive PowerPoint presentations adhering to corporate Slide Master branding, visual hierarchy, white space, and embed live-linked Excel charts.",
+    "Deliver business presentations confidently using Presenter View, private speaker notes, timed pacing, and defend operational data orally.",
+    "Manage corporate email communications in Microsoft Outlook with professional etiquette, folder taxonomies, automated rules, and schedule conflict-free executive meetings."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Office Assistant",
+    "Office Executive",
+    "Administrative Assistant",
+    "Back-Office Executive",
+    "Office Coordinator",
+    "Documentation Executive",
+    "Sales Support Executive",
+    "Operations Support Assistant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Executive Assistant",
+    "Senior Office Administrator",
+    "Facilities & Operations Executive"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Virtual Assistance",
+    "Copy Typing",
+    "Data Entry",
+    "Presentation Formatting"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Corporate Administration"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "One Integrated Office Administration Toolkit (15 Auditable Evidence Categories)",
+    "Structured Digital Office Workspace Directory with automated backup setup",
+    "Professional Corporate Word Document Suite (Letterhead Memorandum, Offer Letter, 6-Page Annual Report with automated TOC, and 50-Record Mail Merge)",
+    "Applied Excel Operational Workbook Suite (30-Day Attendance Tracker, Expense/Sales Ledger, Order Register with XLOOKUP & Data Validation, and PivotTable MIS Dashboard)",
+    "Executive PowerPoint Presentation Deck (8 slides, Slide Master, corporate branding, visual cards, and Presenter View delivery)",
+    "Business Communication Suite (Professional Email Drafts, Email Signatures, Automated Outlook Inbox Rules, and Executive Calendar Schedule)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Corporate Administration"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic familiarity with using a computer (mouse, keyboard, web browser).; No prior experience with Microsoft Word, Excel, or PowerPoint required; curriculum starts from core digital workplace foundations.; No programming, SQL, or advanced mathematics background required.; Access to a computer (Windows 10/11 or macOS) with Microsoft 365 and a modern web browser for classroom labs and portfolio exercises.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Individuals with low digital literacy are provided with an introductory digital workplace onboarding module covering keyboard shortcuts, OS navigation, and file management before advanced software training.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Fresh graduates seeking employment in corporate office administration, operations, and support",
+    "Office assistants and administrative assistants looking to upskill to modern digital workflows",
+    "Back-office executives and operational coordinators managing corporate documentation and reporting",
+    "Reception and front-office professionals expanding their administrative technology capabilities",
+    "Sales support staff and customer service coordinators tracking customer, inventory, and order data",
+    "Small-business owners and entrepreneurs establishing organized digital office and cloud systems"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Advanced Data Analysts and BI Developers (refer to Course 29: MIS & Business Intelligence Professional)",
+    "Software Engineers and Full-Stack Developers",
+    "Learners seeking advanced SQL database administration, Python scripting, or Power BI DAX modeling"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Microsoft Excel for Microsoft 365, Microsoft Word for Microsoft 365, Microsoft PowerPoint"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Microsoft Excel for Microsoft 365, Microsoft Word for Microsoft 365, Microsoft PowerPoint"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum tools require a computer: Microsoft Excel for Microsoft 365, Microsoft Word for Microsoft 365, Microsoft PowerPoint"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Microsoft Excel for Microsoft 365",
+    "Microsoft Word for Microsoft 365",
+    "Microsoft PowerPoint",
+    "Microsoft Outlook (Classic & New Outlook)",
+    "Microsoft OneDrive",
+    "Microsoft Teams",
+    "Google Docs",
+    "Google Sheets",
+    "Google Slides",
+    "Gmail",
+    "Google Calendar",
+    "Google Meet"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 1,
+    "toolsWithoutRegistryEntry": 19,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "19 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 3,
+    "unit": "months",
+    "displayLabel": "3 Months",
+    "weeksEquivalent": 12
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 96,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 12900,
+    "regularPrice": 15900,
+    "offerActive": true,
+    "discountPercent": 19
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Navigate Windows 11/macOS file systems, implement standardized folder taxonomies, file naming conventions, and secure file compression.",
+    "Format professional corporate business documents in Microsoft Word utilizing styles, multi-section breaks, unlinked headers, automated Tables of Contents, and 50+ record automated Mail Merge campaigns.",
+    "Build auditable operational spreadsheets in Microsoft Excel incorporating structured tables, relative/absolute referencing ($A$1), and error-free basic functions.",
+    "Apply intermediate spreadsheet logic using SUMIFS, COUNTIFS, AVERAGEIF, nested IF, IFS, modern XLOOKUP, legacy VLOOKUP, text functions (TRIM, TEXTJOIN), and date math.",
+    "Enforce data hygiene using in-cell Data Validation dropdowns, custom error alerts, IFERROR error-trapping, and formula auditing with Trace Precedents and control totals.",
+    "Summarize operational datasets into dynamic PivotTables with date grouping, calculate percentages of totals, and deploy interactive Slicers.",
+    "Design publication-grade business charts (Column, Bar, Line, Doughnut) with truthful scales, data labels, and assemble print-ready 1-page executive management reports.",
+    "Create executive PowerPoint presentations adhering to corporate Slide Master branding, visual hierarchy, white space, and embed live-linked Excel charts.",
+    "Deliver business presentations confidently using Presenter View, private speaker notes, timed pacing, and defend operational data orally.",
+    "Manage corporate email communications in Microsoft Outlook with professional etiquette, folder taxonomies, automated rules, and schedule conflict-free executive meetings."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "One Integrated Office Administration Toolkit (15 Auditable Evidence Categories)",
+    "Structured Digital Office Workspace Directory with automated backup setup",
+    "Professional Corporate Word Document Suite (Letterhead Memorandum, Offer Letter, 6-Page Annual Report with automated TOC, and 50-Record Mail Merge)",
+    "Applied Excel Operational Workbook Suite (30-Day Attendance Tracker, Expense/Sales Ledger, Order Register with XLOOKUP & Data Validation, and PivotTable MIS Dashboard)",
+    "Executive PowerPoint Presentation Deck (8 slides, Slide Master, corporate branding, visual cards, and Presenter View delivery)",
+    "Business Communication Suite (Professional Email Drafts, Email Signatures, Automated Outlook Inbox Rules, and Executive Calendar Schedule)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Build a monthly expense sheet with formulas",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Integrated Office Administration Toolkit: A master compiled digital operational portfolio containing all 15 auditable evidence assets across Microsoft 365, Google Workspace, and governed AI workflows.",
+    "Professional Capstone Walkthrough Deck and live 10-minute presentation defense demonstrating independent software competency."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "One Integrated Office Administration Toolkit (15 Auditable Evidence Categories)",
+    "Structured Digital Office Workspace Directory with automated backup setup",
+    "Professional Corporate Word Document Suite (Letterhead Memorandum, Offer Letter, 6-Page Annual Report with automated TOC, and 50-Record Mail Merge)",
+    "Applied Excel Operational Workbook Suite (30-Day Attendance Tracker, Expense/Sales Ledger, Order Register with XLOOKUP & Data Validation, and PivotTable MIS Dashboard)",
+    "Executive PowerPoint Presentation Deck (8 slides, Slide Master, corporate branding, visual cards, and Presenter View delivery)",
+    "Business Communication Suite (Professional Email Drafts, Email Signatures, Automated Outlook Inbox Rules, and Executive Calendar Schedule)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Microsoft Excel for Microsoft 365",
+    "Microsoft Word for Microsoft 365",
+    "Microsoft PowerPoint",
+    "Microsoft Outlook (Classic & New Outlook)",
+    "Microsoft OneDrive",
+    "Microsoft Teams",
+    "Google Docs",
+    "Google Sheets",
+    "Google Slides",
+    "Gmail",
+    "Google Calendar",
+    "Google Meet",
+    "Google Drive",
+    "Microsoft Forms",
+    "Google Forms",
+    "PDF & File Conversion Workflows",
+    "Microsoft To Do / Planner",
+    "Canva Free",
+    "Microsoft Copilot Chat (Governed Web / Windows)",
+    "Google Gemini Web (Governed AI Assistance)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic familiarity with using a computer (mouse, keyboard, web browser).; No prior experience with Microsoft Word, Excel, or PowerPoint required; curriculum starts from core digital workplace foundations.; No programming, SQL, or advanced mathematics background required.; Access to a computer (Windows 10/11 or macOS) with Microsoft 365 and a modern web browser for classroom labs and portfolio exercises."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Digital Workplace Fundamentals & Office Organization",
+     "lessons": 6
+    },
+    {
+     "module": "Module 02",
+     "title": "Microsoft Word & Professional Business Documentation",
+     "lessons": 8
+    },
+    {
+     "module": "Module 03",
+     "title": "Microsoft Excel Fundamentals & Business Data Entry",
+     "lessons": 8
+    },
+    {
+     "module": "Module 04",
+     "title": "Applied Excel Formulas & Office Reporting",
+     "lessons": 8
+    },
+    {
+     "module": "Module 05",
+     "title": "PivotTables, Charts & Management Reporting Fundamentals",
+     "lessons": 8
+    },
+    {
+     "module": "Module 06",
+     "title": "Microsoft PowerPoint & Professional Business Presentations",
+     "lessons": 10
+    },
+    {
+     "module": "Module 07",
+     "title": "Microsoft Outlook, Business Email & Calendar Management",
+     "lessons": 8
+    },
+    {
+     "module": "Module 08",
+     "title": "Google Workspace, OneDrive & Collaborative Office Documents",
+     "lessons": 8
+    },
+    {
+     "module": "Module 09",
+     "title": "Microsoft Teams, Digital Meetings & Office Coordination",
+     "lessons": 7
+    },
+    {
+     "module": "Module 10",
+     "title": "AI-Assisted Office Productivity & Responsible Workflow Practices",
+     "lessons": 8
+    },
+    {
+     "module": "Module 11",
+     "title": "Final Industry Capstone: Office Administration Toolkit",
+     "lessons": 8
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Word Processing",
+     "focus": "Document creation and formatting"
+    },
+    {
+     "stage": "Spreadsheets",
+     "focus": "Data entry, formulas, and charts"
+    },
+    {
+     "stage": "Presentations",
+     "focus": "Slide design and delivery"
+    },
+    {
+     "stage": "Cloud Collaboration",
+     "focus": "Drive, email, and calendar management"
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Microsoft Power BI Desktop & Power BI Service (Covered in Course 29: biz-productivity); DAX Measures & Power Pivot Data Modeling (Covered in Course 29); Power Query M-Code ETL Pipelines (Covered in Course 29); SQL Database Querying & Relational Architecture (Covered in Course 29); Python Automation & Scripting; Tally Prime & Accounting Ledger Posting (Covered in Accounting Courses); Graphic Design / Video Editing Software (Photoshop, Premiere Pro); Third-party project management tools (ClickUp, Notion, Asana)",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "biz-productivity"
+    ],
+    "statement": "MIS & Business Intelligence Professional"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "microsoft-excel",
+    "google-workspace"
+   ],
+   "advanced": [
+    "biz-productivity"
+   ],
+   "lowerCost": [
+    "microsoft-excel",
+    "microsoft-word",
+    "microsoft-powerpoint"
+   ],
+   "complementary": [
+    "business-communication",
+    "tally-gst"
+   ]
+  },
+  "differenceNote": "All core office tools together; the single-tool courses cover one application each.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "tally-gst",
+    "chatgpt-mastery",
+    "google-workspace",
+    "microsoft-copilot"
+   ],
+   "advancedAlternatives": [
+    "biz-productivity"
+   ],
+   "similarCourses": [
+    "ai-productivity",
+    "biz-productivity"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "microsoft-excel",
+    "google-workspace",
+    "ai-productivity",
+    "biz-productivity"
+   ],
+   "beginnerAlternatives": [
+    "microsoft-excel",
+    "microsoft-word",
+    "microsoft-powerpoint"
+   ],
+   "lowerCost": [
+    "microsoft-excel",
+    "microsoft-word",
+    "microsoft-powerpoint",
+    "tally-gst",
+    "chatgpt-mastery"
+   ],
+   "advanced": [
+    "biz-productivity"
+   ],
+   "foundation": [],
+   "complementary": [
+    "business-communication",
+    "tally-gst"
+   ],
+   "nextSteps": [
+    "biz-productivity"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/office-pro.json",
+   "data/course-editorial/office.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.laptopRequirement": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

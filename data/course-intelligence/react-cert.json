@@ -1,0 +1,760 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "react-cert",
+  "canonicalName": "React.js Frontend Development",
+  "simpleDisplayName": {
+   "value": "React.js Frontend Development",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build modern web app interfaces with React and TypeScript.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=react-cert",
+  "coursePath": "/course-detail.html?id=react-cert",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Intermediate",
+   "normalised": "intermediate_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "React.js Frontend Developer",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "programming"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "advanced_specialisation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional",
+    "college_student"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Component-based dashboard",
+    "App with routing and state",
+    "Deployed React project"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Design and organize scalable React application architectures using functional components, JSX composition, and strict TypeScript prop interfaces.",
+    "Manage component state predictably using useState, custom updater functions, and controlled form inputs with client-side validation.",
+    "Architect clean component hierarchies by lifting state up to common ancestors and orchestrating global UI state using the React Context API.",
+    "Build custom Hooks that encapsulate reusable business logic, browser storage synchronization, and asynchronous REST API workflows.",
+    "Implement client-side multi-page routing with React Router, nested layouts, dynamic URL parameters, and resilient 404 error boundaries.",
+    "Integrate public REST APIs with robust handling for loading indicators, empty search results, HTTP errors, and user-triggered retries.",
+    "Write reliable automated unit and integration tests using Vitest and React Testing Library following user-centric testing best practices.",
+    "Inspect component rendering behavior with React DevTools, optimize performance with memoization and code splitting, and deploy static SPAs to GitHub Pages."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "React Frontend Developer",
+    "Junior Frontend Engineer",
+    "UI Web Developer",
+    "TypeScript & React Application Developer",
+    "Frontend Software Associate"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Building modern Single Page Applications (SPAs) for small and medium businesses.",
+    "Creating interactive e-commerce product catalogs with instant filtering and search.",
+    "Developing custom administrative dashboards and CRM interfaces for startups.",
+    "Refactoring legacy jQuery or static HTML websites into responsive React component architectures."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "E-Commerce Storefronts: Interactive product catalogs, filtering systems, persistent shopping carts, and multi-step checkout forms.",
+    "Business Analytics Dashboards: High-density data tables, metric cards, dynamic date filtering, and status drilldowns.",
+    "SaaS Customer Portals: Account management interfaces, subscription tier selectors, and activity logs.",
+    "Internal Operations Tools: Inventory trackers, staff directory lookup, and order management consoles."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "During the course, students build hands-on modular components, interactive state applications, multi-page routed catalogs, and REST API explorers, culminating in exactly ONE comprehensive commercial-style React capstone application.",
+    "Responsive E-commerce Storefront",
+    "Business Dashboard & Analytics Portal",
+    "Modular Component Hierarchy: Clean atomic component structure (Button, Card, Modal, Input, Badge, Table/List).",
+    "Client-Side Routing: Configured with React Router including nested routes, dynamic parameters, and 404 page.",
+    "TypeScript Integration: Fully typed props, events, state, and API response models with zero 'any' escapes."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "intermediate",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Proficiency in modern JavaScript (ES6+): let/const, arrow functions, destructuring, spread/rest syntax, array methods (map, filter, reduce), and ES modules (import/export).; Solid understanding of asynchronous JavaScript: Promises, async/await, and working with the Fetch API.; Experience with DOM manipulation and browser event handling.; Basic knowledge of HTML5 semantic structure and modern CSS layout techniques (Flexbox and CSS Grid).; Completion of Course 56 (Modern JavaScript & TypeScript Foundations) or an equivalent technical evaluation.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Frontend developers and web designers who know HTML, CSS, and modern JavaScript and want to transition into component-driven React application development.",
+    "Graduates of Nova Skills Modern JavaScript & TypeScript Foundations looking to advance their frontend programming capabilities with industry-standard React.",
+    "Junior software developers seeking practical, hands-on experience building, testing, and deploying commercial-grade React web applications with TypeScript.",
+    "Backend developers wanting to gain solid frontend competence in React to build clean, maintainable administrative portals and client interfaces."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "unknown",
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "recommendedDevice": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mobileCompatibility": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no evidence either way; smartphone-only learners must confirm with a counsellor"
+  },
+  "laptopRequirement": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no hardware statement in canonical or curriculum data"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "React DevTools",
+    "React Router",
+    "React Testing Library",
+    "Vitest",
+    "Tailwind CSS",
+    "GitHub"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 1,
+    "toolsWithoutRegistryEntry": 8,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "8 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "weeks",
+    "displayLabel": "8 Weeks",
+    "weeksEquivalent": 8
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 64,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 10900,
+    "regularPrice": 10900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Design and organize scalable React application architectures using functional components, JSX composition, and strict TypeScript prop interfaces.",
+    "Manage component state predictably using useState, custom updater functions, and controlled form inputs with client-side validation.",
+    "Architect clean component hierarchies by lifting state up to common ancestors and orchestrating global UI state using the React Context API.",
+    "Build custom Hooks that encapsulate reusable business logic, browser storage synchronization, and asynchronous REST API workflows.",
+    "Implement client-side multi-page routing with React Router, nested layouts, dynamic URL parameters, and resilient 404 error boundaries.",
+    "Integrate public REST APIs with robust handling for loading indicators, empty search results, HTTP errors, and user-triggered retries.",
+    "Write reliable automated unit and integration tests using Vitest and React Testing Library following user-centric testing best practices.",
+    "Inspect component rendering behavior with React DevTools, optimize performance with memoization and code splitting, and deploy static SPAs to GitHub Pages."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "During the course, students build hands-on modular components, interactive state applications, multi-page routed catalogs, and REST API explorers, culminating in exactly ONE comprehensive commercial-style React capstone application.",
+    "Responsive E-commerce Storefront",
+    "Business Dashboard & Analytics Portal",
+    "Modular Component Hierarchy: Clean atomic component structure (Button, Card, Modal, Input, Badge, Table/List).",
+    "Client-Side Routing: Configured with React Router including nested routes, dynamic parameters, and 404 page.",
+    "TypeScript Integration: Fully typed props, events, state, and API response models with zero 'any' escapes."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Build a component that renders a list from data",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Exactly ONE complete, commercial-style React portfolio capstone (Option A: E-Commerce Storefront OR Option B: Business Dashboard).",
+    "Production-ready GitHub repository containing clean modular source code, tsconfig.json, vite.config.ts, and automated test suite.",
+    "Comprehensive README.md documenting project architecture, component hierarchy, state flow diagram, setup commands, and test execution.",
+    "Live, publicly accessible static web application deployed on GitHub Pages with zero console errors or broken asset paths."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "During the course, students build hands-on modular components, interactive state applications, multi-page routed catalogs, and REST API explorers, culminating in exactly ONE comprehensive commercial-style React capstone application.",
+    "Responsive E-commerce Storefront",
+    "Business Dashboard & Analytics Portal",
+    "Modular Component Hierarchy: Clean atomic component structure (Button, Card, Modal, Input, Badge, Table/List).",
+    "Client-Side Routing: Configured with React Router including nested routes, dynamic parameters, and 404 page.",
+    "TypeScript Integration: Fully typed props, events, state, and API response models with zero 'any' escapes."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "React DevTools",
+    "React Router",
+    "React Testing Library",
+    "Vitest",
+    "Tailwind CSS",
+    "GitHub"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Proficiency in modern JavaScript (ES6+): let/const, arrow functions, destructuring, spread/rest syntax, array methods (map, filter, reduce), and ES modules (import/export).; Solid understanding of asynchronous JavaScript: Promises, async/await, and working with the Fetch API.; Experience with DOM manipulation and browser event handling.; Basic knowledge of HTML5 semantic structure and modern CSS layout techniques (Flexbox and CSS Grid).; Completion of Course 56 (Modern JavaScript & TypeScript Foundations) or an equivalent technical evaluation."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "React & Component Architecture",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "State, Events & Hooks",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "Application Architecture",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "APIs & TypeScript Integration",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "Testing, Performance & Accessibility",
+     "lessons": 5
+    },
+    {
+     "module": "Module 06",
+     "title": "React Portfolio Capstone",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Mental Model & Tooling",
+     "focus": "Understand React declarative rendering, Vite tooling, JSX expressions, component composition, and atomic UI component design."
+    },
+    {
+     "stage": "State & Hooks Mastery",
+     "focus": "Master useState, synthetic events, controlled forms, useEffect synchronization rules, and useRef DOM interactions."
+    },
+    {
+     "stage": "Architecture & Routing",
+     "focus": "Lift state up, implement React Context for global state, extract custom Hooks, and configure multi-page React Router navigation."
+    },
+    {
+     "stage": "APIs & TypeScript Integration",
+     "focus": "Connect REST APIs, handle loading/error/empty state transitions, prevent memory leaks with AbortController, and apply TypeScript type safety."
+    },
+    {
+     "stage": "Testing, Profiling & Accessibility",
+     "focus": "Write automated tests with Vitest and React Testing Library, profile component re-renders with React DevTools, and implement accessible UI."
+    },
+    {
+     "stage": "Capstone Engineering & Deployment",
+     "focus": "Build, test, document, and deploy a complete commercial-style React application capstone to GitHub Pages."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "ai-assisted-full-stack-web-development"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "foundation": [
+    "javascript-cert"
+   ],
+   "advanced": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "complementary": [
+    "node-js",
+    "rest-apis"
+   ]
+  },
+  "differenceNote": null,
+  "derived": {
+   "lowerCostAlternatives": [
+    "javascript-cert",
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advancedAlternatives": [
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "similarCourses": [
+    "node-js",
+    "javascript-cert",
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "node-js",
+    "javascript-cert",
+    "fullstack-foundation",
+    "ai-assisted-full-stack-web-development"
+   ],
+   "beginnerAlternatives": [
+    "javascript-cert"
+   ],
+   "lowerCost": [
+    "javascript-cert",
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advanced": [
+    "ai-assisted-full-stack-web-development",
+    "fullstack-foundation"
+   ],
+   "foundation": [
+    "javascript-cert"
+   ],
+   "complementary": [
+    "node-js",
+    "rest-apis"
+   ],
+   "nextSteps": [
+    "ai-assisted-full-stack-web-development"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/react-cert.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.recommendedPriorKnowledge",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "deviceAndSoftware.minimumDevice",
+   "deviceAndSoftware.recommendedDevice",
+   "deviceAndSoftware.mobileCompatibility",
+   "deviceAndSoftware.laptopRequirement",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "UNKNOWN",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "UNKNOWN",
+   "deviceAndSoftware.recommendedDevice": "UNKNOWN",
+   "deviceAndSoftware.mobileCompatibility": "UNKNOWN",
+   "deviceAndSoftware.laptopRequirement": "UNKNOWN",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

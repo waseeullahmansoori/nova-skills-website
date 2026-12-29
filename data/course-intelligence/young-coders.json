@@ -1,0 +1,723 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "young-coders",
+  "canonicalName": "Young Coders Program",
+  "simpleDisplayName": {
+   "value": "Young Coders Program (4 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Children learn to code step by step: Scratch first, then beginner Python, by building games and projects.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "kids",
+  "academyName": "Kids Tech Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=young-coders",
+  "coursePath": "/course-detail.html?id=young-coders",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Coding Foundation",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Coding Foundation",
+  "forChildren": true
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "learn_for_kids"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "kids_coding",
+    "programming"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "foundation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "child"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Scratch game",
+    "MakeCode Arcade game",
+    "First Python programs"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "1. Explain basic coding concepts.",
+    "2. Use computational thinking.",
+    "3. Create algorithms and flowcharts.",
+    "4. Build Scratch interactions.",
+    "5. Use events, loops, conditions and variables.",
+    "6. Complete a Scratch game.",
+    "7. Complete a MakeCode Arcade game.",
+    "8. Move from block coding to basic Python.",
+    "9. Use Thonny for Python scripts.",
+    "10. Apply input, variables and conditions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "children's courses: no career directions are presented"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Major Project 01: Scratch Interactive Game (Month 2, Module 05) — Multi-level playable game featuring player controls, collision sensing, lives/score variables, timer, win/lose states, Game Design Document (GDD), and playtesting log (.sb3).",
+    "Major Project 02: Microsoft MakeCode Arcade Game (Month 3, Module 06) — Retro 2D pixel arcade game utilizing tilemap level design, player sprite velocity vectors, collectible items, roaming enemy sprites, and retro audio (.png cartridge / .uf2).",
+    "Major Project 03: My First Python Application (Month 4, Module 08) — Authentic interactive Python console application authored in Thonny, featuring conditional logic, iteration loops, custom functions (def) with parameters and return values, collection handling (lists), and a 5-case test verification matrix (.py)."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": "Age 8–16 with guardian consent",
+   "evidence": "VERIFIED",
+   "source": "canonical eligibility.minimumAge/maximumAge",
+   "note": "curriculum text says \"Basic computer familiarity (using a keyboard and mouse/track\" — age range needs business confirmation"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer familiarity (using a keyboard and mouse/trackpad), ability to follow age-appropriate instructions, and verified guardian consent.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Curiosity for games, puzzles, and creative problem-solving.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Zero prior programming knowledge required. No advanced mathematics, robotics kits, microcontrollers, or commercial developer tools needed.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "No prior coding experience is required. An initial welcoming readiness review ensures appropriate pathway placement.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Children and teenagers aged 9–16 curious about coding and game design",
+    "Beginners wanting to create playable games and learn real Python",
+    "Visual coders ready for step-by-step transition to text programming",
+    "Young learners developing computational thinking and problem-solving resilience"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Very young children under 8 who cannot read comfortably",
+    "Adult professionals seeking career software engineering or corporate placement",
+    "Learners seeking commercial web development or vocational freelancing"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Zero prior programming knowledge required. No advanced mathematics, robotics kit\""
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "A desktop or laptop computer (Windows, macOS, Linux, or Chromebook) with at least 4GB RAM, working audio, and a reliable internet connection for live sessions.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, macOS, Linux, or Chromebook",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "MIT Scratch",
+    "Microsoft MakeCode Arcade",
+    "Python 3",
+    "Thonny IDE",
+    "Python Turtle",
+    "Code.org",
+    "Paper Flowcharts & Pseudocode",
+    "Local Project Folders"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 6,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "6 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Modern web browser (Chrome, Edge, or Firefox) and Thonny IDE (free offline install). All software tools are free and open-source; zero paid subscriptions or third-party accounts required.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and a reliable internet connection for live sessions",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 4,
+    "unit": "months",
+    "displayLabel": "4 Months",
+    "weeksEquivalent": 16
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 64,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 4,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 11900,
+    "regularPrice": 14900,
+    "offerActive": true,
+    "discountPercent": 20
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "1. Explain basic coding concepts.",
+    "2. Use computational thinking.",
+    "3. Create algorithms and flowcharts.",
+    "4. Build Scratch interactions.",
+    "5. Use events, loops, conditions and variables.",
+    "6. Complete a Scratch game.",
+    "7. Complete a MakeCode Arcade game.",
+    "8. Move from block coding to basic Python.",
+    "9. Use Thonny for Python scripts.",
+    "10. Apply input, variables and conditions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Major Project 01: Scratch Interactive Game (Month 2, Module 05) — Multi-level playable game featuring player controls, collision sensing, lives/score variables, timer, win/lose states, Game Design Document (GDD), and playtesting log (.sb3).",
+    "Major Project 02: Microsoft MakeCode Arcade Game (Month 3, Module 06) — Retro 2D pixel arcade game utilizing tilemap level design, player sprite velocity vectors, collectible items, roaming enemy sprites, and retro audio (.png cartridge / .uf2).",
+    "Major Project 03: My First Python Application (Month 4, Module 08) — Authentic interactive Python console application authored in Thonny, featuring conditional logic, iteration loops, custom functions (def) with parameters and return values, collection handling (lists), and a 5-case test verification matrix (.py)."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Make a sprite move and react in Scratch",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Major Project 01: Scratch Interactive Game (Month 2, Module 05) — Multi-level playable game featuring player controls, collision sensing, lives/score variables, timer, win/lose states, Game Design Document (GDD), and playtesting log (.sb3).",
+    "Major Project 02: Microsoft MakeCode Arcade Game (Month 3, Module 06) — Retro 2D pixel arcade game utilizing tilemap level design, player sprite velocity vectors, collectible items, roaming enemy sprites, and retro audio (.png cartridge / .uf2).",
+    "Major Project 03: My First Python Application (Month 4, Module 08) — Authentic interactive Python console application authored in Thonny, featuring conditional logic, iteration loops, custom functions (def) with parameters and return values, collection handling (lists), and a 5-case test verification matrix (.py)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "MIT Scratch",
+    "Microsoft MakeCode Arcade",
+    "Python 3",
+    "Thonny IDE",
+    "Python Turtle",
+    "Code.org",
+    "Paper Flowcharts & Pseudocode",
+    "Local Project Folders"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer familiarity (using a keyboard and mouse/trackpad), ability to follow age-appropriate instructions, and verified guardian consent.",
+    "Curiosity for games, puzzles, and creative problem-solving."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Introduction to Coding, Digital Safety & Readiness",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Computational Thinking, Algorithms & Logic",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Scratch Programming Essentials",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Intermediate Scratch Programming & Game Logic",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Scratch Game Design Studio & Quality Testing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Microsoft MakeCode Arcade Game Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Python Programming with Thonny",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Python Logic, Functions & Mini-Application Development",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "AI Literacy, Digital Citizenship & Responsible Coding Assistance",
+     "lessons": 2
+    },
+    {
+     "module": "Module 10",
+     "title": "Final Coding Capstone & Student Showcase",
+     "lessons": 2
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Professional software engineering, commercial software architecture, or vocational job training (this is an educational coding foundation for children aged 9–16).; Commercial web development stacks (HTML, CSS, JavaScript, React, backend servers, and web hosting are covered in Course 25, not Course 26).; Physical electronics, solderless breadboards, robotics kits, microcontrollers, or hardware wiring (BBC micro:bit and sensor hardware are covered in Course 25).; Autonomous AI coding agents, commercial generative AI subscriptions, or unmonitored LLM usage for students under 13.; Commercial developer environments such as professional Visual Studio Code, Git/GitHub CLI, Docker, or Linux system administration.; Complex data science, machine learning model training, neural networks, or SQL database engineering.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "kids-mastery"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "kids-mastery"
+   ],
+   "advanced": [
+    "kids-mastery"
+   ],
+   "lowerCost": [
+    "scratch-programming",
+    "python-for-kids"
+   ],
+   "complementary": [
+    "web-design-for-kids"
+   ]
+  },
+  "differenceNote": "Curriculum states the child should be comfortable reading; not for children under 8.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "robotics-basics",
+    "python-for-kids",
+    "ai-for-kids",
+    "scratch-programming"
+   ],
+   "advancedAlternatives": [
+    "kids-mastery"
+   ],
+   "similarCourses": [
+    "robotics-basics",
+    "python-for-kids",
+    "ai-for-kids",
+    "scratch-programming"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "kids-mastery",
+    "robotics-basics",
+    "python-for-kids",
+    "ai-for-kids",
+    "scratch-programming"
+   ],
+   "beginnerAlternatives": [
+    "scratch-programming"
+   ],
+   "lowerCost": [
+    "scratch-programming",
+    "python-for-kids",
+    "robotics-basics",
+    "ai-for-kids"
+   ],
+   "advanced": [
+    "kids-mastery"
+   ],
+   "foundation": [],
+   "complementary": [
+    "web-design-for-kids"
+   ],
+   "nextSteps": [
+    "kids-mastery"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/young-coders.json",
+   "data/course-editorial/kids.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "careerMapping.freelanceServiceExamples",
+   "careerMapping.businessApplications",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.practicalAssignments",
+   "practicalLearning.learningJourney"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "UNKNOWN",
+   "careerMapping.businessApplications": "UNKNOWN",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "VERIFIED",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "UNKNOWN",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

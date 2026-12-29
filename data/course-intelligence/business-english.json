@@ -1,0 +1,844 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "business-english",
+  "canonicalName": "Business English & Personality Development",
+  "simpleDisplayName": {
+   "value": "Business English & Personality Development (6 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Improve your English for work and your overall professional confidence over six months of guided practice.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "communication",
+  "academyName": "Communication Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=business-english",
+  "coursePath": "/course-detail.html?id=business-english",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Career Mastery",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Business Communicator",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "upgrade_skills",
+    "get_job"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "change_career",
+    "explore_options"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "communication",
+    "job_readiness"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional",
+    "college_student",
+    "homemaker"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Recorded presentations and discussions",
+    "Professional emails and reports",
+    "Interview and meeting simulations"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Communicate with spontaneous fluency, structural grammatical accuracy, and clear international pronunciation in professional and everyday workplace environments.",
+    "Draft clear, concise, and scannable business correspondence—including executive emails, status memos, meeting minutes, and proposals—using the BLUF framework.",
+    "Facilitate and participate actively in corporate meetings, lead discussions, manage agenda time-blocks, and govern accountable action items with zero ambiguity.",
+    "Collaborate seamlessly in distributed remote teams across Zoom, Google Meet, and Loom, mastering camera/audio broadcasting standards and asynchronous updates.",
+    "Design clean, high-impact presentation slide decks in PowerPoint/Google Slides and deliver 7–10-minute business presentations with authoritative live Q&A defense.",
+    "Conquer stage fright and deliver extemporaneous public speeches and 2-minute impromptu talks with grounded posture, vocal resonance, and script-free poise.",
+    "Negotiate commercial agreements, handle difficult objections, set firm professional boundaries, and resolve conflicts collaboratively using principled Harvard negotiation models.",
+    "Lead cross-functional and cross-cultural global teams with emotional intelligence, empathetic listening, constructive feedback delivery, and ethical integrity.",
+    "Leverage modern AI voice coaches and writing assistants ethically as personal practice tools while maintaining authentic, autonomous communication competence.",
+    "Build and defend an employer-ready 15-category Professional Communication Portfolio demonstrating verified, measurable growth from baseline diagnostic to final capstone."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Customer Success Associate",
+    "Sales Development Rep",
+    "Virtual Assistant",
+    "Freelance Consultant"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Project Manager",
+    "Account Executive"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Business correspondence management",
+    "Pitch deck presentation"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Corporate IT"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Category 01: Baseline Speaking & Writing Diagnostic Assessment (Standardized 6-factor benchmark evaluation)",
+    "Category 02: Individual Communication Improvement Plan (IDP with personalized weekly linguistic milestones)",
+    "Category 03: Recorded Professional Self-Introduction Video (90-second unscripted executive narrative)",
+    "Category 04: Five Reviewed Workplace Emails Dossier (Kickoff, follow-up, C-suite scheduling, complaint, escalation)",
+    "Category 05: Professional Meeting Simulation Recording (15-minute collaborative sprint review meeting)",
+    "Category 06: Formal Meeting Agenda, Minutes of Meeting (MoM) & Action-Item Governance Matrix"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Corporate IT"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "basic_knowledge",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic functional English literacy and reading comprehension recommended. Mandatory participation in the Week 1 six-factor diagnostic assessment to calibrate individual baseline proficiency. Approximately CEFR A2-level or higher is suitable for the core professional track; foundational bridge support is provided where necessary.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Willingness to participate actively in live recorded speaking labs, paired role-plays, impromptu speech drills, video self-critiques, and collaborative cohort simulations.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Advanced prior fluency, foreign accent imitation, or extensive corporate management experience.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Individuals with zero foundational English literacy or inability to comprehend basic conversational sentences should complete elementary literacy bridge support prior to enrolling in this professional program.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "College students preparing for competitive placement interviews, group discussions, and corporate transitions",
+    "Recent graduates seeking to eliminate communication hesitation, mother-tongue interference, and speak with confidence",
+    "Job seekers requiring polished interview storytelling, elevator pitches, and professional business correspondence",
+    "Technical and creative professionals (software developers, UI/UX designers, analysts) translating complex work into accessible business value",
+    "Freelancers, consultants, and agency founders conducting client discovery, pitching proposals, managing revisions, and negotiating rates",
+    "Entrepreneurs and startup founders seeking commanding investor presentations, team leadership, and strategic storytelling"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Students looking solely for academic test-cramming (IELTS, TOEFL, PTE) without practical business and workplace application",
+    "Individuals with zero foundational English literacy who require remedial elementary phonics before workplace training",
+    "Learners seeking passive lecture-watching without active participation in live speaking labs, paired role-plays, and recorded exercises",
+    "Individuals looking for quick 'native accent erasure' or unrealistic overnight fluency guarantees"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 1,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "A desktop, laptop, or tablet computer (Windows/macOS) with minimum 4GB RAM, working webcam, clear headset microphone, and stable broadband internet (minimum 5 Mbps).",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows/macOS",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "ChatGPT Voice",
+    "Grammarly / LanguageTool",
+    "ELSA Speak",
+    "Cambridge Speak & Improve",
+    "Microsoft Teams / Zoom",
+    "Google Docs / Microsoft Word",
+    "Microsoft PowerPoint",
+    "Google Slides / Canva",
+    "Smartphone / Computer Audio Recorder",
+    "Loom",
+    "Google Sheets / LMS",
+    "Google Workspace"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 1,
+    "toolsWithoutRegistryEntry": 13,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "13 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free tier accounts on Zoom, Google Meet, Google Workspace (Docs, Slides, Sheets), Grammarly, Loom, and modern web browser access (Chrome/Firefox/Edge).",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and stable broadband internet (minimum 5 Mbps)",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [
+    "webcam",
+    "headset",
+    "microphone"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "tool list / hardware statement",
+   "note": "whether the institute provides this equipment is not stated"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "months",
+    "displayLabel": "6 Months",
+    "weeksEquivalent": 24
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 144,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 6,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 19900,
+    "regularPrice": 29900,
+    "offerActive": true,
+    "discountPercent": 33
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry",
+    "hardware equipment (kit) provision"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Communicate with spontaneous fluency, structural grammatical accuracy, and clear international pronunciation in professional and everyday workplace environments.",
+    "Draft clear, concise, and scannable business correspondence—including executive emails, status memos, meeting minutes, and proposals—using the BLUF framework.",
+    "Facilitate and participate actively in corporate meetings, lead discussions, manage agenda time-blocks, and govern accountable action items with zero ambiguity.",
+    "Collaborate seamlessly in distributed remote teams across Zoom, Google Meet, and Loom, mastering camera/audio broadcasting standards and asynchronous updates.",
+    "Design clean, high-impact presentation slide decks in PowerPoint/Google Slides and deliver 7–10-minute business presentations with authoritative live Q&A defense.",
+    "Conquer stage fright and deliver extemporaneous public speeches and 2-minute impromptu talks with grounded posture, vocal resonance, and script-free poise.",
+    "Negotiate commercial agreements, handle difficult objections, set firm professional boundaries, and resolve conflicts collaboratively using principled Harvard negotiation models.",
+    "Lead cross-functional and cross-cultural global teams with emotional intelligence, empathetic listening, constructive feedback delivery, and ethical integrity.",
+    "Leverage modern AI voice coaches and writing assistants ethically as personal practice tools while maintaining authentic, autonomous communication competence.",
+    "Build and defend an employer-ready 15-category Professional Communication Portfolio demonstrating verified, measurable growth from baseline diagnostic to final capstone."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Category 01: Baseline Speaking & Writing Diagnostic Assessment (Standardized 6-factor benchmark evaluation)",
+    "Category 02: Individual Communication Improvement Plan (IDP with personalized weekly linguistic milestones)",
+    "Category 03: Recorded Professional Self-Introduction Video (90-second unscripted executive narrative)",
+    "Category 04: Five Reviewed Workplace Emails Dossier (Kickoff, follow-up, C-suite scheduling, complaint, escalation)",
+    "Category 05: Professional Meeting Simulation Recording (15-minute collaborative sprint review meeting)",
+    "Category 06: Formal Meeting Agenda, Minutes of Meeting (MoM) & Action-Item Governance Matrix"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Record a short spoken self-introduction",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Master Professional Communication Portfolio Hub: A centralized, employer-ready digital showcase consolidating all 15 verified evidence categories.",
+    "Baseline-to-Final Comparative Growth Report: Verifiable side-by-side audio/video evidence documenting 6 months of measurable fluency and confidence progression.",
+    "Nova Skills Course Completion Certificate: Business English & Personality Development (awarded subject to institutional evaluation criteria)."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Category 01: Baseline Speaking & Writing Diagnostic Assessment (Standardized 6-factor benchmark evaluation)",
+    "Category 02: Individual Communication Improvement Plan (IDP with personalized weekly linguistic milestones)",
+    "Category 03: Recorded Professional Self-Introduction Video (90-second unscripted executive narrative)",
+    "Category 04: Five Reviewed Workplace Emails Dossier (Kickoff, follow-up, C-suite scheduling, complaint, escalation)",
+    "Category 05: Professional Meeting Simulation Recording (15-minute collaborative sprint review meeting)",
+    "Category 06: Formal Meeting Agenda, Minutes of Meeting (MoM) & Action-Item Governance Matrix"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "ChatGPT Voice",
+    "Grammarly / LanguageTool",
+    "ELSA Speak",
+    "Cambridge Speak & Improve",
+    "Microsoft Teams / Zoom",
+    "Google Docs / Microsoft Word",
+    "Microsoft PowerPoint",
+    "Google Slides / Canva",
+    "Smartphone / Computer Audio Recorder",
+    "Loom",
+    "Google Sheets / LMS",
+    "Google Workspace",
+    "Approved Transcription Tools (Otter.ai / Whisper)",
+    "AI Meeting Assistance (Teams / Copilot)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic functional English literacy and reading comprehension recommended. Mandatory participation in the Week 1 six-factor diagnostic assessment to calibrate individual baseline proficiency. Approximately CEFR A2-level or higher is suitable for the core professional track; foundational bridge support is provided where necessary.",
+    "Willingness to participate actively in live recorded speaking labs, paired role-plays, impromptu speech drills, video self-critiques, and collaborative cohort simulations."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "English Proficiency Assessment & Personal Development Plan",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Functional English Grammar & Vocabulary",
+     "lessons": 6
+    },
+    {
+     "module": "Module 03",
+     "title": "Pronunciation, Voice Clarity & Listening Foundations",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "Everyday Conversation & Confidence Building",
+     "lessons": 6
+    },
+    {
+     "module": "Module 05",
+     "title": "Conversational Fluency & Spontaneous Speaking",
+     "lessons": 6
+    },
+    {
+     "module": "Module 06",
+     "title": "Professional Vocabulary & Workplace Situations",
+     "lessons": 6
+    },
+    {
+     "module": "Module 07",
+     "title": "Active Listening & Interpersonal Communication",
+     "lessons": 6
+    },
+    {
+     "module": "Module 08",
+     "title": "Networking, Small Talk & Social Confidence",
+     "lessons": 6
+    },
+    {
+     "module": "Module 09",
+     "title": "Professional Business Writing",
+     "lessons": 7
+    },
+    {
+     "module": "Module 10",
+     "title": "Meetings, Discussions & Collaborative Communication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 11",
+     "title": "Remote Communication & Client Interaction",
+     "lessons": 7
+    },
+    {
+     "module": "Module 12",
+     "title": "Professional Presentations & Business Storytelling",
+     "lessons": 7
+    },
+    {
+     "module": "Module 13",
+     "title": "Public Speaking & Impromptu Communication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 14",
+     "title": "Persuasion, Negotiation & Influential Communication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 15",
+     "title": "Professional Presence, Confidence & Emotional Intelligence",
+     "lessons": 7
+    },
+    {
+     "module": "Module 16",
+     "title": "Feedback, Conflict Resolution & Difficult Conversations",
+     "lessons": 7
+    },
+    {
+     "module": "Module 17",
+     "title": "Teamwork, Leadership & Cross-Cultural Communication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 18",
+     "title": "Industry-Specific Business Communication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 19",
+     "title": "AI-Assisted Communication Practice & Professional Digital Skills",
+     "lessons": 6
+    },
+    {
+     "module": "Module 20",
+     "title": "Industry Capstone & Final Communication Assessment",
+     "lessons": 7
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Grammar & Vocabulary Builder",
+     "focus": "Strengthening foundational language skills for the workplace."
+    },
+    {
+     "stage": "Written Business Communication",
+     "focus": "Mastering emails, reports, and professional messaging."
+    },
+    {
+     "stage": "Spoken Communication & Meetings",
+     "focus": "Participating and leading discussions confidently."
+    },
+    {
+     "stage": "Presentations & Negotiations",
+     "focus": "Delivering ideas effectively and reaching agreements."
+    },
+    {
+     "stage": "Personality Development",
+     "focus": "Building confidence, active listening, and executive presence."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Academic test-cramming solely for IELTS, TOEFL, or PTE examinations without workplace business application.; Native accent mimicry, British/American accent imitation, or artificial accent erasure schemes (intelligible, clear English is the sole objective).; Passive lecture viewing without active participation in live speaking labs, paired role-plays, and unscripted exercises.; Unsupervised AI scoring used as formal accredited proof of language proficiency.; Unverified commercial claims, guaranteed job placements, or universal corporate promotions.; Bundling of external paid enterprise software subscriptions or permanent commercial AI tool licenses beyond approved educational usage.; Automatic publication or public broadcasting of student speech recordings without explicit informed written consent.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Public Speaking Specialization"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "spoken-english-pro",
+    "business-communication"
+   ],
+   "lowerCost": [
+    "spoken-english-pro",
+    "spoken-english-cert",
+    "business-communication"
+   ],
+   "foundation": [
+    "spoken-english-cert"
+   ],
+   "complementary": [
+    "presentation-skills",
+    "soft-skills"
+   ]
+  },
+  "differenceNote": "The longest communication programme, combining speaking, writing and personality development. Professional Spoken English (3 months) focuses on speaking only; curriculum recommends basic functional English first.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "career-launch-placement-readiness-professional",
+    "spoken-english-pro",
+    "personal-branding",
+    "presentation-skills"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "career-launch-placement-readiness-professional",
+    "spoken-english-pro",
+    "personal-branding"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "spoken-english-pro",
+    "business-communication",
+    "career-launch-placement-readiness-professional",
+    "personal-branding"
+   ],
+   "beginnerAlternatives": [
+    "spoken-english-cert",
+    "business-communication"
+   ],
+   "lowerCost": [
+    "spoken-english-pro",
+    "spoken-english-cert",
+    "business-communication",
+    "career-launch-placement-readiness-professional",
+    "personal-branding"
+   ],
+   "advanced": [],
+   "foundation": [
+    "spoken-english-cert"
+   ],
+   "complementary": [
+    "presentation-skills",
+    "soft-skills"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/business-english.json",
+   "data/course-editorial/communication.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "deviceAndSoftware.equipmentRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

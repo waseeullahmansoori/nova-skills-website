@@ -1,0 +1,809 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "3d-viz-pro",
+  "canonicalName": "3D Visualisation Professional",
+  "simpleDisplayName": {
+   "value": "3D Visualisation Professional (Blender)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn 3D modelling, materials, lighting and rendering with free Blender for products, interiors and visual content. Needs a capable computer with a graphics card.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "3d",
+  "academyName": "3D Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=3d-viz-pro",
+  "coursePath": "/course-detail.html?id=3d-viz-pro",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Professional",
+   "normalised": "applied_or_specialised",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "change_career",
+    "become_creator"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "3d_visualisation",
+    "motion_graphics"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "creator",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Product visualisation renders",
+    "Interior scene",
+    "Short 3D animation"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Interpret commercial product briefs, technical specifications, and brand aesthetic guidelines.",
+    "Prepare and calibrate 3D modeling references, blueprints, and orthographic design sheets.",
+    "Build dimensionally accurate, production-ready product models in Blender.",
+    "Apply clean hard-surface quad topology, edge-flow principles, and support loops.",
+    "Implement non-destructive modifier stacks (Bevel, Subdivision Surface, Boolean, Solidify, Array).",
+    "Organize complex multi-component product assemblies with structured Collection hierarchies.",
+    "Perform professional UV unwrapping, seam placement, and UDIM/UV island packing.",
+    "Prepare, bake, and optimize high-resolution Normal, Ambient Occlusion, and PBR texture maps.",
+    "Create realistic procedural and image-based shaders in Blender's Shader Editor.",
+    "Develop reusable studio material libraries for plastics, metals, glass, packaging, and liquids."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior 3D Product Visualizer",
+    "Junior 3D Artist",
+    "Product CGI Artist",
+    "Product Rendering Artist",
+    "3D Advertising Production Associate",
+    "Junior Product Animation Artist",
+    "Freelance Product Visualizer",
+    "Independent Commercial 3D Product Visualizer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Experienced Product CGI Artist",
+    "3D Commercial LookDev Specialist",
+    "Digital Advertising 3D Lead"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "E-Commerce 4K Hero Packshots (White-Background & Clean Cyclorama)",
+    "Commercial Lifestyle Product Staging & Environmental Rendering",
+    "Technical Exploded View & Cutaway Component Illustrations",
+    "10–20 Second Social Media Animated Product Spots & Turntables",
+    "Digital Twin Asset Creation & Multi-Colorway Material Libraries"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "E-Commerce & D2C Brands",
+    "Consumer Electronics Advertising",
+    "Luxury Packaging & Cosmetics"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Deliverable 01: 4K Hero Studio Product Render (Specular Highlight Sculpting & Macro Details)",
+    "Deliverable 02: 4K Lifestyle Environment Product Render (Contextual Real-World Staging & Bounce Lighting)",
+    "Deliverable 03: 4K Technical Product Breakdown Image (Exploded / Cutaway View with Callouts)",
+    "Deliverable 04: 10–20 Second Commercial Motion Video Spot (16:9 Broadcast Master with Audio)",
+    "Complete Portfolio Case Study (Clay / Wireframe Breakdowns, Lighting Setups & Technical QC Report)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "E-Commerce & D2C Brands",
+    "Consumer Electronics Advertising",
+    "Luxury Packaging & Cosmetics"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer operating system literacy (file management, folder navigation, web browsing) and familiarity with desktop software.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic familiarity with 2D digital graphics tools (Photoshop or similar) and general design concepts is beneficial but not required.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior 3D software experience, coding/scripting knowledge, CAD background, or engineering degree.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners without basic computer operating system literacy (file management, desktop navigation) should complete fundamental digital literacy before enrolling.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Beginner 3D learners eager to build commercial 3D modeling and rendering skills from scratch.",
+    "Graphic designers and digital artists transitioning into 3D product visualization and CGI advertising.",
+    "E-commerce creatives and marketing specialists producing high-converting digital product imagery.",
+    "Advertising designers and brand creatives developing visual content for modern consumer brands.",
+    "Product visualization enthusiasts seeking systematic, industry-aligned Blender workflows.",
+    "Aspiring junior 3D artists aiming to break into commercial product rendering studios."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals seeking architectural CAD drafting, architectural floor plans, or structural BIM documentation.",
+    "Students looking for 3ds Max / V-Ray architectural visualization or Twinmotion building walkthroughs.",
+    "Learners seeking character sculpting, creature anatomy, complex character rigging, or game character animation.",
+    "Individuals seeking feature-film visual effects simulations (pyrotechnics, large-scale destruction, fluid dynamics).",
+    "Those expecting fully autonomous AI agents to generate production-ready 3D models without manual modeling skills."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior 3D software experience, coding/scripting knowledge, CAD background, or eng\""
+  },
+  "technicalDifficulty": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "workstation",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Modern 6-core 64-bit CPU (Intel Core i5 12th+ Gen or AMD Ryzen 5 5600+), 16 GB RAM minimum (32 GB recommended for multi-pass 4K rendering), dedicated NVIDIA GeForce RTX GPU (RTX 3060, 4060 or higher with 8 GB+ VRAM) supporting OptiX hardware ray tracing, and 512 GB+ NVMe SSD storage.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Blender",
+    "Adobe Photoshop",
+    "DaVinci Resolve",
+    "Substance 3D Painter"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 2,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "2 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Blender 5.1+ / 5.2 LTS (100% free open-source), Adobe Photoshop 2026 (or classroom lab license), DaVinci Resolve (free production version), and PureRef (free reference viewer).",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 5,
+    "unit": "months",
+    "displayLabel": "5 Months",
+    "weeksEquivalent": 20
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 200,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 29900,
+    "regularPrice": 39900,
+    "offerActive": true,
+    "discountPercent": 25
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Interpret commercial product briefs, technical specifications, and brand aesthetic guidelines.",
+    "Prepare and calibrate 3D modeling references, blueprints, and orthographic design sheets.",
+    "Build dimensionally accurate, production-ready product models in Blender.",
+    "Apply clean hard-surface quad topology, edge-flow principles, and support loops.",
+    "Implement non-destructive modifier stacks (Bevel, Subdivision Surface, Boolean, Solidify, Array).",
+    "Organize complex multi-component product assemblies with structured Collection hierarchies.",
+    "Perform professional UV unwrapping, seam placement, and UDIM/UV island packing.",
+    "Prepare, bake, and optimize high-resolution Normal, Ambient Occlusion, and PBR texture maps.",
+    "Create realistic procedural and image-based shaders in Blender's Shader Editor.",
+    "Develop reusable studio material libraries for plastics, metals, glass, packaging, and liquids."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Deliverable 01: 4K Hero Studio Product Render (Specular Highlight Sculpting & Macro Details)",
+    "Deliverable 02: 4K Lifestyle Environment Product Render (Contextual Real-World Staging & Bounce Lighting)",
+    "Deliverable 03: 4K Technical Product Breakdown Image (Exploded / Cutaway View with Callouts)",
+    "Deliverable 04: 10–20 Second Commercial Motion Video Spot (16:9 Broadcast Master with Audio)",
+    "Complete Portfolio Case Study (Clay / Wireframe Breakdowns, Lighting Setups & Technical QC Report)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 1,
+   "evidence": "VERIFIED",
+   "source": "1 Project"
+  },
+  "firstPracticalTask": {
+   "value": "Model and render a simple product",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "4K Hero Product Still Render (3840x2160, 16-bit PNG/TIFF) with full studio lighting and camera setup.",
+    "4K Lifestyle Product Still Render (3840x2160, 16-bit PNG/TIFF) staged in a realistic commercial environment.",
+    "4K Technical Product Breakdown Image (3840x2160) showing exploded or cutaway assembly with editable callouts.",
+    "10–20 Second Commercial Animated Spot (1080p/4K 30/60fps H.264/H.265 MP4) with synchronized licensed audio.",
+    "Clean Master Source Archive (.blend file with relative //textures/, layered PSDs, and DaVinci Resolve project).",
+    "Technical Quality Control Checklist & Project README documenting 16 acceptance criteria and asset licenses."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Deliverable 01: 4K Hero Studio Product Render (Specular Highlight Sculpting & Macro Details)",
+    "Deliverable 02: 4K Lifestyle Environment Product Render (Contextual Real-World Staging & Bounce Lighting)",
+    "Deliverable 03: 4K Technical Product Breakdown Image (Exploded / Cutaway View with Callouts)",
+    "Deliverable 04: 10–20 Second Commercial Motion Video Spot (16:9 Broadcast Master with Audio)",
+    "Complete Portfolio Case Study (Clay / Wireframe Breakdowns, Lighting Setups & Technical QC Report)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Blender",
+    "Adobe Photoshop",
+    "DaVinci Resolve",
+    "Substance 3D Painter"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer operating system literacy (file management, folder navigation, web browsing) and familiarity with desktop software.",
+    "Basic familiarity with 2D digital graphics tools (Photoshop or similar) and general design concepts is beneficial but not required."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Product Visualization & Blender Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Polygon Modeling, Topology & Modifiers",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Hard-Surface Product Blockout",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Advanced Hard-Surface Product Modeling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "UV Mapping & Texture Baking",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "PBR Materials & Shader Fundamentals",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Product Look Development & Advanced Texturing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Studio Lighting, HDRI & Commercial Cameras",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Cycles, EEVEE & Render Optimization",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Product Animation & Advertising Motion",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Render Passes, Compositing & Colour Finishing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Geometry Nodes for Product Visualization",
+     "lessons": 4
+    },
+    {
+     "module": "Module 13",
+     "title": "Generative AI for 3D Product Workflows",
+     "lessons": 4
+    },
+    {
+     "module": "Module 14",
+     "title": "Blender Python, Automation & Secure MCP",
+     "lessons": 4
+    },
+    {
+     "module": "Module 15",
+     "title": "Product Advertising Capstone & Client Delivery",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Month 1: 3D Fundamentals & Hard-Surface Blockout (40 Hours)",
+     "focus": "Blender interface, polygon modeling tools, topology rules, modifier stacks, and foundational product blockout."
+    },
+    {
+     "stage": "Month 2: Advanced Hard-Surface Modeling & PBR Texturing (40 Hours)",
+     "focus": "Complex multi-part assemblies, micro-details, UV unwrapping, texture baking, and PBR shader fundamentals."
+    },
+    {
+     "stage": "Month 3: Commercial LookDev, Studio Lighting & Render Engines (40 Hours)",
+     "focus": "Advanced texturing, specular highlight sculpting, commercial cameras, and Cycles vs EEVEE-Next optimization."
+    },
+    {
+     "stage": "Month 4: Product Animation, Compositing & Geometry Nodes (40 Hours)",
+     "focus": "Keyframing turntables and exploded views, multi-pass EXR compositing, and procedural arrays with Geometry Nodes."
+    },
+    {
+     "stage": "Month 5: Generative AI, Python Automation & Capstone Delivery (40 Hours)",
+     "focus": "Generative AI pre-production, reviewed bpy Python audits, secure MCP architecture, and final 20-hour advertising capstone."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Architectural AutoCAD drafting, building floor plans, architectural CAD conversions, Twinmotion architectural real-time walkthroughs, Autodesk 3ds Max / Chaos V-Ray architectural pipelines, Unreal Engine C++ game development, organic character sculpting / creature rigging, movie-level destruction VFX simulations, and unmonitored autonomous AI code execution.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Advanced 3D Motion Design or Commercial VFX Specialization"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "archviz-mastery",
+    "blender-cert"
+   ],
+   "foundation": [
+    "blender-cert"
+   ],
+   "lowerCost": [
+    "blender-cert"
+   ],
+   "complementary": [
+    "adobe-photoshop",
+    "davinci-resolve"
+   ]
+  },
+  "differenceNote": "Free software and broader subjects than the architecture master programme; Blender 3D Modeling is the 8-week starter version.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "3ds-max-cert",
+    "blender-cert",
+    "cinema-4d-cert",
+    "unreal-engine-basics"
+   ],
+   "advancedAlternatives": [
+    "archviz-mastery",
+    "ai-jewellery-design-cad-pro"
+   ],
+   "similarCourses": [
+    "archviz-mastery",
+    "ai-jewellery-design-cad-pro",
+    "v-ray-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "archviz-mastery",
+    "blender-cert",
+    "ai-jewellery-design-cad-pro",
+    "v-ray-cert"
+   ],
+   "beginnerAlternatives": [
+    "blender-cert"
+   ],
+   "lowerCost": [
+    "blender-cert",
+    "3ds-max-cert",
+    "cinema-4d-cert",
+    "unreal-engine-basics"
+   ],
+   "advanced": [
+    "archviz-mastery",
+    "ai-jewellery-design-cad-pro"
+   ],
+   "foundation": [
+    "blender-cert"
+   ],
+   "complementary": [
+    "adobe-photoshop",
+    "davinci-resolve"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/3d-viz-pro.json",
+   "data/course-editorial/3d.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

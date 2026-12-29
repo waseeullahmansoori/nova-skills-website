@@ -1,0 +1,739 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "seo-geo",
+  "canonicalName": "SEO & AI Search Optimization (AEO/GEO)",
+  "simpleDisplayName": {
+   "value": "SEO & AI Search Optimisation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn how people discover websites through Google and AI search, and how to make a site appear for the right searches.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "digital-marketing",
+  "academyName": "Digital Marketing Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=seo-geo",
+  "coursePath": "/course-detail.html?id=seo-geo",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Specialist Certification",
+   "normalised": "applied_or_specialised",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "SEO & AI Search Specialist",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_freelancing"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "grow_business",
+    "upgrade_skills",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "seo_search",
+    "digital_marketing",
+    "data_analytics"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "short_skill",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "freelancer",
+    "working_professional",
+    "business_owner"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Technical and on-page SEO audit",
+    "Keyword and content plan",
+    "AI-search readiness checklist for a site"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "AUDIT: Perform comprehensive technical SEO audits using Screaming Frog, diagnosing crawl budget waste, indexation blocks, Core Web Vitals bottlenecks, and redirect chains.",
+    "CLUSTER: Architect semantic topical authority models, keyword intent mapping (commercial, transactional, informational), and structured internal linking hierarchies.",
+    "CODE: Author and deploy syntactically valid JSON-LD Schema.org graphs (Organization, Person, Article, Course, FAQPage) that secure Google Rich Results.",
+    "SYNTHESIZE: Apply Generative Engine Optimization (GEO) principles (quotation density, statistics, primary research, authoritative tone) to maximize AI engine citations.",
+    "CAPTURE: Execute Answer Engine Optimization (AEO) tactics for zero-click queries, featured snippets, People Also Ask carousels, and voice search.",
+    "ANALYZE: Interrogate Google Search Console query logs, resolve crawl anomalies, and build automated Looker Studio executive performance dashboards."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "SEO & AI Search Specialist",
+    "Technical SEO Executive",
+    "Generative Engine Optimization Consultant",
+    "Organic Growth Marketing Manager",
+    "Search Engine Optimization Strategist",
+    "AEO / Search Experience Specialist",
+    "Technical SEO Auditing & Remediation Roadmaps for SMBs",
+    "Schema.org Knowledge Graph Injection & Validation Retainers"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Comprehensive Screaming Frog Technical Audits",
+    "Semantic Topic Cluster & Content Hub Architecture",
+    "JSON-LD Schema Graph Implementation",
+    "Generative Engine Citation Optimization (Perplexity/ChatGPT)",
+    "Looker Studio Organic Search Performance Dashboards"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "B2B SaaS & Enterprise Technology",
+    "Earning brand citations in ChatGPT Search and Perplexity when potential buyers ask for software comparisons and technical requirements.",
+    "Healthcare, Clinics & Medical Services",
+    "Achieving top Google Local Pack rankings, strict Medical E-E-A-T compliance, and featured snippet answers for patient health queries."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Comprehensive Technical SEO Audit & Developer Remediation Plan",
+    "Semantic Topical Authority Architecture & Entity Schema Graph",
+    "Generative Engine Optimization (GEO) & AI Citation Playbook"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic digital literacy, familiarity with web browsing, spreadsheets (Excel or Google Sheets), and standard business math.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic familiarity with WordPress or web CMS interfaces and fundamental HTML concepts.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior coding experience, computer science degrees, or existing active client websites.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Absolute beginners who have never navigated a web browser, website backend, or fundamental digital media concept.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Digital marketers and SEO executives wanting to master next-generation Generative Engine Optimization (GEO) and AI search.",
+    "Web developers, content strategists, and agency specialists seeking deep technical SEO and Schema.org knowledge.",
+    "Entrepreneurs and business owners wanting sustainable organic visibility without relying solely on paid ads.",
+    "Freelancers looking to offer high-ticket technical SEO audits and AI search citation consulting to enterprise clients."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Learners expecting black-hat automated ranking tricks or instant #1 rankings within 24 hours.",
+    "Individuals seeking full-stack coding or backend database engineering beyond semantic HTML and structured data.",
+    "Students looking exclusively for paid social advertising, which is covered in Course 32 (Meta Ads)."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "optional",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior coding experience, computer science degrees, or existing active client web\""
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard PC or laptop (Windows, Mac, or Linux) with minimum 8GB RAM and stable broadband internet connectivity.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, Mac, or Linux",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Google Search Console",
+    "Screaming Frog SEO Spider",
+    "SEMrush",
+    "Ahrefs",
+    "Schema.org Validator",
+    "Google Rich Results Test",
+    "Perplexity AI",
+    "ChatGPT Search",
+    "Google AI Overviews",
+    "Looker Studio",
+    "Google Analytics 4",
+    "PageSpeed Insights"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 3,
+    "toolsWithoutRegistryEntry": 9,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "9 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Free Google Account, Screaming Frog SEO Spider (free tier up to 500 URLs), and free browser developer tools. All practical exercises use real public web audits or simulator datasets. Students are never required to purchase paid software subscriptions.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "or Linux) with minimum 8GB RAM and stable broadband internet connectivity",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 10,
+    "unit": "weeks",
+    "displayLabel": "10 Weeks",
+    "weeksEquivalent": 10
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 80,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 9900,
+    "regularPrice": 12900,
+    "offerActive": true,
+    "discountPercent": 23
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "AUDIT: Perform comprehensive technical SEO audits using Screaming Frog, diagnosing crawl budget waste, indexation blocks, Core Web Vitals bottlenecks, and redirect chains.",
+    "CLUSTER: Architect semantic topical authority models, keyword intent mapping (commercial, transactional, informational), and structured internal linking hierarchies.",
+    "CODE: Author and deploy syntactically valid JSON-LD Schema.org graphs (Organization, Person, Article, Course, FAQPage) that secure Google Rich Results.",
+    "SYNTHESIZE: Apply Generative Engine Optimization (GEO) principles (quotation density, statistics, primary research, authoritative tone) to maximize AI engine citations.",
+    "CAPTURE: Execute Answer Engine Optimization (AEO) tactics for zero-click queries, featured snippets, People Also Ask carousels, and voice search.",
+    "ANALYZE: Interrogate Google Search Console query logs, resolve crawl anomalies, and build automated Looker Studio executive performance dashboards."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Comprehensive Technical SEO Audit & Developer Remediation Plan",
+    "Semantic Topical Authority Architecture & Entity Schema Graph",
+    "Generative Engine Optimization (GEO) & AI Citation Playbook"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Run a site crawl and read the Search Console data",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Portfolio Project 01: Comprehensive Technical SEO Audit & Developer Remediation Plan",
+    "Portfolio Project 02: Semantic Topical Authority Architecture & Entity Schema Graph",
+    "Portfolio Project 03: Generative Engine Optimization (GEO) & AI Citation Playbook"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Comprehensive Technical SEO Audit & Developer Remediation Plan",
+    "Semantic Topical Authority Architecture & Entity Schema Graph",
+    "Generative Engine Optimization (GEO) & AI Citation Playbook"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Google Search Console",
+    "Screaming Frog SEO Spider",
+    "SEMrush",
+    "Ahrefs",
+    "Schema.org Validator",
+    "Google Rich Results Test",
+    "Perplexity AI",
+    "ChatGPT Search",
+    "Google AI Overviews",
+    "Looker Studio",
+    "Google Analytics 4",
+    "PageSpeed Insights"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic digital literacy, familiarity with web browsing, spreadsheets (Excel or Google Sheets), and standard business math.",
+    "Basic familiarity with WordPress or web CMS interfaces and fundamental HTML concepts."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Search Engine Architecture & Technical SEO Audits",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Keyword Intelligence & Topical Authority Clusters",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "On-Page Optimization, Schema.org & Entity Graph Engineering",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Generative Engine Optimization (GEO) & AI Search Discovery",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Answer Engine Optimization (AEO), Perplexity & Chatbot Citations",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Search Performance Diagnostics, GSC & Looker Studio Analytics",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [],
+   "evidence": "UNKNOWN",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Black-hat search manipulation, private blog networks (PBNs), or automated link spam schemes.; Full-stack software development or complex backend web development.; Paid search advertising (Google Ads) — covered independently in Course 31.; Paid social media advertising (Meta Ads) — covered independently in Course 32.; Advanced enterprise SQL database pipelines — covered in Course 29.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "dm-mastery"
+    ],
+    "statement": "/course-detail.html?id=google-ads"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "local-seo",
+    "google-search-console"
+   ],
+   "lowerCost": [
+    "local-seo",
+    "google-search-console"
+   ],
+   "complementary": [
+    "content-marketing",
+    "google-analytics-ga4"
+   ],
+   "advanced": [
+    "dm-mastery"
+   ]
+  },
+  "differenceNote": "Complete SEO including technical and AI search. Local SEO is only Google Business Profile and map visibility; Search Console is reporting only.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "google-analytics-ga4",
+    "content-marketing",
+    "local-seo",
+    "youtube-seo"
+   ],
+   "advancedAlternatives": [
+    "dm-professional",
+    "dm-mastery"
+   ],
+   "similarCourses": [
+    "google-analytics-ga4",
+    "content-marketing",
+    "local-seo",
+    "youtube-seo"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "local-seo",
+    "google-search-console",
+    "google-analytics-ga4",
+    "content-marketing",
+    "youtube-seo"
+   ],
+   "beginnerAlternatives": [
+    "local-seo",
+    "google-search-console"
+   ],
+   "lowerCost": [
+    "local-seo",
+    "google-search-console",
+    "google-analytics-ga4",
+    "content-marketing",
+    "youtube-seo"
+   ],
+   "advanced": [
+    "dm-mastery",
+    "dm-professional"
+   ],
+   "foundation": [],
+   "complementary": [
+    "content-marketing",
+    "google-analytics-ga4"
+   ],
+   "nextSteps": [
+    "dm-mastery"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/seo-geo.json",
+   "data/course-editorial/digital-marketing.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.learningJourney"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "UNKNOWN",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

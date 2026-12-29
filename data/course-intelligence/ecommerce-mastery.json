@@ -1,0 +1,797 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "ecommerce-mastery",
+  "canonicalName": "E-Commerce Website Mastery",
+  "simpleDisplayName": {
+   "value": "E-Commerce Website Mastery (6 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to build and run online stores on Shopify and WordPress/WooCommerce, from set-up to orders and payments, without coding.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "nocode",
+  "academyName": "No-Code Web Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=ecommerce-mastery",
+  "coursePath": "/course-detail.html?id=ecommerce-mastery",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "BEGINNER",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "start_business",
+    "get_job"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "grow_business",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "ecommerce",
+    "no_code_websites",
+    "business_operations"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "business_owner",
+    "graduate",
+    "homemaker",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Complete Shopify store",
+    "WooCommerce store with payments",
+    "Store operations and launch plan"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "STORE ARCHITECTURE & SETUP: Independently configure Shopify OS 2.0 and WooCommerce 9.x environments with custom domain routing, SSL security, and merchant administrative parameters.",
+    "CATALOG & INVENTORY ENGINEERING: Structure multi-dimensional variant matrices, manage inventory thresholds, execute bulk CSV migrations, and standardize product attributes using AI.",
+    "HIGH-CONVERTING STOREFRONT UX: Design responsive, mobile-first storefronts utilizing modular sections, custom block templates, sticky cart controls, and Baymard CRO principles.",
+    "TRANSACTIONAL CHECKOUT & COMPLIANCE: Configure supported payment gateways (Razorpay/Cashfree), manage COD with OTP verification, and implement statutory Indian GST rate matrices with automated B2B invoicing.",
+    "LOGISTICS & FULFILLMENT AUTOMATION: Integrate multi-courier shipping with Shiprocket, generate AWB labels, construct branded tracking pages, and automate reverse returns to prevent RTO losses.",
+    "RETENTION & NO-CODE WORKFLOWS: Build automated customer lifecycle flows in Klaviyo, trigger operational rules via Shopify Flow, and synchronize cross-platform data with Make/n8n.",
+    "ANALYTICS & CLIENT HANDOFF: Verify GA4 enhanced e-commerce datalayer events, syndicate error-free Google Merchant Center feeds, and produce comprehensive client training runbooks."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Shopify Store Designer",
+    "Junior E-Commerce Operations Associate",
+    "Catalog Data Associate",
+    "Shopify Partner Consultant",
+    "Turnkey E-Commerce Agency Founder",
+    "E-Commerce Retainer Specialist"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "WooCommerce Store Designer",
+    "E-Commerce Website Specialist",
+    "Store CRO Lead"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Turnkey Shopify and WooCommerce store design and launch.",
+    "Platform migration and catalog re-platforming (WooCommerce to Shopify or vice versa).",
+    "Indian payment gateway (Razorpay/Cashfree), COD OTP verification, and GST invoicing integration.",
+    "Shiprocket multi-courier logistics and automated tracking setup.",
+    "Mobile CRO audits, speed optimization, and Klaviyo automated email retention setup."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Retail & Apparel",
+    "Digital Creators"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Project 01: Complete Shopify D2C Storefront (Aura Botanicals)",
+    "Project 02: Complete WooCommerce Store (Apex Industrial & Tools)",
+    "Project 03: Commerce Operations, Fulfillment & Automation System",
+    "Project 04: Client-Ready E-Commerce Capstone (OmniCart Enterprise)"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Retail & Apparel",
+    "Digital Creators"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic general computer literacy, web browsing familiarity, and comfort with online retail platforms. No prior coding, web development, or technical database experience is required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic familiarity with spreadsheet tools (Google Sheets / Excel) and an interest in digital retail, consumer brands, or freelance web design.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior programming knowledge (HTML/CSS/PHP/JavaScript), graphic design degrees, or paid software subscriptions.",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners with zero general computer or basic internet navigation familiarity should complete general digital literacy fundamentals before starting.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring E-Commerce Entrepreneurs seeking to build, launch, and operate their own profitable D2C digital storefronts.",
+    "Freelance Web Designers and No-Code Creators transitioning to lucrative high-ticket e-commerce store client retainers.",
+    "Marketing and Operations Executives wanting end-to-end operational control over digital retail channels, inventory, and logistics.",
+    "Career switchers aiming for high-demand roles as Shopify Store Designers, WooCommerce Specialists, or E-Commerce Operations Leads."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Software engineers seeking raw backend PHP core development, custom WordPress plugin programming from scratch, or headless Next.js/React engineering.",
+    "Individuals exclusively interested in media buying/ad spend management without building or operating the underlying e-commerce website."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"Prior programming knowledge (HTML/CSS/PHP/JavaScript), graphic design degrees, o\""
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard desktop PC or laptop (Windows 10/11 or macOS 12+) with at least 8GB RAM, modern web browser (Google Chrome / Firefox), and a stable broadband internet connection.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows 10/11 or macOS 12+",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Shopify (Online Store 2.0)",
+    "WordPress Core & Architecture",
+    "WooCommerce 9.x",
+    "WordPress Block Editor / Site Editor",
+    "Shopify Flow",
+    "GA4, Google Search Console & Google Merchant Center",
+    "Razorpay (with Cashfree)",
+    "Shiprocket",
+    "Klaviyo",
+    "Google Sheets",
+    "Elementor (where relevant & licensed)",
+    "Make.com / n8n"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 5,
+    "toolsWithoutRegistryEntry": 8,
+    "premiumToolsListed": [
+     "Shopify (Online Store 2.0)",
+     "Shopify Flow"
+    ],
+    "zeroCostAlternatives": [
+     "WooCommerce on WordPress (100% free open-source e-commerce)",
+     "WooCommerce on WordPress (100% free open-source e-commerce)"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "8 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "100% Free accounts: Shopify Partner account (free development stores), LocalWP (free local staging software), and free developer sandbox tiers for Razorpay, Shiprocket, and Klaviyo.",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "and a stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "months",
+    "displayLabel": "6 Months",
+    "weeksEquivalent": 24
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 240,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 34900,
+    "regularPrice": 49900,
+    "offerActive": true,
+    "discountPercent": 30
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "STORE ARCHITECTURE & SETUP: Independently configure Shopify OS 2.0 and WooCommerce 9.x environments with custom domain routing, SSL security, and merchant administrative parameters.",
+    "CATALOG & INVENTORY ENGINEERING: Structure multi-dimensional variant matrices, manage inventory thresholds, execute bulk CSV migrations, and standardize product attributes using AI.",
+    "HIGH-CONVERTING STOREFRONT UX: Design responsive, mobile-first storefronts utilizing modular sections, custom block templates, sticky cart controls, and Baymard CRO principles.",
+    "TRANSACTIONAL CHECKOUT & COMPLIANCE: Configure supported payment gateways (Razorpay/Cashfree), manage COD with OTP verification, and implement statutory Indian GST rate matrices with automated B2B invoicing.",
+    "LOGISTICS & FULFILLMENT AUTOMATION: Integrate multi-courier shipping with Shiprocket, generate AWB labels, construct branded tracking pages, and automate reverse returns to prevent RTO losses.",
+    "RETENTION & NO-CODE WORKFLOWS: Build automated customer lifecycle flows in Klaviyo, trigger operational rules via Shopify Flow, and synchronize cross-platform data with Make/n8n.",
+    "ANALYTICS & CLIENT HANDOFF: Verify GA4 enhanced e-commerce datalayer events, syndicate error-free Google Merchant Center feeds, and produce comprehensive client training runbooks."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Project 01: Complete Shopify D2C Storefront (Aura Botanicals)",
+    "Project 02: Complete WooCommerce Store (Apex Industrial & Tools)",
+    "Project 03: Commerce Operations, Fulfillment & Automation System",
+    "Project 04: Client-Ready E-Commerce Capstone (OmniCart Enterprise)"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 4,
+   "evidence": "VERIFIED",
+   "source": "4 Portfolio Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Plan a product catalogue and store structure",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Four production-grade e-commerce project case studies (Shopify D2C, WooCommerce B2B, Fulfillment Automation, and Flagship Capstone) deployed on live URLs.",
+    "Turnkey Client Handoff Package: a 15-page Merchant Operating Manual (PDF) and a professional 15-minute Loom video training walkthrough.",
+    "Commercial agency business toolkit: Client Discovery Questionnaire, 3-Year TCO Comparison Model, Scope of Work (SOW) contract, and 100-Point Pre-Launch QA Audit Certificate."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Project 01: Complete Shopify D2C Storefront (Aura Botanicals)",
+    "Project 02: Complete WooCommerce Store (Apex Industrial & Tools)",
+    "Project 03: Commerce Operations, Fulfillment & Automation System",
+    "Project 04: Client-Ready E-Commerce Capstone (OmniCart Enterprise)"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Shopify (Online Store 2.0)",
+    "WordPress Core & Architecture",
+    "WooCommerce 9.x",
+    "WordPress Block Editor / Site Editor",
+    "Shopify Flow",
+    "GA4, Google Search Console & Google Merchant Center",
+    "Razorpay (with Cashfree)",
+    "Shiprocket",
+    "Klaviyo",
+    "Google Sheets",
+    "Elementor (where relevant & licensed)",
+    "Make.com / n8n",
+    "LocalWP, UpdraftPlus & Rank Math"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic general computer literacy, web browsing familiarity, and comfort with online retail platforms. No prior coding, web development, or technical database experience is required.",
+    "Basic familiarity with spreadsheet tools (Google Sheets / Excel) and an interest in digital retail, consumer brands, or freelance web design."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "E-Commerce Business Strategy, Models & Architecture",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Product Catalogs, Information Architecture & Inventory Operations",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Shopify Store Implementation & Theme Architecture",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "WordPress & WooCommerce Store Engineering",
+     "lessons": 6
+    },
+    {
+     "module": "Module 05",
+     "title": "Storefront UX, Mobile CRO & Conversion Architecture",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Checkout Architecture, Indian Payment Gateways, Statutory GST & Security",
+     "lessons": 5
+    },
+    {
+     "module": "Module 07",
+     "title": "Shipping, Fulfillment, Tracking & Reverse Logistics",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Technical E-Commerce SEO, Analytics & Product Feed Syndication",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Customer Retention, E-Commerce CRM & Marketing Automation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Generative AI for E-Commerce Creative, Copywriting & Catalog Operations",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Store Quality Assurance, Security, Performance & Maintenance Protocols",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Industry Portfolio Defense, Client Handoff & Capstone Launch",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Platform Selection & Setup",
+     "focus": "Evaluating Shopify vs WooCommerce and initial domain/store configuration."
+    },
+    {
+     "stage": "Stage 2: Catalog & Inventory Mechanics",
+     "focus": "Creating products, managing complex variants, categories, and digital downloads."
+    },
+    {
+     "stage": "Stage 3: Storefront Design & UX",
+     "focus": "Customizing themes, building high-converting landing pages, and mobile optimization."
+    },
+    {
+     "stage": "Stage 4: Checkout & Operations",
+     "focus": "Integrating payments, taxes, shipping rules, and post-purchase emails."
+    },
+    {
+     "stage": "Stage 5: Growth & Conversion",
+     "focus": "Implementing SEO, analytics tracking, and automated marketing flows."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Custom theme development from scratch using Liquid/PHP, advanced enterprise ERP integrations (like SAP), and legal incorporation advice.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Digital Marketing Mastery (to drive traffic to the store)."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "nocode-web-pro",
+    "ecommerce-growth-marketing-specialist"
+   ],
+   "lowerCost": [
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "foundation": [
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "complementary": [
+    "ecommerce-growth-marketing-specialist",
+    "meta-ads"
+   ]
+  },
+  "differenceNote": "Both store platforms in depth plus operations. Shopify or WooCommerce alone are 8-week courses; E-Commerce Growth Marketing is about marketing a store, not building it.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "ecommerce-growth-marketing-specialist",
+    "nocode-web-pro",
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "ecommerce-growth-marketing-specialist",
+    "nocode-web-pro",
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "nocode-web-pro",
+    "ecommerce-growth-marketing-specialist",
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "beginnerAlternatives": [
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "lowerCost": [
+    "shopify-cert",
+    "woocommerce-cert",
+    "ecommerce-growth-marketing-specialist",
+    "nocode-web-pro"
+   ],
+   "advanced": [],
+   "foundation": [
+    "shopify-cert",
+    "woocommerce-cert"
+   ],
+   "complementary": [
+    "ecommerce-growth-marketing-specialist",
+    "meta-ads"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/ecommerce-mastery.json",
+   "data/course-editorial/nocode.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

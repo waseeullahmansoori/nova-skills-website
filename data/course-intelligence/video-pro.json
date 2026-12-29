@@ -1,0 +1,785 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "video-pro",
+  "canonicalName": "Professional Video Editing",
+  "simpleDisplayName": {
+   "value": "Professional Video Editing (4 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to edit, colour and finish videos for clients, brands and YouTube with Premiere Pro and DaVinci Resolve on a computer.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "video",
+  "academyName": "Video & Motion Academy",
+  "category": "professional-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=video-pro",
+  "coursePath": "/course-detail.html?id=video-pro",
+  "activeStatus": "published",
+  "programmeType": "professional",
+  "courseLevel": {
+   "raw": "Beginner to Applied Professional",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Career/Monetization",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_freelancing",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "become_creator",
+    "work_from_home"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "video_editing",
+    "youtube_content"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "professional",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "creator",
+    "freelancer"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Client-style promotional edit",
+    "YouTube video with graphics",
+    "Colour-graded short"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Interpret editing briefs, client objectives, and target audience expectations.",
+    "Edit video independently in Adobe Premiere Pro using professional 3-point and dynamic trimming workflows.",
+    "Organize footage and proxies, standardized folder hierarchies, metadata, and ingest pipelines.",
+    "Perform multicam and advanced timeline edits: camera synchronization, live angle switching, and multi-layer operations.",
+    "Create Photoshop assets for videos: high-CTR YouTube thumbnails, title plates, and alpha cutouts.",
+    "Correct and grade video in DaVinci Resolve 21 using video scopes, CST Log normalization, and node trees.",
+    "Mix and clean dialogue/music/SFX compliant with industry loudness standards (-14 LUFS).",
+    "Build high-retention social edits (9:16 vertical) utilizing 0-to-3s hooks, pattern interrupts, and dynamic captions.",
+    "Produce commercial advertisements from creative brief to final call-to-action (CTA) with A/B variations.",
+    "Animate basic titles/graphics in After Effects: animated lower thirds, kinetic titles, callouts, and logo reveals."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Video Editor",
+    "Assistant Video Editor",
+    "Social Media Video Editor",
+    "YouTube Channel Editing & Retention Optimization",
+    "Corporate Video Profiles & Executive Interviews",
+    "DaVinci Resolve Color Correction & Grading Services",
+    "Podcast Multi-Camera Video Production & Audio Sweetening",
+    "YouTube"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [
+    "Video Editor",
+    "Commercial Video Editor",
+    "YouTube Video Editor",
+    "Corporate Video Editor"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "YouTube Channel Editing & Retention Optimization",
+    "Commercial Social Media Ad Packages (Reels / TikTok)",
+    "Corporate Video Profiles & Executive Interviews",
+    "DaVinci Resolve Color Correction & Grading Services",
+    "Podcast Multi-Camera Video Production & Audio Sweetening"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Digital Marketing",
+    "Documentary/Corporate"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "A 2.5–3.5 minute Mini-Documentary / Interview film with synced dual-system dialogue, J/L cuts, and DaVinci Resolve primary color balance.",
+    "A High-Retention Social Media Suite featuring 3 vertical 9:16 videos with 0-to-3s hooks, pattern interrupts, and animated captions.",
+    "A 30-second Branded Commercial Advertisement (with 15s social cutdown) featuring DaVinci Resolve 21 node grading, After Effects titles, and capstone showreel defense."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Digital Marketing",
+    "Documentary/Corporate"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Standard desktop computer literacy (file management, folder hierarchies, unzipping archives, mouse and two-handed keyboard navigation).",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Familiarity with consuming digital video content across YouTube, Instagram, and streaming platforms, and a passion for visual storytelling.",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring video editors looking for agency-grade, client-ready post-production workflows.",
+    "YouTube creators and video podcasters seeking broadcast-standard pacing, color grading, and audio quality.",
+    "Social media content creators transitioning from mobile editing apps to dual-engine desktop NLE pipelines.",
+    "Marketing professionals, creative freelancers, and corporate communicators needing high-converting commercial video production skills."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Individuals wanting to edit exclusively on mobile phones (CapCut/InShot only).",
+    "Students seeking advanced 3D character animation, rigging, or Hollywood-grade CGI pipelines (covered in dedicated 3D tracks).",
+    "Individuals seeking senior creative director or post-production lead roles without prior commercial studio experience."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "none",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 4,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "workstation",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Intel Core i7/i9 (12th gen or newer), AMD Ryzen 7/9, or Apple Silicon M1 Pro/Max/Ultra., 16 GB RAM minimum; 32 GB RAM recommended for comfortable DaVinci Resolve caching and After Effects preview rendering., Dedicated GPU with minimum 4 GB VRAM (NVIDIA RTX 3060 / 4060 or AMD Radeon equivalent; Apple Silicon unified memory)., 512 GB internal SSD plus 500 GB free fast external SSD (USB-C 3.2 or Thunderbolt) dedicated to video rushes and media cache.",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.not_for excludes mobile-only learners",
+   "note": "Curriculum states it is not for people who want to edit only on mobile phones."
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows 11 (64-bit) or macOS Sonoma / Ventura (Apple Silicon M1/M2/M3/M4 recommended).",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Adobe Premiere Pro",
+    "DaVinci Resolve 21",
+    "Adobe Photoshop",
+    "Adobe Audition",
+    "DaVinci Resolve Fairlight",
+    "Adobe After Effects"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 4,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "4 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 4,
+    "unit": "months",
+    "displayLabel": "4 Months",
+    "weeksEquivalent": 16
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 160,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Dedicated Career Preparation & Portfolio Review",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 24900,
+    "regularPrice": 35900,
+    "offerActive": true,
+    "discountPercent": 31
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Interpret editing briefs, client objectives, and target audience expectations.",
+    "Edit video independently in Adobe Premiere Pro using professional 3-point and dynamic trimming workflows.",
+    "Organize footage and proxies, standardized folder hierarchies, metadata, and ingest pipelines.",
+    "Perform multicam and advanced timeline edits: camera synchronization, live angle switching, and multi-layer operations.",
+    "Create Photoshop assets for videos: high-CTR YouTube thumbnails, title plates, and alpha cutouts.",
+    "Correct and grade video in DaVinci Resolve 21 using video scopes, CST Log normalization, and node trees.",
+    "Mix and clean dialogue/music/SFX compliant with industry loudness standards (-14 LUFS).",
+    "Build high-retention social edits (9:16 vertical) utilizing 0-to-3s hooks, pattern interrupts, and dynamic captions.",
+    "Produce commercial advertisements from creative brief to final call-to-action (CTA) with A/B variations.",
+    "Animate basic titles/graphics in After Effects: animated lower thirds, kinetic titles, callouts, and logo reveals."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "A 2.5–3.5 minute Mini-Documentary / Interview film with synced dual-system dialogue, J/L cuts, and DaVinci Resolve primary color balance.",
+    "A High-Retention Social Media Suite featuring 3 vertical 9:16 videos with 0-to-3s hooks, pattern interrupts, and animated captions.",
+    "A 30-second Branded Commercial Advertisement (with 15s social cutdown) featuring DaVinci Resolve 21 node grading, After Effects titles, and capstone showreel defense."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 3,
+   "evidence": "VERIFIED",
+   "source": "3 Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Cut a 60-second edit from provided footage",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Three completed industry video projects with broadcast-quality master exports (Apple ProRes 422 and H.264 MP4).",
+    "Editable project archives (.prproj, .drp, .aep, .psd) with organized bin taxonomies and verified media relinking.",
+    "6-piece commercial graphic package designed in Photoshop, including high-CTR YouTube thumbnails and transparent overlays.",
+    "Master audio soundtrack and archival DME stems (Dialogue, Music, Sound Effects) mixed to -14 LUFS.",
+    "Before/after split-screen evidence documenting color grading node progressions and audio spectral repair.",
+    "A curated 60–90 second professional editing showreel cut to music with clear on-screen role attributions."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "A 2.5–3.5 minute Mini-Documentary / Interview film with synced dual-system dialogue, J/L cuts, and DaVinci Resolve primary color balance.",
+    "A High-Retention Social Media Suite featuring 3 vertical 9:16 videos with 0-to-3s hooks, pattern interrupts, and animated captions.",
+    "A 30-second Branded Commercial Advertisement (with 15s social cutdown) featuring DaVinci Resolve 21 node grading, After Effects titles, and capstone showreel defense."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Adobe Premiere Pro",
+    "DaVinci Resolve 21",
+    "Adobe Photoshop",
+    "Adobe Audition",
+    "DaVinci Resolve Fairlight",
+    "Adobe After Effects"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Standard desktop computer literacy (file management, folder hierarchies, unzipping archives, mouse and two-handed keyboard navigation).",
+    "Familiarity with consuming digital video content across YouTube, Instagram, and streaming platforms, and a passion for visual storytelling."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Visual Storytelling, Video Grammar & Editing Foundations",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Adobe Premiere Pro — Core Editing & Media Workflows",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "Advanced Premiere Pro, Multicam & Efficient Editing",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Adobe Photoshop for Video Editing & Commercial Graphics",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "DaVinci Resolve 21 — Editing, Color Correction & Grading",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Audio Post-Production, Audition & Fairlight",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "Commercial Editing, YouTube & High-Retention Social Videos",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "After Effects Fundamentals & Motion Assets for Editors",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "AI-Assisted Editing & Generative Creative Workflows",
+     "lessons": 2
+    },
+    {
+     "module": "Module 10",
+     "title": "Professional Delivery, Quality Control & Client Workflow",
+     "lessons": 2
+    },
+    {
+     "module": "Module 11",
+     "title": "Industry Projects, Portfolio & Final Assessment",
+     "lessons": 2
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Month 1 — Foundations & Core Premiere Pro Workflows",
+     "focus": "Visual storytelling grammar, shot sizes, 180-degree rule, J/L cuts, Premiere Pro 26.5 environment, proxy pipelines, 3-point editing, and Project 1 rough cut assembly."
+    },
+    {
+     "stage": "Month 2 — Advanced Multicam, Speed Ramping & Commercial Photoshop",
+     "focus": "Multi-camera angle switching, time remapping, Optical Flow slow motion, Photoshop 16-hour graphics module, high-CTR thumbnails, alpha cutouts, and Generative Fill."
+    },
+    {
+     "stage": "Month 3 — DaVinci Resolve 21 Color & Fairlight Audio Engineering",
+     "focus": "DaVinci Resolve 21 node-based color grading, video scopes, Log normalization, secondary qualifiers, Fairlight DAW mixing, Audition spectral repair, and -14 LUFS loudness mastering."
+    },
+    {
+     "stage": "Month 4 — Social Retention, After Effects, AI Acceleration & Portfolio",
+     "focus": "High-retention social editing, 9:16 vertical adaptation, After Effects MOGRTs, AI editorial acceleration, QC mastering, 3 project completions, and showreel defense."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Advanced VFX compositing (Mocha planar tracking, 3D camera tracker solving, green-screen rotoscoping), Blender 3D asset modeling/rigging, generative cinematic AI filmmaking (Google Flow, Runway Gen-3), or immediate guarantees of senior Creative Director roles.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "ai-integrated-video-editing-motion-graphics-professional"
+    ],
+    "statement": "AI-Integrated Video Editing & Motion Graphics Professional (8-Month Flagship)"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "ai-integrated-video-editing-motion-graphics-professional",
+    "adobe-premiere-pro"
+   ],
+   "advanced": [
+    "ai-integrated-video-editing-motion-graphics-professional"
+   ],
+   "lowerCost": [
+    "adobe-premiere-pro",
+    "reels-editing"
+   ],
+   "complementary": [
+    "after-effects",
+    "davinci-resolve"
+   ]
+  },
+  "differenceNote": "Desktop editing for professional work. Reels & Shorts Editing is the 4-week mobile-friendly alternative for short social videos.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "youtube-mastery",
+    "content-creator-pro",
+    "after-effects",
+    "adobe-premiere-pro"
+   ],
+   "advancedAlternatives": [
+    "ai-integrated-video-editing-motion-graphics-professional"
+   ],
+   "similarCourses": [
+    "youtube-mastery",
+    "content-creator-pro",
+    "generative-ai-video-production-professional",
+    "ai-integrated-video-editing-motion-graphics-professional"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "ai-integrated-video-editing-motion-graphics-professional",
+    "adobe-premiere-pro",
+    "youtube-mastery",
+    "content-creator-pro",
+    "generative-ai-video-production-professional"
+   ],
+   "beginnerAlternatives": [
+    "adobe-premiere-pro",
+    "reels-editing"
+   ],
+   "lowerCost": [
+    "adobe-premiere-pro",
+    "reels-editing",
+    "youtube-mastery",
+    "content-creator-pro",
+    "after-effects"
+   ],
+   "advanced": [
+    "ai-integrated-video-editing-motion-graphics-professional"
+   ],
+   "foundation": [],
+   "complementary": [
+    "after-effects",
+    "davinci-resolve"
+   ],
+   "nextSteps": [
+    "ai-integrated-video-editing-motion-graphics-professional"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/video-pro.json",
+   "data/course-editorial/video.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

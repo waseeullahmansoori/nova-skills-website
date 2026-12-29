@@ -1,0 +1,828 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "ai-assisted-full-stack-web-development",
+  "canonicalName": "AI-Assisted Full Stack Web Development",
+  "simpleDisplayName": {
+   "value": "AI-Assisted Full Stack Web Development (8-month flagship)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "An advanced programme for people who already code: build production-grade web applications using AI-assisted development workflows.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=ai-assisted-full-stack-web-development",
+  "coursePath": "/course-detail.html?id=ai-assisted-full-stack-web-development",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Intermediate to Production-Ready Applied Professional",
+   "normalised": "intermediate_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Flagship Career Program",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "start_business"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "programming",
+    "artificial_intelligence"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Production web application",
+    "AI-assisted development workflow",
+    "Deployed portfolio product"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "Architect and deploy production full-stack web applications using Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS.",
+    "Model normalized relational database schemas in PostgreSQL 17 and enforce zero-trust data access with Supabase Row-Level Security (RLS).",
+    "Accelerate development lifecycles responsibly using modern agentic coding tools (Claude Code, Google Antigravity, v0, Lovable) while maintaining strict human architectural control.",
+    "Integrate production AI capabilities including streaming text generation, structured Zod outputs, tool calling, and RAG semantic search using pgvector.",
+    "Implement automated end-to-end testing with Playwright, unit testing with Vitest, and OWASP Top 10 web application security defenses.",
+    "Configure continuous integration and deployment (CI/CD) pipelines using GitHub Actions, Vercel production hosting, and Cloudflare DNS.",
+    "Demonstrate specialized commercial mastery in ONE chosen career track: Agency Website Development (Framer/WordPress), E-commerce (Shopify Liquid), or Full-Stack AI SaaS (Multi-Tenancy & Stripe).",
+    "Graduate with 6 verified production portfolio projects, clean Git repositories, and documented defense evidence for technical hiring interviews."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior AI-Assisted Full Stack Developer",
+    "Junior Web Developer",
+    "React/Next.js Developer",
+    "Web Application Developer",
+    "AI-Assisted Development Associate",
+    "Custom Business Websites & Landing Pages",
+    "E-commerce Store Development & Shopify Theme Customization",
+    "AI SaaS MVPs & Internal Workflow Automation"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "End-to-end AI Web Development Professional project delivery for international SMEs and agencies.",
+    "Audit, troubleshooting, and optimization of existing client assets.",
+    "Monthly recurring maintenance and performance scaling retainers."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Startups & SMEs"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Responsive Developer Portfolio & Identity Hub",
+    "High-Conversion Business Lead Generation Website",
+    "Full-Stack Multi-Role Admin Dashboard",
+    "AI-Powered Business Assistant with Streaming & RAG",
+    "Commercial Agency Client Website with Dynamic CMS",
+    "Production Shopify Storefront with Custom Liquid Architecture"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Startups & SMEs"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "intermediate",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "fullstack-foundation OR react-cert",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic domain workflow understanding",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "Prior enterprise experience or advanced mathematics unless specified in technical syllabus",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [
+    [
+     "fullstack-foundation",
+     "react-cert"
+    ]
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required names the course"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": "Learners lacking foundational proficiency in fullstack-foundation OR react-cert should complete the prerequisite foundation before enrolling.",
+   "evidence": "VERIFIED",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Aspiring professionals aiming to master AI Web Development Professional and secure industry roles.",
+    "Current developers wanting to upskill using modern Cursor workflows.",
+    "Freelancers looking to offer AI Web Development Professional services to clients."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [
+    "Students looking for purely theoretical knowledge without hands-on implementation.",
+    "Individuals unwilling to engage in active problem-solving and coding."
+   ],
+   "evidence": "VERIFIED"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard laptop/PC with 8GB+ RAM, stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "necessarySoftware": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js App Router",
+    "Tailwind CSS + shadcn/ui",
+    "Node.js",
+    "PostgreSQL + Supabase",
+    "Git + GitHub",
+    "Claude Code",
+    "Google Antigravity"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 12,
+    "toolsWithoutRegistryEntry": 24,
+    "premiumToolsListed": [
+     "OpenAI API"
+    ],
+    "zeroCostAlternatives": [
+     "Google AI Studio (Gemini 2.0 Flash, ₹0), Ollama local models (₹0)"
+    ]
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "24 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "AI Web Development Professional, Git & GitHub, VS Code (student/free tiers sufficient for coursework)",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "stable broadband internet connection",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "months",
+    "displayLabel": "8 Months",
+    "weeksEquivalent": 32
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 320,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 10,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 44900,
+    "regularPrice": 64900,
+    "offerActive": true,
+    "discountPercent": 31
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "Architect and deploy production full-stack web applications using Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS.",
+    "Model normalized relational database schemas in PostgreSQL 17 and enforce zero-trust data access with Supabase Row-Level Security (RLS).",
+    "Accelerate development lifecycles responsibly using modern agentic coding tools (Claude Code, Google Antigravity, v0, Lovable) while maintaining strict human architectural control.",
+    "Integrate production AI capabilities including streaming text generation, structured Zod outputs, tool calling, and RAG semantic search using pgvector.",
+    "Implement automated end-to-end testing with Playwright, unit testing with Vitest, and OWASP Top 10 web application security defenses.",
+    "Configure continuous integration and deployment (CI/CD) pipelines using GitHub Actions, Vercel production hosting, and Cloudflare DNS.",
+    "Demonstrate specialized commercial mastery in ONE chosen career track: Agency Website Development (Framer/WordPress), E-commerce (Shopify Liquid), or Full-Stack AI SaaS (Multi-Tenancy & Stripe).",
+    "Graduate with 6 verified production portfolio projects, clean Git repositories, and documented defense evidence for technical hiring interviews."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Responsive Developer Portfolio & Identity Hub",
+    "High-Conversion Business Lead Generation Website",
+    "Full-Stack Multi-Role Admin Dashboard",
+    "AI-Powered Business Assistant with Streaming & RAG",
+    "Commercial Agency Client Website with Dynamic CMS",
+    "Production Shopify Storefront with Custom Liquid Architecture"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 6,
+   "evidence": "VERIFIED",
+   "source": "6 Portfolio Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Set up a professional TypeScript project with AI tooling",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Production-ready digital assets, code repository, or live published URL.",
+    "Professional case study documentation ready for Behance, GitHub, or portfolio website.",
+    "QR-code verifiable Nova Skills certificate of completion."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Responsive Developer Portfolio & Identity Hub",
+    "High-Conversion Business Lead Generation Website",
+    "Full-Stack Multi-Role Admin Dashboard",
+    "AI-Powered Business Assistant with Streaming & RAG",
+    "Commercial Agency Client Website with Dynamic CMS",
+    "Production Shopify Storefront with Custom Liquid Architecture"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js App Router",
+    "Tailwind CSS + shadcn/ui",
+    "Node.js",
+    "PostgreSQL + Supabase",
+    "Git + GitHub",
+    "Claude Code",
+    "Google Antigravity",
+    "ChatGPT & Claude",
+    "v0 by Vercel",
+    "Google Stitch",
+    "Lovable.dev",
+    "Visual Studio Code",
+    "Chrome DevTools",
+    "Figma",
+    "Framer",
+    "Motion / GSAP concepts",
+    "Supabase Auth",
+    "Zod",
+    "GitHub Actions",
+    "Playwright",
+    "Vitest",
+    "Postman / Bruno",
+    "Vercel",
+    "Cloudflare",
+    "Google Analytics 4",
+    "Google Search Console",
+    "Google Lighthouse",
+    "OpenAI API",
+    "Google Gemini API",
+    "Vercel AI SDK",
+    "n8n / Make"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "fullstack-foundation OR react-cert",
+    "Basic domain workflow understanding"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Web Development & Product Foundations",
+     "lessons": 3
+    },
+    {
+     "module": "Module 02",
+     "title": "AI-Assisted Development & Agentic Coding",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "HTML, CSS & Responsive Web Design",
+     "lessons": 6
+    },
+    {
+     "module": "Module 04",
+     "title": "JavaScript & TypeScript Development",
+     "lessons": 8
+    },
+    {
+     "module": "Module 05",
+     "title": "UI/UX & AI Design-to-Code",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Modern Frontend with React",
+     "lessons": 6
+    },
+    {
+     "module": "Module 07",
+     "title": "Full-Stack Development with Next.js",
+     "lessons": 6
+    },
+    {
+     "module": "Module 08",
+     "title": "Backend, Database & Authentication",
+     "lessons": 7
+    },
+    {
+     "module": "Module 09",
+     "title": "AI Website & App Builders",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "Selected Commercial Specialization",
+     "lessons": 6
+    },
+    {
+     "module": "Module 11",
+     "title": "AI Features, API Integration & Automation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Testing, Security, SEO & Performance",
+     "lessons": 5
+    },
+    {
+     "module": "Module 13",
+     "title": "Git, Deployment & Production Operations",
+     "lessons": 3
+    },
+    {
+     "module": "Module 14",
+     "title": "Client Project, Portfolio & Career Readiness",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Mental Model & Environment",
+     "focus": "Foundational vocabulary, toolchain installation, and workflow orientation."
+    },
+    {
+     "stage": "Stage 2: Core Mechanics & Best Practices",
+     "focus": "Standard operating procedures, essential techniques, and syntax/tool mastery."
+    },
+    {
+     "stage": "Stage 3: Guided Production Labs",
+     "focus": "Hands-on guided walkthroughs replicating real client briefs."
+    },
+    {
+     "stage": "Stage 4: Advanced Scenarios & Troubleshooting",
+     "focus": "Edge cases, performance optimization, security, and quality assurance."
+    },
+    {
+     "stage": "Stage 5: Portfolio Project Execution",
+     "focus": "Independent unguided project build matching commercial specifications."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "This program focuses strictly on modern practical implementation and commercial production; it does not cover obsolete legacy software versions or ungrounded academic theory.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Advance to ai-mastery to specialize further."
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "foundation": [
+    "fullstack-foundation",
+    "react-cert"
+   ],
+   "lowerCost": [
+    "fullstack-foundation"
+   ],
+   "complementary": [
+    "node-js",
+    "sql-basics"
+   ]
+  },
+  "differenceNote": "Requires Full Stack Foundation or React first (curriculum prerequisite). Not for beginners.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "fullstack-foundation",
+    "node-js",
+    "react-cert",
+    "javascript-cert"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "fullstack-foundation",
+    "node-js",
+    "react-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "fullstack-foundation",
+    "node-js",
+    "react-cert"
+   ],
+   "beginnerAlternatives": [
+    "fullstack-foundation",
+    "react-cert"
+   ],
+   "lowerCost": [
+    "fullstack-foundation",
+    "node-js",
+    "react-cert",
+    "javascript-cert"
+   ],
+   "advanced": [],
+   "foundation": [
+    "fullstack-foundation",
+    "react-cert"
+   ],
+   "complementary": [
+    "node-js",
+    "sql-basics"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": [
+    [
+     "fullstack-foundation",
+     "react-cert"
+    ]
+   ]
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/ai-assisted-full-stack-web-development.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "deviceAndSoftware.operatingSystemRequirements",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "VERIFIED",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "VERIFIED",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "VERIFIED",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "UNKNOWN",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

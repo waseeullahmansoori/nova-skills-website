@@ -1,0 +1,746 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "html-css",
+  "canonicalName": "HTML, CSS & Responsive Web Design",
+  "simpleDisplayName": {
+   "value": "HTML, CSS & Responsive Web Design",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn the building blocks of every website and make pages that look right on phones and desktops.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=html-css",
+  "coursePath": "/course-detail.html?id=html-css",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Junior Web Design Assistant & Entry-Level HTML/CSS Developer",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "explore_options",
+    "creative_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "get_job",
+    "start_freelancing",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "ui_ux_design"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "short_skill",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "school_student",
+    "college_student",
+    "graduate",
+    "homemaker"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Personal portfolio page",
+    "Responsive landing page",
+    "Multi-page static site"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "PLAN: Structure multi-page website architectures from design briefs, wireframes, or Figma mockups using standard semantic HTML5 elements.",
+    "STYLE: Implement professional CSS stylesheets using the cascade, box model, custom properties (design tokens), and modern typography scales.",
+    "LAYOUT: Build fluid, mobile-first responsive layouts using CSS Flexbox for 1D components and CSS Grid for 2D page structures.",
+    "ADAPT: Implement media queries and CSS container queries to ensure seamless viewing across compact mobile (320px), mobile (390px), tablet (768px), laptop (1024px), and desktop (1440px) viewports.",
+    "ACCESSIBILITY: Conduct essential manual keyboard navigation audits, enforce visible focus indicators, verify WCAG AA color contrast, and structure accessible form controls.",
+    "PERFORMANCE: Optimize web assets, specify image dimensions, apply native lazy loading appropriately, and evaluate Core Web Vitals (LCP, INP, CLS).",
+    "PUBLISH: Manage project source code with Git and GitHub, write comprehensive README documentation, and deploy live static sites to GitHub Pages."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior Web Design Assistant",
+    "Entry-Level HTML/CSS Developer",
+    "Static Website Designer",
+    "Junior Frontend Production Assistant",
+    "Responsive Website Assistant",
+    "Website Maintenance Assistant",
+    "Landing Page Developer",
+    "Freelance Static Website Creator"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Custom responsive landing page development for small businesses, creators, and marketing campaigns.",
+    "Conversion of Figma design mockups into standard-compliant semantic HTML and CSS.",
+    "Mobile-responsiveness audits and layout bug fixes for existing static websites.",
+    "Static multi-page business website creation with GitHub Pages hosting setup.",
+    "Basic accessibility and performance audits including contrast checks and image optimization."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Local Businesses & Service Providers",
+    "Creative Agencies & Freelancers",
+    "Digital Marketing & Product Teams"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Professional Business Landing Page",
+    "Responsive Professional Portfolio Website"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Local Businesses & Service Providers",
+    "Creative Agencies & Freelancers",
+    "Digital Marketing & Product Teams"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "complete_beginner",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer literacy (operating system navigation, file and window management); Basic typing skills and comfort working with a keyboard and mouse/trackpad; Familiarity with everyday web browsing and modern web browsers; Ability to create, organize, move, and manage files and folders",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Curiosity about how websites work and willingness to write and test code actively",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "No previous programming or coding experience required; No prior knowledge of JavaScript, Python, or backend languages required; No React, framework, or library experience needed; No database or server administration knowledge required; No advanced Figma experience required",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "Complete coding beginners starting their journey into web development",
+    "Students entering computer science, IT, or web development programmes",
+    "Graphic designers and visual creatives transitioning into browser-based website coding",
+    "Figma and UI/UX learners wanting to understand how visual layouts translate into code",
+    "Entrepreneurs and startup founders building or maintaining their own company websites",
+    "Freelancers aiming to offer commercial static website design and landing page services"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"No previous programming or coding experience required; No prior knowledge of Jav\""
+  },
+  "technicalDifficulty": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 2,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "basic_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard desktop PC or laptop (Windows, macOS, or Linux) with 4GB+ RAM",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, macOS, or Linux",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "VS Code",
+    "Chrome DevTools",
+    "Figma",
+    "Git",
+    "GitHub",
+    "Google Lighthouse",
+    "GitHub Pages"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 3,
+    "toolsWithoutRegistryEntry": 6,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "6 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Modern web browser (Google Chrome recommended), VS Code editor (free), Git (free), GitHub account (free tier)",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "weeks",
+    "displayLabel": "6 Weeks",
+    "weeksEquivalent": 6
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 48,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 6900,
+    "regularPrice": 6900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "single-payment-enrollment",
+    "policyStatement": "Paid as a single lump-sum enrollment fee. Multi-month bank financing is not applicable due to banking partner transaction minimums."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "PLAN: Structure multi-page website architectures from design briefs, wireframes, or Figma mockups using standard semantic HTML5 elements.",
+    "STYLE: Implement professional CSS stylesheets using the cascade, box model, custom properties (design tokens), and modern typography scales.",
+    "LAYOUT: Build fluid, mobile-first responsive layouts using CSS Flexbox for 1D components and CSS Grid for 2D page structures.",
+    "ADAPT: Implement media queries and CSS container queries to ensure seamless viewing across compact mobile (320px), mobile (390px), tablet (768px), laptop (1024px), and desktop (1440px) viewports.",
+    "ACCESSIBILITY: Conduct essential manual keyboard navigation audits, enforce visible focus indicators, verify WCAG AA color contrast, and structure accessible form controls.",
+    "PERFORMANCE: Optimize web assets, specify image dimensions, apply native lazy loading appropriately, and evaluate Core Web Vitals (LCP, INP, CLS).",
+    "PUBLISH: Manage project source code with Git and GitHub, write comprehensive README documentation, and deploy live static sites to GitHub Pages."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Professional Business Landing Page",
+    "Responsive Professional Portfolio Website"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Portfolio Websites"
+  },
+  "firstPracticalTask": {
+   "value": "Write a page with headings, images and links",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Two fully functional, responsive, and published static websites hosted on GitHub Pages with live public URLs.",
+    "Clean, organized Git repositories on GitHub containing semantic HTML5 documents, modular CSS stylesheets, and optimized assets.",
+    "Comprehensive README.md documentation for each project covering overview, technologies, responsive approach, accessibility features, and setup instructions.",
+    "Responsive QA audit logs demonstrating verified visual reflow across 320px, 390px, 768px, 1024px, and 1440px viewports without horizontal overflow.",
+    "Manual keyboard accessibility test records confirming visible focus indicators, logical tab flow, and zero keyboard traps.",
+    "W3C HTML validator confirmation and Google Lighthouse audit reports for performance, accessibility, best practices, and SEO."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Professional Business Landing Page",
+    "Responsive Professional Portfolio Website"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "HTML5",
+    "CSS3",
+    "VS Code",
+    "Chrome DevTools",
+    "Figma",
+    "Git",
+    "GitHub",
+    "Google Lighthouse",
+    "GitHub Pages"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer literacy (operating system navigation, file and window management); Basic typing skills and comfort working with a keyboard and mouse/trackpad; Familiarity with everyday web browsing and modern web browsers; Ability to create, organize, move, and manage files and folders",
+    "Curiosity about how websites work and willingness to write and test code actively"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Web Foundations & Semantic HTML",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "Professional CSS Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "Modern Responsive Layouts",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "UI Components & Interactions",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "Accessibility, Performance & SEO",
+     "lessons": 5
+    },
+    {
+     "module": "Module 06",
+     "title": "Website Capstone & Publishing",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Web Fundamentals & Semantic HTML",
+     "focus": "Internet architecture, VS Code setup, document structure, semantic landmarks, text hierarchy, links, images, tables, and native form elements."
+    },
+    {
+     "stage": "Stage 2: Professional CSS & Styling Systems",
+     "focus": "Selectors, cascade, specificity, box model, sizing, positioning, typography, color theory, custom properties, and design tokens."
+    },
+    {
+     "stage": "Stage 3: Modern Responsive Layouts",
+     "focus": "Mobile-first philosophy, relative units, Flexbox mechanics, CSS Grid architectures, media queries, container queries, and responsive images."
+    },
+    {
+     "stage": "Stage 4: UI Components & Interactions",
+     "focus": "Reusable button variants, accessible navigation, interactive cards, form layouts, CSS transitions, keyframe animations, and prefers-reduced-motion."
+    },
+    {
+     "stage": "Stage 5: Accessibility, Performance & SEO",
+     "focus": "WCAG 2.2 awareness, keyboard operability, focus visibility, contrast checking, Core Web Vitals, image optimization, Lighthouse audits, and technical SEO."
+    },
+    {
+     "stage": "Stage 6: Capstone Integration & Publishing",
+     "focus": "Figma-to-code translation, DevTools debugging, Git version control, GitHub repository management, GitHub Pages publishing, and portfolio presentation."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "javascript-cert",
+     "fullstack-foundation"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "advanced": [
+    "javascript-cert",
+    "fullstack-foundation"
+   ],
+   "complementary": [
+    "figma-ui-design",
+    "git-github"
+   ]
+  },
+  "differenceNote": "The gentlest entry to coding. If you only want to build business websites without code, see the No-Code courses instead.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "git-github"
+   ],
+   "advancedAlternatives": [
+    "javascript-cert",
+    "node-js",
+    "react-cert"
+   ],
+   "similarCourses": [
+    "rest-apis",
+    "git-github",
+    "javascript-cert"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "rest-apis",
+    "git-github",
+    "javascript-cert"
+   ],
+   "beginnerAlternatives": [],
+   "lowerCost": [
+    "git-github"
+   ],
+   "advanced": [
+    "javascript-cert",
+    "fullstack-foundation",
+    "node-js",
+    "react-cert"
+   ],
+   "foundation": [],
+   "complementary": [
+    "figma-ui-design",
+    "git-github"
+   ],
+   "nextSteps": [
+    "javascript-cert",
+    "fullstack-foundation"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/html-css.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

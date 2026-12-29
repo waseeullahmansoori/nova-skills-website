@@ -1,0 +1,805 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "biz-productivity",
+  "canonicalName": "MIS & Business Intelligence Professional",
+  "simpleDisplayName": {
+   "value": "MIS & Business Intelligence Professional (6 months)",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn advanced Excel, Power Query, Power BI and reporting to become the person who turns business data into dashboards and decisions.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "office",
+  "academyName": "Office Productivity Academy",
+  "category": "career-program",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=biz-productivity",
+  "coursePath": "/course-detail.html?id=biz-productivity",
+  "activeStatus": "published",
+  "programmeType": "career",
+  "courseLevel": {
+   "raw": "Professional Specialization",
+   "normalised": "applied_or_specialised",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Corporate MIS Executive & Business Intelligence Analyst",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "change_career",
+    "workplace_productivity"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "data_analytics",
+    "office_administration"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "career_programme",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Automated MIS report pack",
+    "Power BI dashboard",
+    "Data model with Power Pivot"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "ARCHITECT: End-to-end business workflows combining multiple software tools",
+    "ANALYZE: Complex business data to generate actionable insights",
+    "AUTOMATE: Routine administrative and operational tasks",
+    "MANAGE: Comprehensive project and financial tracking systems"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Corporate MIS Executive / Senior MIS Specialist",
+    "Business Intelligence Analyst",
+    "Operations Reporting Analyst",
+    "Commercial / Sales Operations Specialist",
+    "Financial Planning & Analysis Reporting Associate",
+    "Data-Driven Business & Operations Coordinator"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Workflow Optimization",
+    "Custom Dashboard Creation",
+    "Notion Workspace Setup"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Corporate Operations"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "A comprehensive Notion Company Workspace",
+    "An automated ClickUp Project Management System",
+    "Advanced Excel Business Dashboards",
+    "Full Tally Financial Ledgers with GST Setup"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Corporate Operations"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "basic_knowledge",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic computer proficiency, everyday familiarity with Microsoft Excel, and fundamental business arithmetic (percentages, ratios, basic algebra). No prior SQL, DAX, or Power BI knowledge is required.",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Basic computer literacy (operating system navigation, file management, software installation); Fundamental spreadsheet navigation (entering data, basic arithmetic formulas); Commitment to 8.75 guided instructional hours weekly across 24 instructional weeks; Willingness to complete hands-on weekly data modeling, SQL queries, and dashboard builds",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "MIS career learners and aspiring corporate reporting specialists",
+    "Reporting executives seeking to automate recurring operational reports",
+    "Advanced Excel users transitioning to relational databases and Power BI",
+    "Business and commerce graduates aiming for analyst positions",
+    "Sales, supply chain, and operations coordinators managing performance data",
+    "Finance, accounting, and HR support professionals modernizing reporting"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "light",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 5,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "performance_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Windows PC (64-bit, 16GB RAM recommended, minimum 8GB RAM, Intel Core i5/AMD Ryzen 5 or higher) capable of running Power BI Desktop and SQL tools, Microsoft 365 Apps for Enterprise/Business or personal Microsoft 365 subscription (desktop Excel and PowerPoint), Microsoft Power BI Desktop (free 64-bit download, latest monthly update), Local SQL environment (SQL Server Express / Developer or SQLite / PostgreSQL) for lab querying, Stable broadband internet connection for cloud collaboration, Power BI Service, and Power Automate flows",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": null,
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "Microsoft Excel for Microsoft 365",
+    "Power Query",
+    "Power Pivot",
+    "Microsoft Power BI Desktop",
+    "DAX",
+    "SQL",
+    "SQLite / SQL Lab DB",
+    "Microsoft Power Automate",
+    "Microsoft PowerPoint",
+    "Power BI Service",
+    "Microsoft 365",
+    "OneDrive / SharePoint"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 16,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "16 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "internetRequirements": {
+   "value": "Stable broadband internet connection for cloud collaboration",
+   "evidence": "VERIFIED",
+   "source": "hardware statement"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 6,
+    "unit": "months",
+    "displayLabel": "6 Months",
+    "weeksEquivalent": 24
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 210,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8.8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "hybrid",
+    "online-live",
+    "classroom"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Full Placement Assistance Included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 24900,
+    "regularPrice": 29900,
+    "offerActive": true,
+    "discountPercent": 17
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "multi-stage-financing-eligible",
+    "policyStatement": "Eligible for multi-stage milestone payment plans and bank EMI options (3, 6, 9, or 12 months) through authorized payment partners."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "ARCHITECT: End-to-end business workflows combining multiple software tools",
+    "ANALYZE: Complex business data to generate actionable insights",
+    "AUTOMATE: Routine administrative and operational tasks",
+    "MANAGE: Comprehensive project and financial tracking systems"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "A comprehensive Notion Company Workspace",
+    "An automated ClickUp Project Management System",
+    "Advanced Excel Business Dashboards",
+    "Full Tally Financial Ledgers with GST Setup"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "MIS & BI Portfolio Projects"
+  },
+  "firstPracticalTask": {
+   "value": "Clean a raw dataset in Excel",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Integrated Business Operating System Portfolio"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "A comprehensive Notion Company Workspace",
+    "An automated ClickUp Project Management System",
+    "Advanced Excel Business Dashboards",
+    "Full Tally Financial Ledgers with GST Setup"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "Microsoft Excel for Microsoft 365",
+    "Power Query",
+    "Power Pivot",
+    "Microsoft Power BI Desktop",
+    "DAX",
+    "SQL",
+    "SQLite / SQL Lab DB",
+    "Microsoft Power Automate",
+    "Microsoft PowerPoint",
+    "Power BI Service",
+    "Microsoft 365",
+    "OneDrive / SharePoint",
+    "Microsoft Teams",
+    "Copilot in Excel",
+    "Copilot in Power BI",
+    "Python in Excel",
+    "Fabric IQ MCP",
+    "Power BI Authoring MCP"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic computer proficiency, everyday familiarity with Microsoft Excel, and fundamental business arithmetic (percentages, ratios, basic algebra). No prior SQL, DAX, or Power BI knowledge is required.",
+    "Basic computer literacy (operating system navigation, file management, software installation); Fundamental spreadsheet navigation (entering data, basic arithmetic formulas); Commitment to 8.75 guided instructional hours weekly across 24 instructional weeks; Willingness to complete hands-on weekly data modeling, SQL queries, and dashboard builds"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "MIS Fundamentals, Business Data & Reporting Requirements",
+     "lessons": 4
+    },
+    {
+     "module": "Module 02",
+     "title": "Advanced Excel Formulas & Business Analysis",
+     "lessons": 4
+    },
+    {
+     "module": "Module 03",
+     "title": "PivotTables, Power Pivot Basics & Excel MIS Dashboards",
+     "lessons": 4
+    },
+    {
+     "module": "Module 04",
+     "title": "Business Data Quality, Cleaning & Validation",
+     "lessons": 4
+    },
+    {
+     "module": "Module 05",
+     "title": "Power Query for Business ETL",
+     "lessons": 4
+    },
+    {
+     "module": "Module 06",
+     "title": "Automated Excel MIS & Refreshable Reporting",
+     "lessons": 4
+    },
+    {
+     "module": "Module 07",
+     "title": "SQL for MIS & Business Reporting",
+     "lessons": 4
+    },
+    {
+     "module": "Module 08",
+     "title": "Business KPI Design, MIS Analysis & Reporting Logic",
+     "lessons": 4
+    },
+    {
+     "module": "Module 09",
+     "title": "Power BI Foundations & Semantic Data Modeling",
+     "lessons": 4
+    },
+    {
+     "module": "Module 10",
+     "title": "DAX Calculations & Business Intelligence Measures",
+     "lessons": 4
+    },
+    {
+     "module": "Module 11",
+     "title": "Power BI Dashboard Design & Interactive Reporting",
+     "lessons": 4
+    },
+    {
+     "module": "Module 12",
+     "title": "Business Analysis, Data Storytelling & Decision-Making",
+     "lessons": 4
+    },
+    {
+     "module": "Module 13",
+     "title": "Power BI Publishing, Refresh, Access & Reporting Governance",
+     "lessons": 7
+    },
+    {
+     "module": "Module 14",
+     "title": "Power Automate & Scheduled MIS Reporting",
+     "lessons": 7
+    },
+    {
+     "module": "Module 15",
+     "title": "Executive PowerPoint, Business Storytelling & Management Reviews",
+     "lessons": 6
+    },
+    {
+     "module": "Module 16",
+     "title": "MIS Governance, Data Security & Production Quality Assurance",
+     "lessons": 4
+    },
+    {
+     "module": "Module 17",
+     "title": "AI-Assisted MIS, Copilot, Python in Excel & Governed MCP Exposure",
+     "lessons": 4
+    },
+    {
+     "module": "Module 18",
+     "title": "Integrated MIS & Business Intelligence Industry Capstone",
+     "lessons": 4
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Foundations",
+     "focus": "Mastering individual tools"
+    },
+    {
+     "stage": "Integration",
+     "focus": "Connecting tools for seamless workflows"
+    },
+    {
+     "stage": "Advanced Operations",
+     "focus": "Complex data analysis and financial tracking"
+    },
+    {
+     "stage": "Capstone",
+     "focus": "Building an integrated business operating system"
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": "Basic office typing, secretarial word processing, or simple formatting (reserved for Course 30: Office Productivity Professional).; Tally Prime double-entry bookkeeping, voucher entry, or statutory GST filing (reserved for specialized accounting programs).; Consumer project management and task-tracking administration (Notion, ClickUp, Trello).; Enterprise Data Engineering or Azure Fabric infrastructure provisioning (Spark Lakehouses, Azure Data Factory pipelines).; Advanced Data Science or training custom machine learning algorithms from scratch (scikit-learn, PyTorch).; Autonomous AI agent development, full-stack software programming, or unattended production model editing.",
+   "evidence": "VERIFIED"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [],
+    "statement": "Data Science or Advanced Business Analytics"
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "similar": [
+    "office-pro",
+    "microsoft-excel"
+   ],
+   "foundation": [
+    "microsoft-excel"
+   ],
+   "lowerCost": [
+    "microsoft-excel",
+    "office-pro"
+   ],
+   "complementary": [
+    "sql-basics",
+    "google-analytics-ga4"
+   ]
+  },
+  "differenceNote": "Data and reporting career path. Office Productivity Professional is the general office-skills programme; Excel alone is 6 weeks.",
+  "derived": {
+   "lowerCostAlternatives": [
+    "python-developer",
+    "office-pro",
+    "seo-geo",
+    "google-analytics-ga4"
+   ],
+   "advancedAlternatives": [],
+   "similarCourses": [
+    "performance-marketing-specialist",
+    "python-developer",
+    "dm-mastery",
+    "office-pro"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "office-pro",
+    "microsoft-excel",
+    "performance-marketing-specialist",
+    "python-developer",
+    "dm-mastery"
+   ],
+   "beginnerAlternatives": [
+    "microsoft-excel",
+    "office-pro"
+   ],
+   "lowerCost": [
+    "microsoft-excel",
+    "office-pro",
+    "python-developer",
+    "seo-geo",
+    "google-analytics-ga4"
+   ],
+   "advanced": [],
+   "foundation": [
+    "microsoft-excel"
+   ],
+   "complementary": [
+    "sql-basics",
+    "google-analytics-ga4"
+   ],
+   "nextSteps": [],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/biz-productivity.json",
+   "data/course-editorial/office.json",
+   "data/course-taxonomy.json",
+   "data/placement-support.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.notRequired",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "deviceAndSoftware.softwareAccountsStatement",
+   "commercialInformation.confirmedTotalFee"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability",
+   "practicalLearning.projectCount"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "review-required",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "UNKNOWN",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "UNKNOWN",
+   "deviceAndSoftware.internetRequirements": "VERIFIED",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "REQUIRES_BUSINESS_CONFIRMATION",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "VERIFIED",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}

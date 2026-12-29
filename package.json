@@ -7,6 +7,8 @@
     "validate:courses": "node scripts/validate-course-data.js",
     "validate:pricing": "node scripts/validate-course-pricing.js",
     "build:data": "node scripts/build-canonical-data.js && node scripts/sync-worker-course-data.js && node scripts/build-homepage-featured.js",
+    "build:intelligence": "node scripts/generate-course-intelligence.js",
+    "validate:intelligence": "node scripts/validate-course-intelligence.js",
     "build:js": "node scripts/build_min_js.js",
     "build:academies": "node scripts/build-academy-pages.js",
     "build:courses-catalog": "node scripts/build-courses-page.js",
@@ -22,7 +24,7 @@
     "validate:durations": "node scripts/validate-course-durations.js",
     "validate:reproducible": "node scripts/verify-build-reproducible.js",
     "test:gates": "node scripts/test-course-data-integrity.js && node scripts/validate-seo-implementation.js",
-    "test:technical": "npm run validate:facts && npm run validate:assets && npm run validate:build && npm run validate:links && npm run validate:schema && npm run validate:durations",
+    "test:technical": "npm run validate:facts && npm run validate:intelligence && npm run validate:assets && npm run validate:build && npm run validate:links && npm run validate:schema && npm run validate:durations",
     "test:remediation": "node scripts/test-ai-search-audit-remediation.js",
     "test:attribution": "node scripts/test-attribution-lead-flow.js",
     "test:forms": "node scripts/test-p1-1-lead-forms-suite.js && node scripts/test-p1-1-submission-flow.js",
@@ -38,7 +40,7 @@
     "validate:content-seo": "node scripts/test-content-topical-seo-suite.js",
     "validate:technical-seo-deep": "node scripts/test-technical-seo-layers-suite.js",
     "validate:ai-seo": "node scripts/test-ai-seo-suite.js",
-    "build": "npm run build:data && node scripts/build_min_js.js && node scripts/build-courses-page.js && node scripts/build-academy-pages.js && node scripts/build-course-pages.js && node scripts/build-all-city-pages-phaseF.js && node scripts/build-33-new-city-pages.js && node scripts/build-branches-directory.js && node scripts/apply-institutional-facts.js && node scripts/apply-asset-versions.js && node scripts/generate-sitemap.js && node scripts/check-asset-versions.js"
+    "build": "npm run build:data && npm run build:intelligence && node scripts/build_min_js.js && node scripts/build-courses-page.js && node scripts/build-academy-pages.js && node scripts/build-course-pages.js && node scripts/build-all-city-pages-phaseF.js && node scripts/build-33-new-city-pages.js && node scripts/build-branches-directory.js && node scripts/apply-institutional-facts.js && node scripts/apply-asset-versions.js && node scripts/generate-sitemap.js && node scripts/check-asset-versions.js"
   },
   "keywords": [
     "education",

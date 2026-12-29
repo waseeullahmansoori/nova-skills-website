@@ -1,0 +1,761 @@
+{
+ "schemaVersion": "1.0.0",
+ "identity": {
+  "courseId": "javascript-cert",
+  "canonicalName": "Modern JavaScript & TypeScript Foundations",
+  "simpleDisplayName": {
+   "value": "Modern JavaScript & TypeScript",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "plainExplanation": {
+   "value": "Learn to make web pages interactive and write typed, maintainable JavaScript.",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "academyId": "programming",
+  "academyName": "Programming Academy",
+  "category": "certification-course",
+  "canonicalUrl": "https://novaskills.in/course-detail.html?id=javascript-cert",
+  "coursePath": "/course-detail.html?id=javascript-cert",
+  "activeStatus": "published",
+  "programmeType": "certification",
+  "courseLevel": {
+   "raw": "Beginner to Intermediate",
+   "normalised": "beginner_entry",
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  },
+  "specialisation": "Junior JavaScript & TypeScript Application Developer",
+  "forChildren": false
+ },
+ "careerMapping": {
+  "primaryCareerGoals": {
+   "value": [
+    "get_job",
+    "upgrade_skills"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "secondaryCareerGoals": {
+   "value": [
+    "start_freelancing",
+    "change_career"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "relevantInterests": {
+   "value": [
+    "web_development",
+    "programming"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "learningType": {
+   "value": "foundation",
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "audiences": {
+   "value": [
+    "college_student",
+    "graduate",
+    "working_professional"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  },
+  "practicalTasks": {
+   "value": [
+    "Interactive UI components",
+    "Typed utility library",
+    "Browser app with APIs"
+   ],
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "summarised from curriculum what_you_will_build / modules"
+  },
+  "learningObjectives": {
+   "value": [
+    "LOGIC: Formulate computational solutions to business problems using variables, conditional branching, loops, and modular functions.",
+    "DATA: Structure, query, and transform complex business datasets using arrays, objects, destructuring, spread syntax, and higher-order array methods (map, filter, reduce).",
+    "BROWSER: Manipulate the Document Object Model (DOM) dynamically, attach event listeners with event delegation, and manage form validation and UI state safely.",
+    "PERSISTENCE: Serialize and persist client-side application state using browser localStorage with error handling for quota and privacy restrictions.",
+    "ASYNC: Execute remote data requests using Promises, async/await, and the Fetch API, building resilient UI states for loading, empty results, network errors, and retries.",
+    "TYPESCRIPT: Introduce static typing to JavaScript codebases using type annotations, custom interfaces, union types, type narrowing, and basic generics.",
+    "TOOLING & QA: Configure modern development workflows with Vite, run static analysis with ESLint, write automated unit tests with Vitest, and debug code using DevTools breakpoints.",
+    "DELIVERY: Version-control applications using Git, write comprehensive README documentation, and deploy working static web applications to live hosting."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "possibleCareerDirections": {
+   "value": [
+    "Junior JavaScript Developer",
+    "Frontend Development Trainee",
+    "Browser UI Developer",
+    "Web Interaction Developer",
+    "Junior Web Application Developer",
+    "Frontend Production Assistant",
+    "Website Functionality Developer",
+    "Freelance Interactive Website Developer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum career_paths (entry and freelance roles); exploration only, no employment promise"
+  },
+  "laterCareerDirections": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE",
+   "source": "curriculum career_paths.mid_roles"
+  },
+  "freelanceServiceExamples": {
+   "value": [
+    "Custom interactive website features (interactive pricing calculators, dynamic multi-step forms, filterable product catalogs).",
+    "Public REST API integration and dynamic data visualizers for content and business websites.",
+    "Client-side data persistence solutions using localStorage for offline-friendly tools.",
+    "Refactoring legacy JavaScript codebases into modern ES modules and adding TypeScript type definitions.",
+    "Frontend bug fixing, DevTools debugging, and unit test suite creation for client-side scripts."
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum freelance_applications.services_offered"
+  },
+  "businessApplications": {
+   "value": [
+    "Small Businesses & Service Operations",
+    "E-Commerce & Digital Catalogs",
+    "Media, Research & Content Platforms"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum business_use_cases"
+  },
+  "portfolioOutputs": {
+   "value": [
+    "Business Records & Workflow Application",
+    "JavaScript API Data Explorer"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "curriculum what_you_will_build / final_deliverables"
+  },
+  "industryApplications": {
+   "value": [
+    "Small Businesses & Service Operations",
+    "E-Commerce & Digital Catalogs",
+    "Media, Research & Content Platforms"
+   ],
+   "evidence": "DERIVED_FROM_CURRICULUM"
+  }
+ },
+ "studentReadiness": {
+  "minimumQualification": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "no formal qualification requirement is stated anywhere; the stated requirement is in requiredPriorKnowledge"
+  },
+  "recommendedQualification": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "beginnerSuitability": {
+   "value": "basic_knowledge",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "reviewed against curriculum prerequisites and target_audience"
+  },
+  "requiredPriorKnowledge": {
+   "value": "Basic working knowledge of HTML and CSS (document structure, semantic elements, classes, IDs, forms, buttons); Completion of Course 55 (HTML, CSS & Responsive Web Design) or an equivalent foundational background; Familiarity with web browsers, browser developer inspection tools, and file/folder management",
+   "evidence": "VERIFIED",
+   "source": "curriculum prerequisites.required / canonical eligibility.prerequisites"
+  },
+  "recommendedPriorKnowledge": {
+   "value": "Curiosity about programming logic and willingness to write, test, and debug code hands-on in VS Code and Chrome DevTools",
+   "evidence": "VERIFIED"
+  },
+  "notRequired": {
+   "value": "No previous programming or scripting experience in JavaScript or other languages required; No prior knowledge of TypeScript required (taught systematically starting in Module 05); No React, Vue, Angular, or backend Node.js server experience needed; No advanced mathematics or computer science degree required",
+   "evidence": "VERIFIED"
+  },
+  "mandatoryPrerequisiteCourses": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  },
+  "requiresExistingSkill": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "optionalPreparation": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "curriculum target_audience.who_should_take_foundation_first"
+  },
+  "bestFor": {
+   "value": [
+    "HTML and CSS learners seeking to add real programming logic and interactivity to their websites",
+    "Complete programming beginners looking for a disciplined, JavaScript-first learning foundation",
+    "Students preparing for advanced frontend engineering, React certifications, and Node.js programmes",
+    "Graphic and web designers transitioning from static layouts into frontend interaction programming",
+    "Figma-to-code learners who want to make their browser prototypes fully functional",
+    "Aspiring frontend developers and software engineering students building an employable GitHub portfolio"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "notFor": {
+   "value": [],
+   "evidence": "UNKNOWN"
+  },
+  "codingRequirement": {
+   "value": "core",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "supported by curriculum: not required = \"No previous programming or scripting experience in JavaScript or other languages\""
+  },
+  "technicalDifficulty": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "1 (easy) – 5 (demanding)"
+  },
+  "learningComplexity": {
+   "value": 3,
+   "evidence": "EDITORIAL_CLASSIFICATION"
+  }
+ },
+ "deviceAndSoftware": {
+  "minimumDevice": {
+   "value": "standard_computer",
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "recommendedDevice": {
+   "value": "Standard laptop or desktop PC (Windows, macOS, or Linux) with 8GB+ RAM recommended",
+   "evidence": "VERIFIED",
+   "source": "hardware statement (verbatim)"
+  },
+  "mobileCompatibility": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "hardware statement requires a laptop/desktop"
+  },
+  "laptopRequirement": {
+   "value": true,
+   "evidence": "VERIFIED",
+   "source": "eligibility.systemRequirements / curriculum prerequisites.system_requirements"
+  },
+  "desktopRequired": {
+   "value": false,
+   "evidence": "NOT_APPLICABLE"
+  },
+  "operatingSystemRequirements": {
+   "value": "Windows, macOS, or Linux",
+   "evidence": "VERIFIED"
+  },
+  "necessarySoftware": {
+   "value": [
+    "JavaScript",
+    "TypeScript",
+    "VS Code",
+    "Chrome DevTools",
+    "Vite",
+    "Node.js",
+    "Git",
+    "GitHub",
+    "Vitest",
+    "ESLint"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools list"
+  },
+  "optionalSoftware": {
+   "value": [],
+   "evidence": "VERIFIED",
+   "source": "tool names marked optional"
+  },
+  "paidSoftwareRequirements": {
+   "value": {
+    "policy": "Zero mandatory software expenses beyond the approved course tuition fee.",
+    "toolsWithRegistryEntry": 2,
+    "toolsWithoutRegistryEntry": 8,
+    "premiumToolsListed": [],
+    "zeroCostAlternatives": []
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "data/tools-and-services.json",
+   "note": "8 tool(s) have no registry entry; the institute policy states no mandatory software purchase, but per-tool access for these is unconfirmed"
+  },
+  "softwareAccountsStatement": {
+   "value": "Modern web browser (Google Chrome), VS Code editor (free), Node.js LTS (for local tooling/npm), Git (free), GitHub account",
+   "evidence": "VERIFIED"
+  },
+  "internetRequirements": {
+   "value": "Stable internet connection for live online classes",
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "delivery.modes includes online-live"
+  },
+  "equipmentRequirements": {
+   "value": [],
+   "evidence": "NOT_APPLICABLE"
+  }
+ },
+ "learningPracticalities": {
+  "duration": {
+   "value": {
+    "value": 8,
+    "unit": "weeks",
+    "displayLabel": "8 Weeks",
+    "weeksEquivalent": 8
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical duration"
+  },
+  "guidedHours": {
+   "value": 64,
+   "evidence": "VERIFIED",
+   "source": "canonical guidedHours"
+  },
+  "indicativeWeeklyHours": {
+   "value": 8,
+   "evidence": "DERIVED_FROM_CURRICULUM",
+   "source": "guidedHours ÷ weeksEquivalent — an average, not a timetable"
+  },
+  "confirmedWeeklyHours": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "class days and hours per week are not published"
+  },
+  "deliveryModes": {
+   "value": [
+    "online-live"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes"
+  },
+  "classroomAvailability": {
+   "value": "Not offered in a classroom",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "onlineAvailability": {
+   "value": "Live online training across India, subject to individual course availability.",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.modes + institutional facts"
+  },
+  "languageOfInstruction": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "batchTiming": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "weekendAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published for any course"
+  },
+  "liveAttendanceRequirements": {
+   "value": "Live online classes; attendance expectations to be confirmed",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "recordedSessionAvailability": {
+   "value": null,
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "not published; ask a counsellor"
+  },
+  "freeDemo": {
+   "value": false,
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.freeDemo"
+  },
+  "placementSupport": {
+   "value": "Not included",
+   "evidence": "VERIFIED",
+   "source": "canonical delivery.placementSupport + data/placement-support.json",
+   "note": "While Nova Skills provides extensive career support—including resume building, portfolio guidance, mock interviews, and access to industry hiring connections—enrolment does not guarantee a job offer, specific salary package, or employment outcome. Placement success depends on student performance, merit, and interview clearing."
+  }
+ },
+ "commercialInformation": {
+  "canonicalListedFee": {
+   "value": {
+    "currency": "INR",
+    "currentPrice": 9900,
+    "regularPrice": 9900,
+    "offerActive": false,
+    "discountPercent": 0
+   },
+   "evidence": "VERIFIED",
+   "source": "canonical pricing (approved master mapping)"
+  },
+  "confirmedTotalFee": {
+   "value": null,
+   "evidence": "UNKNOWN",
+   "source": "final payable incl. taxes is shown before payment; not published"
+  },
+  "confirmedAdditionalCosts": {
+   "value": "Zero mandatory software expenses beyond the approved course tuition fee.",
+   "evidence": "VERIFIED",
+   "source": "data/tools-and-services.json principle"
+  },
+  "unknownAdditionalExpenses": {
+   "value": [
+    "software access for tools without a registry entry"
+   ],
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION"
+  },
+  "taxInformation": {
+   "value": "The final payable amount, including any applicable taxes, will be clearly displayed before payment.",
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "pricing.gst.treatment = pending-approval"
+  },
+  "instalmentAvailability": {
+   "value": {
+    "statedAvailable": true,
+    "providerVerified": false,
+    "policyTier": "milestone-or-card-emi",
+    "policyStatement": "Eligible for 2-stage institutional installment plans or standard bank credit card EMI subject to cardholder credit limits."
+   },
+   "evidence": "REQUIRES_BUSINESS_CONFIRMATION",
+   "source": "canonical pricing.installment + data/financing-options.json",
+   "note": "EMI/no-cost EMI terms are not confirmed; never presented as guaranteed"
+  },
+  "feeVerificationStatus": {
+   "value": "listed_fee_verified_total_pending",
+   "evidence": "VERIFIED"
+  }
+ },
+ "practicalLearning": {
+  "skillsTaught": {
+   "value": [
+    "LOGIC: Formulate computational solutions to business problems using variables, conditional branching, loops, and modular functions.",
+    "DATA: Structure, query, and transform complex business datasets using arrays, objects, destructuring, spread syntax, and higher-order array methods (map, filter, reduce).",
+    "BROWSER: Manipulate the Document Object Model (DOM) dynamically, attach event listeners with event delegation, and manage form validation and UI state safely.",
+    "PERSISTENCE: Serialize and persist client-side application state using browser localStorage with error handling for quota and privacy restrictions.",
+    "ASYNC: Execute remote data requests using Promises, async/await, and the Fetch API, building resilient UI states for loading, empty results, network errors, and retries.",
+    "TYPESCRIPT: Introduce static typing to JavaScript codebases using type annotations, custom interfaces, union types, type narrowing, and basic generics.",
+    "TOOLING & QA: Configure modern development workflows with Vite, run static analysis with ESLint, write automated unit tests with Vitest, and debug code using DevTools breakpoints.",
+    "DELIVERY: Version-control applications using Git, write comprehensive README documentation, and deploy working static web applications to live hosting."
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical learningOutcomes"
+  },
+  "actualProjects": {
+   "value": [
+    "Business Records & Workflow Application",
+    "JavaScript API Data Explorer"
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum what_you_will_build"
+  },
+  "projectCount": {
+   "value": 2,
+   "evidence": "VERIFIED",
+   "source": "2 Browser Applications"
+  },
+  "firstPracticalTask": {
+   "value": "Add interactivity to an existing HTML page",
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "derived from the first module / learning journey stage"
+  },
+  "practicalAssignments": {
+   "value": [
+    "Two fully functional, responsive, and deployed browser applications hosted on GitHub Pages with live public URLs.",
+    "Two clean, modular Git repositories on GitHub featuring descriptive commit histories, organized ES modules/TypeScript files, and zero hardcoded secrets.",
+    "Comprehensive README.md documentation for each application detailing project overview, technologies, prerequisites, setup instructions, test commands, and live deployment links.",
+    "Vitest automated unit test suites validating core validation, calculation, and data transformation functions.",
+    "Verified demonstration of localStorage persistence across page reloads (Business Records App).",
+    "Verified demonstration of all 6 state conditions: Loading, Valid Results, Empty Results, HTTP Error, Network Failure, and Incomplete Data (API Data Explorer)."
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum final_deliverables"
+  },
+  "expectedPortfolioWork": {
+   "value": [
+    "Business Records & Workflow Application",
+    "JavaScript API Data Explorer"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "toolsUsed": {
+   "value": [
+    "JavaScript",
+    "TypeScript",
+    "VS Code",
+    "Chrome DevTools",
+    "Vite",
+    "Node.js",
+    "Git",
+    "GitHub",
+    "Vitest",
+    "ESLint"
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical tools"
+  },
+  "foundationalSkills": {
+   "value": [
+    "Basic working knowledge of HTML and CSS (document structure, semantic elements, classes, IDs, forms, buttons); Completion of Course 55 (HTML, CSS & Responsive Web Design) or an equivalent foundational background; Familiarity with web browsers, browser developer inspection tools, and file/folder management",
+    "Curiosity about programming logic and willingness to write, test, and debug code hands-on in VS Code and Chrome DevTools"
+   ],
+   "evidence": "VERIFIED"
+  },
+  "modules": {
+   "value": [
+    {
+     "module": "Module 01",
+     "title": "Programming Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 02",
+     "title": "Data Structures & Language Fundamentals",
+     "lessons": 5
+    },
+    {
+     "module": "Module 03",
+     "title": "DOM & Browser Programming",
+     "lessons": 5
+    },
+    {
+     "module": "Module 04",
+     "title": "Asynchronous JavaScript & APIs",
+     "lessons": 5
+    },
+    {
+     "module": "Module 05",
+     "title": "TypeScript & Development Quality",
+     "lessons": 5
+    },
+    {
+     "module": "Module 06",
+     "title": "Applied JavaScript Projects",
+     "lessons": 5
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "canonical modulesSummary"
+  },
+  "learningJourney": {
+   "value": [
+    {
+     "stage": "Stage 1: Computational Logic & JavaScript Core",
+     "focus": "Variables, let/const, primitive data types, arithmetic/logical operators, conditionals, loops, functions, and console debugging."
+    },
+    {
+     "stage": "Stage 2: Structured Data & Advanced Language Concepts",
+     "focus": "Arrays, objects, destructuring, rest/spread, scope, closures, callbacks, higher-order methods, and ES modules."
+    },
+    {
+     "stage": "Stage 3: DOM Interactions & State Persistence",
+     "focus": "Element selection, DOM manipulation, event delegation, form handling, validation feedback, UI state, and localStorage persistence."
+    },
+    {
+     "stage": "Stage 4: Asynchronous JavaScript & REST APIs",
+     "focus": "Event loop model, Promises, async/await, Fetch API, JSON parsing, error boundaries, loading states, and network debugging."
+    },
+    {
+     "stage": "Stage 5: TypeScript & Professional Development Tooling",
+     "focus": "TypeScript types, interfaces, unions, narrowing, generics, npm, Vite project scaffolding, ESLint, and Vitest unit testing."
+    },
+    {
+     "stage": "Stage 6: Applied Application Delivery & Capstone Handover",
+     "focus": "Refining, testing, documenting, and publishing the Business Records Application and API Data Explorer to GitHub and static hosting."
+    }
+   ],
+   "evidence": "VERIFIED",
+   "source": "curriculum learning_journey.stages"
+  },
+  "notCovered": {
+   "value": null,
+   "evidence": "UNKNOWN"
+  },
+  "relevantNextSteps": {
+   "value": {
+    "courses": [
+     "react-cert",
+     "node-js",
+     "fullstack-foundation"
+    ],
+    "statement": null
+   },
+   "evidence": "EDITORIAL_CLASSIFICATION",
+   "source": "editorial relationships + curriculum next_learning_path"
+  },
+  "certification": {
+   "value": "QR-Code Verifiable Nova Skills Completion Certificate",
+   "evidence": "VERIFIED",
+   "source": "canonical certificate (Nova Skills completion certificate; no external accreditation)"
+  }
+ },
+ "relationships": {
+  "explicit": {
+   "foundation": [
+    "html-css"
+   ],
+   "advanced": [
+    "react-cert",
+    "node-js",
+    "fullstack-foundation"
+   ],
+   "complementary": [
+    "git-github",
+    "rest-apis"
+   ]
+  },
+  "differenceNote": "Needs basic HTML and CSS first (curriculum prerequisite).",
+  "derived": {
+   "lowerCostAlternatives": [
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advancedAlternatives": [
+    "node-js",
+    "react-cert",
+    "fullstack-foundation"
+   ],
+   "similarCourses": [
+    "node-js",
+    "react-cert",
+    "html-css"
+   ],
+   "basis": "shared primary interest; fee and learning-type rank from canonical data"
+  },
+  "resolved": {
+   "similar": [
+    "node-js",
+    "react-cert",
+    "html-css"
+   ],
+   "beginnerAlternatives": [
+    "html-css"
+   ],
+   "lowerCost": [
+    "html-css",
+    "rest-apis",
+    "git-github"
+   ],
+   "advanced": [
+    "react-cert",
+    "node-js",
+    "fullstack-foundation"
+   ],
+   "foundation": [
+    "html-css"
+   ],
+   "complementary": [
+    "git-github",
+    "rest-apis"
+   ],
+   "nextSteps": [
+    "react-cert",
+    "node-js",
+    "fullstack-foundation"
+   ],
+   "genuinePrerequisites": []
+  }
+ },
+ "dataGovernance": {
+  "sourceReference": [
+   "data/courses.json",
+   "data/curricula/javascript-cert.json",
+   "data/course-editorial/programming.json",
+   "data/course-taxonomy.json",
+   "data/tools-and-services.json",
+   "data/financing-options.json"
+  ],
+  "evidenceType": "mixed",
+  "verificationStatus": "partial",
+  "missingFields": [
+   "studentReadiness.minimumQualification",
+   "studentReadiness.recommendedQualification",
+   "studentReadiness.optionalPreparation",
+   "studentReadiness.notFor",
+   "commercialInformation.confirmedTotalFee",
+   "practicalLearning.notCovered"
+  ],
+  "knownLimitations": [
+   "deviceAndSoftware.paidSoftwareRequirements",
+   "learningPracticalities.confirmedWeeklyHours",
+   "learningPracticalities.languageOfInstruction",
+   "learningPracticalities.batchTiming",
+   "learningPracticalities.weekendAvailability",
+   "learningPracticalities.liveAttendanceRequirements",
+   "learningPracticalities.recordedSessionAvailability",
+   "commercialInformation.unknownAdditionalExpenses",
+   "commercialInformation.taxInformation",
+   "commercialInformation.instalmentAvailability"
+  ],
+  "schemaVersion": "1.0.0",
+  "reviewStatus": {
+   "editorialReviewedOn": "2026-12-30",
+   "canonicalDataQuality": "verified",
+   "canonicalApproval": "APPROVED_2026-11-09"
+  },
+  "fieldEvidence": {
+   "careerMapping.primaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.secondaryCareerGoals": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.relevantInterests": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningType": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.audiences": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.practicalTasks": "EDITORIAL_CLASSIFICATION",
+   "careerMapping.learningObjectives": "VERIFIED",
+   "careerMapping.possibleCareerDirections": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.laterCareerDirections": "NOT_APPLICABLE",
+   "careerMapping.freelanceServiceExamples": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.businessApplications": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.portfolioOutputs": "DERIVED_FROM_CURRICULUM",
+   "careerMapping.industryApplications": "DERIVED_FROM_CURRICULUM",
+   "studentReadiness.minimumQualification": "UNKNOWN",
+   "studentReadiness.recommendedQualification": "UNKNOWN",
+   "studentReadiness.beginnerSuitability": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.requiredPriorKnowledge": "VERIFIED",
+   "studentReadiness.recommendedPriorKnowledge": "VERIFIED",
+   "studentReadiness.notRequired": "VERIFIED",
+   "studentReadiness.mandatoryPrerequisiteCourses": "NOT_APPLICABLE",
+   "studentReadiness.requiresExistingSkill": "NOT_APPLICABLE",
+   "studentReadiness.optionalPreparation": "UNKNOWN",
+   "studentReadiness.bestFor": "VERIFIED",
+   "studentReadiness.notFor": "UNKNOWN",
+   "studentReadiness.codingRequirement": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.technicalDifficulty": "EDITORIAL_CLASSIFICATION",
+   "studentReadiness.learningComplexity": "EDITORIAL_CLASSIFICATION",
+   "deviceAndSoftware.minimumDevice": "VERIFIED",
+   "deviceAndSoftware.recommendedDevice": "VERIFIED",
+   "deviceAndSoftware.mobileCompatibility": "VERIFIED",
+   "deviceAndSoftware.laptopRequirement": "VERIFIED",
+   "deviceAndSoftware.desktopRequired": "NOT_APPLICABLE",
+   "deviceAndSoftware.operatingSystemRequirements": "VERIFIED",
+   "deviceAndSoftware.necessarySoftware": "VERIFIED",
+   "deviceAndSoftware.optionalSoftware": "VERIFIED",
+   "deviceAndSoftware.paidSoftwareRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "deviceAndSoftware.softwareAccountsStatement": "VERIFIED",
+   "deviceAndSoftware.internetRequirements": "DERIVED_FROM_CURRICULUM",
+   "deviceAndSoftware.equipmentRequirements": "NOT_APPLICABLE",
+   "learningPracticalities.duration": "VERIFIED",
+   "learningPracticalities.guidedHours": "VERIFIED",
+   "learningPracticalities.indicativeWeeklyHours": "DERIVED_FROM_CURRICULUM",
+   "learningPracticalities.confirmedWeeklyHours": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.deliveryModes": "VERIFIED",
+   "learningPracticalities.classroomAvailability": "VERIFIED",
+   "learningPracticalities.onlineAvailability": "VERIFIED",
+   "learningPracticalities.languageOfInstruction": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.batchTiming": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.weekendAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.liveAttendanceRequirements": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.recordedSessionAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "learningPracticalities.freeDemo": "VERIFIED",
+   "learningPracticalities.placementSupport": "VERIFIED",
+   "commercialInformation.canonicalListedFee": "VERIFIED",
+   "commercialInformation.confirmedTotalFee": "UNKNOWN",
+   "commercialInformation.confirmedAdditionalCosts": "VERIFIED",
+   "commercialInformation.unknownAdditionalExpenses": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.taxInformation": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.instalmentAvailability": "REQUIRES_BUSINESS_CONFIRMATION",
+   "commercialInformation.feeVerificationStatus": "VERIFIED",
+   "practicalLearning.skillsTaught": "VERIFIED",
+   "practicalLearning.actualProjects": "VERIFIED",
+   "practicalLearning.projectCount": "VERIFIED",
+   "practicalLearning.firstPracticalTask": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.practicalAssignments": "VERIFIED",
+   "practicalLearning.expectedPortfolioWork": "VERIFIED",
+   "practicalLearning.toolsUsed": "VERIFIED",
+   "practicalLearning.foundationalSkills": "VERIFIED",
+   "practicalLearning.modules": "VERIFIED",
+   "practicalLearning.learningJourney": "VERIFIED",
+   "practicalLearning.notCovered": "UNKNOWN",
+   "practicalLearning.relevantNextSteps": "EDITORIAL_CLASSIFICATION",
+   "practicalLearning.certification": "VERIFIED"
+  }
+ }
+}
