@@ -342,13 +342,27 @@ function expandSearchTerms(q) {
   (exclusive ? [exclusive] : SEARCH_PHRASES).forEach(pair => { if (pair[0].test(q)) pair[1].forEach(t => { if (terms.indexOf(t) < 0) terms.push(t); }); });
   return terms;
 }
+// terms of three characters or fewer ("ai", "seo") match whole words only, so "ai" does not hit "email" or "training"
+function termTester(term) {
+  if (term.length > 3) return h => h.includes(term);
+  const re = new RegExp('(^|[^a-z0-9])' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])', 'i');
+  return h => re.test(h);
+}
 function courseMatchesTerm(c, term) {
   if (term === 'placement' && c.placementSupport) return true;
   if (term === 'kids' && c.academyId === 'kids') return true;
+  const test = termTester(term);
   const hay = [c.name, c.shortDesc, c.fullDesc, c.academy, c.programLevel, c.level].map(v => String(v || '').toLowerCase());
-  if (hay.some(h => h.includes(term))) return true;
-  if ((c.tools || []).some(t => String(t).toLowerCase().includes(term))) return true;
-  return (c.curriculum || []).some(m => String((m && m.title) || '').toLowerCase().includes(term));
+  if (hay.some(test)) return true;
+  if ((c.tools || []).some(t => test(String(t).toLowerCase()))) return true;
+  return (c.curriculum || []).some(m => test(String((m && m.title) || '').toLowerCase()));
+}
+// relevance tier for a search: 0 = literal query in the course name, 1 = literal query elsewhere, 2 = matched only through phrase expansion
+function searchTier(c, query, terms) {
+  const test = termTester(query);
+  if (test(String(c.name || '').toLowerCase())) return 0;
+  if (courseMatchesTerm(c, query)) return 1;
+  return terms.some(term => courseMatchesTerm(c, term)) ? 2 : -1;
 }
 
 function filterAndSortCourses(overrideState) {
@@ -387,14 +401,16 @@ function filterAndSortCourses(overrideState) {
     sortVal = document.getElementById('sort-select')?.value || document.getElementById('mobile-sort-select')?.value || 'popular';
   }
 
+  const searchTiers = new Map();
   let result = getCoursesData().filter(c => {
     const courseLevelNorm = normalizeProgramLevel(c.programLevel);
 
     // Search across name, descriptions, academy, programme level, level, tools and curriculum titles,
     // with student-phrase expansion (job, work from home, without coding, after 12th, ...)
     if (searchVal) {
-      const terms = expandSearchTerms(searchVal);
-      if (!terms.some(term => courseMatchesTerm(c, term))) return false;
+      const tier = searchTier(c, searchVal, expandSearchTerms(searchVal));
+      if (tier < 0) return false;
+      searchTiers.set(c.id, tier);
     }
     // Academy filter
     if (selectedAcademies.length > 0 && !selectedAcademies.includes(c.academyId)) return false;
@@ -461,6 +477,8 @@ function filterAndSortCourses(overrideState) {
 
   // Sorting (stable; see SORTERS)
   result = sortCourses(result, sortVal);
+  // while searching, literal name matches come first, then other literal matches, then phrase-expanded matches (stable within each tier)
+  if (searchVal) result = result.map((c, i) => [c, i]).sort((a, b) => (searchTiers.get(a[0].id) - searchTiers.get(b[0].id)) || (a[1] - b[1])).map(x => x[0]);
 
   return result;
 }

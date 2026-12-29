@@ -40,7 +40,7 @@
 .ca-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e2e8f0;background:#fff;position:sticky;top:0;z-index:5}
 .ca-toolbar-title{font-weight:700;color:var(--navy);display:flex;gap:10px;align-items:center}
 .ca-lang{display:inline-flex;border:1px solid #cbd5e1;border-radius:var(--radius-full);padding:3px;background:#f8fafc}
-.ca-lang button{border:0;background:transparent;min-height:36px;min-width:52px;padding:0 12px;border-radius:var(--radius-full);font-weight:700;color:var(--text-muted);cursor:pointer}
+.ca-lang button{border:0;background:transparent;min-height:44px;min-width:56px;padding:0 12px;border-radius:var(--radius-full);font-weight:700;color:var(--text-muted);cursor:pointer}
 .ca-lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .ca-lang button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 

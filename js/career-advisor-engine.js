@@ -19,7 +19,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var ENGINE_VERSION = '2026.12.30-c';
+  var ENGINE_VERSION = '2026.12.30-e';
   var WEIGHTS = { goal: 30, interest: 25, readiness: 15, outcomes: 15, preferences: 10, value: 5 }; // hypotheses from the brief (section 23), see 06_RECOMMENDATION_WEIGHTS_AND_RULES.md
   var STATUS = { OK: 'COMPATIBLE', NO: 'INCOMPATIBLE', CONFIRM: 'NEEDS_CONFIRMATION' };
   var LABEL = { STRONG: 'STRONG_FIT', SUITABLE: 'SUITABLE_OPTION', EXPLORE: 'EXPLORE_OPTION', CONFIRM: 'NEEDS_CONFIRMATION' };
@@ -127,6 +127,7 @@
 
     // learning mode (classroom exists only at the Siddharth Nagar campus)
     if (p.mode === 'classroom' && p.city && !/siddharth\s*nagar|siddharthnagar/.test(p.city)) add('location', STATUS.NO, { reason: 'CLASSROOM_ONLY_SIDDHARTH_NAGAR', city: p.city });
+    else if (p.mode === 'classroom' && !p.city) add('location', STATUS.CONFIRM, { reason: 'CAMPUS_UNCONFIRMED' });
     if (p.mode === 'classroom') add('mode', has(course.modes, 'classroom') ? STATUS.OK : STATUS.NO, { reason: has(course.modes, 'classroom') ? 'CLASSROOM_AVAILABLE' : 'ONLINE_ONLY' });
     else if (p.mode === 'online') add('mode', has(course.modes, 'online-live') ? STATUS.OK : STATUS.NO, { reason: has(course.modes, 'online-live') ? 'ONLINE_AVAILABLE' : 'CLASSROOM_ONLY' });
     else add('mode', STATUS.OK, { reason: p.mode === 'either' ? 'EITHER_MODE' : 'MODE_UNANSWERED' });
@@ -134,12 +135,12 @@
     // genuine prerequisite courses
     if (course.pre && course.pre.length) {
       var er = p.experience ? index.experienceRank[p.experience] : null;
-      if (er === null || er === undefined || er <= 1) add('prerequisite', STATUS.NO, { reason: 'PREREQUISITE_COURSE', groups: course.pre });
-      else add('prerequisite', STATUS.CONFIRM, { reason: 'PREREQUISITE_KNOWLEDGE', groups: course.pre });
+      // institute policy: every course can be taken independently, so a prerequisite is advice to confirm, never a block
+      add('prerequisite', STATUS.CONFIRM, { reason: er === null || er === undefined || er <= 1 ? 'PREREQUISITE_COURSE' : 'PREREQUISITE_KNOWLEDGE', groups: course.pre });
     }
     // courses that need an existing marketable skill
     if (course.skill) {
-      if (p.hasSkill === 'no') add('existing_skill', STATUS.NO, { reason: 'NO_EXISTING_SKILL' });
+      if (p.hasSkill === 'no') add('existing_skill', STATUS.CONFIRM, { reason: 'NO_EXISTING_SKILL' }); // advice, not a block (independent enrolment policy)
       else if (p.hasSkill === 'yes' || (p.experience && index.experienceRank[p.experience] >= 2)) add('existing_skill', STATUS.OK, { reason: 'HAS_SKILL' });
       else add('existing_skill', STATUS.CONFIRM, { reason: 'SKILL_UNCONFIRMED' });
     }
@@ -224,14 +225,17 @@
     var critical = confirms.some(function (c) { return c.code === 'device' || c.code === 'prerequisite' || c.code === 'existing_skill'; });
     var goalHit = p.goal === 'explore_options' || !p.goal || has(course.g1, p.goal) || has(course.g2, p.goal);
     var primaryGoal = p.goal && has(course.g1, p.goal);
-    var interestHit = (p.undecided && !p.interests.length) || p.interests.some(function (i) { return has(course.int, i); });
+    var realInterest = p.interests.some(function (i) { return has(course.int, i); });
+    var interestHit = (p.undecided && !p.interests.length) || realInterest;
     var budgetKnown = p.budget.kind === 'band' || p.budget.kind === 'custom';
     var readinessOk = score.breakdown.readiness >= 11;
     if (critical) return LABEL.CONFIRM;
     var timeHeavy = score.reasons.some(function (r) { return r.code === 'TIME_HEAVY'; });
-    if (primaryGoal && interestHit && readinessOk && !timeHeavy && confirms.length <= 1 && (budgetKnown || p.budget.kind === 'flexible')) return LABEL.STRONG;
+    // Strong Fit needs a real interest match and an answered device question; otherwise the label would claim more than the answers support
+    if (primaryGoal && realInterest && p.device && readinessOk && !timeHeavy && confirms.length <= 1 && (budgetKnown || p.budget.kind === 'flexible')) return LABEL.STRONG;
     var undecidedOk = p.undecided && !p.interests.length;
-    if (confirms.length <= 2 && score.breakdown.readiness >= 7 && ((interestHit && !undecidedOk) || (goalHit && (interestHit || undecidedOk)))) return LABEL.SUITABLE;
+    if (undecidedOk) return LABEL.EXPLORE; // Pass 2: with no stated interest nothing supports a 'suitable' claim; discovery shows starters to explore
+    if (confirms.length <= 2 && score.breakdown.readiness >= 7 && (interestHit || goalHit)) return LABEL.SUITABLE;
     if (confirms.length >= 3) return LABEL.CONFIRM;
     return LABEL.EXPLORE;
   }
@@ -314,18 +318,29 @@
   function recovery(rows, p, index) {
     var counts = {};
     rows.forEach(function (r) { r.blockers.forEach(function (b) { counts[b] = (counts[b] || 0) + 1; }); });
-    var near = rows.filter(function (r) { return r.blockers.length === 1; })
-      .sort(function (a, b) { return b.score.total - a.score.total; }).slice(0, 3)
+    var cap = p.budget && isFinite(p.budget.max) ? p.budget.max : null;
+    var near = rows.filter(function (r) {
+      if (r.blockers.length !== 1) return false;
+      if (r.blockers[0] === 'audience') return false; // never show adult courses to a child or kids courses to an adult
+      if (r.blockers[0] === 'budget' && !p.includeAboveBudget && cap !== null && r.course.fee > cap * 1.5) return false; // only genuinely near fees
+      return true;
+    }).sort(function (a, b) { return b.score.total - a.score.total; }).slice(0, 3)
       .map(function (r) { var o = toOption(r, 'NEAR_MISS'); o.blockedBy = r.blockers[0]; o.blockReason = r.constraints.filter(function (c) { return c.status === STATUS.NO; })[0].params; return o; });
+    var baseline = rows.filter(function (r) { return r.eligible; }).length;
+    // every "would open N" figure is computed by re-running eligibility with the changed answer, never by counting blockers
+    var opens = function (patch) { return Math.max(0, evaluateAll(Object.assign({}, p, patch), index).filter(function (r) { return r.eligible; }).length - baseline); };
     var suggestions = [];
     if (counts.budget) {
-      var nextBand = nextBudgetBand(p.budget, index.bands);
-      var opened = rows.filter(function (r) { return r.onlyBudgetBlocks && nextBand && r.course.fee <= nextBand.max; }).length;
-      suggestions.push({ code: 'RAISE_BUDGET', nextBand: nextBand ? nextBand.id : null, opens: opened, cheapestBlocked: Math.min.apply(null, rows.filter(function (r) { return r.onlyBudgetBlocks; }).map(function (r) { return r.course.fee; }).concat([Infinity])) });
+      var budgetOnly = rows.filter(function (r) { return r.onlyBudgetBlocks; }).map(function (r) { return r.course.fee; });
+      var cheapest = budgetOnly.length ? Math.min.apply(null, budgetOnly) : null;
+      var target = null, patch = null;
+      if (p.budget.kind === 'band') { var nb = nextBudgetBand(p.budget, index.bands); if (nb) { target = nb.max == null ? (cheapest || nb.min) : nb.max; patch = { budget: { kind: 'band', band: nb.id, min: nb.min || 0, max: nb.max == null ? Infinity : nb.max } }; } }
+      else if (p.budget.kind === 'custom' && cheapest !== null) { target = cheapest; patch = { budget: { kind: 'custom', min: 0, max: cheapest } }; }
+      if (patch && cheapest !== null) { var n = opens(patch); if (n > 0) suggestions.push({ code: 'RAISE_BUDGET', target: target, opens: n, cheapestBlocked: cheapest }); }
     }
-    if (counts.mode && p.mode === 'classroom') suggestions.push({ code: 'TRY_ONLINE', opens: rows.filter(function (r) { return r.blockers.length === 1 && r.blockers[0] === 'mode'; }).length });
-    if (counts.device) suggestions.push({ code: 'DEVICE_ACCESS', opens: rows.filter(function (r) { return r.blockers.length === 1 && r.blockers[0] === 'device'; }).length });
-    if (counts.coding) suggestions.push({ code: 'CODING_OPTIONAL', opens: rows.filter(function (r) { return r.blockers.length === 1 && r.blockers[0] === 'coding'; }).length });
+    if ((counts.mode || counts.location) && p.mode === 'classroom') { var n1 = opens({ mode: 'online', city: null }); if (n1 > 0) suggestions.push({ code: 'TRY_ONLINE', opens: n1 }); }
+    if (counts.device) { var n2 = opens({ device: 'laptop' }); if (n2 > 0) suggestions.push({ code: 'DEVICE_ACCESS', opens: n2 }); }
+    if (counts.coding) { var n3 = opens({ coding: 'open' }); if (n3 > 0) suggestions.push({ code: 'CODING_OPTIONAL', opens: n3 }); }
     if (counts.prerequisite) suggestions.push({ code: 'START_WITH_FOUNDATION', courses: uniq([].concat.apply([], rows.filter(function (r) { return has(r.blockers, 'prerequisite'); }).map(function (r) { return [].concat.apply([], r.course.pre); }))).slice(0, 3) });
     suggestions.push({ code: 'TALK_TO_COUNSELLOR' });
     suggestions.push({ code: 'BROWSE_CATALOGUE' });
