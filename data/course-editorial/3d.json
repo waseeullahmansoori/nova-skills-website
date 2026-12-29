@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "3d",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "archviz-mastery": {
+      "simpleDisplayName": "Architectural Visualisation Master (8 months)",
+      "plainExplanation": "Learn to turn building plans into photorealistic 3D images and walkthroughs with 3ds Max, V-Ray and Twinmotion. Needs a powerful computer.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["start_freelancing", "creative_skills"],
+      "interests": ["3d_visualisation"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 4,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Modelled interior from a plan", "Photorealistic exterior render", "Animated walkthrough"],
+      "firstPracticalTask": "Model a simple room from a floor plan",
+      "relationships": { "similar": ["3d-viz-pro"], "foundation": ["3ds-max-cert"], "lowerCost": ["3ds-max-cert", "v-ray-cert", "blender-cert"], "complementary": ["v-ray-cert", "unreal-engine-basics"] },
+      "differenceNote": "Architecture-focused with the industry 3ds Max and V-Ray pipeline. 3D Visualisation Professional uses free Blender and covers products and scenes more broadly."
+    },
+    "3d-viz-pro": {
+      "simpleDisplayName": "3D Visualisation Professional (Blender)",
+      "plainExplanation": "Learn 3D modelling, materials, lighting and rendering with free Blender for products, interiors and visual content. Needs a capable computer with a graphics card.",
+      "primaryCareerGoals": ["get_job", "creative_skills"], "secondaryCareerGoals": ["start_freelancing", "change_career", "become_creator"],
+      "interests": ["3d_visualisation", "motion_graphics"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 4,
+      "audiences": ["college_student", "graduate", "creator", "freelancer"],
+      "practicalTasks": ["Product visualisation renders", "Interior scene", "Short 3D animation"],
+      "firstPracticalTask": "Model and render a simple product",
+      "relationships": { "similar": ["archviz-mastery", "blender-cert"], "foundation": ["blender-cert"], "lowerCost": ["blender-cert"], "complementary": ["adobe-photoshop", "davinci-resolve"] },
+      "differenceNote": "Free software and broader subjects than the architecture master programme; Blender 3D Modeling is the 8-week starter version."
+    },
+    "ai-jewellery-design-cad-pro": {
+      "simpleDisplayName": "Jewellery Design & 3D CAD",
+      "plainExplanation": "Learn to design jewellery pieces in 3D CAD software (Rhino, MatrixGold) ready for manufacturing, with AI-assisted concepting.",
+      "primaryCareerGoals": ["get_job", "start_business"], "secondaryCareerGoals": ["start_freelancing", "change_career", "creative_skills"],
+      "interests": ["3d_visualisation", "graphic_design"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 4,
+      "audiences": ["graduate", "business_owner", "working_professional"],
+      "practicalTasks": ["Ring and pendant CAD models", "Manufacturing-ready files", "Rendered jewellery catalogue"],
+      "firstPracticalTask": "Model a simple band ring in Rhino",
+      "relationships": { "complementary": ["adobe-photoshop", "blender-cert"] },
+      "differenceNote": "A specialised manufacturing-design path; the curriculum notes the computer must be able to run Rhino 3D and that no prior jewellery or CAD experience is needed."
+    },
+    "blender-cert": {
+      "simpleDisplayName": "Blender 3D Modeling & Rendering",
+      "plainExplanation": "Learn the free Blender software to model objects, apply materials and render images.",
+      "primaryCareerGoals": ["creative_skills", "explore_options"], "secondaryCareerGoals": ["start_freelancing", "get_job", "become_creator"],
+      "interests": ["3d_visualisation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["college_student", "school_student", "creator", "freelancer"],
+      "practicalTasks": ["Modelled everyday object", "Textured and lit scene", "Rendered product shot"],
+      "firstPracticalTask": "Model a mug with basic tools",
+      "relationships": { "advanced": ["3d-viz-pro"], "complementary": ["unreal-engine-basics", "cinema-4d-cert"] }
+    },
+    "3ds-max-cert": {
+      "simpleDisplayName": "3ds Max Architectural Modeling",
+      "plainExplanation": "Learn to model buildings and interiors in 3ds Max for architectural visualisation.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "creative_skills"],
+      "interests": ["3d_visualisation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Interior model from CAD drawings", "Furnished scene", "Basic rendered views"],
+      "firstPracticalTask": "Model walls and openings from a plan",
+      "relationships": { "advanced": ["v-ray-cert", "archviz-mastery"], "complementary": ["v-ray-cert"] }
+    },
+    "v-ray-cert": {
+      "simpleDisplayName": "V-Ray Rendering & Lighting",
+      "plainExplanation": "Learn to light and render photorealistic images of 3ds Max scenes with V-Ray.",
+      "primaryCareerGoals": ["upgrade_skills", "get_job"], "secondaryCareerGoals": ["start_freelancing"],
+      "interests": ["3d_visualisation"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "intermediate", "codingRequirement": "none", "technicalDifficulty": 4,
+      "audiences": ["working_professional", "graduate"],
+      "practicalTasks": ["Daylight interior render", "Night exterior with artificial lighting", "Final render post-production"],
+      "firstPracticalTask": "Set up a camera and sun light in a sample scene",
+      "requiresExistingSkill": true,
+      "relationships": { "foundation": ["3ds-max-cert"], "advanced": ["archviz-mastery"] },
+      "differenceNote": "Curriculum requires working 3ds Max knowledge or completion of 3ds Max Architectural Modeling & Visualization first."
+    },
+    "cinema-4d-cert": {
+      "simpleDisplayName": "Cinema 4D Motion Graphics",
+      "plainExplanation": "Learn to create 3D motion graphics and product animations in Cinema 4D.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "get_job"],
+      "interests": ["motion_graphics", "3d_visualisation"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["creator", "freelancer", "college_student"],
+      "practicalTasks": ["3D logo animation", "Product turntable animation", "Abstract motion piece"],
+      "firstPracticalTask": "Animate a simple 3D object along a path",
+      "relationships": { "similar": ["after-effects", "blender-cert"], "complementary": ["after-effects", "motion-graphics-essentials"] },
+      "differenceNote": "Basic animation or design knowledge is recommended (curriculum)."
+    },
+    "unreal-engine-basics": {
+      "simpleDisplayName": "Unreal Engine 5 Fundamentals",
+      "plainExplanation": "Learn to build and light real-time 3D environments in Unreal Engine 5.",
+      "primaryCareerGoals": ["explore_options", "creative_skills"], "secondaryCareerGoals": ["get_job", "upgrade_skills"],
+      "interests": ["3d_visualisation"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "optional", "technicalDifficulty": 4,
+      "audiences": ["college_student", "graduate", "creator"],
+      "practicalTasks": ["Real-time environment", "Lit and textured scene", "Cinematic sequence"],
+      "firstPracticalTask": "Build a small scene from Fab assets",
+      "relationships": { "foundation": ["blender-cert"], "complementary": ["archviz-mastery", "3d-viz-pro"] },
+      "differenceNote": "Basic 3D concepts are recommended first (curriculum); Blueprints visual scripting replaces coding."
+    }
+  }
+}

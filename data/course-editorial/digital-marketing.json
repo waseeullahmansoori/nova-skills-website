@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "digital-marketing",
+  "reviewedOn": "2026-12-30",
+  "reviewedBy": "Phase 04 editorial classification (course title, role, curriculum prerequisites, tools, target audience); evidence state EDITORIAL_CLASSIFICATION unless stated",
+  "courses": {
+    "dm-mastery": {
+      "simpleDisplayName": "AI Digital Marketing Strategist (6-month career programme)",
+      "plainExplanation": "Learn to plan, run and measure complete marketing campaigns across search, social, ads, websites and email, then lead strategy for a business.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["start_freelancing", "grow_business", "start_business"],
+      "interests": ["digital_marketing", "paid_ads", "seo_search", "social_media", "data_analytics"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["graduate", "college_student", "working_professional", "business_owner"],
+      "practicalTasks": ["Plan a multi-channel campaign for a real business", "Build and measure Google and Meta ad campaigns", "Set up GA4 and Tag Manager tracking"],
+      "firstPracticalTask": "Research a target audience and competitors for a chosen business",
+      "relationships": { "similar": ["dm-professional", "performance-marketing-specialist"], "foundation": ["dm-professional"], "complementary": ["seo-geo", "google-analytics-ga4"], "nextSteps": ["freelancing-client-acquisition-professional", "agency-building"] },
+      "differenceNote": "Longer and deeper than the 3-month Specialist: adds strategy, advanced paid media, analytics and a larger portfolio. Choose the Specialist if you want job-ready execution skills sooner at a lower fee."
+    },
+    "dm-professional": {
+      "simpleDisplayName": "AI Digital Marketing Specialist (3-month programme)",
+      "plainExplanation": "Learn to run the day-to-day digital marketing of a business: SEO basics, social content, Google and Meta ads set-up, a landing page and analytics.",
+      "primaryCareerGoals": ["get_job", "start_freelancing"], "secondaryCareerGoals": ["grow_business", "change_career", "work_from_home"],
+      "interests": ["digital_marketing", "social_media", "paid_ads", "seo_search"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["graduate", "college_student", "business_owner", "homemaker"],
+      "practicalTasks": ["SEO audit and keyword map", "14-day social media content campaign", "Draft Google Search and Meta lead campaigns"],
+      "firstPracticalTask": "Build buyer personas and a competitor campaign review",
+      "relationships": { "similar": ["dm-mastery", "performance-marketing-specialist"], "advanced": ["dm-mastery"], "lowerCost": ["social-media-marketing", "google-ads", "meta-ads"], "complementary": ["google-analytics-ga4", "content-marketing"], "nextSteps": ["performance-marketing-specialist", "seo-geo"] },
+      "differenceNote": "Covers every main channel at an execution level. Choose Performance Marketing if you only want paid advertising in depth; choose the Strategist programme if you want the full six-month career path."
+    },
+    "performance-marketing-specialist": {
+      "simpleDisplayName": "Performance Marketing (paid ads) Specialist",
+      "plainExplanation": "Learn how to plan, run and measure paid advertising campaigns on Google and Meta so every rupee spent can be tracked.",
+      "primaryCareerGoals": ["get_job", "start_freelancing"], "secondaryCareerGoals": ["grow_business", "upgrade_skills"],
+      "interests": ["paid_ads", "digital_marketing", "data_analytics"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["graduate", "working_professional", "business_owner", "freelancer"],
+      "practicalTasks": ["Full-funnel Google Ads account structure", "Meta conversion campaigns with pixel events", "Performance reporting dashboard"],
+      "firstPracticalTask": "Map a customer funnel and define campaign goals",
+      "relationships": { "similar": ["dm-professional", "google-ads", "meta-ads"], "foundation": ["google-ads", "meta-ads"], "lowerCost": ["google-ads", "meta-ads"], "complementary": ["google-analytics-ga4", "ecommerce-growth-marketing-specialist"] },
+      "differenceNote": "Paid advertising only, in depth. The AI Digital Marketing Specialist covers ads more briefly alongside SEO, social and content."
+    },
+    "ecommerce-growth-marketing-specialist": {
+      "simpleDisplayName": "E-Commerce & Growth Marketing Specialist",
+      "plainExplanation": "Learn to market an online store: product feeds, shopping ads, retention campaigns and growth measurement.",
+      "primaryCareerGoals": ["get_job", "grow_business"], "secondaryCareerGoals": ["start_business", "start_freelancing", "upgrade_skills"],
+      "interests": ["ecommerce", "digital_marketing", "paid_ads"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["working_professional", "business_owner", "graduate"],
+      "practicalTasks": ["Shopping campaign with Merchant Center feed", "Retention and email flows for a store", "Growth dashboard"],
+      "firstPracticalTask": "Audit an online store's marketing funnel",
+      "relationships": { "similar": ["performance-marketing-specialist", "ecommerce-mastery"], "foundation": ["dm-professional", "shopify-cert"], "complementary": ["shopify-cert", "woocommerce-cert", "email-marketing"] },
+      "differenceNote": "Marketing for stores that already exist. E-Commerce Website Mastery (No-Code Academy) is about building the store itself."
+    },
+    "google-ads": {
+      "simpleDisplayName": "Google Ads (single platform)",
+      "plainExplanation": "Learn to set up, manage and report Google search and performance campaigns.",
+      "primaryCareerGoals": ["upgrade_skills", "start_freelancing"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["paid_ads", "digital_marketing"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["business_owner", "freelancer", "working_professional", "graduate"],
+      "practicalTasks": ["Search campaign build with keyword match types", "Negative keyword and bidding plan", "Campaign performance report"],
+      "firstPracticalTask": "Keyword research for a local business",
+      "relationships": { "similar": ["meta-ads"], "advanced": ["performance-marketing-specialist"], "complementary": ["google-analytics-ga4", "meta-ads"] }
+    },
+    "meta-ads": {
+      "simpleDisplayName": "Meta (Facebook & Instagram) Ads",
+      "plainExplanation": "Learn to run Facebook and Instagram ad campaigns that collect leads and sales, and read the results.",
+      "primaryCareerGoals": ["upgrade_skills", "start_freelancing"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["paid_ads", "social_media", "digital_marketing"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["business_owner", "freelancer", "working_professional", "graduate"],
+      "practicalTasks": ["Lead-generation campaign with instant forms", "Audience and creative tests", "Events Manager set-up"],
+      "firstPracticalTask": "Set up Meta Business Suite for a sample business",
+      "relationships": { "similar": ["google-ads"], "advanced": ["performance-marketing-specialist"], "complementary": ["social-media-marketing", "canva-pro"] }
+    },
+    "seo-geo": {
+      "simpleDisplayName": "SEO & AI Search Optimisation",
+      "plainExplanation": "Learn how people discover websites through Google and AI search, and how to make a site appear for the right searches.",
+      "primaryCareerGoals": ["get_job", "start_freelancing"], "secondaryCareerGoals": ["grow_business", "upgrade_skills", "work_from_home"],
+      "interests": ["seo_search", "digital_marketing", "data_analytics"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "optional", "technicalDifficulty": 3,
+      "audiences": ["graduate", "freelancer", "working_professional", "business_owner"],
+      "practicalTasks": ["Technical and on-page SEO audit", "Keyword and content plan", "AI-search readiness checklist for a site"],
+      "firstPracticalTask": "Run a site crawl and read the Search Console data",
+      "relationships": { "similar": ["local-seo", "google-search-console"], "lowerCost": ["local-seo", "google-search-console"], "complementary": ["content-marketing", "google-analytics-ga4"], "advanced": ["dm-mastery"] },
+      "differenceNote": "Complete SEO including technical and AI search. Local SEO is only Google Business Profile and map visibility; Search Console is reporting only."
+    },
+    "social-media-marketing": {
+      "simpleDisplayName": "Social Media Marketing & Growth",
+      "plainExplanation": "Learn to plan content, grow pages and read insights on Instagram, Facebook and LinkedIn without paid ads.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["get_job", "grow_business", "become_creator"],
+      "interests": ["social_media", "digital_marketing", "ai_content_creation"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "college_student", "business_owner", "creator"],
+      "practicalTasks": ["30-day content calendar", "Page growth and insights report", "Canva creatives for a brand"],
+      "firstPracticalTask": "Audit a business's social media pages",
+      "relationships": { "similar": ["content-marketing", "short-video-strategy"], "advanced": ["dm-professional"], "complementary": ["canva-pro", "meta-ads", "reels-editing"] }
+    },
+    "content-marketing": {
+      "simpleDisplayName": "AI-Powered Content Marketing",
+      "plainExplanation": "Learn to plan and write blogs, web copy and content campaigns with AI help, and measure what works.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["digital_marketing", "ai_content_creation", "seo_search"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "graduate", "freelancer", "business_owner"],
+      "practicalTasks": ["Content strategy and calendar", "SEO blog articles published on WordPress", "Content performance report"],
+      "firstPracticalTask": "Write and structure one search-friendly article",
+      "relationships": { "similar": ["social-media-marketing", "seo-geo"], "complementary": ["seo-geo", "email-marketing"], "advanced": ["dm-professional"] }
+    },
+    "email-marketing": {
+      "simpleDisplayName": "Email Marketing & Automation",
+      "plainExplanation": "Learn to build email lists, newsletters and automated welcome sequences for a business.",
+      "primaryCareerGoals": ["upgrade_skills", "grow_business"], "secondaryCareerGoals": ["start_freelancing", "work_from_home", "get_job"],
+      "interests": ["digital_marketing", "business_automation"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["business_owner", "freelancer", "working_professional", "homemaker"],
+      "practicalTasks": ["Newsletter template and campaign", "Automated welcome sequence", "List segmentation and report"],
+      "firstPracticalTask": "Set up a mailing list and sign-up form",
+      "relationships": { "complementary": ["content-marketing", "ai-automation-n8n", "ecommerce-growth-marketing-specialist"], "advanced": ["dm-professional"] }
+    },
+    "google-analytics-ga4": {
+      "simpleDisplayName": "Google Analytics 4 & Tag Manager",
+      "plainExplanation": "Learn to measure what visitors do on a website and build reports marketers and owners can act on.",
+      "primaryCareerGoals": ["upgrade_skills", "get_job"], "secondaryCareerGoals": ["start_freelancing"],
+      "interests": ["data_analytics", "digital_marketing", "seo_search"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "light", "technicalDifficulty": 3,
+      "audiences": ["working_professional", "graduate", "freelancer"],
+      "practicalTasks": ["GA4 property and event set-up", "Tag Manager container with conversion tags", "Looker Studio dashboard"],
+      "firstPracticalTask": "Install GA4 on a practice website",
+      "relationships": { "similar": ["google-search-console"], "complementary": ["google-ads", "seo-geo", "performance-marketing-specialist"] }
+    },
+    "google-search-console": {
+      "simpleDisplayName": "Google Search Console & SEO Reporting",
+      "plainExplanation": "Learn to read Google's own data about a website's search performance and turn it into SEO reports.",
+      "primaryCareerGoals": ["upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "get_job"],
+      "interests": ["seo_search", "data_analytics"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["working_professional", "freelancer", "business_owner"],
+      "practicalTasks": ["Search Console set-up and verification", "Monthly SEO report in Looker Studio", "Indexing and page-speed issue list"],
+      "firstPracticalTask": "Verify a website in Search Console and read its queries",
+      "relationships": { "advanced": ["seo-geo"], "complementary": ["google-analytics-ga4", "local-seo"] }
+    },
+    "local-seo": {
+      "simpleDisplayName": "Local SEO & Google Business Profile",
+      "plainExplanation": "Learn to make a local business show up on Google Maps and local searches.",
+      "primaryCareerGoals": ["grow_business", "start_freelancing"], "secondaryCareerGoals": ["work_from_home", "upgrade_skills"],
+      "interests": ["seo_search", "digital_marketing"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["business_owner", "freelancer", "homemaker"],
+      "practicalTasks": ["Google Business Profile optimisation", "Local citation and review plan", "Local ranking report"],
+      "firstPracticalTask": "Audit a local business on Google Maps",
+      "relationships": { "advanced": ["seo-geo"], "complementary": ["google-search-console", "social-media-marketing"] }
+    },
+    "youtube-marketing": {
+      "simpleDisplayName": "YouTube Marketing & Channel Growth",
+      "plainExplanation": "Learn to grow a YouTube channel for a brand or business with strategy, publishing and analytics.",
+      "primaryCareerGoals": ["become_creator", "grow_business"], "secondaryCareerGoals": ["start_freelancing", "get_job"],
+      "interests": ["youtube_content", "social_media", "digital_marketing"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "business_owner", "college_student"],
+      "practicalTasks": ["Channel strategy and content calendar", "Video SEO and thumbnails plan", "Analytics review"],
+      "firstPracticalTask": "Audit a channel in YouTube Studio",
+      "relationships": { "similar": ["youtube-seo", "youtube-mastery"], "advanced": ["youtube-mastery"], "complementary": ["thumbnail-design", "reels-editing"] },
+      "differenceNote": "Business-side channel marketing. YouTube SEO is a shorter course on discovery and analytics only; YouTube Growth Professional (Creator Academy) is the full creator programme including production."
+    }
+  }
+}

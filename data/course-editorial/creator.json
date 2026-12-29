@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "creator",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "youtube-mastery": {
+      "simpleDisplayName": "YouTube Growth & Content Strategy Professional (5 months)",
+      "plainExplanation": "Learn to plan, produce, edit and grow a YouTube channel as a creator or for a brand, from strategy to analytics.",
+      "primaryCareerGoals": ["become_creator"], "secondaryCareerGoals": ["start_business", "start_freelancing", "grow_business"],
+      "interests": ["youtube_content", "video_editing", "social_media"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["creator", "college_student", "business_owner"],
+      "practicalTasks": ["Channel strategy and brand", "Produced and edited videos", "Growth analytics review"],
+      "firstPracticalTask": "Define your channel niche and first ten video ideas",
+      "relationships": { "similar": ["content-creator-pro", "youtube-marketing"], "lowerCost": ["youtube-seo", "youtube-marketing", "thumbnail-design"], "complementary": ["thumbnail-design", "adobe-premiere-pro", "short-video-strategy"] },
+      "differenceNote": "The full creator programme including production. YouTube Marketing (Digital Marketing Academy, 6 weeks) is the business-side channel course; YouTube SEO is discovery and analytics only."
+    },
+    "content-creator-pro": {
+      "simpleDisplayName": "Content Creator Professional (4 months)",
+      "plainExplanation": "Learn to create brand and social video content across platforms: planning, shooting basics, editing and publishing.",
+      "primaryCareerGoals": ["become_creator", "start_freelancing"], "secondaryCareerGoals": ["work_from_home", "grow_business"],
+      "interests": ["social_media", "video_editing", "ai_content_creation"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["creator", "college_student", "freelancer", "homemaker"],
+      "practicalTasks": ["Multi-platform content series", "Edited brand videos", "Creator portfolio"],
+      "firstPracticalTask": "Plan a week of content for one platform",
+      "relationships": { "similar": ["youtube-mastery", "short-video-strategy"], "lowerCost": ["reels-editing", "short-video-strategy"], "complementary": ["canva-pro", "personal-branding"] },
+      "differenceNote": "Multi-platform brand content; YouTube Growth Professional is YouTube-specific and longer."
+    },
+    "youtube-seo": {
+      "simpleDisplayName": "YouTube SEO & Channel Analytics",
+      "plainExplanation": "Learn how YouTube decides which videos to show and how to use titles, tags and analytics to get discovered.",
+      "primaryCareerGoals": ["become_creator", "upgrade_skills"], "secondaryCareerGoals": ["grow_business", "start_freelancing"],
+      "interests": ["youtube_content", "seo_search"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "business_owner", "college_student"],
+      "practicalTasks": ["Keyword and title plan", "Analytics review report", "Optimised video metadata set"],
+      "firstPracticalTask": "Analyse one channel's traffic sources",
+      "relationships": { "similar": ["youtube-marketing"], "advanced": ["youtube-mastery"], "complementary": ["thumbnail-design"] }
+    },
+    "thumbnail-design": {
+      "simpleDisplayName": "YouTube Thumbnail Design",
+      "plainExplanation": "Learn to design thumbnails that get clicks and test them properly.",
+      "primaryCareerGoals": ["become_creator", "start_freelancing"], "secondaryCareerGoals": ["creative_skills", "work_from_home"],
+      "interests": ["youtube_content", "graphic_design"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "freelancer", "college_student"],
+      "practicalTasks": ["Thumbnail set for a channel", "A/B test plan", "Template system"],
+      "firstPracticalTask": "Redesign a weak thumbnail",
+      "relationships": { "complementary": ["youtube-seo", "adobe-photoshop", "canva-pro"], "advanced": ["youtube-mastery"] }
+    },
+    "podcast-production": {
+      "simpleDisplayName": "Podcast Production",
+      "plainExplanation": "Learn to record, edit and publish a podcast with free tools.",
+      "primaryCareerGoals": ["become_creator"], "secondaryCareerGoals": ["start_business", "creative_skills"],
+      "interests": ["podcasting", "youtube_content"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "working_professional", "business_owner"],
+      "practicalTasks": ["Pilot episode", "Edited episode with intro and music", "Published show on Spotify and YouTube"],
+      "firstPracticalTask": "Record and clean up a two-minute voice track",
+      "relationships": { "complementary": ["personal-branding", "public-speaking", "youtube-seo"] }
+    },
+    "personal-branding": {
+      "simpleDisplayName": "Personal Branding & Thought Leadership",
+      "plainExplanation": "Learn to build a professional presence around a skill or interest you already have, mainly on LinkedIn.",
+      "primaryCareerGoals": ["upgrade_skills", "start_freelancing"], "secondaryCareerGoals": ["get_job", "become_creator", "grow_business"],
+      "interests": ["personal_branding", "social_media", "communication"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "freelancer", "graduate", "business_owner"],
+      "practicalTasks": ["Positioning statement", "30-day content plan", "Published posts and engagement review"],
+      "firstPracticalTask": "Write your positioning in one sentence",
+      "requiresExistingSkill": true,
+      "relationships": { "similar": ["linkedin-optimisation"], "foundation": ["linkedin-optimisation"], "complementary": ["public-speaking", "podcast-production"] },
+      "differenceNote": "Curriculum expects a genuine skill, interest or field to build the brand around. LinkedIn Profile Optimisation is the shorter profile-only course."
+    },
+    "short-video-strategy": {
+      "simpleDisplayName": "Short-Form Video Strategy",
+      "plainExplanation": "Learn to plan short videos for Reels, Shorts and TikTok-style platforms that grow an account, without heavy editing.",
+      "primaryCareerGoals": ["become_creator", "grow_business"], "secondaryCareerGoals": ["start_freelancing", "work_from_home"],
+      "interests": ["social_media", "youtube_content", "video_editing"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "business_owner", "college_student", "homemaker"],
+      "practicalTasks": ["Content pillars and hooks library", "30-day short-video calendar", "Performance review"],
+      "firstPracticalTask": "Script three hooks for one idea",
+      "relationships": { "similar": ["reels-editing", "social-media-marketing"], "complementary": ["reels-editing", "content-creator-pro"] },
+      "differenceNote": "Strategy, not editing; Reels & Shorts Editing teaches the editing itself."
+    }
+  }
+}

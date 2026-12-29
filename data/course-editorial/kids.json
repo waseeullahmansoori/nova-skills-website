@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "kids",
+  "reviewedOn": "2026-12-30",
+  "notes": "All Kids Tech Academy courses are for children with guardian consent. The advisor only surfaces them for the 'course for my child' goal or a school-student profile; it never asserts a single age range (owner confirmation item 20) and quotes the curriculum's own age statement where one exists.",
+  "courses": {
+    "kids-mastery": {
+      "simpleDisplayName": "Future Tech Kids Mastery (8 months)",
+      "plainExplanation": "A long programme for children covering coding with Scratch and Python, robotics with micro:bit and AI basics through projects.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding", "programming", "artificial_intelligence"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 2,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Scratch games", "Python projects", "micro:bit inventions"],
+      "firstPracticalTask": "Build a first animated story in Scratch",
+      "relationships": { "similar": ["young-coders"], "lowerCost": ["young-coders", "scratch-programming", "python-for-kids"], "foundation": ["scratch-programming"] },
+      "differenceNote": "The widest kids programme (coding, robotics and AI). Young Coders (4 months) is coding only; the 6–8 week courses cover one topic each. Curriculum states age 9–16 with guardian consent."
+    },
+    "young-coders": {
+      "simpleDisplayName": "Young Coders Program (4 months)",
+      "plainExplanation": "Children learn to code step by step: Scratch first, then beginner Python, by building games and projects.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding", "programming"],
+      "learningType": "foundation", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 2,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Scratch game", "MakeCode Arcade game", "First Python programs"],
+      "firstPracticalTask": "Make a sprite move and react in Scratch",
+      "relationships": { "similar": ["kids-mastery"], "advanced": ["kids-mastery"], "lowerCost": ["scratch-programming", "python-for-kids"], "complementary": ["web-design-for-kids"] },
+      "differenceNote": "Curriculum states the child should be comfortable reading; not for children under 8."
+    },
+    "scratch-programming": {
+      "simpleDisplayName": "Scratch Programming & Game Creation",
+      "plainExplanation": "Children create games and animations with drag-and-drop blocks, learning how programs think.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "light", "technicalDifficulty": 1,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Animated story", "Two-player game", "Quiz app"],
+      "firstPracticalTask": "Animate a character with blocks",
+      "relationships": { "advanced": ["python-for-kids", "young-coders"], "complementary": ["ai-for-kids"] },
+      "differenceNote": "Curriculum notes it is not for older teenagers who want text-based coding; see Python for Kids."
+    },
+    "python-for-kids": {
+      "simpleDisplayName": "Python for Kids",
+      "plainExplanation": "Children learn real text-based coding in Python through creative projects and turtle graphics.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding", "programming"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "core", "technicalDifficulty": 2,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Turtle drawings", "Text adventure game", "Mini calculator"],
+      "firstPracticalTask": "Draw a shape with Python turtle",
+      "relationships": { "foundation": ["scratch-programming"], "advanced": ["young-coders", "kids-mastery"] },
+      "differenceNote": "Curriculum notes children under 10 who need block coding should start with Scratch."
+    },
+    "ai-for-kids": {
+      "simpleDisplayName": "AI Literacy for Kids",
+      "plainExplanation": "Children learn what AI is, train simple models with Teachable Machine and discuss using AI responsibly.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding", "artificial_intelligence"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Image classifier with Teachable Machine", "AI ethics poster", "Simple AI-powered project"],
+      "firstPracticalTask": "Train a model to recognise two objects",
+      "relationships": { "complementary": ["scratch-programming", "robotics-basics"], "advanced": ["kids-mastery"] }
+    },
+    "robotics-basics": {
+      "simpleDisplayName": "Robotics with micro:bit",
+      "plainExplanation": "Children build small inventions with the micro:bit board, sensors and block code.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "light", "technicalDifficulty": 2,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Step counter", "Light-controlled night lamp", "Mini robot project"],
+      "firstPracticalTask": "Make the micro:bit display a name and a heart",
+      "equipmentNote": "Curriculum tools include a BBC micro:bit board and breadboard components; whether hardware is provided or purchased needs business confirmation.",
+      "relationships": { "complementary": ["scratch-programming", "ai-for-kids"], "advanced": ["kids-mastery"] }
+    },
+    "web-design-for-kids": {
+      "simpleDisplayName": "Web Design for Kids",
+      "plainExplanation": "Children build their first web pages with HTML and CSS.",
+      "primaryCareerGoals": ["learn_for_kids"], "secondaryCareerGoals": [],
+      "interests": ["kids_coding", "web_development"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 1,
+      "audiences": ["child"], "forChildren": true,
+      "practicalTasks": ["Personal web page", "Hobby website with images", "Styled multi-page site"],
+      "firstPracticalTask": "Write a page with a heading, picture and favourite things",
+      "relationships": { "complementary": ["scratch-programming", "young-coders"], "advanced": ["html-css"] }
+    }
+  }
+}

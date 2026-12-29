@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "ai",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "ai-mastery": {
+      "simpleDisplayName": "AI Solutions Engineering (9-month career programme)",
+      "plainExplanation": "Learn to build AI-powered applications and agents with Python, APIs and modern AI tooling. This is a coding programme.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["learn_ai_automation", "start_freelancing", "start_business"],
+      "interests": ["artificial_intelligence", "programming", "business_automation"],
+      "learningType": "career_programme", "beginnerSuitability": "basic_knowledge", "codingRequirement": "core", "technicalDifficulty": 5,
+      "audiences": ["graduate", "working_professional", "college_student"],
+      "practicalTasks": ["Python applications calling AI APIs", "Agentic workflows with tools and safety checks", "Deployed AI product prototype"],
+      "firstPracticalTask": "Set up Python, Git and your first AI API call",
+      "relationships": { "similar": ["ai-assisted-full-stack-web-development"], "foundation": ["python-developer", "ai-agents-fundamentals"], "lowerCost": ["ai-agents-fundamentals", "ai-automation-n8n"], "complementary": ["python-developer"] },
+      "differenceNote": "The only AI programme where coding is the core skill. AI for Business and AI Automation with n8n reach similar outcomes for business workflows without programming."
+    },
+    "ai-productivity": {
+      "simpleDisplayName": "AI Productivity Professional",
+      "plainExplanation": "Learn to use ChatGPT, Claude, Gemini and Copilot to do office work, documents, research and presentations faster.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["learn_ai_automation", "get_job", "work_from_home"],
+      "interests": ["artificial_intelligence", "ai_content_creation", "office_administration"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "graduate", "homemaker", "business_owner"],
+      "practicalTasks": ["AI-assisted document and report workflows", "Custom GPT or assistant for a repeat task", "Presentation and data analysis with AI"],
+      "firstPracticalTask": "Write effective prompts for a real work task",
+      "relationships": { "similar": ["chatgpt-mastery", "ai-for-business-pro"], "lowerCost": ["chatgpt-mastery", "prompt-engineering", "gemini-mastery", "claude-productivity"], "complementary": ["microsoft-copilot", "office-pro"], "advanced": ["ai-for-business-pro"] },
+      "differenceNote": "Broader and longer than the single-tool AI courses (ChatGPT, Gemini, Claude); it covers several assistants and workplace workflows together."
+    },
+    "ai-for-business-pro": {
+      "simpleDisplayName": "AI for Business Professional",
+      "plainExplanation": "Learn to connect tools like n8n, CRM and Airtable so business tasks run automatically, and use AI across a business.",
+      "primaryCareerGoals": ["grow_business", "learn_ai_automation"], "secondaryCareerGoals": ["start_business", "get_job", "upgrade_skills", "start_freelancing"],
+      "interests": ["business_automation", "artificial_intelligence", "business_operations"],
+      "learningType": "professional", "beginnerSuitability": "basic_knowledge", "codingRequirement": "optional", "technicalDifficulty": 3,
+      "audiences": ["business_owner", "working_professional", "freelancer", "graduate"],
+      "practicalTasks": ["Lead-capture to CRM automation", "AI assistant for customer enquiries", "Operations dashboard in Airtable"],
+      "firstPracticalTask": "Map one repetitive business process and automate its first step",
+      "relationships": { "similar": ["ai-automation-n8n", "ai-productivity"], "lowerCost": ["ai-automation-n8n"], "foundation": ["ai-automation-n8n"], "complementary": ["email-marketing", "notion-cert"] },
+      "differenceNote": "Business-wide AI adoption with automation. AI Automation with n8n is the shorter, tool-focused version; AI Solutions Engineering is the coding path."
+    },
+    "prompt-engineering": {
+      "simpleDisplayName": "Prompt Engineering & AI Output Checking",
+      "plainExplanation": "Learn to write clear instructions for AI tools and judge whether their answers are reliable.",
+      "primaryCareerGoals": ["learn_ai_automation", "upgrade_skills"], "secondaryCareerGoals": ["workplace_productivity", "explore_options"],
+      "interests": ["artificial_intelligence", "ai_content_creation"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["college_student", "working_professional", "graduate", "homemaker"],
+      "practicalTasks": ["Prompt library for real tasks", "Output evaluation checklist", "Comparison of ChatGPT, Claude and Gemini answers"],
+      "firstPracticalTask": "Rewrite a vague prompt into a precise one and compare results",
+      "relationships": { "advanced": ["ai-productivity", "ai-agents-fundamentals"], "complementary": ["chatgpt-mastery", "ai-research-tools"] }
+    },
+    "ai-automation-n8n": {
+      "simpleDisplayName": "AI Automation with n8n",
+      "plainExplanation": "Learn how to connect apps such as Gmail, Sheets and AI tools so repetitive business tasks run automatically, without writing code.",
+      "primaryCareerGoals": ["learn_ai_automation", "grow_business"], "secondaryCareerGoals": ["start_freelancing", "upgrade_skills", "get_job"],
+      "interests": ["business_automation", "artificial_intelligence"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "optional", "technicalDifficulty": 3,
+      "audiences": ["business_owner", "working_professional", "freelancer"],
+      "practicalTasks": ["Form-to-Sheet-to-email automation", "AI summarising workflow", "Error handling and scheduling"],
+      "firstPracticalTask": "Build a two-step automation between Gmail and Google Sheets",
+      "relationships": { "similar": ["ai-for-business-pro", "ai-agents-fundamentals"], "advanced": ["ai-for-business-pro"], "complementary": ["google-workspace", "email-marketing"] }
+    },
+    "ai-agents-fundamentals": {
+      "simpleDisplayName": "AI Agents Fundamentals",
+      "plainExplanation": "Learn what AI agents are, how to design one with tools and safety limits, and build simple prototypes with visual builders.",
+      "primaryCareerGoals": ["learn_ai_automation", "explore_options"], "secondaryCareerGoals": ["upgrade_skills", "get_job"],
+      "interests": ["artificial_intelligence", "business_automation"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "optional", "technicalDifficulty": 3,
+      "audiences": ["working_professional", "graduate", "college_student"],
+      "practicalTasks": ["Agent design document", "Prototype agent with tools", "Safety and testing checklist"],
+      "firstPracticalTask": "Compare a chatbot with an agent on one task",
+      "relationships": { "similar": ["ai-automation-n8n"], "advanced": ["ai-mastery"], "foundation": ["prompt-engineering"] }
+    },
+    "chatgpt-mastery": {
+      "simpleDisplayName": "ChatGPT for Work, Research & Data",
+      "plainExplanation": "Learn to use ChatGPT for writing, research, spreadsheets and data analysis in everyday work.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["learn_ai_automation", "work_from_home"],
+      "interests": ["artificial_intelligence", "office_administration", "ai_content_creation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "homemaker", "graduate", "college_student"],
+      "practicalTasks": ["Research brief with sources", "Excel data analysis with ChatGPT", "Document drafting workflow"],
+      "firstPracticalTask": "Turn a messy note into a structured document",
+      "relationships": { "similar": ["gemini-mastery", "claude-productivity"], "advanced": ["ai-productivity"], "complementary": ["prompt-engineering", "microsoft-excel"] }
+    },
+    "gemini-mastery": {
+      "simpleDisplayName": "Gemini & Google Workspace AI",
+      "plainExplanation": "Learn to use Google's Gemini inside Gmail, Docs and Sheets to speed up daily work.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["learn_ai_automation"],
+      "interests": ["artificial_intelligence", "office_administration"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "graduate", "business_owner"],
+      "practicalTasks": ["AI-drafted emails and documents", "Sheet analysis with Gemini", "Meeting notes workflow"],
+      "firstPracticalTask": "Draft and refine an email with Gemini in Gmail",
+      "relationships": { "similar": ["chatgpt-mastery", "claude-productivity", "microsoft-copilot"], "advanced": ["ai-productivity"], "complementary": ["google-workspace"] }
+    },
+    "claude-productivity": {
+      "simpleDisplayName": "Claude for Productivity",
+      "plainExplanation": "Learn to use Claude projects, skills and artifacts to produce documents, analyses and small tools for work.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["learn_ai_automation"],
+      "interests": ["artificial_intelligence", "ai_content_creation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "graduate", "freelancer"],
+      "practicalTasks": ["Project workspace for a real deliverable", "Reusable skill for a repeat task", "Interactive artifact"],
+      "firstPracticalTask": "Set up a Claude project with your own reference material",
+      "relationships": { "similar": ["chatgpt-mastery", "gemini-mastery"], "advanced": ["ai-productivity"], "complementary": ["prompt-engineering"] }
+    },
+    "ai-research-tools": {
+      "simpleDisplayName": "AI Research & Evidence Checking",
+      "plainExplanation": "Learn to research with AI tools and verify facts and sources before using them.",
+      "primaryCareerGoals": ["upgrade_skills", "workplace_productivity"], "secondaryCareerGoals": ["get_job", "explore_options"],
+      "interests": ["artificial_intelligence", "data_analytics"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Research report with verified citations", "Source-quality checklist", "Literature summary with NotebookLM"],
+      "firstPracticalTask": "Fact-check an AI answer against primary sources",
+      "relationships": { "complementary": ["prompt-engineering", "chatgpt-mastery"], "advanced": ["ai-productivity"] }
+    }
+  }
+}

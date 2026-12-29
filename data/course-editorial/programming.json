@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "programming",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "fullstack-foundation": {
+      "simpleDisplayName": "Full Stack Programming Foundation (6 months)",
+      "plainExplanation": "Learn to build complete websites and web apps from scratch with HTML, CSS, JavaScript, TypeScript and a backend. Coding is the core skill.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["start_freelancing", "learn_ai_automation"],
+      "interests": ["web_development", "programming"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 4,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Responsive multi-page website", "Interactive JavaScript application", "Full-stack project with database"],
+      "firstPracticalTask": "Build and publish your first HTML/CSS page",
+      "relationships": { "similar": ["ai-assisted-full-stack-web-development"], "advanced": ["ai-assisted-full-stack-web-development"], "lowerCost": ["html-css", "javascript-cert", "python-developer"], "foundation": ["html-css", "javascript-cert"], "complementary": ["git-github", "sql-basics"] },
+      "differenceNote": "Starts from zero. The AI-Assisted Full Stack programme requires this course or React first and goes to production-ready level."
+    },
+    "python-developer": {
+      "simpleDisplayName": "Python Developer Professional",
+      "plainExplanation": "Learn to program in Python from the beginning and build real applications, APIs and automation scripts.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["learn_ai_automation", "start_freelancing", "upgrade_skills"],
+      "interests": ["programming", "artificial_intelligence", "data_analytics"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 4,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Command-line and automation scripts", "Web API with FastAPI", "Data-handling project"],
+      "firstPracticalTask": "Write your first Python program in VS Code",
+      "relationships": { "similar": ["fullstack-foundation", "javascript-cert"], "advanced": ["ai-mastery"], "complementary": ["sql-basics", "git-github"] },
+      "differenceNote": "Python path (automation, data, AI back-ends). Full Stack Foundation is the JavaScript web path."
+    },
+    "ai-assisted-full-stack-web-development": {
+      "simpleDisplayName": "AI-Assisted Full Stack Web Development (8-month flagship)",
+      "plainExplanation": "An advanced programme for people who already code: build production-grade web applications using AI-assisted development workflows.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "start_business"],
+      "interests": ["web_development", "programming", "artificial_intelligence"],
+      "learningType": "career_programme", "beginnerSuitability": "intermediate", "codingRequirement": "core", "technicalDifficulty": 5,
+      "audiences": ["graduate", "working_professional"],
+      "practicalTasks": ["Production web application", "AI-assisted development workflow", "Deployed portfolio product"],
+      "firstPracticalTask": "Set up a professional TypeScript project with AI tooling",
+      "mandatoryPrerequisiteCourses": [["fullstack-foundation", "react-cert"]],
+      "relationships": { "foundation": ["fullstack-foundation", "react-cert"], "lowerCost": ["fullstack-foundation"], "complementary": ["node-js", "sql-basics"] },
+      "differenceNote": "Requires Full Stack Foundation or React first (curriculum prerequisite). Not for beginners."
+    },
+    "html-css": {
+      "simpleDisplayName": "HTML, CSS & Responsive Web Design",
+      "plainExplanation": "Learn the building blocks of every website and make pages that look right on phones and desktops.",
+      "primaryCareerGoals": ["explore_options", "creative_skills"], "secondaryCareerGoals": ["get_job", "start_freelancing", "upgrade_skills"],
+      "interests": ["web_development", "ui_ux_design"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "core", "technicalDifficulty": 2,
+      "audiences": ["school_student", "college_student", "graduate", "homemaker"],
+      "practicalTasks": ["Personal portfolio page", "Responsive landing page", "Multi-page static site"],
+      "firstPracticalTask": "Write a page with headings, images and links",
+      "relationships": { "advanced": ["javascript-cert", "fullstack-foundation"], "complementary": ["figma-ui-design", "git-github"] },
+      "differenceNote": "The gentlest entry to coding. If you only want to build business websites without code, see the No-Code courses instead."
+    },
+    "javascript-cert": {
+      "simpleDisplayName": "Modern JavaScript & TypeScript",
+      "plainExplanation": "Learn to make web pages interactive and write typed, maintainable JavaScript.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "change_career"],
+      "interests": ["web_development", "programming"],
+      "learningType": "foundation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "core", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Interactive UI components", "Typed utility library", "Browser app with APIs"],
+      "firstPracticalTask": "Add interactivity to an existing HTML page",
+      "relationships": { "foundation": ["html-css"], "advanced": ["react-cert", "node-js", "fullstack-foundation"], "complementary": ["git-github", "rest-apis"] },
+      "differenceNote": "Needs basic HTML and CSS first (curriculum prerequisite)."
+    },
+    "react-cert": {
+      "simpleDisplayName": "React.js Frontend Development",
+      "plainExplanation": "Learn to build modern web app interfaces with React and TypeScript.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing"],
+      "interests": ["web_development", "programming"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "intermediate", "codingRequirement": "core", "technicalDifficulty": 4,
+      "audiences": ["graduate", "working_professional", "college_student"],
+      "practicalTasks": ["Component-based dashboard", "App with routing and state", "Deployed React project"],
+      "firstPracticalTask": "Build a component that renders a list from data",
+      "relationships": { "foundation": ["javascript-cert"], "advanced": ["ai-assisted-full-stack-web-development"], "complementary": ["node-js", "rest-apis"] }
+    },
+    "node-js": {
+      "simpleDisplayName": "Node.js Backend Development",
+      "plainExplanation": "Learn to build the server side of web apps with Node.js, Express and a PostgreSQL database.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing"],
+      "interests": ["web_development", "programming"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "intermediate", "codingRequirement": "core", "technicalDifficulty": 4,
+      "audiences": ["graduate", "working_professional"],
+      "practicalTasks": ["REST API with authentication", "Database-backed service", "Deployed backend"],
+      "firstPracticalTask": "Create a simple Express server with two routes",
+      "relationships": { "foundation": ["javascript-cert"], "complementary": ["react-cert", "sql-basics", "rest-apis"] }
+    },
+    "sql-basics": {
+      "simpleDisplayName": "SQL & Databases",
+      "plainExplanation": "Learn to store, query and report on data with SQL, the language used by most business databases.",
+      "primaryCareerGoals": ["upgrade_skills", "get_job"], "secondaryCareerGoals": ["workplace_productivity"],
+      "interests": ["data_analytics", "programming"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "light", "technicalDifficulty": 2,
+      "audiences": ["graduate", "working_professional", "college_student"],
+      "practicalTasks": ["Relational schema design", "Reporting queries with joins", "Database report pack"],
+      "firstPracticalTask": "Write your first SELECT queries on sample data",
+      "relationships": { "complementary": ["microsoft-excel", "biz-productivity", "node-js", "python-developer"] }
+    },
+    "git-github": {
+      "simpleDisplayName": "Git & GitHub",
+      "plainExplanation": "Learn to save versions of your code and collaborate with others using Git and GitHub.",
+      "primaryCareerGoals": ["upgrade_skills"], "secondaryCareerGoals": ["get_job"],
+      "interests": ["programming", "web_development"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "light", "technicalDifficulty": 2,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Repository with history", "Branch and pull-request workflow", "Published GitHub portfolio"],
+      "firstPracticalTask": "Make your first commit and push it to GitHub",
+      "relationships": { "complementary": ["html-css", "javascript-cert", "python-developer", "fullstack-foundation"] }
+    },
+    "rest-apis": {
+      "simpleDisplayName": "REST APIs",
+      "plainExplanation": "Learn how web apps exchange data through APIs, and how to build and test one.",
+      "primaryCareerGoals": ["upgrade_skills"], "secondaryCareerGoals": ["get_job"],
+      "interests": ["web_development", "programming"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "core", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["API design document", "Express API with Swagger docs", "Postman test collection"],
+      "firstPracticalTask": "Call a public API from Postman and read the response",
+      "mandatoryPrerequisiteCourses": [["javascript-cert"]],
+      "relationships": { "foundation": ["javascript-cert"], "complementary": ["node-js", "react-cert"] },
+      "differenceNote": "Requires JavaScript first (curriculum prerequisite)."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "communication",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "business-english": {
+      "simpleDisplayName": "Business English & Personality Development (6 months)",
+      "plainExplanation": "Improve your English for work and your overall professional confidence over six months of guided practice.",
+      "primaryCareerGoals": ["upgrade_skills", "get_job"], "secondaryCareerGoals": ["change_career", "explore_options"],
+      "interests": ["communication", "job_readiness"],
+      "learningType": "career_programme", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "working_professional", "college_student", "homemaker"],
+      "practicalTasks": ["Recorded presentations and discussions", "Professional emails and reports", "Interview and meeting simulations"],
+      "firstPracticalTask": "Record a short spoken self-introduction",
+      "relationships": { "similar": ["spoken-english-pro", "business-communication"], "lowerCost": ["spoken-english-pro", "spoken-english-cert", "business-communication"], "foundation": ["spoken-english-cert"], "complementary": ["presentation-skills", "soft-skills"] },
+      "differenceNote": "The longest communication programme, combining speaking, writing and personality development. Professional Spoken English (3 months) focuses on speaking only; curriculum recommends basic functional English first."
+    },
+    "spoken-english-pro": {
+      "simpleDisplayName": "Professional Spoken English (3 months)",
+      "plainExplanation": "Practise speaking English confidently for work situations, with regular guided speaking practice. Works on a smartphone.",
+      "primaryCareerGoals": ["upgrade_skills", "get_job"], "secondaryCareerGoals": ["explore_options", "start_freelancing"],
+      "interests": ["communication"],
+      "learningType": "professional", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["college_student", "graduate", "working_professional", "homemaker"],
+      "practicalTasks": ["Daily speaking practice recordings", "Role-plays for work situations", "Final spoken presentation"],
+      "firstPracticalTask": "Describe your day in English for one minute",
+      "relationships": { "similar": ["spoken-english-cert", "business-english"], "foundation": ["spoken-english-cert"], "advanced": ["business-english"], "complementary": ["interview-preparation", "public-speaking"] },
+      "differenceNote": "Curriculum lists a smartphone or PC with a good microphone as sufficient. Spoken English Foundations is the 4-week beginner version; Business English is the 6-month programme."
+    },
+    "spoken-english-cert": {
+      "simpleDisplayName": "Spoken English Foundations (4 weeks)",
+      "plainExplanation": "Start speaking everyday English with simple conversations and guided practice.",
+      "primaryCareerGoals": ["upgrade_skills", "explore_options"], "secondaryCareerGoals": ["get_job"],
+      "interests": ["communication"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["school_student", "college_student", "homemaker", "working_professional"],
+      "practicalTasks": ["Everyday conversation practice", "Voice recordings with feedback", "Short talk about a familiar topic"],
+      "firstPracticalTask": "Introduce yourself in five sentences",
+      "relationships": { "advanced": ["spoken-english-pro", "business-english"], "complementary": ["soft-skills"] }
+    },
+    "business-communication": {
+      "simpleDisplayName": "Business Communication & Workplace Writing",
+      "plainExplanation": "Learn to write clear professional emails, messages and documents for the workplace.",
+      "primaryCareerGoals": ["upgrade_skills", "workplace_productivity"], "secondaryCareerGoals": ["get_job"],
+      "interests": ["communication", "office_administration"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "graduate", "college_student"],
+      "practicalTasks": ["Professional email set", "Meeting notes and reports", "Workplace message templates"],
+      "firstPracticalTask": "Rewrite an unclear email into a clear one",
+      "relationships": { "similar": ["business-english"], "complementary": ["microsoft-word", "soft-skills", "presentation-skills"] }
+    },
+    "presentation-skills": {
+      "simpleDisplayName": "Presentation Skills & Business Storytelling",
+      "plainExplanation": "Learn to plan, design and deliver business presentations that hold attention.",
+      "primaryCareerGoals": ["upgrade_skills", "workplace_productivity"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["communication", "office_administration"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "graduate", "business_owner"],
+      "practicalTasks": ["Storyboarded presentation", "Designed slide deck", "Recorded delivery with feedback"],
+      "firstPracticalTask": "Structure a five-minute talk with one clear message",
+      "relationships": { "similar": ["public-speaking", "microsoft-powerpoint"], "complementary": ["microsoft-powerpoint", "public-speaking"] },
+      "differenceNote": "Business presentations with slides; Public Speaking is about speaking to an audience in general."
+    },
+    "public-speaking": {
+      "simpleDisplayName": "Public Speaking & Audience Engagement",
+      "plainExplanation": "Build confidence speaking in front of people: structure, voice, body language and handling nerves.",
+      "primaryCareerGoals": ["upgrade_skills", "explore_options"], "secondaryCareerGoals": ["become_creator", "get_job"],
+      "interests": ["communication", "personal_branding"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["college_student", "working_professional", "creator"],
+      "practicalTasks": ["Recorded short speeches", "Impromptu speaking practice", "Final talk to a live audience online"],
+      "firstPracticalTask": "Deliver a one-minute talk on camera",
+      "relationships": { "similar": ["presentation-skills"], "complementary": ["spoken-english-pro", "personal-branding"] }
+    },
+    "soft-skills": {
+      "simpleDisplayName": "Workplace Soft Skills",
+      "plainExplanation": "Learn teamwork, time management, feedback and professional behaviour for a first job or a better one.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["workplace_productivity"],
+      "interests": ["communication", "job_readiness"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["Personal productivity system", "Team collaboration exercise", "Feedback and conflict role-plays"],
+      "firstPracticalTask": "Plan one week of work with priorities",
+      "relationships": { "complementary": ["business-communication", "interview-preparation", "career-launch-placement-readiness-professional"] }
+    }
+  }
+}

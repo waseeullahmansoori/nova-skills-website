@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Controlled vocabularies for the Nova Skills Career Advisor. Every editorial classification in data/course-editorial/*.json must use codes from this file. Labels carry English and Hindi interface text; course names themselves are never translated.",
+  "careerGoals": {
+    "get_job": { "en": "Get a job", "hi": "नौकरी पाना" },
+    "start_freelancing": { "en": "Start freelancing", "hi": "फ्रीलांसिंग शुरू करना" },
+    "work_from_home": { "en": "Work from home", "hi": "घर से काम करना" },
+    "start_business": { "en": "Start a business", "hi": "अपना बिज़नेस शुरू करना" },
+    "grow_business": { "en": "Grow an existing business", "hi": "मौजूदा बिज़नेस बढ़ाना" },
+    "become_creator": { "en": "Become a content creator", "hi": "कंटेंट क्रिएटर बनना" },
+    "creative_skills": { "en": "Develop creative skills", "hi": "क्रिएटिव स्किल्स सीखना" },
+    "upgrade_skills": { "en": "Upgrade existing professional skills", "hi": "अपनी प्रोफेशनल स्किल्स अपग्रेड करना" },
+    "learn_ai_automation": { "en": "Learn AI and automation", "hi": "AI और ऑटोमेशन सीखना" },
+    "workplace_productivity": { "en": "Improve workplace productivity", "hi": "ऑफिस में काम की productivity बढ़ाना" },
+    "change_career": { "en": "Change career", "hi": "करियर बदलना" },
+    "explore_options": { "en": "Explore career options", "hi": "करियर के विकल्प समझना" },
+    "learn_for_kids": { "en": "A course for my child (ages 8–16)", "hi": "मेरे बच्चे के लिए कोर्स (8–16 वर्ष)" }
+  },
+  "interests": {
+    "digital_marketing": { "en": "Digital marketing", "hi": "डिजिटल मार्केटिंग", "example": "Plan a campaign that brings customers to a business online" },
+    "social_media": { "en": "Social media", "hi": "सोशल मीडिया", "example": "Grow an Instagram or LinkedIn page with planned content" },
+    "seo_search": { "en": "Search (SEO) and website visibility", "hi": "सर्च (SEO) और वेबसाइट की visibility", "example": "Help a website appear when people search on Google" },
+    "paid_ads": { "en": "Online advertising", "hi": "ऑनलाइन विज्ञापन (Ads)", "example": "Set up and measure Google or Meta ad campaigns" },
+    "graphic_design": { "en": "Graphic design", "hi": "ग्राफिक डिज़ाइन", "example": "Design posters, logos, brand kits and social creatives" },
+    "ui_ux_design": { "en": "App and website design (UI/UX)", "hi": "ऐप और वेबसाइट डिज़ाइन (UI/UX)", "example": "Design app screens and website layouts in Figma" },
+    "video_editing": { "en": "Video editing", "hi": "वीडियो एडिटिंग", "example": "Cut, colour and finish videos for YouTube or clients" },
+    "motion_graphics": { "en": "Motion graphics and animation", "hi": "मोशन ग्राफिक्स और एनीमेशन", "example": "Animate text, logos and graphics for videos" },
+    "3d_visualisation": { "en": "3D modelling and visualisation", "hi": "3D मॉडलिंग और विज़ुअलाइज़ेशन", "example": "Build 3D interiors, products or architectural renders" },
+    "ai_content_creation": { "en": "AI content creation", "hi": "AI से कंटेंट बनाना", "example": "Use AI tools to write, design and produce content faster" },
+    "artificial_intelligence": { "en": "Artificial intelligence", "hi": "आर्टिफिशियल इंटेलिजेंस (AI)", "example": "Understand and build with AI tools and agents" },
+    "business_automation": { "en": "Business automation", "hi": "बिज़नेस ऑटोमेशन", "example": "Connect apps so repetitive business tasks run on their own" },
+    "web_development": { "en": "Web development (coding)", "hi": "वेब डेवलपमेंट (कोडिंग)", "example": "Build websites and web apps with code" },
+    "no_code_websites": { "en": "Websites without coding", "hi": "बिना कोडिंग वेबसाइट बनाना", "example": "Build business websites with WordPress, Shopify or Webflow" },
+    "ecommerce": { "en": "Online stores and e-commerce", "hi": "ऑनलाइन स्टोर और ई-कॉमर्स", "example": "Set up and run an online shop" },
+    "programming": { "en": "Programming", "hi": "प्रोग्रामिंग", "example": "Write software in Python or JavaScript" },
+    "data_analytics": { "en": "Data and reports", "hi": "डेटा और रिपोर्ट्स", "example": "Turn spreadsheets into dashboards and insights" },
+    "office_administration": { "en": "Office and computer work", "hi": "ऑफिस और कंप्यूटर का काम", "example": "Excel, Word, PowerPoint and Google Workspace for daily work" },
+    "accounting": { "en": "Accounting and GST", "hi": "अकाउंटिंग और GST", "example": "Keep business accounts and file GST with Tally" },
+    "project_management": { "en": "Organising projects and teams", "hi": "प्रोजेक्ट और टीम मैनेज करना", "example": "Plan work in tools like ClickUp and Notion" },
+    "communication": { "en": "Communication and spoken English", "hi": "कम्युनिकेशन और स्पोकन इंग्लिश", "example": "Speak and write confidently at work" },
+    "business_operations": { "en": "Running a business or agency", "hi": "बिज़नेस या एजेंसी चलाना", "example": "Price services, manage clients and operations" },
+    "freelancing_skills": { "en": "Finding freelance clients", "hi": "फ्रीलांस क्लाइंट ढूंढना", "example": "Win work on Fiverr, Upwork and LinkedIn" },
+    "job_readiness": { "en": "Getting ready for interviews and jobs", "hi": "इंटरव्यू और नौकरी की तैयारी", "example": "Resume, LinkedIn and interview practice" },
+    "youtube_content": { "en": "YouTube and creator content", "hi": "YouTube और क्रिएटर कंटेंट", "example": "Grow a channel with strategy, SEO and thumbnails" },
+    "podcasting": { "en": "Podcasting and audio", "hi": "पॉडकास्टिंग और ऑडियो", "example": "Record, edit and publish a podcast" },
+    "personal_branding": { "en": "Personal branding", "hi": "पर्सनल ब्रांडिंग", "example": "Build a professional presence on LinkedIn" },
+    "kids_coding": { "en": "Coding and tech for children", "hi": "बच्चों के लिए कोडिंग और टेक", "example": "Scratch, Python, robotics and AI basics for ages 8–16" }
+  },
+  "creativePrompts": {
+    "social_poster": { "en": "A social media poster", "hi": "सोशल मीडिया पोस्टर", "interests": ["graphic_design", "social_media"] },
+    "short_video": { "en": "An engaging short video", "hi": "एक शानदार शॉर्ट वीडियो", "interests": ["video_editing", "youtube_content"] },
+    "website": { "en": "A website", "hi": "एक वेबसाइट", "interests": ["no_code_websites", "web_development", "ui_ux_design"] },
+    "marketing_campaign": { "en": "A marketing campaign", "hi": "एक मार्केटिंग कैंपेन", "interests": ["digital_marketing", "paid_ads", "seo_search"] },
+    "business_automation": { "en": "A business automation", "hi": "एक बिज़नेस ऑटोमेशन", "interests": ["business_automation", "artificial_intelligence"] },
+    "spreadsheet_report": { "en": "A spreadsheet or report", "hi": "एक स्प्रेडशीट या रिपोर्ट", "interests": ["data_analytics", "office_administration"] },
+    "3d_scene": { "en": "A 3D model or animation", "hi": "एक 3D मॉडल या एनीमेशन", "interests": ["3d_visualisation", "motion_graphics"] },
+    "undecided": { "en": "I haven't decided yet", "hi": "अभी तय नहीं किया", "interests": [] }
+  },
+  "workStyles": {
+    "creative": { "en": "Creative work", "hi": "क्रिएटिव काम", "interests": ["graphic_design", "video_editing", "motion_graphics", "ui_ux_design", "3d_visualisation", "ai_content_creation"] },
+    "people": { "en": "Talking to people", "hi": "लोगों से बात करना", "interests": ["communication", "freelancing_skills", "social_media", "personal_branding"] },
+    "numbers": { "en": "Working with numbers", "hi": "नंबरों के साथ काम", "interests": ["data_analytics", "accounting", "paid_ads"] },
+    "technical": { "en": "Solving technical problems", "hi": "टेक्निकल समस्याएँ सुलझाना", "interests": ["programming", "web_development", "artificial_intelligence", "business_automation"] },
+    "organising": { "en": "Organising information", "hi": "जानकारी व्यवस्थित करना", "interests": ["office_administration", "project_management", "seo_search"] },
+    "business_growth": { "en": "Helping businesses grow", "hi": "बिज़नेस बढ़ाने में मदद", "interests": ["digital_marketing", "ecommerce", "business_operations", "no_code_websites"] },
+    "exploring": { "en": "Exploring different skills", "hi": "अलग-अलग स्किल्स आज़माना", "interests": [] }
+  },
+  "learningTypes": {
+    "single_tool": { "en": "Single-tool training", "hi": "एक टूल की ट्रेनिंग", "rank": 1 },
+    "short_skill": { "en": "Short skill course", "hi": "छोटा स्किल कोर्स", "rank": 2 },
+    "foundation": { "en": "Foundation programme", "hi": "फाउंडेशन प्रोग्राम", "rank": 3 },
+    "professional": { "en": "Professional programme", "hi": "प्रोफेशनल प्रोग्राम", "rank": 4 },
+    "advanced_specialisation": { "en": "Advanced specialisation", "hi": "एडवांस्ड स्पेशलाइज़ेशन", "rank": 4 },
+    "career_programme": { "en": "Comprehensive career programme", "hi": "संपूर्ण करियर प्रोग्राम", "rank": 5 }
+  },
+  "experienceLevels": {
+    "complete_beginner": { "en": "Complete beginner", "hi": "बिल्कुल नया", "rank": 0 },
+    "basic_knowledge": { "en": "Basic knowledge", "hi": "थोड़ी जानकारी है", "rank": 1 },
+    "intermediate": { "en": "Intermediate", "hi": "मध्यम स्तर", "rank": 2 },
+    "experienced": { "en": "Experienced", "hi": "अनुभवी", "rank": 3 },
+    "unsure": { "en": "Not sure", "hi": "पता नहीं", "rank": null }
+  },
+  "codingRequirement": {
+    "none": { "en": "No coding", "hi": "कोडिंग नहीं" },
+    "optional": { "en": "Coding optional (not needed to complete the course)", "hi": "कोडिंग वैकल्पिक (कोर्स पूरा करने के लिए ज़रूरी नहीं)" },
+    "light": { "en": "Some light coding or formulas", "hi": "थोड़ी-बहुत कोडिंग या फ़ॉर्मूले" },
+    "core": { "en": "Coding is the core skill", "hi": "कोडिंग ही मुख्य स्किल है" }
+  },
+  "deviceClasses": {
+    "smartphone_ok": { "en": "Smartphone is enough", "hi": "स्मार्टफोन काफी है", "rank": 0 },
+    "basic_computer": { "en": "Any working laptop or desktop", "hi": "कोई भी चालू लैपटॉप या डेस्कटॉप", "rank": 1 },
+    "standard_computer": { "en": "Laptop or desktop with 8 GB RAM", "hi": "8 GB RAM वाला लैपटॉप या डेस्कटॉप", "rank": 2 },
+    "performance_computer": { "en": "Laptop or desktop with 16 GB RAM or a graphics card", "hi": "16 GB RAM या ग्राफिक्स कार्ड वाला कंप्यूटर", "rank": 3 },
+    "workstation": { "en": "High-end workstation with dedicated GPU", "hi": "डेडिकेटेड GPU वाला हाई-एंड वर्कस्टेशन", "rank": 4 },
+    "unknown": { "en": "Device requirement not yet confirmed", "hi": "डिवाइस की ज़रूरत अभी कन्फर्म नहीं", "rank": null }
+  },
+  "studentDevices": {
+    "smartphone": { "en": "Smartphone only", "hi": "सिर्फ स्मार्टफोन", "rank": 0 },
+    "tablet": { "en": "Tablet", "hi": "टैबलेट", "rank": 0 },
+    "shared_computer": { "en": "Shared computer (limited access)", "hi": "साझा कंप्यूटर (सीमित समय)", "rank": 2 },
+    "laptop": { "en": "Laptop", "hi": "लैपटॉप", "rank": 2 },
+    "desktop": { "en": "Desktop computer", "hi": "डेस्कटॉप कंप्यूटर", "rank": 2 },
+    "planning_to_buy": { "en": "Planning to purchase a device", "hi": "डिवाइस खरीदने की योजना है", "rank": null },
+    "not_sure": { "en": "Not sure", "hi": "पता नहीं", "rank": null }
+  },
+  "audiences": {
+    "school_student": { "en": "School students", "hi": "स्कूल के छात्र" },
+    "college_student": { "en": "College students", "hi": "कॉलेज के छात्र" },
+    "graduate": { "en": "Graduates and job seekers", "hi": "ग्रेजुएट और नौकरी खोजने वाले" },
+    "working_professional": { "en": "Working professionals", "hi": "कामकाजी प्रोफेशनल" },
+    "homemaker": { "en": "Homemakers returning to work", "hi": "घर संभालने वाले, जो काम शुरू करना चाहते हैं" },
+    "freelancer": { "en": "Freelancers", "hi": "फ्रीलांसर" },
+    "business_owner": { "en": "Business owners", "hi": "बिज़नेस मालिक" },
+    "creator": { "en": "Content creators", "hi": "कंटेंट क्रिएटर" },
+    "child": { "en": "Children (8–16)", "hi": "बच्चे (8–16)" }
+  },
+  "evidenceStates": ["VERIFIED", "DERIVED_FROM_CURRICULUM", "EDITORIAL_CLASSIFICATION", "UNKNOWN", "REQUIRES_BUSINESS_CONFIRMATION", "NOT_APPLICABLE"],
+  "budgetBands": [
+    { "id": "under_5k", "max": 4999, "en": "Below ₹5,000", "hi": "₹5,000 से कम" },
+    { "id": "5k_10k", "min": 5000, "max": 10000, "en": "₹5,000 – ₹10,000", "hi": "₹5,000 – ₹10,000" },
+    { "id": "10k_20k", "min": 10001, "max": 20000, "en": "₹10,001 – ₹20,000", "hi": "₹10,001 – ₹20,000" },
+    { "id": "20k_30k", "min": 20001, "max": 30000, "en": "₹20,001 – ₹30,000", "hi": "₹20,001 – ₹30,000" },
+    { "id": "30k_50k", "min": 30001, "max": 50000, "en": "₹30,001 – ₹50,000", "hi": "₹30,001 – ₹50,000" },
+    { "id": "above_50k", "min": 50001, "en": "Above ₹50,000", "hi": "₹50,000 से अधिक" }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "video",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "ai-integrated-video-editing-motion-graphics-professional": {
+      "simpleDisplayName": "AI-Integrated Video Editing & Motion Graphics (8-month career programme)",
+      "plainExplanation": "Learn professional video editing, motion graphics and colour work in Premiere Pro, After Effects and DaVinci Resolve, with AI tools in the workflow, and build a full showreel.",
+      "primaryCareerGoals": ["get_job", "change_career", "creative_skills"], "secondaryCareerGoals": ["start_freelancing", "become_creator"],
+      "interests": ["video_editing", "motion_graphics", "ai_content_creation"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "creator", "freelancer"],
+      "practicalTasks": ["Edited short film or brand video", "Motion graphics package", "Colour-graded showreel"],
+      "firstPracticalTask": "Assemble a short sequence from raw footage",
+      "relationships": { "similar": ["video-pro"], "foundation": ["video-pro", "adobe-premiere-pro"], "lowerCost": ["video-pro", "adobe-premiere-pro", "after-effects"], "complementary": ["generative-ai-video-production-professional", "youtube-mastery"] },
+      "differenceNote": "The complete 8-month path: Professional Video Editing (4 months) covers editing and finishing; this adds motion graphics, compositing and a larger portfolio."
+    },
+    "video-pro": {
+      "simpleDisplayName": "Professional Video Editing (4 months)",
+      "plainExplanation": "Learn to edit, colour and finish videos for clients, brands and YouTube with Premiere Pro and DaVinci Resolve on a computer.",
+      "primaryCareerGoals": ["get_job", "start_freelancing", "creative_skills"], "secondaryCareerGoals": ["become_creator", "work_from_home"],
+      "interests": ["video_editing", "youtube_content"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "graduate", "creator", "freelancer"],
+      "practicalTasks": ["Client-style promotional edit", "YouTube video with graphics", "Colour-graded short"],
+      "firstPracticalTask": "Cut a 60-second edit from provided footage",
+      "mobileCompatibilityNote": "Curriculum states it is not for people who want to edit only on mobile phones.",
+      "relationships": { "similar": ["ai-integrated-video-editing-motion-graphics-professional", "adobe-premiere-pro"], "advanced": ["ai-integrated-video-editing-motion-graphics-professional"], "lowerCost": ["adobe-premiere-pro", "reels-editing"], "complementary": ["after-effects", "davinci-resolve"] },
+      "differenceNote": "Desktop editing for professional work. Reels & Shorts Editing is the 4-week mobile-friendly alternative for short social videos."
+    },
+    "generative-ai-video-production-professional": {
+      "simpleDisplayName": "Generative AI Video Production",
+      "plainExplanation": "Learn to create video content with AI generation tools (Firefly, Veo, Kling, Runway) and combine it into finished productions.",
+      "primaryCareerGoals": ["creative_skills", "become_creator"], "secondaryCareerGoals": ["start_freelancing", "get_job", "learn_ai_automation"],
+      "interests": ["ai_content_creation", "video_editing", "artificial_intelligence"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["creator", "freelancer", "working_professional", "graduate"],
+      "practicalTasks": ["AI-generated brand film", "Prompt-to-video production pipeline", "Hybrid AI and live-footage edit"],
+      "firstPracticalTask": "Generate and refine a 10-second AI clip from a prompt",
+      "relationships": { "similar": ["ai-integrated-video-editing-motion-graphics-professional"], "foundation": ["adobe-premiere-pro"], "complementary": ["video-pro", "content-creator-pro"] },
+      "differenceNote": "About generating footage with AI rather than editing camera footage; basic editing skills help."
+    },
+    "adobe-premiere-pro": {
+      "simpleDisplayName": "Adobe Premiere Pro",
+      "plainExplanation": "Learn to edit videos professionally in Premiere Pro, from cutting to export.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "become_creator", "work_from_home"],
+      "interests": ["video_editing", "youtube_content"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["creator", "college_student", "freelancer", "homemaker"],
+      "practicalTasks": ["Edited interview or vlog", "Promo with titles and music", "Export set for YouTube and Instagram"],
+      "firstPracticalTask": "Import footage and make your first cuts",
+      "relationships": { "similar": ["davinci-resolve", "reels-editing"], "advanced": ["video-pro"], "complementary": ["after-effects", "thumbnail-design"] }
+    },
+    "after-effects": {
+      "simpleDisplayName": "Adobe After Effects",
+      "plainExplanation": "Learn to animate text, logos and graphics and composite visual effects for videos.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "get_job"],
+      "interests": ["motion_graphics", "video_editing"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["creator", "freelancer", "college_student"],
+      "practicalTasks": ["Animated logo reveal", "Kinetic typography video", "Compositing shot"],
+      "firstPracticalTask": "Animate a title with keyframes",
+      "relationships": { "similar": ["motion-graphics-essentials", "cinema-4d-cert"], "foundation": ["motion-graphics-essentials"], "advanced": ["ai-integrated-video-editing-motion-graphics-professional"], "complementary": ["adobe-premiere-pro", "adobe-illustrator"] },
+      "differenceNote": "Assumes basic design sense (curriculum). Motion Graphics Essentials is the gentler 5-week start."
+    },
+    "davinci-resolve": {
+      "simpleDisplayName": "DaVinci Resolve Colour Grading",
+      "plainExplanation": "Learn to colour-correct and grade video so it looks cinematic and consistent, using free DaVinci Resolve.",
+      "primaryCareerGoals": ["upgrade_skills", "creative_skills"], "secondaryCareerGoals": ["start_freelancing", "get_job"],
+      "interests": ["video_editing"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["freelancer", "creator", "working_professional"],
+      "practicalTasks": ["Corrected and matched multi-camera footage", "Cinematic grade with LUTs", "Delivered master files"],
+      "firstPracticalTask": "Balance exposure and white balance on sample clips",
+      "relationships": { "similar": ["adobe-premiere-pro"], "advanced": ["video-pro"], "complementary": ["adobe-premiere-pro"] },
+      "differenceNote": "Assumes basic editing concepts (curriculum)."
+    },
+    "reels-editing": {
+      "simpleDisplayName": "Reels & Shorts Editing",
+      "plainExplanation": "Learn to edit short vertical videos for Instagram, YouTube Shorts and brands, using phone and desktop apps.",
+      "primaryCareerGoals": ["become_creator", "start_freelancing", "work_from_home"], "secondaryCareerGoals": ["grow_business", "creative_skills"],
+      "interests": ["video_editing", "social_media", "youtube_content"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["creator", "college_student", "homemaker", "business_owner"],
+      "practicalTasks": ["Hook-driven reel with captions", "Brand reel series", "Repurposed long video into shorts"],
+      "firstPracticalTask": "Edit a 15-second reel with captions and music",
+      "relationships": { "similar": ["short-video-strategy", "adobe-premiere-pro"], "advanced": ["video-pro"], "complementary": ["short-video-strategy", "social-media-marketing"] },
+      "differenceNote": "Curriculum lists 'basic smartphone or computer operation' as the requirement and Instagram Edits among the tools, so a phone-based path exists; desktop tools are optional."
+    },
+    "motion-graphics-essentials": {
+      "simpleDisplayName": "Motion Graphics Essentials",
+      "plainExplanation": "Learn how to animate text, graphics and visual elements for videos, starting from the basics.",
+      "primaryCareerGoals": ["creative_skills", "explore_options"], "secondaryCareerGoals": ["start_freelancing", "become_creator"],
+      "interests": ["motion_graphics", "video_editing", "graphic_design"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "creator", "freelancer"],
+      "practicalTasks": ["Animated social media post", "Lower-thirds and title pack", "Short explainer animation"],
+      "firstPracticalTask": "Animate a shape and a line of text",
+      "relationships": { "advanced": ["after-effects", "cinema-4d-cert"], "complementary": ["adobe-illustrator", "reels-editing"] }
+    }
+  }
+}

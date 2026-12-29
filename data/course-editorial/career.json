@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "career",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "freelancing-client-acquisition-professional": {
+      "simpleDisplayName": "Freelancing & Client Acquisition Professional",
+      "plainExplanation": "Learn to turn a skill you already have into a freelance business: positioning, finding clients on Upwork, Fiverr and LinkedIn, pricing and delivery.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["start_business", "upgrade_skills"],
+      "interests": ["freelancing_skills", "business_operations", "personal_branding"],
+      "learningType": "professional", "beginnerSuitability": "intermediate", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["freelancer", "working_professional", "graduate"],
+      "practicalTasks": ["Service offer and pricing sheet", "Optimised Upwork and Fiverr profiles", "Client pipeline in a CRM"],
+      "firstPracticalTask": "Define the service you will sell and who buys it",
+      "requiresExistingSkill": true,
+      "relationships": { "similar": ["upwork-success", "fiverr-success", "agency-building"], "lowerCost": ["upwork-success", "fiverr-success", "proposal-writing"], "complementary": ["client-communication", "personal-branding"] },
+      "differenceNote": "Curriculum requires a marketable service skill (or concurrent technical training). Upwork or Fiverr alone are 5-week single-platform courses; this covers the whole freelance business."
+    },
+    "career-launch-placement-readiness-professional": {
+      "simpleDisplayName": "Career Launch & Placement Readiness",
+      "plainExplanation": "Prepare to apply for jobs in your chosen field: resume, LinkedIn, job search strategy, interviews and professional communication.",
+      "primaryCareerGoals": ["get_job"], "secondaryCareerGoals": ["change_career", "upgrade_skills"],
+      "interests": ["job_readiness", "communication", "personal_branding"],
+      "learningType": "professional", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "college_student", "working_professional"],
+      "practicalTasks": ["ATS-ready resume and portfolio", "Job-search tracker and applications", "Recorded mock interviews"],
+      "firstPracticalTask": "Define your target role and map its requirements",
+      "requiresExistingSkill": true,
+      "relationships": { "lowerCost": ["resume-building", "interview-preparation", "linkedin-optimisation"], "foundation": ["resume-building"], "complementary": ["soft-skills", "business-communication"] },
+      "differenceNote": "Curriculum expects foundational technical skills in a chosen discipline; it does not teach the job skill itself. The three short courses (resume, LinkedIn, interview) cover single pieces."
+    },
+    "resume-building": {
+      "simpleDisplayName": "Resume & Job Applications",
+      "plainExplanation": "Learn to write a resume that passes screening software and apply for jobs properly.",
+      "primaryCareerGoals": ["get_job"], "secondaryCareerGoals": ["change_career"],
+      "interests": ["job_readiness"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "college_student", "working_professional", "homemaker"],
+      "practicalTasks": ["ATS-friendly resume", "Cover letter and application email", "Application tracking sheet"],
+      "firstPracticalTask": "Rewrite one resume bullet into an achievement statement",
+      "relationships": { "similar": ["linkedin-optimisation", "interview-preparation"], "advanced": ["career-launch-placement-readiness-professional"], "complementary": ["linkedin-optimisation", "interview-preparation"] }
+    },
+    "linkedin-optimisation": {
+      "simpleDisplayName": "LinkedIn Profile & Professional Branding",
+      "plainExplanation": "Learn to build a LinkedIn profile and presence that recruiters and clients notice.",
+      "primaryCareerGoals": ["get_job", "start_freelancing"], "secondaryCareerGoals": ["upgrade_skills", "change_career"],
+      "interests": ["personal_branding", "job_readiness"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "working_professional", "freelancer"],
+      "practicalTasks": ["Optimised LinkedIn profile", "Content and networking plan", "Outreach message templates"],
+      "firstPracticalTask": "Audit your current profile against a checklist",
+      "relationships": { "similar": ["personal-branding", "resume-building"], "advanced": ["personal-branding", "career-launch-placement-readiness-professional"], "complementary": ["resume-building"] }
+    },
+    "interview-preparation": {
+      "simpleDisplayName": "Interview Preparation",
+      "plainExplanation": "Practise answering interview questions and communicating professionally, with recorded mock interviews and feedback.",
+      "primaryCareerGoals": ["get_job"], "secondaryCareerGoals": ["change_career", "upgrade_skills"],
+      "interests": ["job_readiness", "communication"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "college_student", "working_professional"],
+      "practicalTasks": ["Answer bank for common questions", "Mock interview recordings", "Follow-up communication"],
+      "firstPracticalTask": "Prepare a two-minute self-introduction",
+      "relationships": { "similar": ["resume-building"], "advanced": ["career-launch-placement-readiness-professional"], "complementary": ["spoken-english-pro", "soft-skills"] }
+    },
+    "client-communication": {
+      "simpleDisplayName": "Client Communication & Project Coordination",
+      "plainExplanation": "Learn to communicate with clients clearly, run project updates and handle feedback professionally.",
+      "primaryCareerGoals": ["start_freelancing", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "work_from_home"],
+      "interests": ["communication", "freelancing_skills", "project_management"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["freelancer", "working_professional", "graduate"],
+      "practicalTasks": ["Client onboarding email set", "Project status update template", "Recorded client call practice"],
+      "firstPracticalTask": "Write a professional reply to a difficult client message",
+      "relationships": { "complementary": ["proposal-writing", "freelancing-client-acquisition-professional", "business-communication"] }
+    },
+    "proposal-writing": {
+      "simpleDisplayName": "Freelance Proposal Writing",
+      "plainExplanation": "Learn to write proposals and pitches that win freelance work, based on a real service you offer.",
+      "primaryCareerGoals": ["start_freelancing"], "secondaryCareerGoals": ["work_from_home", "upgrade_skills"],
+      "interests": ["freelancing_skills", "communication"],
+      "learningType": "short_skill", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["freelancer", "graduate", "working_professional"],
+      "practicalTasks": ["Proposal template library", "Pitch for a real brief", "Proposal tracking sheet"],
+      "firstPracticalTask": "Rewrite a generic proposal for one specific client",
+      "requiresExistingSkill": true,
+      "relationships": { "similar": ["upwork-success", "fiverr-success"], "advanced": ["freelancing-client-acquisition-professional"], "complementary": ["client-communication"] }
+    },
+    "agency-building": {
+      "simpleDisplayName": "Digital Agency Building & Operations",
+      "plainExplanation": "Learn to turn freelance or project experience into a small agency: pricing, team, delivery systems and finances.",
+      "primaryCareerGoals": ["start_business", "grow_business"], "secondaryCareerGoals": ["start_freelancing", "upgrade_skills"],
+      "interests": ["business_operations", "freelancing_skills", "project_management"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "experienced", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["freelancer", "business_owner", "working_professional"],
+      "practicalTasks": ["Agency pricing and financial model", "Service delivery playbook", "CRM and operations set-up"],
+      "firstPracticalTask": "Define your agency's offer and ideal client",
+      "requiresExistingSkill": true,
+      "relationships": { "foundation": ["freelancing-client-acquisition-professional"], "complementary": ["ai-for-business-pro", "client-communication"] },
+      "differenceNote": "Curriculum requires demonstrable service-delivery ability or prior project experience; it is not a first course."
+    },
+    "fiverr-success": {
+      "simpleDisplayName": "Fiverr Freelancing",
+      "plainExplanation": "Learn to set up and grow a Fiverr seller account around a skill you already have.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["start_business"],
+      "interests": ["freelancing_skills"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["freelancer", "college_student", "homemaker"],
+      "practicalTasks": ["Optimised gig listings", "Gig gallery and pricing tiers", "Buyer communication workflow"],
+      "firstPracticalTask": "Draft your first gig title and description",
+      "requiresExistingSkill": true,
+      "mobileCompatibilityNote": "Curriculum states a desktop or laptop is required for Fiverr account activation and gig creation.",
+      "relationships": { "similar": ["upwork-success"], "advanced": ["freelancing-client-acquisition-professional"], "complementary": ["proposal-writing", "canva-pro"] },
+      "differenceNote": "Fiverr is gig-based (buyers come to your listing); Upwork is proposal-based (you apply to jobs)."
+    },
+    "upwork-success": {
+      "simpleDisplayName": "Upwork Freelancing",
+      "plainExplanation": "Learn to win and deliver client projects on Upwork using a skill you already have.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["start_business"],
+      "interests": ["freelancing_skills"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["freelancer", "graduate", "working_professional"],
+      "practicalTasks": ["Optimised Upwork profile", "Proposal set for real jobs", "Contract and time-tracking workflow"],
+      "firstPracticalTask": "Write a specialised profile headline and overview",
+      "requiresExistingSkill": true,
+      "mobileCompatibilityNote": "Curriculum states a desktop or laptop is required for the Upwork desktop app time-tracking simulation.",
+      "relationships": { "similar": ["fiverr-success"], "advanced": ["freelancing-client-acquisition-professional"], "complementary": ["proposal-writing", "client-communication"] }
+    }
+  }
+}

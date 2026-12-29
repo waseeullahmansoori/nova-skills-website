@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "design",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "creative-design": {
+      "simpleDisplayName": "Creative Design Master (8-month career programme)",
+      "plainExplanation": "Learn professional graphic design end to end: Photoshop, Illustrator, InDesign and Figma, brand systems, print and digital work, with a full portfolio.",
+      "primaryCareerGoals": ["get_job", "change_career", "creative_skills"], "secondaryCareerGoals": ["start_freelancing", "work_from_home"],
+      "interests": ["graphic_design", "ui_ux_design", "ai_content_creation"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "freelancer"],
+      "practicalTasks": ["Complete brand identity system", "Print and packaging artwork", "Digital design portfolio"],
+      "firstPracticalTask": "Recreate a layout to learn Photoshop and Illustrator basics",
+      "relationships": { "similar": ["graphic-design-pro"], "foundation": ["graphic-design-pro"], "lowerCost": ["graphic-design-pro", "canva-pro"], "complementary": ["uiux-design-pro", "motion-graphics-essentials"] },
+      "differenceNote": "The longest design path: Graphic Design Professional covers the core tools in 4 months; this adds InDesign, Figma, advanced brand and print work and a bigger portfolio."
+    },
+    "graphic-design-pro": {
+      "simpleDisplayName": "Graphic Design Professional (4 months)",
+      "plainExplanation": "Learn Photoshop and Illustrator to design logos, social creatives, posters and brand material for clients or a job.",
+      "primaryCareerGoals": ["get_job", "start_freelancing", "creative_skills"], "secondaryCareerGoals": ["work_from_home", "change_career"],
+      "interests": ["graphic_design", "social_media", "ai_content_creation"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "graduate", "homemaker", "freelancer"],
+      "practicalTasks": ["Logo and brand kit", "Social media creative set", "Print-ready poster or flyer"],
+      "firstPracticalTask": "Design a social media post from a brief",
+      "relationships": { "similar": ["creative-design"], "advanced": ["creative-design"], "lowerCost": ["canva-pro", "adobe-photoshop", "adobe-illustrator"], "complementary": ["brand-identity-design", "thumbnail-design"] },
+      "differenceNote": "Canva Professional is enough for social and marketing graphics without Adobe tools; choose this when you want professional Adobe skills for design jobs."
+    },
+    "uiux-design-pro": {
+      "simpleDisplayName": "UI/UX Design Professional",
+      "plainExplanation": "Learn to research users and design app and website screens in Figma, with prototypes you can test and show. No coding needed.",
+      "primaryCareerGoals": ["get_job", "change_career"], "secondaryCareerGoals": ["start_freelancing", "creative_skills"],
+      "interests": ["ui_ux_design", "graphic_design", "no_code_websites"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["college_student", "graduate", "working_professional"],
+      "practicalTasks": ["User research and journey map", "Mobile app UI with design system", "Clickable prototype tested in Maze"],
+      "firstPracticalTask": "Redesign one screen of a familiar app",
+      "relationships": { "similar": ["figma-ui-design"], "foundation": ["figma-ui-design"], "lowerCost": ["figma-ui-design"], "complementary": ["framer-cert", "webflow-cert", "html-css"] },
+      "differenceNote": "Figma UI Design is the 8-week tool course; this programme adds UX research, usability testing and portfolio case studies."
+    },
+    "adobe-photoshop": {
+      "simpleDisplayName": "Adobe Photoshop",
+      "plainExplanation": "Learn to edit photos, retouch images and create advertising visuals in Photoshop.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "become_creator"],
+      "interests": ["graphic_design", "ai_content_creation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "creator", "freelancer", "homemaker"],
+      "practicalTasks": ["Product photo retouching", "Advertising composite", "Social media image set"],
+      "firstPracticalTask": "Clean up and colour-correct a photo",
+      "relationships": { "similar": ["adobe-illustrator", "canva-pro"], "advanced": ["graphic-design-pro"], "complementary": ["adobe-illustrator", "thumbnail-design"] }
+    },
+    "adobe-illustrator": {
+      "simpleDisplayName": "Adobe Illustrator",
+      "plainExplanation": "Learn to draw logos, icons and print graphics as vector artwork in Illustrator.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing"],
+      "interests": ["graphic_design"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "freelancer", "creator"],
+      "practicalTasks": ["Vector logo", "Icon set", "Print-ready flyer"],
+      "firstPracticalTask": "Trace a simple shape with the Pen tool",
+      "relationships": { "similar": ["adobe-photoshop", "logo-design"], "advanced": ["graphic-design-pro"], "complementary": ["logo-design", "packaging-design"] }
+    },
+    "canva-pro": {
+      "simpleDisplayName": "Canva for Brand & Marketing Design",
+      "plainExplanation": "Learn to design social posts, presentations and marketing material quickly in Canva, with no design background.",
+      "primaryCareerGoals": ["work_from_home", "grow_business", "creative_skills"], "secondaryCareerGoals": ["start_freelancing", "become_creator", "workplace_productivity"],
+      "interests": ["graphic_design", "social_media", "ai_content_creation"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "business_owner", "college_student", "creator"],
+      "practicalTasks": ["Brand kit in Canva", "Month of social creatives", "Presentation and marketing one-pager"],
+      "firstPracticalTask": "Design a post using a brand's colours and fonts",
+      "relationships": { "similar": ["adobe-photoshop", "social-media-marketing"], "advanced": ["graphic-design-pro"], "complementary": ["social-media-marketing", "meta-ads"] }
+    },
+    "figma-ui-design": {
+      "simpleDisplayName": "Figma UI Design",
+      "plainExplanation": "Learn to design website and app screens in Figma and turn them into clickable, responsive prototypes.",
+      "primaryCareerGoals": ["creative_skills", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "start_freelancing"],
+      "interests": ["ui_ux_design", "graphic_design"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["college_student", "graduate", "freelancer"],
+      "practicalTasks": ["Responsive landing page design", "Component library", "Clickable prototype"],
+      "firstPracticalTask": "Design a mobile login screen",
+      "relationships": { "advanced": ["uiux-design-pro"], "complementary": ["framer-cert", "webflow-cert", "html-css"] }
+    },
+    "brand-identity-design": {
+      "simpleDisplayName": "Brand Identity Design",
+      "plainExplanation": "Learn to create complete brand identities: logo systems, colours, typography and brand guidelines.",
+      "primaryCareerGoals": ["start_freelancing", "creative_skills"], "secondaryCareerGoals": ["get_job", "upgrade_skills"],
+      "interests": ["graphic_design"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["freelancer", "graduate", "working_professional"],
+      "practicalTasks": ["Brand strategy and moodboard", "Logo system with variations", "Brand guidelines document"],
+      "firstPracticalTask": "Analyse three brands' identity systems",
+      "relationships": { "similar": ["logo-design"], "foundation": ["adobe-illustrator", "logo-design"], "lowerCost": ["logo-design"], "complementary": ["packaging-design"] },
+      "differenceNote": "Logo Design covers the mark itself; Brand Identity covers the whole visual system and guidelines around it."
+    },
+    "packaging-design": {
+      "simpleDisplayName": "Packaging & Print-Ready Design",
+      "plainExplanation": "Learn to design product packaging and prepare files correctly for printing.",
+      "primaryCareerGoals": ["start_freelancing", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["graphic_design"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["freelancer", "working_professional", "business_owner"],
+      "practicalTasks": ["Box and label dieline artwork", "Print-ready PDF with bleed and marks", "Packaging mock-ups"],
+      "firstPracticalTask": "Set up a dieline in Illustrator",
+      "relationships": { "foundation": ["adobe-illustrator"], "complementary": ["brand-identity-design", "logo-design"] }
+    },
+    "logo-design": {
+      "simpleDisplayName": "Logo Design",
+      "plainExplanation": "Learn to design clean, scalable logos as vector artwork and present them to clients.",
+      "primaryCareerGoals": ["start_freelancing", "creative_skills"], "secondaryCareerGoals": ["work_from_home", "upgrade_skills"],
+      "interests": ["graphic_design"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["freelancer", "college_student", "homemaker"],
+      "practicalTasks": ["Logo concepts from a client brief", "Vector logo with grid construction", "Logo presentation deck"],
+      "firstPracticalTask": "Sketch and refine three logo ideas",
+      "relationships": { "similar": ["adobe-illustrator", "brand-identity-design"], "advanced": ["brand-identity-design"], "complementary": ["canva-pro"] }
+    }
+  }
+}

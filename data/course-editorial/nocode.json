@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "nocode",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "ecommerce-mastery": {
+      "simpleDisplayName": "E-Commerce Website Mastery (6 months)",
+      "plainExplanation": "Learn to build and run online stores on Shopify and WordPress/WooCommerce, from set-up to orders and payments, without coding.",
+      "primaryCareerGoals": ["start_business", "get_job"], "secondaryCareerGoals": ["start_freelancing", "grow_business", "work_from_home"],
+      "interests": ["ecommerce", "no_code_websites", "business_operations"],
+      "learningType": "career_programme", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 3,
+      "audiences": ["business_owner", "graduate", "homemaker", "freelancer"],
+      "practicalTasks": ["Complete Shopify store", "WooCommerce store with payments", "Store operations and launch plan"],
+      "firstPracticalTask": "Plan a product catalogue and store structure",
+      "relationships": { "similar": ["nocode-web-pro", "ecommerce-growth-marketing-specialist"], "lowerCost": ["shopify-cert", "woocommerce-cert"], "foundation": ["shopify-cert", "woocommerce-cert"], "complementary": ["ecommerce-growth-marketing-specialist", "meta-ads"] },
+      "differenceNote": "Both store platforms in depth plus operations. Shopify or WooCommerce alone are 8-week courses; E-Commerce Growth Marketing is about marketing a store, not building it."
+    },
+    "nocode-web-pro": {
+      "simpleDisplayName": "No-Code Website Professional",
+      "plainExplanation": "Learn to build business websites with WordPress, Elementor, Webflow and Framer without writing code.",
+      "primaryCareerGoals": ["start_freelancing", "get_job"], "secondaryCareerGoals": ["work_from_home", "start_business", "grow_business"],
+      "interests": ["no_code_websites", "ui_ux_design", "ecommerce"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["freelancer", "graduate", "homemaker", "business_owner"],
+      "practicalTasks": ["Business website in WordPress and Elementor", "Marketing site in Webflow or Framer", "Client handover and maintenance plan"],
+      "firstPracticalTask": "Set up a WordPress site and its main pages",
+      "relationships": { "similar": ["ecommerce-mastery", "wordpress-cert"], "lowerCost": ["wordpress-cert", "elementor-cert"], "foundation": ["wordpress-cert"], "complementary": ["seo-geo", "figma-ui-design"] },
+      "differenceNote": "Four website builders in one programme. If you want only WordPress, the 6-week WordPress course is enough; if you want online stores, see E-Commerce Website Mastery."
+    },
+    "wordpress-cert": {
+      "simpleDisplayName": "WordPress Website Design",
+      "plainExplanation": "Learn to build and manage websites with WordPress, the most common website platform, without coding.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["grow_business", "get_job", "upgrade_skills"],
+      "interests": ["no_code_websites"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "business_owner", "freelancer", "college_student"],
+      "practicalTasks": ["Business website with pages and menus", "Blog set-up", "Backup and maintenance routine"],
+      "firstPracticalTask": "Install WordPress locally and create a page",
+      "relationships": { "advanced": ["nocode-web-pro", "woocommerce-cert", "elementor-cert"], "complementary": ["local-seo", "content-marketing"] }
+    },
+    "woocommerce-cert": {
+      "simpleDisplayName": "WooCommerce Online Store",
+      "plainExplanation": "Learn to turn a WordPress site into an online shop with products, payments and shipping.",
+      "primaryCareerGoals": ["start_business", "start_freelancing"], "secondaryCareerGoals": ["grow_business", "get_job"],
+      "interests": ["ecommerce", "no_code_websites"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["business_owner", "freelancer", "graduate"],
+      "practicalTasks": ["WooCommerce store with payment gateway", "Shipping and tax set-up", "Order management workflow"],
+      "firstPracticalTask": "Add products and a checkout to a WordPress site",
+      "relationships": { "similar": ["shopify-cert"], "foundation": ["wordpress-cert"], "advanced": ["ecommerce-mastery"], "complementary": ["ecommerce-growth-marketing-specialist"] },
+      "differenceNote": "Needs basic WordPress knowledge first (curriculum prerequisite). Shopify is the alternative that does not depend on WordPress."
+    },
+    "shopify-cert": {
+      "simpleDisplayName": "Shopify Online Store",
+      "plainExplanation": "Learn to design and run a Shopify store, from theme and products to payments and analytics.",
+      "primaryCareerGoals": ["start_business", "start_freelancing"], "secondaryCareerGoals": ["grow_business", "work_from_home", "get_job"],
+      "interests": ["ecommerce", "no_code_websites"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["business_owner", "homemaker", "freelancer", "graduate"],
+      "practicalTasks": ["Shopify store with custom theme", "Payments, shipping and taxes set-up", "Store analytics review"],
+      "firstPracticalTask": "Create a Shopify trial store and add products",
+      "relationships": { "similar": ["woocommerce-cert"], "advanced": ["ecommerce-mastery"], "complementary": ["ecommerce-growth-marketing-specialist", "meta-ads"] },
+      "differenceNote": "Beginner-friendly; no WordPress knowledge needed, unlike WooCommerce."
+    },
+    "elementor-cert": {
+      "simpleDisplayName": "Elementor Website Design",
+      "plainExplanation": "Learn to design WordPress pages and landing pages visually with Elementor.",
+      "primaryCareerGoals": ["start_freelancing", "work_from_home"], "secondaryCareerGoals": ["grow_business", "upgrade_skills"],
+      "interests": ["no_code_websites", "digital_marketing"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["freelancer", "homemaker", "business_owner"],
+      "practicalTasks": ["Landing page with forms", "Responsive multi-section page", "Template kit"],
+      "firstPracticalTask": "Rebuild an existing page with Elementor widgets",
+      "relationships": { "foundation": ["wordpress-cert"], "advanced": ["nocode-web-pro"], "complementary": ["meta-ads", "google-ads"] }
+    },
+    "webflow-cert": {
+      "simpleDisplayName": "Webflow Website Design & CMS",
+      "plainExplanation": "Learn to build custom, professional websites visually in Webflow, including content-managed sites.",
+      "primaryCareerGoals": ["start_freelancing", "get_job"], "secondaryCareerGoals": ["upgrade_skills", "creative_skills"],
+      "interests": ["no_code_websites", "ui_ux_design"],
+      "learningType": "advanced_specialisation", "beginnerSuitability": "basic_knowledge", "codingRequirement": "optional", "technicalDifficulty": 3,
+      "audiences": ["freelancer", "graduate", "working_professional"],
+      "practicalTasks": ["Marketing website in Webflow", "CMS-driven blog or portfolio", "Performance-checked launch"],
+      "firstPracticalTask": "Recreate a Figma layout in Webflow",
+      "relationships": { "similar": ["framer-cert"], "advanced": ["nocode-web-pro"], "complementary": ["figma-ui-design", "seo-geo"] },
+      "differenceNote": "Assumes basic layout/design knowledge and HTML/CSS concepts help (curriculum). Framer is the simpler, design-first alternative."
+    },
+    "framer-cert": {
+      "simpleDisplayName": "Framer Website Design",
+      "plainExplanation": "Learn to design and publish interactive websites directly from a design tool, with no code.",
+      "primaryCareerGoals": ["start_freelancing", "creative_skills"], "secondaryCareerGoals": ["upgrade_skills", "start_business"],
+      "interests": ["no_code_websites", "ui_ux_design"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["freelancer", "college_student", "creator"],
+      "practicalTasks": ["Portfolio website", "Animated landing page", "Published site with SEO basics"],
+      "firstPracticalTask": "Design and publish a one-page site",
+      "relationships": { "similar": ["webflow-cert"], "advanced": ["nocode-web-pro"], "complementary": ["figma-ui-design", "personal-branding"] }
+    }
+  }
+}

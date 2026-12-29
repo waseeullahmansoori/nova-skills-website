@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "academyId": "office",
+  "reviewedOn": "2026-12-30",
+  "courses": {
+    "biz-productivity": {
+      "simpleDisplayName": "MIS & Business Intelligence Professional (6 months)",
+      "plainExplanation": "Learn advanced Excel, Power Query, Power BI and reporting to become the person who turns business data into dashboards and decisions.",
+      "primaryCareerGoals": ["get_job", "upgrade_skills"], "secondaryCareerGoals": ["change_career", "workplace_productivity"],
+      "interests": ["data_analytics", "office_administration"],
+      "learningType": "career_programme", "beginnerSuitability": "basic_knowledge", "codingRequirement": "light", "technicalDifficulty": 3,
+      "audiences": ["graduate", "working_professional"],
+      "practicalTasks": ["Automated MIS report pack", "Power BI dashboard", "Data model with Power Pivot"],
+      "firstPracticalTask": "Clean a raw dataset in Excel",
+      "relationships": { "similar": ["office-pro", "microsoft-excel"], "foundation": ["microsoft-excel"], "lowerCost": ["microsoft-excel", "office-pro"], "complementary": ["sql-basics", "google-analytics-ga4"] },
+      "differenceNote": "Data and reporting career path. Office Productivity Professional is the general office-skills programme; Excel alone is 6 weeks."
+    },
+    "office-pro": {
+      "simpleDisplayName": "Office Productivity Professional (3 months)",
+      "plainExplanation": "Learn Excel, Word, PowerPoint and Outlook properly for office jobs and administration.",
+      "primaryCareerGoals": ["get_job", "workplace_productivity"], "secondaryCareerGoals": ["upgrade_skills", "work_from_home"],
+      "interests": ["office_administration", "data_analytics"],
+      "learningType": "professional", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["graduate", "homemaker", "working_professional", "college_student"],
+      "practicalTasks": ["Excel reports with formulas and charts", "Professional Word documents", "Business presentation"],
+      "firstPracticalTask": "Build a monthly expense sheet with formulas",
+      "relationships": { "similar": ["microsoft-excel", "google-workspace"], "advanced": ["biz-productivity"], "lowerCost": ["microsoft-excel", "microsoft-word", "microsoft-powerpoint"], "complementary": ["business-communication", "tally-gst"] },
+      "differenceNote": "All core office tools together; the single-tool courses cover one application each."
+    },
+    "microsoft-excel": {
+      "simpleDisplayName": "Microsoft Excel",
+      "plainExplanation": "Learn Excel for business reporting: formulas, pivot tables, charts and data clean-up.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "work_from_home"],
+      "interests": ["office_administration", "data_analytics"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "light", "technicalDifficulty": 2,
+      "audiences": ["working_professional", "graduate", "homemaker", "business_owner"],
+      "practicalTasks": ["Sales report with pivot tables", "Dashboard with charts", "Data clean-up with Power Query basics"],
+      "firstPracticalTask": "Use SUM, IF and VLOOKUP on sample data",
+      "relationships": { "advanced": ["biz-productivity", "office-pro"], "complementary": ["chatgpt-mastery", "sql-basics", "tally-gst"] }
+    },
+    "microsoft-word": {
+      "simpleDisplayName": "Microsoft Word",
+      "plainExplanation": "Learn to produce professional documents, letters, reports and mail merges in Word.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["get_job"],
+      "interests": ["office_administration"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "graduate", "working_professional", "school_student"],
+      "practicalTasks": ["Formatted report with contents page", "Mail merge letters", "Professional templates"],
+      "firstPracticalTask": "Format a letter with styles and a header",
+      "relationships": { "advanced": ["office-pro"], "complementary": ["microsoft-excel", "business-communication"] }
+    },
+    "microsoft-powerpoint": {
+      "simpleDisplayName": "Microsoft PowerPoint",
+      "plainExplanation": "Learn to design clear, professional presentations with charts and visuals.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "creative_skills"],
+      "interests": ["office_administration", "communication"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "college_student", "graduate", "business_owner"],
+      "practicalTasks": ["Corporate slide deck", "Data story with charts", "Reusable template"],
+      "firstPracticalTask": "Turn a page of text into three clear slides",
+      "relationships": { "similar": ["presentation-skills"], "advanced": ["office-pro"], "complementary": ["presentation-skills", "canva-pro"] }
+    },
+    "google-workspace": {
+      "simpleDisplayName": "Google Workspace",
+      "plainExplanation": "Learn Gmail, Drive, Docs, Sheets and Meet for everyday office work and team collaboration.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["work_from_home", "get_job"],
+      "interests": ["office_administration"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["homemaker", "working_professional", "graduate", "business_owner"],
+      "practicalTasks": ["Shared team Drive structure", "Collaborative Docs and Sheets", "Forms and automated responses"],
+      "firstPracticalTask": "Organise files in Drive and share them correctly",
+      "relationships": { "similar": ["office-pro", "gemini-mastery"], "complementary": ["gemini-mastery", "ai-automation-n8n"] }
+    },
+    "notion-cert": {
+      "simpleDisplayName": "Notion Workspaces & Databases",
+      "plainExplanation": "Learn to organise projects, notes and knowledge in Notion with databases and templates.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["start_freelancing", "start_business"],
+      "interests": ["project_management", "office_administration"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "freelancer", "college_student", "business_owner"],
+      "practicalTasks": ["Personal or team workspace", "Project database with relations", "Template system"],
+      "firstPracticalTask": "Build a task database with views",
+      "relationships": { "similar": ["clickup-cert"], "complementary": ["clickup-cert", "google-workspace"] },
+      "differenceNote": "Notion suits notes and knowledge systems; ClickUp suits task and project tracking for teams."
+    },
+    "clickup-cert": {
+      "simpleDisplayName": "ClickUp Project Management",
+      "plainExplanation": "Learn to plan and track team projects in ClickUp, with tasks, dependencies and automations.",
+      "primaryCareerGoals": ["workplace_productivity", "upgrade_skills"], "secondaryCareerGoals": ["get_job", "grow_business"],
+      "interests": ["project_management", "business_operations"],
+      "learningType": "single_tool", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "business_owner", "freelancer"],
+      "practicalTasks": ["Project workspace with dependencies", "Dashboards for a team", "Automated workflows"],
+      "firstPracticalTask": "Set up a project with tasks and due dates",
+      "relationships": { "similar": ["notion-cert"], "complementary": ["notion-cert", "agency-building"] }
+    },
+    "microsoft-copilot": {
+      "simpleDisplayName": "Microsoft 365 Copilot",
+      "plainExplanation": "Learn to use Copilot inside Word, Excel, PowerPoint, Outlook and Teams to work faster.",
+      "primaryCareerGoals": ["workplace_productivity", "learn_ai_automation"], "secondaryCareerGoals": ["upgrade_skills"],
+      "interests": ["artificial_intelligence", "office_administration"],
+      "learningType": "single_tool", "beginnerSuitability": "basic_knowledge", "codingRequirement": "none", "technicalDifficulty": 1,
+      "audiences": ["working_professional", "business_owner"],
+      "practicalTasks": ["AI-drafted documents and emails", "Excel analysis with Copilot", "Meeting summaries in Teams"],
+      "firstPracticalTask": "Summarise a long document with Copilot",
+      "relationships": { "similar": ["gemini-mastery", "chatgpt-mastery"], "advanced": ["ai-productivity"], "complementary": ["office-pro"] },
+      "differenceNote": "Copilot needs a Microsoft 365 subscription with Copilot; whether access is provided or required needs business confirmation."
+    },
+    "tally-gst": {
+      "simpleDisplayName": "TallyPrime Accounting & GST",
+      "plainExplanation": "Learn to keep business accounts and handle GST compliance in TallyPrime.",
+      "primaryCareerGoals": ["get_job", "grow_business"], "secondaryCareerGoals": ["upgrade_skills", "start_freelancing", "work_from_home"],
+      "interests": ["accounting", "office_administration"],
+      "learningType": "short_skill", "beginnerSuitability": "complete_beginner", "codingRequirement": "none", "technicalDifficulty": 2,
+      "audiences": ["graduate", "business_owner", "working_professional", "homemaker"],
+      "practicalTasks": ["Company books in TallyPrime", "GST invoices and returns data", "Financial reports"],
+      "firstPracticalTask": "Create a company and record its first vouchers",
+      "relationships": { "complementary": ["microsoft-excel", "office-pro"] }
+    }
+  }
+}
