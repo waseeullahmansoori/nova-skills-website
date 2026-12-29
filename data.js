@@ -4,7 +4,7 @@
 // Rebuild via: node scripts/build-canonical-data.js
 // ============================================================================
 
-const NS_CANONICAL_META = {"version":"2.0.0","schemaVersion":"1.0.0","totalCourses":109,"approvedStartingPrice":2900};
+const NS_CANONICAL_META = {"version":"2.0.0","schemaVersion":"1.0.0","totalCourses":109,"approvedStartingPrice":2900,"institution":{"name":"Nova Skills","website":"https://novaskills.in/","studentsTrained":"500+","studentsTrainedLabel":"500+ Students Trained","msmeLabel":"MSME Registered Enterprise","msmePageUrl":"/msme-registration/","classroomCity":"Siddharth Nagar","classroomState":"Uttar Pradesh","classroomStatement":"Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.","onlineStatement":"Live online training across India, subject to individual course availability.","courseSelectionClarification":"You do not need to enrol in all four courses.","careerSupportLabel":"Career Guidance and Placement Assistance","phone":"+91 9695904440","email":"novaskills.official@gmail.com","aggregateRatingPublishable":false,"perCourseRatingPublishable":false,"perCourseEnrolmentCountsPublishable":false}};
 
 const NS_COURSES = [
   {
@@ -118,9 +118,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 198,
-    "students": 920,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -426,9 +426,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 312,
-    "students": 1840,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -722,9 +722,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 142,
-    "students": 640,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -1016,9 +1016,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 142,
-    "students": 680,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -1297,9 +1297,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 240,
-    "students": 1420,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -1544,9 +1544,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 235,
-    "students": 1380,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -1796,9 +1796,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 195,
-    "students": 1140,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -2048,9 +2048,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 142,
-    "students": 860,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -2292,9 +2292,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 136,
-    "students": 790,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -2537,9 +2537,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 118,
-    "students": 710,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -2776,9 +2776,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 124,
-    "students": 740,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -3010,9 +3010,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 108,
-    "students": 650,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -3240,9 +3240,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 112,
-    "students": 580,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -3470,9 +3470,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 116,
-    "students": 620,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -3705,9 +3705,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 284,
-    "students": 1560,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -4038,9 +4038,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 176,
-    "students": 980,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -4321,9 +4321,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 128,
-    "students": 590,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "placement"
@@ -4623,9 +4623,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 210,
-    "students": 1320,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -4851,9 +4851,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 164,
-    "students": 820,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -5091,9 +5091,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 115,
-    "students": 640,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -5324,9 +5324,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 230,
-    "students": 1450,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -5553,9 +5553,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 95,
-    "students": 560,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 5,
@@ -5782,9 +5782,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 140,
-    "students": 890,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -6011,9 +6011,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 86,
-    "students": 470,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 2,
@@ -6242,9 +6242,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 210,
-    "students": 1120,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -6552,9 +6552,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 164,
-    "students": 890,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -6842,9 +6842,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 115,
-    "students": 430,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -7159,9 +7159,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 320,
-    "students": 1450,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -7389,9 +7389,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 285,
-    "students": 1320,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -7618,9 +7618,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 245,
-    "students": 1580,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -7849,9 +7849,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 295,
-    "students": 1640,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -8085,9 +8085,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 215,
-    "students": 1120,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -8321,9 +8321,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 94,
-    "students": 420,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "Packaging Design",
@@ -8559,9 +8559,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 135,
-    "students": 860,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "Logo Design",
@@ -8793,9 +8793,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 230,
-    "students": 1340,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -9122,9 +9122,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 160,
-    "students": 920,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -9432,9 +9432,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 180,
-    "students": 620,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "trending",
@@ -9772,9 +9772,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 180,
-    "students": 1120,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -10025,9 +10025,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 210,
-    "students": 1400,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -10278,9 +10278,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 190,
-    "students": 1250,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -10511,9 +10511,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 140,
-    "students": 890,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 5,
@@ -10741,9 +10741,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 115,
-    "students": 720,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 7,
@@ -10969,9 +10969,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 170,
-    "students": 1100,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 3,
@@ -11183,9 +11183,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 105,
-    "students": 650,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 3,
@@ -11399,9 +11399,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 164,
-    "students": 890,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -11709,9 +11709,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 142,
-    "students": 720,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -12011,9 +12011,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 190,
-    "students": 1290,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -12249,9 +12249,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 110,
-    "students": 760,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 8,
@@ -12489,9 +12489,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 210,
-    "students": 1380,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -12733,9 +12733,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 160,
-    "students": 990,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 2,
@@ -12965,9 +12965,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 130,
-    "students": 820,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -13207,9 +13207,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 115,
-    "students": 710,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -13450,9 +13450,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 188,
-    "students": 960,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -13801,9 +13801,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 172,
-    "students": 840,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -14106,9 +14106,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 135,
-    "students": 690,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending",
@@ -14407,9 +14407,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 195,
-    "students": 1240,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -14650,9 +14650,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 180,
-    "students": 1150,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -14897,9 +14897,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 140,
-    "students": 820,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -15143,9 +15143,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 230,
-    "students": 1520,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -15386,9 +15386,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 95,
-    "students": 610,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 4,
@@ -15629,9 +15629,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 142,
-    "students": 710,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -15972,9 +15972,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 110,
-    "students": 540,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -16746,9 +16746,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 190,
-    "students": 1180,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -17000,9 +17000,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 130,
-    "students": 790,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -17252,9 +17252,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 110,
-    "students": 670,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -17503,9 +17503,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 85,
-    "students": 490,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 3,
@@ -17755,9 +17755,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 130,
-    "students": 810,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -18015,9 +18015,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 210,
-    "students": 1350,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -18351,9 +18351,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 185,
-    "students": 1420,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -18647,9 +18647,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 150,
-    "students": 980,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -18887,9 +18887,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 190,
-    "students": 1320,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -19137,9 +19137,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 130,
-    "students": 840,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 2,
@@ -19382,9 +19382,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 95,
-    "students": 620,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -19630,9 +19630,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 110,
-    "students": 710,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 3,
@@ -19882,9 +19882,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 85,
-    "students": 510,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -20150,9 +20150,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 240,
-    "students": 1580,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -20414,9 +20414,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 195,
-    "students": 1290,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -20681,9 +20681,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 195,
-    "students": 1320,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -21036,9 +21036,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 190,
-    "students": 1150,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "popular",
@@ -21332,9 +21332,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 160,
-    "students": 980,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -21586,9 +21586,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 120,
-    "students": 740,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 8,
@@ -21839,9 +21839,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 90,
-    "students": 560,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 5,
@@ -22095,9 +22095,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 115,
-    "students": 690,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -22354,9 +22354,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 80,
-    "students": 490,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 5,
@@ -22607,9 +22607,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 160,
-    "students": 840,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -22936,9 +22936,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 120,
-    "students": 640,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -23212,9 +23212,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 190,
-    "students": 1120,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -23467,9 +23467,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 140,
-    "students": 810,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -23731,9 +23731,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 160,
-    "students": 930,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "trending"
@@ -23987,9 +23987,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 95,
-    "students": 540,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 3,
@@ -24251,9 +24251,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 110,
-    "students": 670,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -24517,9 +24517,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 195,
-    "students": 1020,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -24824,9 +24824,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 165,
-    "students": 840,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "content-creation",
@@ -25163,9 +25163,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 160,
-    "students": 980,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -25432,9 +25432,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 210,
-    "students": 1340,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular"
@@ -25700,9 +25700,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.7,
-    "reviews": 90,
-    "students": 540,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -25990,9 +25990,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 130,
-    "students": 810,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [],
     "liveProjects": 1,
@@ -26259,9 +26259,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 180,
-    "students": 1210,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "popular",
@@ -26543,9 +26543,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 230,
-    "students": 1420,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "bestseller",
@@ -26878,9 +26878,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 180,
-    "students": 1120,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "office-productivity",
@@ -27200,9 +27200,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 320,
-    "students": 2100,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "Microsoft Excel",
@@ -27479,9 +27479,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 240,
-    "students": 1650,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "Microsoft Word",
@@ -27749,9 +27749,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.8,
-    "reviews": 215,
-    "students": 1420,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "Microsoft PowerPoint",
@@ -28022,9 +28022,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 68,
-    "students": 310,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "Google Workspace",
@@ -28301,9 +28301,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 74,
-    "students": 340,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "Notion",
@@ -28577,9 +28577,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 71,
-    "students": 325,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": false,
     "tags": [
       "ClickUp",
@@ -28853,9 +28853,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 184,
-    "students": 560,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "Microsoft 365 Copilot",
@@ -29118,9 +29118,9 @@ const NS_COURSES = [
       "providerVerified": false,
       "note": "Flexible monthly installment options available"
     },
-    "rating": 4.9,
-    "reviews": 342,
-    "students": 1280,
+    "rating": null,
+    "reviews": null,
+    "students": null,
     "featured": true,
     "tags": [
       "TallyPrime",
@@ -29447,16 +29447,16 @@ const NS_BLOG_POSTS = [
     "title": "2027 Mein Bhi Sab Khud Karoge? Build Your Own AI Marketing Team",
     "excerpt": "Learn to build 10 AI-assisted marketing workflows with Google Antigravity. Download a free 50-page guide, 100 prompts and an automation toolkit.",
     "preserveFullExcerpt": true,
-    "content": "AI Digital Marketing 2027 Build Your Own AI Marketing Team Google Antigravity 10 AI marketing workflows 50-page guide 100 prompts automation toolkit local SEO AEO GEO campaign economics calculator Waseeeullah Mansoori Nova Skills.",
+    "content": "AI Digital Marketing 2027 Build Your Own AI Marketing Team Google Antigravity 10 AI marketing workflows 50-page guide 100 prompts automation toolkit local SEO AEO GEO campaign economics calculator Waseeullah Mansoori Nova Skills.",
     "category": "AI Digital Marketing",
     "badgeText": "FREE GUIDE + TOOLKIT",
     "ctaLabel": "Read Guide",
     "showDate": true,
-    "author": "Waseeeullah Mansoori",
+    "author": "Waseeullah Mansoori",
     "authorAvatar": "WM",
-    "creditText": "Waseeeullah Mansoori",
+    "creditText": "Waseeullah Mansoori",
     "authorRole": "Author & Educator, Nova Skills",
-    "featuredExpert": "Waseeeullah Mansoori, Nova Skills",
+    "featuredExpert": "Waseeullah Mansoori, Nova Skills",
     "featuredImage": "/images/blog/ai-digital-marketing-2027-build-ai-marketing-team.webp",
     "image": "/images/blog/ai-digital-marketing-2027-build-ai-marketing-team.webp",
     "imageWidth": 1024,
@@ -29493,13 +29493,13 @@ const NS_BLOG_POSTS = [
     "title": "30 Clips, Two Videos: AI Video Editing & Motion Graphics with Antigravity",
     "excerpt": "A client sends you 30 clips and wants a YouTube video and a Reel. Follow the editing workflow from raw footage to final export, then download Nova Skills’ free 23-page handbook.",
     "preserveFullExcerpt": true,
-    "content": "30 Clips, Two Videos: AI Video Editing & Motion Graphics with Antigravity. Free 23-page PDF handbook From Raw Footage to Finished Video. Antigravity, Gemini API, Faster-Whisper, Python, FFmpeg, React, Remotion, worked EDL, YouTube and Reels workflow, Windows 10/11, Nova Skills, Waseeeullah Mansoori.",
+    "content": "30 Clips, Two Videos: AI Video Editing & Motion Graphics with Antigravity. Free 23-page PDF handbook From Raw Footage to Finished Video. Antigravity, Gemini API, Faster-Whisper, Python, FFmpeg, React, Remotion, worked EDL, YouTube and Reels workflow, Windows 10/11, Nova Skills, Waseeullah Mansoori.",
     "category": "Video Editing",
-    "author": "Waseeeullah Mansoori & Nova Skills",
+    "author": "Waseeullah Mansoori & Nova Skills",
     "authorAvatar": "NS",
-    "creditText": "Presented by Waseeeullah Mansoori and Nova Skills",
+    "creditText": "Presented by Waseeullah Mansoori and Nova Skills",
     "authorRole": "Nova Skills Education Institute",
-    "featuredExpert": "Presented by Waseeeullah Mansoori and Nova Skills",
+    "featuredExpert": "Presented by Waseeullah Mansoori and Nova Skills",
     "featuredImage": "/images/blog/nova-skills-ai-video-editing-antigravity-guide.webp",
     "image": "/images/blog/nova-skills-ai-video-editing-antigravity-guide.webp",
     "imageWidth": 1672,
@@ -29614,8 +29614,8 @@ const NS_BLOG_POSTS = [
     "content": "15 High-Demand Courses for 2027 Generative AI applied AI automation agentic AI data analytics business intelligence data science machine learning cybersecurity cloud computing DevOps full-stack web development digital marketing performance marketing SEO GEO AEO UI UX product design graphic design branding video editing motion graphics 3D visualization architectural visualization no-code website e-commerce business analytics content creator entrepreneurship skills tools careers Nova Skills Waseeullah Mansoori.",
     "category": "Career Guidance",
     "author": "Waseeullah Mansoori",
-    "authorRole": "Founder & Lead Technical Director",
-    "featuredExpert": "Waseeullah Mansoori, Founder & Lead Technical Director, Nova Skills",
+    "authorRole": "Founder & Chief Learning Officer",
+    "featuredExpert": "Waseeullah Mansoori, Founder & Chief Learning Officer, Nova Skills",
     "featuredImage": "/images/blog/high-demand-courses-2027-ai-skills-careers.jpg",
     "image": "/images/blog/high-demand-courses-2027-ai-skills-careers.jpg",
     "publishedAt": "2026-09-27T00:00:00+05:30",
@@ -29683,7 +29683,7 @@ const NS_BLOG_POSTS = [
     "content": "SEO Is Dead AI Search GEO Generative Engine Optimization AI Agents digital marketing 2026 Google AI Overviews query fan-out topical authority Waseeullah Mansoori Nova Skills search evolution.",
     "category": "Digital Marketing",
     "author": "Waseeullah Mansoori",
-    "authorRole": "Founder & Digital Marketing Specialist, Nova Skills",
+    "authorRole": "Founder & Chief Learning Officer, Nova Skills",
     "featuredImage": "/images/seo/ai-seo-geo-digital-marketing-2026.jpg",
     "image": "/images/seo/ai-seo-geo-digital-marketing-2026.jpg",
     "publishedAt": "2026-08-11T00:00:00+05:30",
