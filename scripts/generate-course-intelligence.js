@@ -483,6 +483,11 @@ const index = {
   data: canon.version,
   counts: { courses: records.length, academies: Object.keys(academies).length },
   academies: Object.fromEntries(Object.values(academies).map(a => [a.id, { n: a.name, p: a.routePath }])),
+  bands: taxonomy.budgetBands,
+  experienceRank: Object.fromEntries(Object.entries(taxonomy.experienceLevels).map(([k, v]) => [k, v.rank])),
+  learningTypeRank: Object.fromEntries(Object.entries(taxonomy.learningTypes).map(([k, v]) => [k, v.rank])),
+  deviceRank: Object.fromEntries(Object.entries(taxonomy.deviceClasses).map(([k, v]) => [k, v.rank])),
+  studentDeviceRank: Object.fromEntries(Object.entries(taxonomy.studentDevices).map(([k, v]) => [k, v.rank])),
   courses: records.map(r => {
     const c = canonById[r.identity.courseId];
     const d = r.deviceAndSoftware;
