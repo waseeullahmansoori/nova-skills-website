@@ -1911,7 +1911,7 @@ function injectComponents() {
       if (document.getElementById('nova-ai-widget-script')) return;
       const aiScript = document.createElement('script');
       aiScript.id = 'nova-ai-widget-script';
-      aiScript.src = '/js/nova-ai-widget.min.js';
+      aiScript.src = '/js/nova-ai-widget.min.js?v=4e3f8c1600';
       aiScript.defer = true;
       document.body.appendChild(aiScript);
       window.removeEventListener('scroll', loadAiWidget);
