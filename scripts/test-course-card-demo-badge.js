@@ -117,7 +117,12 @@ ACADEMIES.forEach(slug => {
 console.log('\nAuditing courses.html:');
 const coursesHtml = fs.readFileSync(path.join(ROOT_DIR, 'courses.html'), 'utf8');
 const catalogChips = (coursesHtml.match(/class="course-demo-chip"/g) || []).length;
-assert(catalogChips === 33, `courses.html pre-renders exactly 33 demo chips for eligible courses (found ${catalogChips})`);
+// Expected count is derived from canonical data through the same eligibility helper the builder uses,
+// so the assertion tracks the catalogue instead of a number frozen at one point in time.
+const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
+const expectedCatalogChips = NovaCourseData.getPublishedCourses().filter(c => NovaCourseData.isCourseDemoEligible(c)).length;
+assert(expectedCatalogChips > 0 && expectedCatalogChips < NovaCourseData.getPublishedCourses().length, `demo eligibility is a genuine subset of the catalogue (${expectedCatalogChips} eligible)`);
+assert(catalogChips === expectedCatalogChips, `courses.html pre-renders exactly one demo chip per demo-eligible course (expected ${expectedCatalogChips}, found ${catalogChips})`);
 
 // -----------------------------------------------------------------------------
 // SECTION 2: LIVE BROWSER CDP RESPONSIVE VERIFICATION & SCREENSHOTS
