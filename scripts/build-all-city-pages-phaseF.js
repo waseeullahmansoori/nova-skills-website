@@ -15,6 +15,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { assetUrl } = require('../lib/build/asset-versions');
 
 const {
   getLocationBySlug,
@@ -446,6 +447,11 @@ function generateCityHtml(config) {
   }).join('\n            ');
 
   const panelsHtml = config.decisionTabs.map((t, idx) => {
+    // Duration is derived from canonical course data (NS-013): the hand-typed `t.duration` strings in the
+    // P1/P2/P3 configs disagreed with the cards and comparison table on 91 of 92 panels.
+    const panelCourse = allCourses.find(c => c.id === t.courseId);
+    if (!panelCourse) throw new Error(`Decision tab ${t.id} references ${t.courseId}, which is not on the ${loc.slug} page`);
+    const panelDuration = `${panelCourse.duration} (${panelCourse.trainingHours} Guided Hours)`;
     return `
           <!-- Decision Panel: ${escapeHtml(t.id)} -->
           <div class="city-decision-panel ${idx === 0 ? 'active' : ''}" id="${escapeHtml(t.id)}">
@@ -469,7 +475,7 @@ function generateCityHtml(config) {
                 </div>
                 <div class="city-panel-spec-row">
                   <span class="city-panel-spec-label">Program Duration:</span>
-                  <span class="city-panel-spec-val">${escapeHtml(t.duration)}</span>
+                  <span class="city-panel-spec-val">${escapeHtml(panelDuration)}</span>
                 </div>
                 <div class="city-panel-spec-row">
                   <span class="city-panel-spec-label">Practical Outcome:</span>
@@ -560,8 +566,8 @@ function generateCityHtml(config) {
       "contentUrl": `https://novaskills.in${visualCfg.imagePath}`,
       "thumbnailUrl": `https://novaskills.in${visualCfg.mobilePath}`,
       "caption": visualCfg.badge,
-      "license": "https://novaskills.in/terms-and-conditions.html",
-      "acquireLicensePage": "https://novaskills.in/contact.html",
+      "license": "https://novaskills.in/terms-and-conditions/",
+      "acquireLicensePage": "https://novaskills.in/contact/",
       "creditText": "Nova Skills Education Institute",
       "creator": {
         "@type": "Organization",
@@ -719,15 +725,15 @@ function generateCityHtml(config) {
   <link rel="preload" href="/public/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Base Site Styles & Scoped City Styles -->
-  <link rel="stylesheet" href="/css/styles.min.css?v=2.9.0" />
-  <link rel="stylesheet" href="/css/locations-city.css?v=2.9.1" />
+  <link rel="stylesheet" href="${assetUrl('/css/styles.min.css')}" />
+  <link rel="stylesheet" href="${assetUrl('/css/locations-city.css')}" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
 ${JSON.stringify(schemaJsonLd, null, 2)}
   </script>
 </head>
-<body class="city-location-page" data-city-slug="${escapeHtml(loc.slug)}" data-city-name="${escapeHtml(loc.city)}">
+<body class="city-location-page" data-city-slug="${escapeHtml(loc.slug)}" data-city-name="${escapeHtml(loc.city)}" data-city-state="${escapeHtml(loc.state)}">
 
   <!-- Injected Header Shell -->
   <div id="ns-header"></div>
@@ -994,10 +1000,7 @@ ${heroSectionHtml}
           <span style="color: var(--city-border); margin: 0 8px;">|</span>
           <a href="/branches/" style="color: var(--city-primary); text-decoration: underline;">All Learning Locations (${require('../lib/locations').getAllLocations().length})</a>
           <span style="color: var(--city-border); margin: 0 8px;">|</span>
-          <a href="/contact.html" style="color: var(--city-primary); text-decoration: underline;">Contact &amp; Campus Info</a>
-        </div>
-        <div style="color: var(--city-text-muted);">
-          Location ID: <code>${escapeHtml(loc.id)}</code> • Priority: <code>${escapeHtml(loc.priority)}</code>
+          <a href="/contact/" style="color: var(--city-primary); text-decoration: underline;">Contact &amp; Campus Info</a>
         </div>
       </div>
     </section>
@@ -1008,10 +1011,10 @@ ${heroSectionHtml}
   <div id="ns-footer"></div>
 
   <!-- Scripts -->
-  <script src="/js/data.min.js?v=3.1.0" defer></script>
-  <script src="/js/components.min.js?v=3.3.0" defer></script>
-  <script src="/js/icon-system.js" defer></script>
-  <script src="/js/locations-city.js?v=2.0.0" defer></script>
+  <script src="${assetUrl('/js/data.min.js')}" defer></script>
+  <script src="${assetUrl('/js/components.min.js')}" defer></script>
+  <script src="${assetUrl('/js/icon-system.js')}" defer></script>
+  <script src="${assetUrl('/js/locations-city.js')}" defer></script>
 </body>
 </html>`;
 }

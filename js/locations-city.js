@@ -185,7 +185,7 @@
         consultModal.removeAttribute('hidden');
         consultModal.classList.add('visible');
       } else {
-        window.location.href = '/contact.html';
+        window.location.href = '/contact/';
       }
     }
   };
