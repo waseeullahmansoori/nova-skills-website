@@ -174,11 +174,11 @@ async function run() {
     assert((await cdp.eval('window.__net.filter(u=>/course-intelligence\\//.test(u)).length')) >= 1, 'Per-course detail fetched lazily (not the full dataset)');
     assert(!(await cdp.eval('window.__net.some(u=>/course-intelligence\\.json/.test(u))')), 'Full 2.9 MB intelligence file is never loaded');
     assert(!(await cdp.eval('/guaranteed (job|placement|salary|employment)|100% (job|placement)|job guarantee|placement guarantee|salary package|\\d+\\s?LPA|earn ₹|match score/i.test(document.getElementById("ca-results").textContent)')), 'No guarantee, salary-package or match-score promises in the results copy');
-    assert((await cdp.eval('document.querySelector("#ca-wa-link").href')).startsWith('https://wa.me/919695904440?text='), 'WhatsApp link uses the verified admissions number');
-    assert(decodeURIComponent(await cdp.eval('document.querySelector("#ca-wa-link").href')).indexOf(best.name) >= 0, 'WhatsApp message carries the recommended course name');
+    assert((await cdp.eval('document.querySelector("#ca-wa-link").getAttribute("data-wa-url")')).startsWith('https://wa.me/919695904440?text='), 'WhatsApp link opens the verified admissions number (URL built on click, not stored in href)');
+    assert(decodeURIComponent(await cdp.eval('document.querySelector("#ca-wa-link").getAttribute("data-wa-url")')).indexOf(best.name) >= 0, 'WhatsApp message carries the recommended course name');
     assert((await cdp.eval('window.__opened.length')) === 0, 'WhatsApp never opened automatically');
     await cdp.eval('document.getElementById("ca-wa-text").value = "Hello edited"; document.getElementById("ca-wa-text").dispatchEvent(new Event("input"))');
-    assert(decodeURIComponent(await cdp.eval('document.querySelector("#ca-wa-link").href')).endsWith('Hello edited'), 'Editing the message updates the link');
+    assert(decodeURIComponent(await cdp.eval('document.querySelector("#ca-wa-link").getAttribute("data-wa-url")')).endsWith('Hello edited'), 'Editing the message updates the link');
     await cdp.snap('ui_results_1366.png');
 
     console.log('\n[E] Refresh recovery');

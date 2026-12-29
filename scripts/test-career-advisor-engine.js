@@ -80,7 +80,7 @@ test('07', 'Small business owner', laptop('grow_business', ['digital_marketing']
 test('08', 'Career switcher', laptop('change_career', ['web_development'], '30k_50k', { experience: 'basic_knowledge', learningPreference: 'job_ready_programme', time: '10_20' }), r => {
   assert.ok(r.options.length >= 2); feesOk(r, 50000);
   assert.ok(['fullstack-foundation', 'ai-assisted-full-stack-web-development', 'javascript-cert', 'react-cert', 'html-css'].includes(r.options[0].courseId));
-  assert.ok(!ids(r).includes('ai-assisted-full-stack-web-development') || r.profile.experience !== 'basic_knowledge', 'prerequisite-bound course excluded for basic learner');
+  r.options.filter(o => o.courseId === 'ai-assisted-full-stack-web-development').forEach(o => assert.ok(o.confirmations.some(c => c.code === 'prerequisite'), 'prerequisite course carries a prerequisite confirmation for a basic learner (independent enrolment policy: advice, not a block)'));
 });
 test('09', 'Social media creator', { goal: 'become_creator', interests: ['youtube_content'], experience: 'complete_beginner', budget: { band: '5k_10k' }, device: 'smartphone', mode: 'online' }, r => {
   assert.ok(r.options.length >= 1); feesOk(r, 10000);
@@ -200,12 +200,13 @@ test('37', 'Advanced learner', laptop('upgrade_skills', ['web_development'], 'ab
   const rows = E.evaluateAll(r.profile, INDEX); const adv = rows.find(x => x.course.id === 'ai-assisted-full-stack-web-development');
   assert.ok(adv.eligible, 'experienced learner is eligible for the prerequisite-bound advanced course');
   assert.strictEqual(adv.constraints.find(c => c.code === 'prerequisite').status, 'NEEDS_CONFIRMATION', 'prerequisite knowledge still needs confirmation');
-  const beg = E.evaluateAll(E.normaliseProfile(laptop('upgrade_skills', ['web_development'], 'above_50k'), INDEX), INDEX).find(x => x.course.id === 'ai-assisted-full-stack-web-development'); assert.ok(!beg.eligible, 'beginner is not eligible for it');
+  const beg = E.evaluateAll(E.normaliseProfile(laptop('upgrade_skills', ['web_development'], 'above_50k'), INDEX), INDEX).find(x => x.course.id === 'ai-assisted-full-stack-web-development'); assert.ok(beg.eligible && beg.label === 'NEEDS_CONFIRMATION', 'a learner with no stated experience may still enrol (independent enrolment policy) but the course is only Needs Confirmation, never a fit label');
   assert.ok(r.options.some(o => o.learningType === 'professional' || o.learningType === 'career_programme' || o.learningType === 'advanced_specialisation'), 'advanced learner wanting a programme gets a programme-level option');
 });
 test('38', 'Complete beginner', laptop('get_job', ['programming'], '10k_20k', { experience: 'complete_beginner' }), r => {
   assert.ok(r.options.length >= 1); assert.strictEqual(r.options[0].beginnerSuitability, 'complete_beginner');
-  assert.ok(!ids(r).includes('ai-assisted-full-stack-web-development') && !ids(r).includes('rest-apis'), 'prerequisite-bound courses excluded');
+  r.options.filter(o => ['ai-assisted-full-stack-web-development', 'rest-apis'].includes(o.courseId)).forEach(o => assert.strictEqual(o.label, 'NEEDS_CONFIRMATION', 'prerequisite-bound courses are never a Strong Fit for a complete beginner'));
+  assert.ok(!['ai-assisted-full-stack-web-development', 'rest-apis'].includes(r.options[0].courseId), 'a complete beginner is not sent to a prerequisite-bound course first');
 });
 test('39', 'No coding preference', laptop('get_job', ['data_analytics'], '10k_20k', { coding: 'avoid', experience: 'basic_knowledge' }), r => {
   assert.ok(r.options.length >= 1); r.options.forEach(o => assert.notStrictEqual(o.codingRequirement, 'core'));
