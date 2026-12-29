@@ -1,6 +1,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { assetUrl } = require('../lib/build/asset-versions');
 
 const rootDir = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(rootDir, 'js', 'icon-system.js'));
@@ -1785,8 +1786,8 @@ ${heroVisual && heroVisual.enabled ? `
 }
   </style>
 
-  <link rel="stylesheet" href="/css/styles.min.css?v=2.9.0">
-  <noscript><link rel="stylesheet" href="/css/styles.min.css?v=2.9.0"></noscript>
+  <link rel="stylesheet" href="${assetUrl('/css/styles.min.css')}">
+  <noscript><link rel="stylesheet" href="${assetUrl('/css/styles.min.css')}"></noscript>
 
   <!-- Structured Data: JSON-LD Suite -->
   <script type="application/ld+json">
@@ -1967,11 +1968,11 @@ ${sectionsContent}
   <div id="ns-footer"></div>
 
   <!-- JavaScript Bundles -->
-  <script src="/js/data.min.js?v=3.1.1" defer></script>
-  <script src="/js/components.min.js?v=3.2.1" defer></script>
-  <script src="/nova-ai-widget.js?v=3.1.0" defer></script>
-  <script src="/js/icon-system.js" defer></script>
-  <script src="/js/academy-detail.min.js?v=3.1.1" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="/js/academy-hero-experiment.js?v=1.0" defer></script>` : ''}
+  <script src="${assetUrl('/js/data.min.js')}" defer></script>
+  <script src="${assetUrl('/js/components.min.js')}" defer></script>
+  <script src="${assetUrl('/nova-ai-widget.js')}" defer></script>
+  <script src="${assetUrl('/js/icon-system.js')}" defer></script>
+  <script src="${assetUrl('/js/academy-detail.min.js')}" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="${assetUrl('/js/academy-hero-experiment.js')}" defer></script>` : ''}
 </body>
 </html>
 `;

@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { assetUrl } = require('../lib/build/asset-versions');
 
 const {
   getAllLocations,
@@ -226,8 +227,8 @@ function buildDirectoryHtml() {
   <link rel="preload" href="/public/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Base Site Styles & Scoped Directory Styles -->
-  <link rel="stylesheet" href="/css/styles.min.css?v=2.9.0" />
-  <link rel="stylesheet" href="/css/locations-directory.css?v=2.9.3" />
+  <link rel="stylesheet" href="${assetUrl('/css/styles.min.css')}" />
+  <link rel="stylesheet" href="${assetUrl('/css/locations-directory.css')}" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -902,10 +903,10 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
   <div id="ns-footer"></div>
 
   <!-- Scripts -->
-  <script src="/js/data.min.js?v=3.1.0" defer></script>
-  <script src="/js/components.min.js?v=3.3.0" defer></script>
-  <script src="/js/icon-system.js" defer></script>
-  <script src="/js/locations-directory.js?v=2.0.0" defer></script>
+  <script src="${assetUrl('/js/data.min.js')}" defer></script>
+  <script src="${assetUrl('/js/components.min.js')}" defer></script>
+  <script src="${assetUrl('/js/icon-system.js')}" defer></script>
+  <script src="${assetUrl('/js/locations-directory.js')}" defer></script>
 </body>
 </html>`;
 

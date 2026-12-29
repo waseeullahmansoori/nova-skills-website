@@ -36,6 +36,7 @@ function escapeHTML(str) {
 
 const fs = require('fs');
 const path = require('path');
+const { assetUrl, rewriteAssetVersions } = require('../lib/build/asset-versions');
 const vm = require('vm');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -242,11 +243,8 @@ function updateCoursesPage() {
   if (!html.includes('.course-demo-chip')) {
     html = html.replace('</style>', badgeCriticalCss + '\n</style>');
   }
-  html = html.replace(/styles\.min\.css\?v=[0-9.]+/g, 'styles.min.css?v=2.9.0');
-  html = html.replace(/data\.min\.js\?v=[0-9.]+/g, 'data.min.js?v=3.1.1');
-  html = html.replace(/components\.min\.js\?v=[0-9.]+/g, 'components.min.js?v=3.2.1');
-  html = html.replace(/courses\.min\.js\?v=[0-9.]+/g, 'courses.min.js?v=3.1.1');
-  html = html.replace(/courses\.js\?v=[0-9.]+/g, 'courses.js?v=3.1.1');
+  // Cache-busting: every local bundle reference is rewritten to its content hash (lib/build/asset-versions.js)
+  html = rewriteAssetVersions(html, coursesPath).html;
 
   // 5. Pre-render course cards inside #courses-grid-page
   const cardsHtml = PUBLISHED_COURSES.map((c, idx) => buildCourseCardHTML(c, idx)).join('\n');
@@ -260,7 +258,7 @@ function updateCoursesPage() {
 
   html = html.replace(gridRegex, replacementGrid);
   if (!html.includes('/js/icon-system.js')) {
-    html = html.replace('<script src="/js/courses.min.js?v=3.1.1', '<script src="/js/icon-system.js?v=2.2.0" defer></script>\n  <script src="/js/courses.min.js?v=3.1.1');
+    html = html.replace(/<script src="\/js\/courses\.min\.js\?v=[^"]*"/, (m) => `<script src="${assetUrl('/js/icon-system.js')}" defer></script>\n  ${m}`);
   }
 
   fs.writeFileSync(coursesPath, html, 'utf8');
