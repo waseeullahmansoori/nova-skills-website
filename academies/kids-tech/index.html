@@ -891,8 +891,8 @@
 }
   </style>
 
-  <link rel="stylesheet" href="/css/styles.min.css?v=ffc2e60a78">
-  <noscript><link rel="stylesheet" href="/css/styles.min.css?v=ffc2e60a78"></noscript>
+  <link rel="stylesheet" href="/css/styles.min.css?v=e2eb3bd6d2">
+  <noscript><link rel="stylesheet" href="/css/styles.min.css?v=e2eb3bd6d2"></noscript>
 
   <!-- Structured Data: JSON-LD Suite -->
   <script type="application/ld+json">
@@ -1256,7 +1256,7 @@
           </div>
           <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px;">
             
-    <div class="course-card " data-category="kids" data-level="Career Program" data-title="Future Tech Kids Mastery" data-desc="Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.">
+    <div class="course-card" data-category="kids" data-course-id="kids-mastery" data-level="Career Program" data-title="Future Tech Kids Mastery" data-desc="Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #8B5CF6)">
@@ -1274,31 +1274,35 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=kids-mastery">Future Tech Kids Mastery</a></h3>
         <p class="course-desc">Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Months</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Career Program</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online or classroom</span></li>
+        </ul>
+        <div class="course-badges"><span class="course-badge course-badge-classroom">Classroom option</span></div>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">MIT Scratch</span> <span class="tool-tag">Python + Thonny IDE</span> <span class="tool-tag">Microsoft MakeCode</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 4 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">4 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'kids-mastery', courseName:'Future Tech Kids Mastery', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
+            <button type="button" class="course-demo-chip" onclick="if(typeof NovaAnalytics!=='undefined'&&NovaAnalytics.trackCourseSelect){NovaAnalytics.trackCourseSelect('kids-mastery','academy_card_demo');}if(typeof openDemoModal==='function'){openDemoModal({courseId:'kids-mastery', courseName:'Future Tech Kids Mastery', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
               <span class="demo-chip-text">2-Day Free Demo Available</span>
             </button>
           </div>
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹24,900</span>
-              <span class="price-original">₹29,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹29,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹24,900</span></span>
             </div>
-            <span class="price-off">17% OFF</span>
+            <span class="price-off">Save ₹5,000 (17% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=kids-mastery" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Future Tech Kids Mastery', 'Kids Tech Academy', '8 Months', '₹24,900', 'kids-mastery')">Enroll Now →</button>
+            <a href="/course-detail.html?id=kids-mastery" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Future Tech Kids Mastery', 'Kids Tech Academy', '8 Months', '₹24,900', 'kids-mastery')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="kids-mastery" aria-pressed="false" aria-label="Save Future Tech Kids Mastery to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="kids-mastery" aria-pressed="false" aria-label="Add Future Tech Kids Mastery to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
@@ -1322,7 +1326,7 @@
           </div>
           <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px;">
             
-    <div class="course-card " data-category="kids" data-level="Professional Program" data-title="Young Coders Program" data-desc="Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.">
+    <div class="course-card" data-category="kids" data-course-id="young-coders" data-level="Professional Program" data-title="Young Coders Program" data-desc="Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #2563EB)">
@@ -1340,31 +1344,35 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=young-coders">Young Coders Program</a></h3>
         <p class="course-desc">Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>4 Months</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Professional Program</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online or classroom</span></li>
+        </ul>
+        <div class="course-badges"><span class="course-badge course-badge-classroom">Classroom option</span></div>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">MIT Scratch</span> <span class="tool-tag">Microsoft MakeCode Arcade</span> <span class="tool-tag">Python 3</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'young-coders', courseName:'Young Coders Program', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
+            <button type="button" class="course-demo-chip" onclick="if(typeof NovaAnalytics!=='undefined'&&NovaAnalytics.trackCourseSelect){NovaAnalytics.trackCourseSelect('young-coders','academy_card_demo');}if(typeof openDemoModal==='function'){openDemoModal({courseId:'young-coders', courseName:'Young Coders Program', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
               <span class="demo-chip-text">2-Day Free Demo Available</span>
             </button>
           </div>
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹11,900</span>
-              <span class="price-original">₹14,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹14,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹11,900</span></span>
             </div>
-            <span class="price-off">20% OFF</span>
+            <span class="price-off">Save ₹3,000 (20% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=young-coders" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Young Coders Program', 'Kids Tech Academy', '4 Months', '₹11,900', 'young-coders')">Enroll Now →</button>
+            <a href="/course-detail.html?id=young-coders" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Young Coders Program', 'Kids Tech Academy', '4 Months', '₹11,900', 'young-coders')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="young-coders" aria-pressed="false" aria-label="Save Young Coders Program to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="young-coders" aria-pressed="false" aria-label="Add Young Coders Program to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
@@ -1388,7 +1396,7 @@
           </div>
           <div class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px;">
             
-    <div class="course-card " data-category="kids" data-level="Certification Course" data-title="Scratch Programming & Game Creation" data-desc="Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.">
+    <div class="course-card" data-category="kids" data-course-id="scratch-programming" data-level="Certification Course" data-title="Scratch Programming &amp; Game Creation" data-desc="Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #FF6B00)">
@@ -1406,30 +1414,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=scratch-programming">Scratch Programming & Game Creation</a></h3>
         <p class="course-desc">Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.</p>
-        <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Scratch 3</span> <span class="tool-tag">Scratch Offline App</span> <span class="tool-tag">Paper Flowcharts & Storyboards</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
+        <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Scratch 3</span> <span class="tool-tag">Scratch Offline App</span> <span class="tool-tag">Paper Flowcharts &amp; Storyboards</span></div></div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹4,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹4,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=scratch-programming" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Scratch Programming & Game Creation', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'scratch-programming')">Enroll Now →</button>
+            <a href="/course-detail.html?id=scratch-programming" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Scratch Programming & Game Creation', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'scratch-programming')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="scratch-programming" aria-pressed="false" aria-label="Save Scratch Programming &amp; Game Creation to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="scratch-programming" aria-pressed="false" aria-label="Add Scratch Programming &amp; Game Creation to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card " data-category="kids" data-level="Certification Course" data-title="Python for Kids — Coding & Creative Projects" data-desc="Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.">
+    <div class="course-card" data-category="kids" data-course-id="python-for-kids" data-level="Certification Course" data-title="Python for Kids — Coding &amp; Creative Projects" data-desc="Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #75d766)">
@@ -1447,31 +1456,33 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=python-for-kids">Python for Kids — Coding & Creative Projects</a></h3>
         <p class="course-desc">Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Python 3</span> <span class="tool-tag">Thonny IDE</span> <span class="tool-tag">Python Turtle</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹6,900</span>
-              <span class="price-original">₹7,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹7,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹6,900</span></span>
             </div>
-            <span class="price-off">13% OFF</span>
+            <span class="price-off">Save ₹1,000 (13% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=python-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Python for Kids — Coding & Creative Projects', 'Kids Tech Academy', '8 Weeks', '₹6,900', 'python-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=python-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Python for Kids — Coding & Creative Projects', 'Kids Tech Academy', '8 Weeks', '₹6,900', 'python-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="python-for-kids" aria-pressed="false" aria-label="Save Python for Kids — Coding &amp; Creative Projects to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="python-for-kids" aria-pressed="false" aria-label="Add Python for Kids — Coding &amp; Creative Projects to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card " data-category="kids" data-level="Certification Course" data-title="AI Literacy & Creative Machine Learning for Kids" data-desc="Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.">
-      
+    <div class="course-card" data-category="kids" data-course-id="ai-for-kids" data-level="Certification Course" data-title="AI Literacy &amp; Creative Machine Learning for Kids" data-desc="Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/ai-for-kids.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/ai-for-kids.svg" alt="AI Literacy &amp; Creative Machine Learning for Kids — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1488,31 +1499,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=ai-for-kids">AI Literacy & Creative Machine Learning for Kids</a></h3>
         <p class="course-desc">Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Google Teachable Machine</span> <span class="tool-tag">BBC micro:bit CreateAI (Optional)</span> <span class="tool-tag">Code.org AI for Oceans</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 4 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">4 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹5,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹5,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=ai-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('AI Literacy & Creative Machine Learning for Kids', 'Kids Tech Academy', '6 Weeks', '₹5,900', 'ai-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=ai-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('AI Literacy & Creative Machine Learning for Kids', 'Kids Tech Academy', '6 Weeks', '₹5,900', 'ai-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="ai-for-kids" aria-pressed="false" aria-label="Save AI Literacy &amp; Creative Machine Learning for Kids to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="ai-for-kids" aria-pressed="false" aria-label="Add AI Literacy &amp; Creative Machine Learning for Kids to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card " data-category="kids" data-level="Certification Course" data-title="Robotics & Physical Computing with micro:bit" data-desc="Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.">
-      
+    <div class="course-card" data-category="kids" data-course-id="robotics-basics" data-level="Certification Course" data-title="Robotics &amp; Physical Computing with micro:bit" data-desc="Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #F59E0B)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/robotics-basics.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/robotics-basics.svg" alt="Robotics &amp; Physical Computing with micro:bit — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1529,31 +1540,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=robotics-basics">Robotics & Physical Computing with micro:bit</a></h3>
         <p class="course-desc">Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">BBC micro:bit V2/V2.2</span> <span class="tool-tag">Microsoft MakeCode</span> <span class="tool-tag">Solderless Breadboards</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹8,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹8,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=robotics-basics" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Robotics & Physical Computing with micro:bit', 'Kids Tech Academy', '8 Weeks', '₹8,900', 'robotics-basics')">Enroll Now →</button>
+            <a href="/course-detail.html?id=robotics-basics" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Robotics & Physical Computing with micro:bit', 'Kids Tech Academy', '8 Weeks', '₹8,900', 'robotics-basics')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="robotics-basics" aria-pressed="false" aria-label="Save Robotics &amp; Physical Computing with micro:bit to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="robotics-basics" aria-pressed="false" aria-label="Add Robotics &amp; Physical Computing with micro:bit to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card " data-category="kids" data-level="Certification Course" data-title="Web Design for Kids — HTML & CSS Foundations" data-desc="Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.">
-      
+    <div class="course-card" data-category="kids" data-course-id="web-design-for-kids" data-level="Certification Course" data-title="Web Design for Kids — HTML &amp; CSS Foundations" data-desc="Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #10B981)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/web-design-for-kids.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/web-design-for-kids.svg" alt="Web Design for Kids — HTML &amp; CSS Foundations — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1570,25 +1581,26 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=web-design-for-kids">Web Design for Kids — HTML & CSS Foundations</a></h3>
         <p class="course-desc">Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">HTML5</span> <span class="tool-tag">CSS3</span> <span class="tool-tag">Visual Studio Code</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 1 Project</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">1 Project</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹4,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹4,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=web-design-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Web Design for Kids — HTML & CSS Foundations', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'web-design-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=web-design-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Web Design for Kids — HTML & CSS Foundations', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'web-design-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="web-design-for-kids" aria-pressed="false" aria-label="Save Web Design for Kids — HTML &amp; CSS Foundations to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="web-design-for-kids" aria-pressed="false" aria-label="Add Web Design for Kids — HTML &amp; CSS Foundations to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
@@ -1619,7 +1631,7 @@
 
         <div id="explorer-courses-grid" class="courses-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px;">
           
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Career Program" data-title="Future Tech Kids Mastery" data-desc="Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.">
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="kids-mastery" data-level="Career Program" data-title="Future Tech Kids Mastery" data-desc="Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #8B5CF6)">
@@ -1637,36 +1649,40 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=kids-mastery">Future Tech Kids Mastery</a></h3>
         <p class="course-desc">Help your child explore coding, robotics, artificial intelligence and digital creativity through an eight-month hands-on technology learning program.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Months</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Career Program</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online or classroom</span></li>
+        </ul>
+        <div class="course-badges"><span class="course-badge course-badge-classroom">Classroom option</span></div>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">MIT Scratch</span> <span class="tool-tag">Python + Thonny IDE</span> <span class="tool-tag">Microsoft MakeCode</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 4 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">4 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'kids-mastery', courseName:'Future Tech Kids Mastery', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
+            <button type="button" class="course-demo-chip" onclick="if(typeof NovaAnalytics!=='undefined'&&NovaAnalytics.trackCourseSelect){NovaAnalytics.trackCourseSelect('kids-mastery','academy_card_demo');}if(typeof openDemoModal==='function'){openDemoModal({courseId:'kids-mastery', courseName:'Future Tech Kids Mastery', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
               <span class="demo-chip-text">2-Day Free Demo Available</span>
             </button>
           </div>
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹24,900</span>
-              <span class="price-original">₹29,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹29,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹24,900</span></span>
             </div>
-            <span class="price-off">17% OFF</span>
+            <span class="price-off">Save ₹5,000 (17% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=kids-mastery" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Future Tech Kids Mastery', 'Kids Tech Academy', '8 Months', '₹24,900', 'kids-mastery')">Enroll Now →</button>
+            <a href="/course-detail.html?id=kids-mastery" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Future Tech Kids Mastery', 'Kids Tech Academy', '8 Months', '₹24,900', 'kids-mastery')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="kids-mastery" aria-pressed="false" aria-label="Save Future Tech Kids Mastery to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="kids-mastery" aria-pressed="false" aria-label="Add Future Tech Kids Mastery to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Professional Program" data-title="Young Coders Program" data-desc="Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.">
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="young-coders" data-level="Professional Program" data-title="Young Coders Program" data-desc="Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #2563EB)">
@@ -1684,36 +1700,40 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=young-coders">Young Coders Program</a></h3>
         <p class="course-desc">Introduce your child to programming, creative game development and logical problem-solving through a four-month, instructor-led coding foundation program. Designed for learners aged 9–16, the course teaches Scratch, Microsoft MakeCode Arcade and Python through Thonny. Students build two playable games and a beginner Python application while practising independent coding, debugging and safe AI literacy.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>4 Months</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Professional Program</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online or classroom</span></li>
+        </ul>
+        <div class="course-badges"><span class="course-badge course-badge-classroom">Classroom option</span></div>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">MIT Scratch</span> <span class="tool-tag">Microsoft MakeCode Arcade</span> <span class="tool-tag">Python 3</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'young-coders', courseName:'Young Coders Program', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
+            <button type="button" class="course-demo-chip" onclick="if(typeof NovaAnalytics!=='undefined'&&NovaAnalytics.trackCourseSelect){NovaAnalytics.trackCourseSelect('young-coders','academy_card_demo');}if(typeof openDemoModal==='function'){openDemoModal({courseId:'young-coders', courseName:'Young Coders Program', academyName:'Kids Tech Academy', sourceCta:'academy_card_demo'});}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
               <span class="demo-chip-text">2-Day Free Demo Available</span>
             </button>
           </div>
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹11,900</span>
-              <span class="price-original">₹14,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹14,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹11,900</span></span>
             </div>
-            <span class="price-off">20% OFF</span>
+            <span class="price-off">Save ₹3,000 (20% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=young-coders" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Young Coders Program', 'Kids Tech Academy', '4 Months', '₹11,900', 'young-coders')">Enroll Now →</button>
+            <a href="/course-detail.html?id=young-coders" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Young Coders Program', 'Kids Tech Academy', '4 Months', '₹11,900', 'young-coders')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="young-coders" aria-pressed="false" aria-label="Save Young Coders Program to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="young-coders" aria-pressed="false" aria-label="Add Young Coders Program to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Certification Course" data-title="Scratch Programming & Game Creation" data-desc="Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.">
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="scratch-programming" data-level="Certification Course" data-title="Scratch Programming &amp; Game Creation" data-desc="Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #FF6B00)">
@@ -1731,30 +1751,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=scratch-programming">Scratch Programming & Game Creation</a></h3>
         <p class="course-desc">Introduce your child to coding through creative game design, animated stories and interactive challenges using Scratch. Learn sequencing, events, loops, conditions, variables and debugging through age-appropriate, hands-on projects that build logical thinking and creativity.</p>
-        <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Scratch 3</span> <span class="tool-tag">Scratch Offline App</span> <span class="tool-tag">Paper Flowcharts & Storyboards</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
+        <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Scratch 3</span> <span class="tool-tag">Scratch Offline App</span> <span class="tool-tag">Paper Flowcharts &amp; Storyboards</span></div></div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹4,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹4,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=scratch-programming" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Scratch Programming & Game Creation', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'scratch-programming')">Enroll Now →</button>
+            <a href="/course-detail.html?id=scratch-programming" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Scratch Programming & Game Creation', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'scratch-programming')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="scratch-programming" aria-pressed="false" aria-label="Save Scratch Programming &amp; Game Creation to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="scratch-programming" aria-pressed="false" aria-label="Add Scratch Programming &amp; Game Creation to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Certification Course" data-title="Python for Kids — Coding & Creative Projects" data-desc="Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.">
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="python-for-kids" data-level="Certification Course" data-title="Python for Kids — Coding &amp; Creative Projects" data-desc="Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.">
       <span class="course-hot-tag">★ Featured</span>
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #75d766)">
@@ -1772,31 +1793,33 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=python-for-kids">Python for Kids — Coding & Creative Projects</a></h3>
         <p class="course-desc">Help young learners transition into text-based programming with Python. Develop logical thinking through variables, conditions, loops, functions, Turtle graphics and beginner-friendly games, supported by structured debugging and hands-on coding challenges.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Python 3</span> <span class="tool-tag">Thonny IDE</span> <span class="tool-tag">Python Turtle</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹6,900</span>
-              <span class="price-original">₹7,900</span>
+            <div class="course-price-block">
+              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">₹7,900</span></span>
+              <span class="price-line price-line-current"><span class="price-label">Current course fee</span> <span class="price-current">₹6,900</span></span>
             </div>
-            <span class="price-off">13% OFF</span>
+            <span class="price-off">Save ₹1,000 (13% OFF)</span>
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=python-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Python for Kids — Coding & Creative Projects', 'Kids Tech Academy', '8 Weeks', '₹6,900', 'python-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=python-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Python for Kids — Coding & Creative Projects', 'Kids Tech Academy', '8 Weeks', '₹6,900', 'python-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="python-for-kids" aria-pressed="false" aria-label="Save Python for Kids — Coding &amp; Creative Projects to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="python-for-kids" aria-pressed="false" aria-label="Add Python for Kids — Coding &amp; Creative Projects to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Certification Course" data-title="AI Literacy & Creative Machine Learning for Kids" data-desc="Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.">
-      
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="ai-for-kids" data-level="Certification Course" data-title="AI Literacy &amp; Creative Machine Learning for Kids" data-desc="Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #0599a8)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/ai-for-kids.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/ai-for-kids.svg" alt="AI Literacy &amp; Creative Machine Learning for Kids — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1813,31 +1836,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=ai-for-kids">AI Literacy & Creative Machine Learning for Kids</a></h3>
         <p class="course-desc">Introduce children to artificial intelligence through creative, supervised activities. Explore machine learning, examples and training data, simple classification systems, AI-generated content and responsible digital behaviour while developing critical thinking and an understanding of AI limitations.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">Google Teachable Machine</span> <span class="tool-tag">BBC micro:bit CreateAI (Optional)</span> <span class="tool-tag">Code.org AI for Oceans</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 4 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">4 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹5,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹5,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=ai-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('AI Literacy & Creative Machine Learning for Kids', 'Kids Tech Academy', '6 Weeks', '₹5,900', 'ai-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=ai-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('AI Literacy & Creative Machine Learning for Kids', 'Kids Tech Academy', '6 Weeks', '₹5,900', 'ai-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="ai-for-kids" aria-pressed="false" aria-label="Save AI Literacy &amp; Creative Machine Learning for Kids to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="ai-for-kids" aria-pressed="false" aria-label="Add AI Literacy &amp; Creative Machine Learning for Kids to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Certification Course" data-title="Robotics & Physical Computing with micro:bit" data-desc="Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.">
-      
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="robotics-basics" data-level="Certification Course" data-title="Robotics &amp; Physical Computing with micro:bit" data-desc="Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #F59E0B)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/robotics-basics.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/robotics-basics.svg" alt="Robotics &amp; Physical Computing with micro:bit — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1854,31 +1877,31 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=robotics-basics">Robotics & Physical Computing with micro:bit</a></h3>
         <p class="course-desc">Explore introductory robotics and physical computing through sensors, circuits, microcontrollers and creative engineering challenges. Learn to program the BBC micro:bit with Microsoft MakeCode, develop simple prototypes and understand how digital instructions control physical devices.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>8 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">BBC micro:bit V2/V2.2</span> <span class="tool-tag">Microsoft MakeCode</span> <span class="tool-tag">Solderless Breadboards</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 3 Projects</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">3 Projects</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹8,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹8,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=robotics-basics" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Robotics & Physical Computing with micro:bit', 'Kids Tech Academy', '8 Weeks', '₹8,900', 'robotics-basics')">Enroll Now →</button>
+            <a href="/course-detail.html?id=robotics-basics" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Robotics & Physical Computing with micro:bit', 'Kids Tech Academy', '8 Weeks', '₹8,900', 'robotics-basics')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="robotics-basics" aria-pressed="false" aria-label="Save Robotics &amp; Physical Computing with micro:bit to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="robotics-basics" aria-pressed="false" aria-label="Add Robotics &amp; Physical Computing with micro:bit to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
     </div>
-    <div class="course-card explorer-course-item" data-category="kids" data-level="Certification Course" data-title="Web Design for Kids — HTML & CSS Foundations" data-desc="Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.">
-      
+    <div class="course-card explorer-course-item" data-category="kids" data-course-id="web-design-for-kids" data-level="Certification Course" data-title="Web Design for Kids — HTML &amp; CSS Foundations" data-desc="Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.">
       <div class="course-thumbnail has-course-visual">
         <div class="course-thumb-bg has-course-visual" style="background:linear-gradient(135deg, #EC4899, #10B981)">
           <picture class="course-thumb-picture"><source media="(min-width: 768px)" srcset="/public/assets/course-cards/svg/web-design-for-kids.svg" type="image/svg+xml" width="800" height="600" /><img src="/public/assets/course-cards/svg/web-design-for-kids.svg" alt="Web Design for Kids — HTML &amp; CSS Foundations — bespoke interactive workflow and software preview" class="course-thumb-img" width="600" height="450" loading="lazy" decoding="async" /></picture>
@@ -1895,25 +1918,26 @@
         </div>
         <h3 class="course-title"><a href="/course-detail.html?id=web-design-for-kids">Web Design for Kids — HTML & CSS Foundations</a></h3>
         <p class="course-desc">Introduce young learners to creative website design with HTML and CSS. Learn page structure, typography, images, colours, layouts, responsiveness and internet safety while creating original web pages and a personal project showcase.</p>
+        <ul class="course-facts" aria-label="Duration, level and learning mode">
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>6 Weeks</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4V10H4zM10 20h4V4h-4zM16 20h4v-7h-4z"></path></svg><span>Certification Course</span></li>
+          <li class="course-fact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span>Live online</span></li>
+        </ul>
         <div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list"><span class="tool-tag">HTML5</span> <span class="tool-tag">CSS3</span> <span class="tool-tag">Visual Studio Code</span></div></div>
-        <div class="course-features">
-          <span class="feature-item">💻 1 Project</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          <span class="feature-item">💼 Capstone Portfolio</span>
-          
-        </div>
+        <div class="course-features"><span class="feature-item">1 Project</span><span class="feature-item">Verifiable certificate</span></div>
         <div class="course-footer course-footer-stack">
-          
           <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹4,900</span>
-              
+            <div class="course-price-block">
+              <span class="price-line price-line-current"><span class="price-label">Course fee</span> <span class="price-current">₹4,900</span></span>
             </div>
-            
           </div>
           <div class="course-card-actions">
-            <a href="/course-detail.html?id=web-design-for-kids" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('Web Design for Kids — HTML & CSS Foundations', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'web-design-for-kids')">Enroll Now →</button>
+            <a href="/course-detail.html?id=web-design-for-kids" class="btn btn-primary btn-sm">View Course Details →</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal('Web Design for Kids — HTML & CSS Foundations', 'Kids Tech Academy', '6 Weeks', '₹4,900', 'web-design-for-kids')">Enroll Now →</button>
+          </div>
+          <div class="course-card-tools" data-course-tools hidden>
+            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="web-design-for-kids" aria-pressed="false" aria-label="Save Web Design for Kids — HTML &amp; CSS Foundations to my shortlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg><span class="course-tool-label">Save</span></button>
+            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="web-design-for-kids" aria-pressed="false" aria-label="Add Web Design for Kids — HTML &amp; CSS Foundations to comparison"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path></svg><span class="course-tool-label">Compare</span></button>
           </div>
         </div>
       </div>
@@ -2054,7 +2078,8 @@
   <script src="/js/components.min.js?v=ee14c9dd70" defer></script>
   <script src="/nova-ai-widget.js?v=2f62f910d4" defer></script>
   <script src="/js/icon-system.js?v=8babde8886" defer></script>
-  <script src="/js/academy-detail.min.js?v=ffa80fc3d3" defer></script>
+  <script src="/js/course-card.js?v=85c0151c44" defer></script>
+  <script src="/js/academy-detail.min.js?v=ba72ed8d3a" defer></script>
   <script src="/js/academy-hero-experiment.js?v=bc4bae28eb" defer></script>
 </body>
 </html>
