@@ -1,0 +1,25 @@
+# Nova Skills — local Pages Functions variables for `wrangler pages dev` (Phase 05F counsellor).
+# Copy to `.dev.vars` (git-ignored). Never put real keys in this file or in the repository.
+# Production values are set in the Cloudflare Pages dashboard (Settings → Variables and Secrets); see
+# NovaSkills-Audit-2027/PHASE_05F/20_API_SETUP_INSTRUCTIONS.md. Every value below is the safe default.
+
+AI_COUNSELLOR_ENABLED=false
+AI_PRIMARY_PROVIDER=cloudflare
+AI_SECONDARY_PROVIDER=groq
+AI_EXTERNAL_FALLBACK_ENABLED=false
+AI_ALLOW_PAID_USAGE=false
+AI_MAX_OUTPUT_TOKENS=350
+AI_REQUEST_TIMEOUT_MS=8000
+AI_MAX_INPUT_CHARS=1000
+AI_SESSION_PER_MINUTE=5
+AI_SESSION_TOTAL=15
+AI_GLOBAL_DAILY_REQUESTS=400
+AI_CLOUDFLARE_MODEL=@cf/google/gemma-4-26b-a4b-it
+AI_CLOUDFLARE_DAILY_NEURONS=7000
+AI_GROQ_MODEL=openai/gpt-oss-20b
+AI_GROQ_DAILY_REQUESTS=80
+AI_GROQ_DAILY_TOKENS=150000
+AI_ALLOWED_ORIGINS=https://novaskills.in,https://www.novaskills.in
+# GROQ_API_KEY is a SECRET: set it only as an encrypted secret in the dashboard (never here, never in git).
+# Bindings are not variables: add `AI` (Workers AI) and `AI_USAGE` (KV) under Settings → Bindings, or for local
+# development run: wrangler pages dev . --ai AI --kv AI_USAGE
