@@ -5,6 +5,7 @@ const path = require('path');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(ROOT_DIR, 'js', 'icon-system.js'));
 const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
+const NovaCourseCard = require(path.join(ROOT_DIR, 'js', 'course-card.js'));
 const NovaCredibility = require(path.join(ROOT_DIR, 'js', 'credibility-data.js'));
 const { rewriteAssetVersions } = require(path.join(ROOT_DIR, 'lib', 'build', 'asset-versions.js'));
 const FACTS = require(path.join(ROOT_DIR, 'lib', 'build', 'institutional-facts.js')).getPublicFacts();
@@ -974,57 +975,10 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     const fallback = NS_COURSES.filter(c => c.id !== baseCourse.id && c.academyId === baseCourse.academyId && !relatedCourses.some(r => r.id === c.id));
     relatedCourses = [...relatedCourses, ...fallback].slice(0, 3);
   }
-  let relatedHtml = relatedCourses.map(c => {
-    const relSafeName = (c.name || '').replace(/'/g, "\\'");
-    const relSafeAcademy = (c.academy || '').replace(/'/g, "\\'");
-    const relSafeDuration = c.duration || '';
-    const relSafePrice = `₹${(c.price || 0).toLocaleString('en-IN')}`;
-    const relToolsHtml = (c.tools && c.tools.length > 0)
-      ? `<div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list">${c.tools.slice(0, 3).map(t => `<span class="tool-tag">${escapeHTML(t)}</span>`).join(' ')}</div></div>`
-      : '';
-
-    return `
-    <div class="course-card" data-category="${c.academyId}">
-      <div class="course-thumbnail" style="height:150px;">
-        <div class="course-thumb-bg" style="background:${c.color || 'var(--grad-hero)'}">
-          ${renderCourseIcon(c.icon || c, { fontSize: '3rem' })}
-        </div>
-        <div class="course-badge-overlay"><span class="course-level-badge">${c.level || 'All Levels'}</span></div>
-        <div class="course-duration-badge">⏱️ ${c.duration}</div>
-      </div>
-      <div class="course-body">
-        <div class="course-meta-header">
-          <div class="course-academy-tag">${renderAcademyTagHtml(c.academyId || c.academy)}</div>
-          <span class="course-track-pill">${escapeHTML(c.programLevel || 'Certification Course')}</span>
-        </div>
-        <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">
-          <a href="/course-detail.html?id=${c.id}">${escapeHTML(c.name)}</a>
-        </h4>
-        <p class="course-desc">${escapeHTML(c.shortDesc || '')}</p>
-        ${relToolsHtml}
-        <div class="course-footer course-footer-stack">
-          ${isCourseDemoEligible(c) ? `
-          <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${c.id}', courseName:'${relSafeName}', academyName:'${relSafeAcademy}'});}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
-              <span class="demo-chip-text">2-Day Free Demo Available</span>
-            </button>
-          </div>` : ''}
-          <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹${(c.price || 0).toLocaleString('en-IN')}</span>
-              ${(c.originalPrice && c.originalPrice > c.price) ? `<span class="price-original">₹${c.originalPrice.toLocaleString('en-IN')}</span>` : ''}
-            </div>
-            ${(c.originalPrice && c.originalPrice > c.price) ? `<span class="price-off">${Math.round(((c.originalPrice - c.price) / c.originalPrice) * 100)}% OFF</span>` : ''}
-          </div>
-          <div class="course-card-actions">
-            <a href="/course-detail.html?id=${c.id}" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('${relSafeName}', '${relSafeAcademy}', '${relSafeDuration}', '${relSafePrice}', '${c.id}')">Enroll Now →</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-  }).join('').trim();
+  let relatedHtml = relatedCourses.map(c => NovaCourseCard.render(c, {
+    headingTag: 'h4', loading: 'lazy', sourceCta: 'related_course_card',
+    deps: { courseData: NovaCourseData, icons: { renderCourseIcon, renderAcademyTagHtml } }
+  })).join('').trim();
 
   // Build JSON-LD Schema
   const schemaObj = buildCourseSchema(baseCourse, canonicalUrl, detailData);

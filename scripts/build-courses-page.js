@@ -43,6 +43,68 @@ const vm = require('vm');
 const ROOT_DIR = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(ROOT_DIR, 'js', 'icon-system.js'));
 const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
+const NovaCourseCard = require(path.join(ROOT_DIR, 'js', 'course-card.js'));
+// Phase 05B: evidence flags for card badges and verified counts for the "Explore" sections come from the
+// generated search index (scripts/generate-course-intelligence.js) through the same engine the page uses.
+const SEARCH_INDEX = (() => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT_DIR, 'js', 'course-search-index.js'), 'utf8'), { window: w }); return w.NS_SEARCH_INDEX; })();
+const SEARCH_ENGINE = require(path.join(ROOT_DIR, 'js', 'course-search.js')).create(SEARCH_INDEX);
+const CARD_FACTS = {};
+SEARCH_INDEX.courses.forEach(r => { CARD_FACTS[r.id] = { beginner: r.bs === 'complete_beginner', smartphone: r.mob === 1 && r.mobE === 'V' }; });
+const CARD_DEPS = { courseData: NovaCourseData, icons: { renderCourseIcon, renderAcademyTagHtml } };
+const ACADEMY_RECORDS = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'academies.json'), 'utf8')).academies;
+
+/* ---------- Phase 05B: "Explore by career goal" and "Explore by academy" ----------
+   Counts are computed from the same filter the catalogue applies when the card is followed, so a card
+   never promises more (or fewer) courses than its destination shows. */
+const GOAL_CARDS = [
+  { goals: ['get_job'], icon: '💼' },
+  { goals: ['start_freelancing'], icon: '🧑‍💻' },
+  { goals: ['work_from_home'], icon: '🏠' },
+  { goals: ['start_business', 'grow_business'], icon: '📈', label: 'Start or grow a business', hi: 'बिज़नेस शुरू करना या बढ़ाना' },
+  { goals: ['become_creator'], icon: '🎥' },
+  { goals: ['creative_skills'], icon: '🎨' },
+  { goals: ['learn_ai_automation'], icon: '🤖' },
+  { goals: ['learn_for_kids'], icon: '🧒' }
+];
+function buildGoalCardsHtml() {
+  return GOAL_CARDS.map(card => {
+    const label = card.label || SEARCH_INDEX.labels.goals[card.goals[0]].en;
+    const hi = card.hi || SEARCH_INDEX.labels.goals[card.goals[0]].hi;
+    const count = SEARCH_ENGINE.filter({ goals: card.goals }).length;
+    if (!count) return '';
+    const href = `/courses.html?goal=${card.goals.join(',')}#all-courses`;
+    return `
+        <a class="explore-goal-card" href="${href}" data-goals="${escapeHTML(card.goals.join(','))}">
+          <span class="explore-goal-icon" aria-hidden="true">${card.icon}</span>
+          <span class="explore-goal-label">${escapeHTML(label)}</span>
+          <span class="explore-goal-hi" lang="hi">${escapeHTML(hi)}</span>
+          <span class="explore-goal-count"><strong>${count}</strong> ${count === 1 ? 'course' : 'courses'}</span>
+        </a>`;
+  }).join('');
+}
+function buildAcademyCardsHtml() {
+  return ACADEMY_RECORDS.filter(a => a.status === 'active').map(acad => {
+    const list = PUBLISHED_COURSES.filter(c => c.academyId === acad.id && typeof c.price === 'number' && c.price > 0);
+    const count = PUBLISHED_COURSES.filter(c => c.academyId === acad.id).length;
+    const minFee = list.length ? Math.min(...list.map(c => c.price)) : null;
+    return `
+        <a class="explore-academy-card" href="${escapeHTML(acad.routePath)}" data-academy="${escapeHTML(acad.id)}" aria-label="${escapeHTML(acad.name)}: ${count} courses${minFee ? ', from ' + NovaCourseData.formatPriceINR(minFee) : ''}">
+          <span class="explore-academy-icon" aria-hidden="true">${acad.icon || '🎓'}</span>
+          <span class="explore-academy-name">${escapeHTML(acad.name)}</span>
+          <span class="explore-academy-meta"><span><strong data-academy-count="${escapeHTML(acad.id)}">${count}</strong> ${count === 1 ? 'course' : 'courses'}</span>${minFee ? `<span>From <strong data-academy-from="${escapeHTML(acad.id)}">${NovaCourseData.formatPriceINR(minFee)}</strong></span>` : ''}</span>
+        </a>`;
+  }).join('');
+}
+function renderExploreSections(html) {
+  const fill = (h, tag, body) => {
+    const re = new RegExp(`(<!-- EXPLORE:${tag} -->)[\\s\\S]*?(<!-- /EXPLORE:${tag} -->)`);
+    if (!re.test(h)) throw new Error(`courses.html is missing the EXPLORE:${tag} markers`);
+    return h.replace(re, `$1${body}\n        $2`);
+  };
+  html = fill(html, 'GOALS', buildGoalCardsHtml());
+  html = fill(html, 'ACADEMIES', buildAcademyCardsHtml());
+  return html;
+}
 
 // 1. Load canonical course data
 const PUBLISHED_COURSES = NovaCourseData.getPublishedCourses();
@@ -71,77 +133,7 @@ function renderCourseCardMediaHtml(course, bannerIconHtml, cardIndex = 0) {
 }
 
 function buildCourseCardHTML(course, cardIndex = 0) {
-  const courseUrl = NovaCourseData.getCourseDetailUrl(course);
-  
-  let trackClass = 'track-cert';
-  const progLevel = course.programLevel || 'Certification Course';
-  if (progLevel.includes('Career')) trackClass = 'track-career';
-  else if (progLevel.includes('Professional')) trackClass = 'track-pro';
-
-  const toolsHTML = (course.tools && course.tools.length > 0)
-    ? `<div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list">${course.tools.slice(0, 3).map(t => `<span class="tool-tag">${t}</span>`).join(' ')}</div></div>`
-    : '';
-
-  const safeName = (course.name || '').replace(/'/g, "\\'");
-  const safeAcademy = (course.academy || '').replace(/'/g, "\\'");
-  const safeDuration = course.duration || '';
-  const safePrice = `₹${(course.price || 0).toLocaleString('en-IN')}`;
-  const safeId = course.id;
-  const projectLabel = NovaCourseData.getCourseProjectLabel(course);
-  const demoEligible = NovaCourseData.isCourseDemoEligible(course);
-
-  const cardMedia = renderCourseCardMediaHtml(course, renderCourseIcon(course.icon || course), cardIndex);
-  const hasVisualClass = cardMedia.hasVisualClass;
-  const thumbInnerHtml = cardMedia.innerHtml;
-
-  return `
-    <div class="course-card" data-category="${course.academyId}">
-      ${course.featured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
-      <div class="course-thumbnail${hasVisualClass}">
-        <div class="course-thumb-bg${hasVisualClass}" style="background:${course.color}">
-          ${thumbInnerHtml}
-        </div>
-        <div class="course-badge-overlay">
-          <span class="course-level-badge">${course.level}</span>
-        </div>
-        <div class="course-duration-badge">⏱️ ${course.duration}</div>
-      </div>
-      <div class="course-body">
-        <div class="course-meta-header">
-          <div class="course-academy-tag">${renderAcademyTagHtml(course.academyId || course.academy)}</div>
-          <span class="course-track-pill ${trackClass}">${progLevel}</span>
-        </div>
-        <h3 class="course-title"><a href="${courseUrl}">${course.name}</a></h3>
-        <p class="course-desc">${course.shortDesc}</p>
-        ${toolsHTML}
-        <div class="course-features">
-          <span class="feature-item">💻 ${projectLabel}</span>
-          <span class="feature-item">📜 Verifiable Certificate</span>
-          ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
-          ${(course.rating && course.reviews) ? `<span class="feature-item">⭐ ${course.rating} (${course.reviews})</span>` : ''}
-        </div>
-        <div class="course-footer course-footer-stack">
-          ${demoEligible ? `
-          <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${course.id}', courseName:'${safeName}', academyName:'${safeAcademy}', sourceCta:'catalogue_card_demo'});}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
-              <span class="demo-chip-text">2-Day Free Demo Available</span>
-            </button>
-          </div>` : ''}
-          <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹${(course.price || 0).toLocaleString('en-IN')}</span>
-              ${(course.originalPrice && course.originalPrice > course.price) ? `<span class="price-original">₹${(course.originalPrice || 0).toLocaleString('en-IN')}</span>` : ''}
-            </div>
-            ${(course.originalPrice && course.originalPrice > course.price) ? `<span class="price-off">${Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)}% OFF</span>` : ''}
-          </div>
-          <div class="course-card-actions">
-            <a href="${courseUrl}" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('${safeName}', '${safeAcademy}', '${safeDuration}', '${safePrice}', '${safeId}')">Enroll Now →</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
+  return NovaCourseCard.render(course, { index: cardIndex, sourceCta: 'catalogue_card_demo', facts: CARD_FACTS[course.id], deps: CARD_DEPS });
 }
 
 function generateCatalogSchema(courses) {
@@ -224,6 +216,7 @@ function updateCoursesPage() {
   html = html.replace(/<span class="canonical-courses-count">[^<]+<\/span>/g, `<span class="canonical-courses-count">${PUBLISHED_COURSES.length}+</span>`);
   html = html.replace(/<span class="canonical-academies-count">[^<]+<\/span>/g, `<span class="canonical-academies-count">${ACADEMIES.length}</span>`);
   html = html.replace(/All Programs \(\d+\)/g, `All Programs (${PUBLISHED_COURSES.length})`);
+  html = renderExploreSections(html);
   // Title and descriptions carry the live course/academy counts (approved wording, no superlatives)
   const n = FACTS.counts.coursesDisplay, a = FACTS.counts.academies;
   const title = `${n} Job-Oriented Courses Across ${a} Academies | Nova Skills`;

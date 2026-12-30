@@ -463,7 +463,7 @@ async function runTests() {
       (function() {
         var card = Array.from(document.querySelectorAll('.course-card')).find(c => c.textContent.includes('Advanced Digital Marketing Professional'));
         var link = card ? card.querySelector('.course-title a')?.getAttribute('href') : null;
-        var btnLink = card ? card.querySelector('a.btn-outline')?.getAttribute('href') : null;
+        var btnLink = card ? card.querySelector('.course-card-actions a.btn-primary, a.btn-outline')?.getAttribute('href') : null;
         return { link: link, btnLink: btnLink };
       })()
     `);

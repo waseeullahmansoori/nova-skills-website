@@ -9,6 +9,8 @@
 const fs = require('fs');
 const path = require('path');
 const CourseData = require('../js/course-data.js');
+const NovaCourseCard = require('../js/course-card.js');
+const NovaIcons = require('../js/icon-system.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_PATH = path.join(ROOT, 'index.html');
@@ -122,55 +124,14 @@ function escJsStr(str) {
 function renderFeaturedCard(spec) {
   const c = CourseData.getCourseById(spec.courseId);
   if (!c) throw new Error(`Missing canonical course for homepage featured card: ${spec.courseId}`);
-  const acad = CourseData.getAcademyById(c.academyId);
-  const academyLabel = acad ? acad.name : c.academy;
-  const academyIcon = (acad && acad.icon) || c.icon || '🎓';
-  const curFormatted = CourseData.formatPriceINR(c.price);
-  const origFormatted = c.offer_active && c.originalPrice > c.price ? CourseData.formatPriceINR(c.originalPrice) : null;
-  const bullets = spec.featureBullets(c);
-
-  return `          <!-- ${escHtml(c.name)} (${c.id}) -->
-          <article class="course-card${spec.featuredClass || ''}" data-category="${escHtml(c.academyId)}" data-course-id="${escHtml(c.id)}" id="${escHtml(spec.articleId)}">
-${spec.hotTag ? `            <div class="course-hot-tag">${spec.hotTag}</div>\n` : ''}            <div class="course-thumbnail has-course-visual">
-              <div class="course-thumb-bg has-course-visual" style="background: ${spec.thumbBg};">
-                <picture class="course-thumb-picture">
-                  <source media="(min-width: 768px)" srcset="/public/assets/nova-images/desktop/${spec.imgUnit}.webp" type="image/webp" width="960" height="720" />
-                  <img src="/public/assets/nova-images/mobile/${spec.imgUnit}.webp" alt="${escHtml(spec.imgAlt)}" class="course-thumb-img" width="720" height="540" loading="lazy" decoding="async" />
-                </picture>
-              </div>
-              <div class="course-badge-overlay">
-                <span class="course-level-badge">${escHtml(spec.levelBadge)}</span>
-              </div>
-              <div class="course-duration-badge">${escHtml(c.duration)}</div>
-            </div>
-            <div class="course-body">
-              <div class="course-academy-tag">${academyIcon} ${escHtml(academyLabel)}</div>
-              <h3 class="course-title"><a href="/course-detail.html?id=${encodeURIComponent(c.id)}">${escHtml(c.name)}</a></h3>
-              <p class="course-desc">${escHtml(c.shortDesc)}</p>
-              <div class="course-features">
-${bullets.map(b => `                <span class="feature-item">${escHtml(b)}</span>`).join('\n')}
-              </div>
-              <div class="course-footer course-footer-stack">
-                ${CourseData.isCourseDemoEligible(c) ? `<div class="course-demo-indicator">
-                  <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${escJsStr(c.id)}', courseName:'${escJsStr(c.name)}', academyName:'${escJsStr(academyLabel)}', sourceCta:'home_featured_card'});}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                    <span>2-Day Free Demo Available</span>
-                  </button>
-                </div>` : ''}
-                <div class="course-pricing course-pricing-row">
-                  <div>
-                    <span class="price-current">${curFormatted}</span>
-                    ${origFormatted ? `<span class="price-original">${origFormatted}</span>
-                    <span class="price-off">${c.discount}% OFF</span>` : ''}
-                  </div>
-                </div>
-                <div class="course-card-actions">
-                  <a href="/course-detail.html?id=${encodeURIComponent(c.id)}" class="btn btn-outline btn-sm">View Syllabus</a>
-                  <button type="button" class="btn btn-primary btn-sm btn-enroll" onclick="openEnrollmentModal('${escJsStr(c.name)}', '${escJsStr(academyLabel)}', '${escJsStr(c.duration)}', '${curFormatted}', '${escJsStr(c.id)}')">Enroll Now →</button>
-                </div>
-              </div>
-            </div>
-          </article>`;
+  const bullets = spec.featureBullets(c).map(b => String(b).replace(/^✅\s*/, ''));
+  return `          <!-- ${escHtml(c.name)} (${c.id}) -->\n` + NovaCourseCard.render(c, {
+    tag: 'article', id: spec.articleId, extraClass: (spec.featuredClass || '').trim(),
+    thumbBg: spec.thumbBg, levelBadge: spec.levelBadge, hotTag: spec.hotTag || null, features: bullets,
+    image: { desktop: `/public/assets/nova-images/desktop/${spec.imgUnit}.webp`, mobile: `/public/assets/nova-images/mobile/${spec.imgUnit}.webp`, alt: spec.imgAlt, mimeType: 'image/webp', width: 960, height: 720, mobileWidth: 720, mobileHeight: 540 },
+    loading: 'lazy', sourceCta: 'home_featured_card',
+    deps: { courseData: CourseData, icons: NovaIcons }
+  }).trim();
 }
 
 function updateHomepage() {

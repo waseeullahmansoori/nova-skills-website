@@ -84,11 +84,13 @@ assert(catalogueFooters.length === 109, `courses.html has exactly 109 standardiz
 const catalogueActionRows = coursesHtml.match(/<div class="course-card-actions">/g) || [];
 assert(catalogueActionRows.length === 109, `courses.html has exactly 109 .course-card-actions CTA rows (got ${catalogueActionRows.length})`);
 
-const syllabusLinks = coursesHtml.match(/<a [^>]*class="btn btn-outline btn-sm">View Syllabus<\/a>/g) || [];
-assert(syllabusLinks.length === 109, `courses.html has exactly 109 View Syllabus buttons (got ${syllabusLinks.length})`);
+// Phase 05B: the primary action of a card is the course page ("View Course Details →"); enrolment stays as the secondary button.
+const detailLinks = coursesHtml.match(/<a [^>]*class="btn btn-primary btn-sm">View Course Details →<\/a>/g) || [];
+assert(detailLinks.length === 109, `courses.html has exactly 109 "View Course Details →" primary links (got ${detailLinks.length})`);
 
-const enrollBtns = coursesHtml.match(/<button [^>]*class="btn btn-primary btn-sm"[^>]*>Enroll Now →<\/button>/g) || [];
+const enrollBtns = coursesHtml.match(/<button [^>]*class="btn btn-outline btn-sm"[^>]*>Enroll Now →<\/button>/g) || [];
 assert(enrollBtns.length === 109, `courses.html has exactly 109 Enroll Now → buttons (got ${enrollBtns.length})`);
+assert(!/View Syllabus</.test(coursesHtml), 'courses.html carries no leftover "View Syllabus" card buttons');
 
 // 4. Academy Pages (All 12 Academies)
 console.log('\n--- 3. Testing 12 Academy Pages ---');
@@ -116,7 +118,7 @@ NS_ACADEMIES.forEach(acad => {
     const content = fs.readFileSync(acadPath, 'utf8');
     const footers = content.match(/<div class="course-footer course-footer-stack">/g) || [];
     const actions = content.match(/<div class="course-card-actions">/g) || [];
-    const syllabi = content.match(/>View Syllabus<\/a>/g) || [];
+    const syllabi = content.match(/>View Course Details →<\/a>/g) || [];
     const enrolls = content.match(/>Enroll Now →<\/button>/g) || [];
     totalAcademyCards += footers.length;
     if (footers.length === 0 || footers.length !== actions.length || actions.length !== syllabi.length || enrolls.length < footers.length) {
@@ -133,12 +135,18 @@ assert(allAcademiesPassed, `All 12 academy landing pages verified with standardi
 
 // 5. Course Detail Related Courses (All 109 Course Detail Pages)
 console.log('\n--- 4. Testing Course Detail Related Courses (functions/_rendered_courses.js & course-detail.js) ---');
+// Phase 05B: every surface renders cards through the shared component js/course-card.js.
 const cdJs = fs.readFileSync(path.join(ROOT_DIR, 'course-detail.js'), 'utf8');
-assert(cdJs.includes('course-footer course-footer-stack'), 'course-detail.js related cards render .course-footer.course-footer-stack');
-assert(cdJs.includes('course-pricing course-pricing-row'), 'course-detail.js related cards render .course-pricing.course-pricing-row');
-assert(cdJs.includes('course-card-actions'), 'course-detail.js related cards render .course-card-actions');
-assert(cdJs.includes('View Syllabus'), 'course-detail.js related cards render View Syllabus button');
-assert(cdJs.includes('Enroll Now →'), 'course-detail.js related cards render Enroll Now → button');
+const cardJs = fs.readFileSync(path.join(ROOT_DIR, 'js', 'course-card.js'), 'utf8');
+assert(cdJs.includes('NovaCourseCard.render('), 'course-detail.js related cards render through the shared NovaCourseCard component');
+assert(fs.readFileSync(path.join(ROOT_DIR, 'courses.js'), 'utf8').includes('NovaCourseCard.render(') && fs.readFileSync(path.join(ROOT_DIR, 'academy-detail.js'), 'utf8').includes('NovaCourseCard.render('), 'courses.js and academy-detail.js render through the shared NovaCourseCard component');
+assert(cardJs.includes('course-footer course-footer-stack'), 'shared card renders .course-footer.course-footer-stack');
+assert(cardJs.includes('course-pricing course-pricing-row'), 'shared card renders .course-pricing.course-pricing-row');
+assert(cardJs.includes('course-card-actions'), 'shared card renders .course-card-actions');
+assert(cardJs.includes('View Course Details →'), 'shared card renders the "View Course Details →" primary link');
+assert(cardJs.includes('Enroll Now →'), 'shared card renders the Enroll Now → button');
+const cardJsCode = cardJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+assert(!/countdown|Limited seats|Only \d+ seats|Offer ends|Hurry/i.test(cardJsCode), 'shared card markup contains no urgency or scarcity copy');
 
 const renderedCoursesJs = fs.readFileSync(path.join(ROOT_DIR, 'functions/_rendered_courses.js'), 'utf8');
 const edgeFooters = renderedCoursesJs.match(/course-footer course-footer-stack/g) || [];

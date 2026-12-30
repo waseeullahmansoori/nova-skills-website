@@ -6,6 +6,7 @@ const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 
 const rootDir = path.resolve(__dirname, '..');
 const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(rootDir, 'js', 'icon-system.js'));
+const NovaCourseCard = require(path.join(rootDir, 'js', 'course-card.js'));
 const NovaCourseData = require(path.join(rootDir, 'js', 'course-data.js'));
 
 const ACADEMIES_LIST = NovaCourseData.getAllAcademies();
@@ -354,78 +355,16 @@ function renderAcademyCourseMediaHtml(course, bannerIconHtml) {
 }
 
 function buildCourseCardHTML(course, extraClass = '') {
-  const safeName = (course.name || '').replace(/'/g, "\\'");
-  const safeAcademy = (course.academy || '').replace(/'/g, "\\'");
-  const safeDuration = course.duration || '';
-  const safePrice = `₹${(course.price || 0).toLocaleString('en-IN')}`;
-  const safeId = course.id;
-  const isFeatured = course.featured || (course.tags && course.tags.includes('popular'));
-  const projectLabel = NovaCourseData.getCourseProjectLabel(course);
-  const hasRating = course.rating !== null && course.rating !== undefined && course.reviews !== null && course.reviews !== undefined;
-  const rating = hasRating ? course.rating : null;
-  const reviews = hasRating ? course.reviews : null;
   const normLevel = normalizeProgramLevel(course.programLevel || course.level);
-  const courseUrl = NovaCourseData.getCourseDetailUrl(course);
-
-  let trackClass = 'track-cert';
-  const progLevel = course.programLevel || normLevel || 'Certification Course';
-  if (progLevel.includes('Career')) trackClass = 'track-career';
-  else if (progLevel.includes('Professional')) trackClass = 'track-pro';
-
-  const toolsHTML = (course.tools && course.tools.length > 0)
-    ? `<div class="course-tools-preview"><span class="tools-label">Key Tools:</span><div class="tools-tag-list">${course.tools.slice(0, 3).map(t => `<span class="tool-tag">${t}</span>`).join(' ')}</div></div>`
-    : '';
-
-  const cardMedia = renderAcademyCourseMediaHtml(course, renderCourseIcon(course.icon || course));
-
-  return `
-    <div class="course-card ${extraClass}" data-category="${course.academyId}" data-level="${normLevel}" data-title="${(course.name || '').replace(/"/g, '&quot;')}" data-desc="${(course.shortDesc || '').replace(/"/g, '&quot;')}">
-      ${isFeatured ? '<span class="course-hot-tag">★ Featured</span>' : ''}
-      <div class="course-thumbnail${cardMedia.wrapperClass}">
-        <div class="course-thumb-bg${cardMedia.bgClass}" style="background:${course.color || 'linear-gradient(135deg, #0599a8, #011731)'}">
-          ${cardMedia.innerHtml}
-        </div>
-        <div class="course-badge-overlay">
-          <span class="course-level-badge">${normLevel || course.level || 'All Levels'}</span>
-        </div>
-        <div class="course-duration-badge">⏱️ ${course.duration || 'Flexible'}</div>
-      </div>
-      <div class="course-body">
-        <div class="course-meta-header">
-          <div class="course-academy-tag">${renderAcademyTagHtml(course.academyId || course.academy || acad.name)}</div>
-          <span class="course-track-pill ${trackClass}">${progLevel}</span>
-        </div>
-        <h3 class="course-title"><a href="${courseUrl}">${course.name}</a></h3>
-        <p class="course-desc">${course.shortDesc || course.description || ''}</p>
-        ${toolsHTML}
-        <div class="course-features">
-          <span class="feature-item">💻 ${projectLabel}</span>
-          <span class="feature-item">📜 Verified Certificate</span>
-          ${course.placementSupport ? '<span class="feature-item" style="color:var(--green); font-weight:700;">🎯 Placement Support</span>' : '<span class="feature-item">💼 Capstone Portfolio</span>'}
-          ${hasRating ? `<span class="feature-item">⭐ ${rating} (${reviews})</span>` : ''}
-        </div>
-        <div class="course-footer course-footer-stack">
-          ${isCourseDemoEligible(course) ? `
-          <div class="course-demo-indicator">
-            <button type="button" class="course-demo-chip" onclick="if(typeof openDemoModal==='function'){openDemoModal({courseId:'${safeId}', courseName:'${safeName}', academyName:'${safeAcademy}', sourceCta:'academy_card_demo'});}">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
-              <span class="demo-chip-text">2-Day Free Demo Available</span>
-            </button>
-          </div>` : ''}
-          <div class="course-pricing course-pricing-row">
-            <div>
-              <span class="price-current">₹${(course.price || 0).toLocaleString('en-IN')}</span>
-              ${(course.originalPrice && course.originalPrice > course.price) ? `<span class="price-original">₹${(course.originalPrice || 0).toLocaleString('en-IN')}</span>` : ''}
-            </div>
-            ${(course.originalPrice && course.originalPrice > course.price) ? `<span class="price-off">${Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)}% OFF</span>` : ''}
-          </div>
-          <div class="course-card-actions">
-            <a href="${courseUrl}" class="btn btn-outline btn-sm">View Syllabus</a>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openEnrollmentModal('${safeName}', '${safeAcademy}', '${safeDuration}', '${safePrice}', '${safeId}')">Enroll Now →</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
+  const isFeatured = course.featured || (course.tags && course.tags.includes('popular'));
+  return NovaCourseCard.render(course, {
+    extraClass: extraClass || '',
+    levelBadge: normLevel || course.level || 'All Levels',
+    hotTag: isFeatured ? '★ Featured' : null,
+    sourceCta: 'academy_card_demo',
+    dataAttrs: { level: normLevel, title: course.name || '', desc: course.shortDesc || '' },
+    deps: { courseData: NovaCourseData, icons: { renderCourseIcon, renderAcademyTagHtml } }
+  });
 }
 
 function getSmartRelatedAcademies(currentSlug) {
@@ -1973,6 +1912,7 @@ ${sectionsContent}
   <script src="${assetUrl('/js/components.min.js')}" defer></script>
   <script src="${assetUrl('/nova-ai-widget.js')}" defer></script>
   <script src="${assetUrl('/js/icon-system.js')}" defer></script>
+  <script src="${assetUrl('/js/course-card.js')}" defer></script>
   <script src="${assetUrl('/js/academy-detail.min.js')}" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="${assetUrl('/js/academy-hero-experiment.js')}" defer></script>` : ''}
 </body>
 </html>
