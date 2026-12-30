@@ -26,7 +26,7 @@
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   // Matches the escaping the enrolment modal bindings have always used (and that the data-integrity suite checks).
-  function escapeAttrJs(str) { return String(str || '').replace(/'/g, "\\'"); }
+  function escapeAttrJs(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   function formatINR(n) { var num = typeof n === 'number' ? n : parseInt(String(n || '0').replace(/\D/g, ''), 10) || 0; return '₹' + num.toLocaleString('en-IN'); }
   function g() { return typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : {}); }
 
@@ -111,7 +111,7 @@
     var fee = typeof course.price === 'number' ? course.price : 0;
     var regular = typeof course.originalPrice === 'number' ? course.originalPrice : 0;
     var hasOffer = regular > fee && fee > 0;
-    var pct = hasOffer ? (typeof course.discount === 'number' && course.discount > 0 ? course.discount : Math.round(((regular - fee) / regular) * 100)) : 0;
+    var pct = hasOffer ? Math.round(((regular - fee) / regular) * 100) : 0; // always computed from the two canonical prices
     var html = '<div class="course-pricing course-pricing-row">\n            <div class="course-price-block">';
     if (hasOffer) html += '\n              <span class="price-line price-line-regular"><span class="price-label">Regular fee</span> <span class="price-original">' + formatINR(regular) + '</span></span>';
     html += '\n              <span class="price-line price-line-current"><span class="price-label">' + (hasOffer ? 'Current course fee' : 'Course fee') + '</span> <span class="price-current">' + formatINR(fee) + '</span></span>\n            </div>';
@@ -165,8 +165,8 @@
       '\n        <div class="course-duration-badge">⏱️ ' + escapeHTML(course.duration || 'Flexible') + '</div>\n      </div>' +
       '\n      <div class="course-body">' +
       '\n        <div class="course-meta-header">\n          <div class="course-academy-tag">' + academyTagHtml(course, deps) + '</div>\n          <span class="course-track-pill ' + trackClass(progLevel) + '">' + escapeHTML(progLevel) + '</span>\n        </div>' +
-      '\n        <' + hTag + ' class="course-title"><a href="' + escapeHTML(url) + '">' + course.name + '</a></' + hTag + '>' +
-      '\n        <p class="course-desc">' + (course.shortDesc || '') + '</p>' +
+      '\n        <' + hTag + ' class="course-title"><a href="' + escapeHTML(url) + '">' + escapeHTML(course.name) + '</a></' + hTag + '>' +
+      '\n        <p class="course-desc">' + escapeHTML(course.shortDesc || '') + '</p>' +
       (opts.whyText ? '\n        <p class="course-match-why">' + escapeHTML(opts.whyText) + '</p>' : '') +
       '\n        <ul class="course-facts" aria-label="Duration, level and learning mode">' +
       '\n          <li class="course-fact">' + ICON.clock + '<span>' + escapeHTML(course.duration || 'Flexible') + '</span></li>' +

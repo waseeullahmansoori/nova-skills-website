@@ -446,11 +446,10 @@ function generateStaticCourseHtml(courseId, templateHtml) {
   const durLower = (baseCourse.duration || '').toLowerCase();
   const isTier1 = durLower.includes('week') || durationMonths <= 1.5;
   const isTier3 = durationMonths >= 5;
-  let emiPrefix = '💳 Flexible 2-part milestone & card EMI options available';
+  // Instalment plans are not provider-verified (pricing.installment.providerVerified is false everywhere): never state terms.
+  let emiPrefix = '💳 Instalment options may be available — confirm with the admissions team';
   if (isTier1) {
     emiPrefix = '💳 One-time course enrollment fee';
-  } else if (isTier3) {
-    emiPrefix = '💳 Structured milestone & partner EMI options available';
   }
   const emiText = `${emiPrefix} · ${taxDisclosure}`;
 
@@ -554,9 +553,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
           <span class="why-now-badge">2026/27 Industry Shift</span>
         </div>
         <p class="why-now-text">${escapeHTML(detailData.why_now.industry_shift || '')}</p>
-        <p class="why-now-text" style="margin-top:10px; margin-bottom:0;">
-          ${escapeHTML(detailData.why_now.ai_impact || detailData.why_now.business_demand || 'Industry toolchains and modern workflows drive high career demand.')}
-        </p>
+        ${(detailData.why_now.ai_impact || detailData.why_now.business_demand) ? `<p class="why-now-text" style="margin-top:10px; margin-bottom:0;">${escapeHTML(detailData.why_now.ai_impact || detailData.why_now.business_demand)}</p>` : ''}
       </div>
     `.trim();
   }
@@ -568,12 +565,13 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     let notFor = Array.isArray(detailData.target_audience.not_for) ? detailData.target_audience.not_for : (detailData.target_audience.not_for ? [detailData.target_audience.not_for] : []);
     audienceHtml = `
       <div class="audience-grid">
+        ${bestFor.length > 0 ? `
         <div class="audience-card best-for">
           <h3><span style="color:var(--green)">✓</span> Ideal For (Best For)</h3>
           <ul class="audience-list">
             ${bestFor.map(item => `<li><span class="bullet-icon">✓</span><span>${escapeHTML(item)}</span></li>`).join('')}
           </ul>
-        </div>
+        </div>` : ''}
         ${notFor.length > 0 ? `
           <div class="audience-card not-for">
             <h3><span style="color:var(--orange)">✕</span> Who Is This NOT For</h3>
@@ -943,14 +941,15 @@ function generateStaticCourseHtml(courseId, templateHtml) {
 
   // Boundaries
   let boundariesHtml = '';
-  if (detailData && detailData.not_covered) {
+  const notCoveredText = detailData ? (Array.isArray(detailData.not_covered) ? detailData.not_covered.filter(Boolean).join(' ') : String(detailData.not_covered || '').trim()) : '';
+  if (notCoveredText) {
     boundariesHtml = `
       <div class="course-boundaries-card">
         <div class="boundaries-header">
           <span>🎯</span>
           <span>Clear Boundaries: What This Course Focuses On &amp; What Is NOT Covered</span>
         </div>
-        <p class="boundaries-text">${escapeHTML(detailData.not_covered)}</p>
+        <p class="boundaries-text">${escapeHTML(notCoveredText)}</p>
       </div>
     `.trim();
   }

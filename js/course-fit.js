@@ -46,12 +46,15 @@
 
   var AUDIENCE_LABEL = { school_student: 'school students', college_student: 'college students', graduate: 'fresh graduates', working_professional: 'working professionals', freelancer: 'freelancers', business_owner: 'business owners', homemaker: 'homemakers returning to work', creator: 'content creators', parent: 'parents choosing for a child', job_seeker: 'job seekers', career_changer: 'career changers' };
   var GOAL_LABEL = { get_job: 'get a job', start_freelancing: 'start freelancing', work_from_home: 'work from home', start_business: 'start a business', grow_business: 'grow an existing business', become_creator: 'become a content creator', creative_skills: 'develop creative skills', upgrade_skills: 'upgrade your professional skills', learn_ai_automation: 'learn AI and automation', learn_for_kids: 'find a course for your child', change_career: 'change career', improve_productivity: 'improve workplace productivity', personal_interest: 'learn for personal interest' };
-  var DEVICE_LABEL = { smartphone: 'a smartphone is enough', basic_computer: 'a basic laptop or desktop', standard_computer: 'a standard laptop or desktop', performance_computer: 'a higher-performance computer' };
-  var BEGINNER_LABEL = { complete_beginner: 'complete beginners', basic_knowledge: 'learners with some basic knowledge', intermediate: 'learners with intermediate experience', advanced: 'advanced learners' };
-  var CODING_LABEL = { none: 'No coding is needed.', light: 'Only light, guided coding is involved.', moderate: 'Some coding is part of the course.', heavy: 'This is a coding-focused course.' };
+  var DEVICE_LABEL = { smartphone: 'a smartphone is enough', smartphone_ok: 'a smartphone is enough', basic_computer: 'any working laptop or desktop', standard_computer: 'a laptop or desktop with 8 GB RAM', performance_computer: 'a laptop or desktop with 16 GB RAM or a graphics card', workstation: 'a high-end workstation with a dedicated graphics card' };
+  var BEGINNER_LABEL = { complete_beginner: 'complete beginners', basic_knowledge: 'learners with some basic knowledge', intermediate: 'learners with intermediate experience', experienced: 'experienced learners', advanced: 'advanced learners' };
+  /* Keys follow data/course-taxonomy.json codingRequirement (none / optional / light / core). */
+  var CODING_LABEL = { none: 'No coding is needed.', optional: 'Coding is optional: you can complete the course without it.', light: 'Only some light coding or formulas are involved.', core: 'Coding is the core skill of this course.' };
 
   function list(xs, max) { xs = xs.slice(0, max || 3); if (!xs.length) return ''; if (xs.length === 1) return xs[0]; return xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  /* Lower-cases a leading capital only when it starts an ordinary word ("Students who…" → "students who…"), never an acronym or product name ("SEO", "FastAPI", "Full-Stack"). */
+  function lowerStart(s) { s = String(s || '').replace(/\.$/, ''); return /^[A-Z][a-z]+(\s|$|,|-[a-z])/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
 
   /* ---------------- fit analysis ---------------- */
   /**
@@ -65,43 +68,48 @@
     var cm = intel.careerMapping || {}, sr = intel.studentReadiness || {}, dv = intel.deviceAndSoftware || {}, lp = intel.learningPracticalities || {}, rel = (intel.relationships && intel.relationships.resolved) || {};
     var fits = [], prefer = [], alternatives = [];
     var name = course.name || str(intel.identity && intel.identity.canonicalName, 'this course');
+    var kids = val(intel.identity && intel.identity.forChildren) === true || course.academyId === 'kids';
 
     var goals = arr(cm.primaryCareerGoals).map(function (g) { return GOAL_LABEL[g]; }).filter(Boolean);
     if (goals.length) fits.push('You want to ' + list(goals, 3) + '.');
     var audiences = arr(cm.audiences).map(function (a) { return AUDIENCE_LABEL[a]; }).filter(Boolean);
     if (audiences.length) fits.push('You are one of the people this course was written for: ' + list(audiences, 4) + '.');
     var ta = arr(curriculum.target_audience);
-    if (!audiences.length && ta.length) fits.push('You are ' + String(ta[0]).replace(/\.$/, '').charAt(0).toLowerCase() + String(ta[0]).replace(/\.$/, '').slice(1) + '.');
+    if (!audiences.length && ta.length) fits.push('You are ' + lowerStart(ta[0]) + '.');
     var bs = str(sr.beginnerSuitability);
     if (bs === 'complete_beginner') fits.push('You are starting from zero: this course is structured for complete beginners.');
     else if (BEGINNER_LABEL[bs]) fits.push('You already have the basics: it is written for ' + BEGINNER_LABEL[bs] + '.');
     var cr = str(sr.codingRequirement || (intel.identity && intel.identity.codingRequirement));
     if (CODING_LABEL[cr]) fits.push(CODING_LABEL[cr]);
     var tasks = arr(cm.practicalTasks);
-    if (tasks.length) fits.push('You want to be able to make things like ' + list(tasks.map(function (t) { return String(t).toLowerCase(); }), 3) + '.');
+    if (tasks.length) fits.push('You want to be able to make things like ' + list(tasks.map(lowerStart), 3) + '.');
     var mode = modeSentence(course); if (mode) fits.push(mode);
     var weekly = val(lp.indicativeWeeklyHours);
-    if (typeof weekly === 'number' && weekly > 0) fits.push('You can give it around ' + weekly + ' hours a week for ' + str(course.duration, 'the course') + ' (an average, not a fixed timetable).');
+    if (typeof weekly === 'number' && weekly > 0) { var wk = Math.round(weekly); fits.push((kids ? 'Your child can give it about ' : 'You can give it about ') + (wk < 2 ? 'an hour' : wk + ' hours') + ' a week for ' + str(course.duration, 'the course') + ' (an average, not a fixed timetable).'); }
 
     // You may prefer another course if…
     var mob = val(dv.mobileCompatibility), mobE = dv.mobileCompatibility && dv.mobileCompatibility.evidence;
     var minDevice = str(dv.minimumDevice);
     if (mob === false) prefer.push({ text: 'You can only study on a smartphone — this course needs ' + (DEVICE_LABEL[minDevice] || 'a laptop or desktop') + '.', kind: 'device' });
     else if (mob === true && mobE === 'VERIFIED') fits.push('You only have a smartphone: the tools in this course work on one (verified).');
-    if (cr === 'heavy' || cr === 'moderate') prefer.push({ text: 'You want to avoid coding altogether.', kind: 'coding' });
-    if (cr === 'none' && arr(cm.learningObjectives).length) { /* no counter-bullet needed */ }
-    if (bs === 'intermediate' || bs === 'advanced') prefer.push({ text: 'You are a complete beginner — a foundation course first would make this easier.', kind: 'level' });
+    if (cr === 'core') prefer.push({ text: 'You want to avoid coding altogether.', kind: 'coding' });
+    if (bs === 'intermediate' || bs === 'advanced' || bs === 'experienced') prefer.push({ text: 'You are a complete beginner — a foundation course first would make this easier.', kind: 'level' });
     var required = str(sr.requiredPriorKnowledge);
-    if (required && /experience|proficien|knowledge of|familiar/i.test(required) && !/no (prior|advanced|previous)/i.test(required.split(';')[0])) prefer.push({ text: 'You do not yet have the stated prior knowledge: ' + required.split(';')[0].trim() + '.', kind: 'prerequisite' });
+    if (kids) {
+      // Children's courses: the recorded prerequisite is an age range plus mouse/keyboard comfort, not professional prior knowledge.
+      var ageM = /recommended age:\s*([^;.]+)/i.exec(required);
+      if (ageM) { fits.unshift('Your child is in the recommended age group (' + ageM[1].trim() + ').'); prefer.push({ text: 'Your child is outside the recommended age range (' + ageM[1].trim() + ') \u2014 ask us which course suits their age.', kind: 'level' }); }
+      if (mob !== false && /desktop or laptop|laptop or desktop/i.test(required)) prefer.push({ text: 'Your child only has a smartphone \u2014 this course needs a laptop or desktop computer.', kind: 'device' });
+      if (/mouse|keyboard/i.test(required)) prefer.push({ text: 'Your child is not yet comfortable using a mouse and keyboard \u2014 ask us about the easiest starting point.', kind: 'prerequisite' });
+    } else if (required && /experience|proficien|knowledge of|familiar/i.test(required) && !/no (prior|advanced|previous)/i.test(required.split(';')[0])) prefer.push({ text: 'You do not yet have the stated prior knowledge: ' + required.split(';')[0].trim() + '.', kind: 'prerequisite' });
     var classroomOnly = modes(course).length === 1 && modes(course)[0] === 'classroom';
     if (classroomOnly) prefer.push({ text: 'You cannot attend in person at Siddharth Nagar — this course is classroom only.', kind: 'mode' });
-    if (!course.placementSupport) prefer.push({ text: 'Placement assistance is essential for you — this course does not include it (several career programmes do).', kind: 'placement' });
+    if (!course.placementSupport && !kids) prefer.push({ text: 'Placement assistance is essential for you — this course does not include it (several career programmes do).', kind: 'placement' });
     var notCovered = arr(curriculum.not_covered);
-    if (notCovered.length) prefer.push({ text: 'You mainly want ' + String(notCovered[0]).replace(/\.$/, '').charAt(0).toLowerCase() + String(notCovered[0]).replace(/\.$/, '').slice(1) + ' — that is outside this course\u2019s scope.', kind: 'scope' });
+    if (notCovered.length) prefer.push({ text: 'You mainly want ' + lowerStart(notCovered[0]) + ' — that is outside this course\u2019s scope.', kind: 'scope' });
     var weeks = val(lp.duration) && val(lp.duration).weeksEquivalent;
     if (typeof weeks === 'number' && weeks >= 20) prefer.push({ text: 'You need a short course you can finish in a few weeks — this is a ' + str(course.duration) + ' programme.', kind: 'duration' });
-    if (typeof weeks === 'number' && weeks <= 6) prefer.push({ text: 'You want a complete career programme rather than one focused skill.', kind: 'duration' });
-    if (prefer.length < 2 && !course.placementSupport === false) { /* keep honest: never pad */ }
+    if (typeof weeks === 'number' && weeks <= 6 && !kids) prefer.push({ text: 'You want a complete career programme rather than one focused skill.', kind: 'duration' });
 
     // Alternatives (Phase 04 relationships, resolved) with a reason each
     var seen = {};
@@ -113,7 +121,7 @@
       });
     }
     addAlt(rel.beginnerAlternatives, 'Easier starting point');
-    addAlt(rel.lowerCost, 'Lower fee, related skill');
+    addAlt(rel.lowerCost, 'Lower fee, related area');
     addAlt(rel.similar, 'Similar course');
     addAlt(rel.foundation, 'Foundation to take first');
     addAlt(rel.advanced, 'Goes further');
@@ -158,14 +166,21 @@
   function enquiryMessage(course) {
     return 'Hi Nova Skills, I am interested in the ' + (course.name || 'course') + ' course (' + str(course.duration, '') + (course.price ? ', current fee \u20B9' + inr(course.price) : '') + '). Please share the next batch dates, the class timings and what the final payable amount would be.\nMy question: ';
   }
-  function whatsappUrl(message) { return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message || ''); }
+  /* Admissions WhatsApp number: the site-wide CONTACT_CONFIG when present (browser), else the canonical constant (build). */
+  function whatsappNumber() {
+    var g = typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : {});
+    var c = g.CONTACT_CONFIG && g.CONTACT_CONFIG.admissions && g.CONTACT_CONFIG.admissions.whatsappNumber;
+    var digits = String(c || '').replace(/\D/g, '');
+    return digits.length >= 10 ? digits : WHATSAPP_NUMBER;
+  }
+  function whatsappUrl(message) { return 'https://wa.me/' + whatsappNumber() + '?text=' + encodeURIComponent(message || ''); }
 
   function enquiryBlockHtml(course) {
     var demo = demoEligible(course);
     var msg = enquiryMessage(course);
     var safe = function (s) { return esc(String(s || '').replace(/'/g, '\u2019')); };
     return '<div class="course-enquiry" id="course-enquiry" data-course-id="' + esc(course.id) + '">' +
-      '<div class="course-enquiry-head"><h3>Still deciding? Ask about ' + esc(course.name) + '</h3><p>Talk to a counsellor, request a demo or send your own question on WhatsApp. You press Send; nothing goes out automatically.</p></div>' +
+      '<div class="course-enquiry-head"><h3>Still deciding? Ask about ' + esc(course.name) + '</h3><p>' + (demo ? 'Talk to a counsellor, request a demo or send your own question on WhatsApp.' : 'Talk to a counsellor or send your own question on WhatsApp.') + ' You press Send; nothing goes out automatically.</p></div>' +
       '<div class="course-enquiry-actions">' +
       (demo ? '<button type="button" class="btn btn-cta" onclick="if(typeof openDemoModal===\'function\'){openDemoModal({courseId:\'' + safe(course.id) + '\',courseName:\'' + safe(course.name) + '\',academyName:\'' + safe(course.academy) + '\',sourceCta:\'course_enquiry_demo\'});}">Request a 2-Day Free Demo</button>' : '') +
       '<button type="button" class="btn btn-outline" onclick="if(typeof openCounsellingModal===\'function\'){openCounsellingModal({sourceCta:\'course_enquiry_counselling\',courseId:\'' + safe(course.id) + '\',courseName:\'' + safe(course.name) + '\'});}else if(typeof openConsultationPopup===\'function\'){openConsultationPopup(\'' + safe(course.name) + '\');}">Ask a Counsellor</button>' +

@@ -175,7 +175,7 @@ expectedHomeCourses.forEach(c => {
     allHomeCardsPassed = false;
     console.error(`index.html missing approved price ${c.price} for ${c.id}`);
   }
-  if (!indexHtml.includes(c.name)) {
+  if (!indexHtml.includes(c.name) && !indexHtml.includes(String(c.name).replace(/&/g, '&amp;'))) { // title text is HTML-escaped by the shared card
     allHomeCardsPassed = false;
     console.error(`index.html missing canonical title ${c.name} for ${c.id}`);
   }

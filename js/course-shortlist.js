@@ -197,9 +197,10 @@
     if (typeof entry === 'string') return entry;
     return entry.en || entry.label || null;
   }
-  var LEVEL_LABELS = { complete_beginner: 'Complete beginners welcome', basic_knowledge: 'Some basic knowledge helps', intermediate: 'Intermediate learners', advanced: 'Advanced learners' };
-  var CODING_LABELS = { none: 'No coding needed', light: 'Light coding (guided)', moderate: 'Some coding', heavy: 'Coding-focused' };
-  var DEVICE_LABELS = { smartphone: 'Smartphone is enough', basic_computer: 'Basic laptop or desktop', standard_computer: 'Standard laptop or desktop', performance_computer: 'Higher-performance computer recommended' };
+  /* Fallback labels mirror data/course-taxonomy.json (used only when the search index labels are not loaded). */
+  var LEVEL_LABELS = { complete_beginner: 'Complete beginners welcome', basic_knowledge: 'Some basic knowledge helps', intermediate: 'Intermediate learners', experienced: 'Experienced learners', advanced: 'Advanced learners' };
+  var CODING_LABELS = { none: 'No coding needed', optional: 'Coding optional (not needed to complete the course)', light: 'Some light coding or formulas', core: 'Coding is the core skill' };
+  var DEVICE_LABELS = { smartphone: 'Smartphone is enough', smartphone_ok: 'Smartphone is enough', basic_computer: 'Any working laptop or desktop', standard_computer: 'Laptop or desktop with 8 GB RAM', performance_computer: 'Laptop or desktop with 16 GB RAM or a graphics card', workstation: 'High-end workstation with dedicated GPU' };
   function deviceText(f) {
     if (!f) return '—';
     var labels = root.NS_SEARCH_INDEX && root.NS_SEARCH_INDEX.labels;
@@ -220,11 +221,11 @@
       ['Learning mode', function (x) { return modeLabel(x.course.deliveryModes); }],
       ['Current course fee', function (x) { return x.course.price ? '₹' + inr(x.course.price) : '—'; }],
       ['Regular fee', function (x) { return x.course.originalPrice && x.course.originalPrice > x.course.price ? '₹' + inr(x.course.originalPrice) + ' (save ₹' + inr(x.course.originalPrice - x.course.price) + ')' : 'No separate regular fee listed'; }],
-      ['Known total cost', function () { return CONFIRM_TOTAL; }],
+      ['Final payable amount', function () { return CONFIRM_TOTAL; }],
       ['Coding needed', function (x) { var f = x.facts; return f ? text(labelFrom(labels && labels.coding, f.cr) || CODING_LABELS[f.cr] || f.cr) : '—'; }],
       ['Device', function (x) { return deviceText(x.facts); }],
       ['Key tools', function (x) { var t = x.course.tools || []; return t.length ? t.slice(0, 5).join(', ') + (t.length > 5 ? ' +' + (t.length - 5) + ' more' : '') : '—'; }],
-      ['2-Day Free Demo', function (x) { return x.course.freeDemo ? 'Available' : 'Ask the admissions team'; }],
+      ['2-Day Free Demo', function (x) { return x.course.freeDemo ? 'Available' : 'Not offered for this course (free counselling is available)'; }],
       ['Placement assistance', function (x) { return x.course.placementSupport ? 'Included (assistance, not a guarantee)' : 'Not part of this course'; }],
       ['Certificate', function () { return 'Verifiable certificate on completion'; }]
     ];
@@ -389,7 +390,19 @@
     if (!dialogEl || dialogEl.hidden) return;
     var ids = compare.list();
     if (ids.length < 2) { closeDialog(); return; }
+    // Keep what the student was doing: an open Help Me Decide panel and any edits to the message survive removing a course.
+    var oldPanel = doc.getElementById('ns-compare-help-panel'), oldTa = doc.getElementById('ns-compare-help-text');
+    var helpOpen = !!(oldPanel && !oldPanel.hasAttribute('hidden'));
+    var edited = oldTa && oldTa.value !== oldTa.defaultValue ? oldTa.value : null;
     dialogEl.innerHTML = dialogHtml(ids);
+    if (helpOpen) {
+      var panel = doc.getElementById('ns-compare-help-panel'), btn = doc.getElementById('ns-compare-help-btn');
+      if (panel) panel.removeAttribute('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      var ta = doc.getElementById('ns-compare-help-text');
+      if (ta && edited !== null) ta.value = edited;
+      if (ta) { ta.focus(); return; }
+    }
     var closeBtn = dialogEl.querySelector('.ns-compare-close'); if (closeBtn) closeBtn.focus();
   }
 

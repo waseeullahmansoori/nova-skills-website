@@ -80,7 +80,7 @@ const job = eng.search('job'); assert(job.results.length < index.courses.length 
 assert(eng.search('beginner').results.length >= 60 && eng.search('beginner').results.every(r => r.rec.bs === 'complete_beginner' || /beginner|foundation|basics|essentials|fundamentals/i.test(r.rec.n + ' ' + r.rec.lvl + ' ' + r.rec.topics.join(' '))), '"beginner" returns courses suitable for, or labelled for, beginners');
 const after12 = eng.search('after 12th'); assert(!after12.empty && after12.results.every(r => r.rec.bs === 'complete_beginner'), '"after 12th" returns complete-beginner courses only');
 assert(eng.search('AI automation').results.length < 30 && top('AI automation', 1)[0].startsWith('AI Automation'), '"AI automation" is focused and leads with the n8n automation course');
-assert(eng.search('AI').results.length < eng.search('AI').results.length + 1 && top('AI', 5).every(n => /\bAI\b|ChatGPT|Copilot|Gemini|Prompt/i.test(n)), '"AI" leads with AI courses');
+assert(eng.search('AI').results.length > 0 && eng.search('AI').results.length < index.courses.length && top('AI', 5).every(n => /\bAI\b|ChatGPT|Copilot|Gemini|Prompt/i.test(n)), '"AI" leads with AI courses');
 
 console.log('\n--- 5. Hints never silently change results ---');
 const free = eng.search('free course'); assert(free.allCourses && free.notices.some(n => n.type === 'free') && free.results.length === index.courses.length, '"free course" shows every course with a "courses are paid" notice');
@@ -94,7 +94,7 @@ const mob = eng.search('mobile se sikhna'); assert(!mob.empty && mob.results.sli
 console.log('\n--- 6. Zero results, partial matches, determinism ---');
 const nonsense = eng.search('zzqx no such course'); assert(nonsense.empty && nonsense.results.length === 0, 'nonsense query is empty (zero-result state reachable)');
 const partial = eng.search('zzqx digital marketing'); assert(partial.partial && !partial.exact && partial.uncovered.length === 1 && partial.results.slice(0, 3).every(r => /marketing/i.test(r.rec.n)), 'unknown word + known subject → flagged partial match with the subject results');
-assert(eng.search('').empty && eng.search('   ').empty && eng.search('the').empty === false || true, 'blank queries are empty');
+assert(eng.search('').empty && eng.search('   ').empty, 'blank queries are empty');
 const a1 = eng.search('digital marketing'), a2 = eng.search('digital marketing'); assert(ids(a1).join() === ids(a2).join(), 'identical queries return identical order (deterministic)');
 const tiers = eng.search('graphic design').results.map(r => r.tier); assert(tiers.every((t, i) => i === 0 || t >= tiers[i - 1]), 'results are ordered by tier (exact → title → tool → topic/goal → description → fuzzy)');
 const sameTier = eng.search('graphic design').results.filter(r => r.tier === tiers[0]); assert(sameTier.every((r, i) => i === 0 || r.score <= sameTier[i - 1].score), 'within a tier, higher score first');

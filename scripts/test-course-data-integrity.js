@@ -88,7 +88,8 @@ NS_COURSES.forEach(c => {
   assert(coursesHtml.includes(link), `courses.html contains link to ${link}`);
 
   // Check course title in courses.html
-  assert(coursesHtml.includes(`>${c.name}</a>`), `courses.html contains updated course title "${c.name}"`);
+  const escapedName = String(c.name).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  assert(coursesHtml.includes(`>${c.name}</a>`) || coursesHtml.includes(`>${escapedName}</a>`), `courses.html contains updated course title "${c.name}"`);
 
   // Check course price in courses.html
   const priceStr = `₹${c.price.toLocaleString('en-IN')}`;

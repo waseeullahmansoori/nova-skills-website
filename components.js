@@ -333,7 +333,9 @@ function getUTMParams() {
    ============================================================ */
 
 function initAttribution() {
-  if (typeof window === 'undefined' || !window.sessionStorage) return;
+  if (typeof window === 'undefined') return;
+  // Browsers that block storage (private mode, cookies disabled, sandboxed frames) throw on the mere property access.
+  try { if (!window.sessionStorage) return; } catch (e) { return; }
 
   try {
     const params = new URLSearchParams(window.location.search);
@@ -2119,7 +2121,8 @@ function initAnnouncementBar() {
   const prefersReducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Restore session index if available
-  let currentIndex = parseInt(sessionStorage.getItem('ns_announcement_index') || '0', 10);
+  let currentIndex = 0;
+  try { currentIndex = parseInt(sessionStorage.getItem('ns_announcement_index') || '0', 10); } catch (e) { /* storage blocked: start at the first slide */ }
   if (isNaN(currentIndex) || currentIndex >= totalSlides) currentIndex = 0;
 
   let timer = null;
@@ -2130,7 +2133,7 @@ function initAnnouncementBar() {
 
     const prevSlideEl = slides[currentIndex];
     currentIndex = (index + totalSlides) % totalSlides;
-    sessionStorage.setItem('ns_announcement_index', currentIndex);
+    try { sessionStorage.setItem('ns_announcement_index', currentIndex); } catch (e) { /* storage blocked */ }
     const nextSlideEl = slides[currentIndex];
 
     // Ensure target slide is made display:flex and accessible before transition begins
@@ -2518,11 +2521,12 @@ function initConsultationPopup() {
   });
 
   // Auto-show automatically after 20 seconds of engagement (once per session)
-  const sessionShown = sessionStorage.getItem('ns_popup_shown_session');
+  let sessionShown = null;
+  try { sessionShown = sessionStorage.getItem('ns_popup_shown_session'); } catch (e) { sessionShown = 'true'; } // storage blocked: never auto-open on every load
   if (!sessionShown) {
     setTimeout(() => {
       // Mark as shown for the current session so it pops up only once per session
-      sessionStorage.setItem('ns_popup_shown_session', 'true');
+      try { sessionStorage.setItem('ns_popup_shown_session', 'true'); } catch (e) { /* storage blocked */ }
 
       const enrollModal = document.getElementById('course-enrollment-modal');
       const isEnrollOpen = enrollModal && !enrollModal.hidden && enrollModal.classList.contains('open');

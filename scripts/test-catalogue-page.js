@@ -71,7 +71,8 @@ const withRegular = published.filter(c => c.originalPrice > c.price).length;
 assert(count(html, /<span class="price-label">Regular fee<\/span>/g) === withRegular && count(html, /<span class="price-label">Current course fee<\/span>/g) === withRegular && count(html, /<span class="price-label">Course fee<\/span>/g) === published.length - withRegular, `regular + current fee lines only on the ${withRegular} courses with a canonical regular price`);
 let saveOk = true;
 published.filter(c => c.originalPrice > c.price).forEach(c => {
-  const line = `Save ${CourseData.formatPriceINR(c.originalPrice - c.price)} (${c.discount}% OFF)`;
+  const pct = Math.round(((c.originalPrice - c.price) / c.originalPrice) * 100); // recomputed here, never read back from the card or the record
+  const line = `Save ${CourseData.formatPriceINR(c.originalPrice - c.price)} (${pct}% OFF)`;
   if (!html.includes(line)) { saveOk = false; console.error(`    missing saving line for ${c.id}: ${line}`); }
 });
 assert(saveOk, 'every saving line equals regular minus current fee with the canonical percentage');

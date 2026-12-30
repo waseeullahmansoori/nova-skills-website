@@ -394,11 +394,10 @@ function populateCourseDetail(course) {
 
   const isTier1 = durLower.includes('week') || durationMonths <= 1.5;
   const isTier3 = durationMonths >= 5;
-  let emiPrefix = '💳 Flexible 2-part milestone & card EMI options available';
+  // Instalment plans are not provider-verified (pricing.installment.providerVerified is false everywhere): never state terms.
+  let emiPrefix = '💳 Instalment options may be available — confirm with the admissions team';
   if (isTier1) {
     emiPrefix = '💳 One-time course enrollment fee';
-  } else if (isTier3) {
-    emiPrefix = '💳 Structured milestone & partner EMI options available';
   }
 
   const emiEl = document.getElementById('detail-emi');
@@ -2750,7 +2749,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-free">✓</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">${escapeHTML(t)}</span>
-          <span class="cost-tool-badge badge-free">₹0 Free Tier</span>
+          <span class="cost-tool-badge badge-confirm">Access &amp; cost: confirm before enrolment</span>
         </div>
       </li>
     `).join('');
@@ -2760,7 +2759,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-free">✓</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">Standard Industry Tools</span>
-          <span class="cost-tool-badge badge-free">₹0 Free / Open Source</span>
+          <span class="cost-tool-badge badge-confirm">Access &amp; cost: confirm before enrolment</span>
         </div>
       </li>
     `;
@@ -2778,7 +2777,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">Commercial Design Licenses</span>
-          <span class="cost-subtext">Optional. Full ₹0 equivalents (Photopea, DaVinci Resolve, Inkscape) taught in class.</span>
+          <span class="cost-subtext">Optional. Ask which tools this course uses and whether a trial, a subscription or a free alternative applies.</span>
         </div>
       </li>
       <li class="cost-pillar-item">
@@ -2795,14 +2794,14 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">Cursor Pro / Copilot Pro</span>
-          <span class="cost-subtext">Optional. Free VS Code + Gemini API / GitHub Student Pack is 100% sufficient.</span>
+          <span class="cost-subtext">Optional. Free VS Code and free API or student tiers are used in class.</span>
         </div>
       </li>
       <li class="cost-pillar-item">
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">ChatGPT Plus / Claude Pro</span>
-          <span class="cost-subtext">Optional ($20/mo). Free web tiers &amp; Google AI Studio cover all syllabus needs.</span>
+          <span class="cost-subtext">Optional ($20/mo). Free web tiers &amp; Google AI Studio are used in class.</span>
         </div>
       </li>
     `;
@@ -2812,14 +2811,14 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">SEMrush / Ahrefs Paid Plans</span>
-          <span class="cost-subtext">Optional. Google Search Console &amp; free keyword tools cover all assignments.</span>
+          <span class="cost-subtext">Optional. Google Search Console &amp; free keyword tools are used for assignments.</span>
         </div>
       </li>
       <li class="cost-pillar-item">
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">Canva Pro / Paid Templates</span>
-          <span class="cost-subtext">Optional. Canva Free plan &amp; free asset libraries are 100% sufficient.</span>
+          <span class="cost-subtext">Optional. Canva Free plan &amp; free asset libraries are used in class.</span>
         </div>
       </li>
     `;
@@ -2829,7 +2828,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
         <span class="cost-item-bullet bullet-opt">◈</span>
         <div class="cost-item-text">
           <span class="cost-tool-name">Paid SaaS Tool Tiers</span>
-          <span class="cost-subtext">Optional. Every assignment is 100% completable on free educational plans.</span>
+          <span class="cost-subtext">Optional. Assignments are designed around free or educational plans where these exist.</span>
         </div>
       </li>
     `;
@@ -2889,15 +2888,15 @@ function renderClientCostTransparency(baseCourse, detailData) {
   if (tier === 'tier1') {
     financingBadge = 'Single-Payment Enrollment';
     financingTitle = 'Transparent Payment Policy: Intensive Certification Course';
-    financingDesc = `As an intensive short-format course (${duration}), tuition is payable as a one-time enrollment fee of ₹${launchFee.toLocaleString('en-IN')}. The final payable amount, including any applicable taxes, will be clearly displayed before payment. Standard credit card and debit card installment options are available directly at checkout through our payment gateway partners, subject to card-issuing bank policies.`;
+    financingDesc = `As an intensive short-format course (${duration}), tuition is payable as a one-time enrollment fee of ₹${launchFee.toLocaleString('en-IN')}. The final payable amount, including any applicable taxes, will be clearly displayed before payment. Confirm the final payable amount and applicable terms before enrolment.`;
   } else if (tier === 'tier2') {
-    financingBadge = 'Flexible 2-Part Milestone / Card EMI';
-    financingTitle = 'Flexible Payment Options: Mid-Length Professional Program';
-    financingDesc = `For this ${duration} program (launch fee ₹${launchFee.toLocaleString('en-IN')}), Nova Skills offers a 2-part milestone installment plan upon admissions approval, as well as 3 to 6-month card EMI options through participating banks at payment checkout. The final payable amount, including any applicable taxes, will be clearly displayed before payment. Call admissions at +91 9695904440 to confirm milestone eligibility.`;
+    financingBadge = 'Payment options: ask admissions';
+    financingTitle = 'Payment options for this programme';
+    financingDesc = `For this ${duration} program (current course fee ₹${launchFee.toLocaleString('en-IN')}), instalment options may be available. The admissions team confirms the available options, any applicable terms and the final payable amount before enrolment. The final payable amount, including any applicable taxes, will be clearly displayed before payment.`;
   } else {
-    financingBadge = 'Structured 3-Stage Milestone / Partner EMI';
-    financingTitle = 'Financing &amp; Installment Plans: Comprehensive Career Mastery';
-    financingDesc = `For this comprehensive ${duration} career mastery program (launch fee ₹${launchFee.toLocaleString('en-IN')}), students can access a structured 3-stage milestone payment schedule upon admissions approval, as well as institutional 6 to 9-month EMI plans through our partner payment gateways. The final payable amount, including any applicable taxes, will be clearly displayed before payment. All financing terms are subject to standard verification and lender approval.`;
+    financingBadge = 'Payment options: ask admissions';
+    financingTitle = 'Payment options for this programme';
+    financingDesc = `For this ${duration} programme (current course fee ₹${launchFee.toLocaleString('en-IN')}), instalment options may be available. The admissions team confirms the available options, any applicable terms and the final payable amount before enrolment. The final payable amount, including any applicable taxes, will be clearly displayed before payment.`;
   }
 
   if (container && isCustomCostTransparency) {
@@ -2978,7 +2977,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
         </div>
         <div class="pillar-fee-box">
           <div class="fee-row fee-main">
-            <span class="fee-label">Launch Tuition:</span>
+            <span class="fee-label">Current course fee:</span>
             <span class="fee-val">₹${launchFee.toLocaleString('en-IN')}</span>
           </div>
           <div class="fee-row fee-tax">
@@ -3001,7 +3000,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
           </li>
           <li class="cost-pillar-item">
             <span class="cost-item-bullet bullet-included">✓</span>
-            <div class="cost-item-text">Full LMS archive access to all class recordings, templates &amp; slides</div>
+            <div class="cost-item-text">Course templates, slides &amp; study materials</div>
           </li>
           <li class="cost-pillar-item">
             <span class="cost-item-bullet bullet-included">✓</span>
@@ -3015,17 +3014,17 @@ function renderClientCostTransparency(baseCourse, detailData) {
 
       <!-- Pillar 2: Free Tools & Accounts -->
       <div class="cost-pillar-card pillar-free">
-        <div class="pillar-tag-top">₹0 Mandatory Spend</div>
+        <div class="pillar-tag-top">Tools &amp; Accounts</div>
         <div class="cost-pillar-header">
           <div class="pillar-number pillar-number-emerald">2</div>
           <h3 class="pillar-title">Free Tools &amp; Accounts</h3>
-          <p class="pillar-desc">100% coursework completable with ₹0 software cost</p>
+          <p class="pillar-desc">Which tools need a paid plan is confirmed before enrolment</p>
         </div>
         <ul class="cost-pillar-list">
           ${p2ToolsHtml}
         </ul>
         <div class="pillar-guarantee-box">
-          <strong>Zero Hidden Tool Expenses:</strong> Every required assignment and portfolio capstone is verified to run on permanent free tiers, open-source software, or educational accounts.
+          <strong>Tool access:</strong> Assignments use free tiers, trials, open-source software or educational accounts wherever these exist. Some professional tools may need a paid subscription or a trial. Ask the admissions team what you will need before enrolling.
         </div>
       </div>
 
@@ -3040,7 +3039,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
           ${p3OptionalHtml}
         </ul>
         <div class="pillar-footer text-purple">
-          <span class="footer-icon">◈</span> Full zero-cost alternatives demonstrated in class
+          <span class="footer-icon">◈</span> Alternatives are discussed in class where they exist
         </div>
       </div>
 
@@ -3055,7 +3054,7 @@ function renderClientCostTransparency(baseCourse, detailData) {
           ${p4ExternalHtml}
         </ul>
         <div class="pillar-footer text-amber">
-          <span class="footer-icon">⚙</span> Free sandbox tiers cover 100% of coursework
+          <span class="footer-icon">⚙</span> Free sandbox tiers are used for coursework wherever available
         </div>
       </div>
     `;
@@ -3159,9 +3158,7 @@ function renderEnrichedCourseDetail(baseCourse, data) {
             <span class="why-now-badge">2026/27 Industry Shift</span>
           </div>
           <p class="why-now-text">${escapeHTML(data.why_now.industry_shift || '')}</p>
-          <p class="why-now-text" style="margin-top:10px; margin-bottom:0;">
-            ${escapeHTML(data.why_now.ai_impact || data.why_now.business_demand || 'Industry toolchains and modern workflows drive high career demand.')}
-          </p>
+          ${(data.why_now.ai_impact || data.why_now.business_demand) ? `<p class="why-now-text" style="margin-top:10px; margin-bottom:0;">${escapeHTML(data.why_now.ai_impact || data.why_now.business_demand)}</p>` : ''}
         </div>
       `;
     } else {
@@ -3399,12 +3396,13 @@ function renderEnrichedCourseDetail(baseCourse, data) {
     const notFor = data.target_audience.not_for || data.target_audience.who_is_this_not_for || [];
     audienceContainer.innerHTML = `
       <div class="audience-grid">
+        ${bestFor.length > 0 ? `
         <div class="audience-card best-for">
           <h3><span style="color:var(--green)">✓</span> Ideal For (Best For)</h3>
           <ul class="audience-list">
             ${bestFor.map(item => `<li><span class="bullet-icon">✓</span><span>${escapeHTML(item)}</span></li>`).join('')}
           </ul>
-        </div>
+        </div>` : ''}
         ${(isMaster || isProOrSpec) && notFor.length > 0 ? `
           <div class="audience-card not-for">
             <h3><span style="color:var(--orange)">✕</span> Who Is This NOT For</h3>
@@ -4129,14 +4127,15 @@ function renderEnrichedCourseDetail(baseCourse, data) {
 
   // --- Course Boundaries ---
   const boundariesContainer = document.getElementById('boundaries-container');
-  if (boundariesContainer && data.not_covered) {
+  const notCoveredText = Array.isArray(data.not_covered) ? data.not_covered.filter(Boolean).join(' ') : String(data.not_covered || '').trim();
+  if (boundariesContainer && notCoveredText) {
     boundariesContainer.innerHTML = `
       <div class="course-boundaries-card">
         <div class="boundaries-header">
           <span>🎯</span>
           <span>Clear Boundaries: What This Course Focuses On & What Is NOT Covered</span>
         </div>
-        <p class="boundaries-text">${escapeHTML(data.not_covered)}</p>
+        <p class="boundaries-text">${escapeHTML(notCoveredText)}</p>
       </div>
     `;
   }

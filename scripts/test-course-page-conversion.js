@@ -66,6 +66,51 @@ console.log('\n--- Shared module ---');
   assert(NovaCourseFit.CONFIRM_TOTAL === 'Confirm the final payable amount and applicable terms before enrolment.', 'confirmation sentence is the agreed wording');
 }
 
+console.log('\n--- Fit analysis against the Phase 04 intelligence (review-pass corrections) ---');
+{
+  const INTEL = JSON.parse(read('data/course-intelligence.json'));
+  const intelOf = id => INTEL.courses.find(c => c.identity && c.identity.courseId === id) || null;
+  const v = x => (x && typeof x === 'object' && 'value' in x) ? x.value : x;
+  const cur = id => { try { return JSON.parse(read('data/curricula/' + id + '.json')); } catch (e) { return null; } };
+  const lookup = id => courses.find(c => c.id === id) || null;
+  const an = id => NovaCourseFit.analyse(lookup(id), intelOf(id), cur(id), lookup);
+  const coreIds = INTEL.courses.filter(c => v(c.studentReadiness && c.studentReadiness.codingRequirement) === 'core').map(c => c.identity.courseId).filter(lookup);
+  const noneIds = INTEL.courses.filter(c => v(c.studentReadiness && c.studentReadiness.codingRequirement) === 'none').map(c => c.identity.courseId).filter(lookup);
+  assert(coreIds.length >= 10 && coreIds.every(id => an(id).fits.includes('Coding is the core skill of this course.') && an(id).prefer.some(p => p.kind === 'coding')), `every coding-core course (${coreIds.length}) says so and warns students who want to avoid coding`);
+  assert(noneIds.length >= 60 && noneIds.every(id => an(id).fits.includes('No coding is needed.') && !an(id).prefer.some(p => p.kind === 'coding')), `every no-coding course (${noneIds.length}) says "No coding is needed." and never warns about coding`);
+  const kidsIds = INTEL.courses.filter(c => v(c.identity.forChildren) === true).map(c => c.identity.courseId).filter(lookup);
+  assert(kidsIds.length === 7 && kidsIds.every(id => { const a = an(id); const txt = a.prefer.map(p => p.text).join(' '); return !a.prefer.some(p => p.kind === 'placement') && !/career programme|stated prior knowledge/i.test(txt); }), 'children\'s courses carry no placement / career-programme / prior-knowledge counter-bullets');
+  assert(kidsIds.every(id => an(id).fits.some(t => /recommended age group|written for children|your child/i.test(t))), 'children\'s courses tell the parent about the recommended age group');
+  const ws = INTEL.courses.filter(c => v(c.deviceAndSoftware && c.deviceAndSoftware.minimumDevice) === 'workstation' && v(c.deviceAndSoftware.mobileCompatibility) === false).map(c => c.identity.courseId).filter(lookup);
+  assert(ws.length >= 1 && ws.every(id => an(id).prefer.some(p => p.kind === 'device' && /high-end workstation/.test(p.text))), `workstation-class courses (${ws.length}) name the workstation requirement instead of a generic laptop`);
+  const exp = INTEL.courses.filter(c => v(c.studentReadiness && c.studentReadiness.beginnerSuitability) === 'experienced').map(c => c.identity.courseId).filter(lookup);
+  assert(exp.every(id => an(id).fits.some(t => /experienced learners/.test(t)) && an(id).prefer.some(p => p.kind === 'level')), `"experienced" suitability (${exp.length}) is labelled and warns complete beginners`);
+  const demo = courses.find(c => NovaCourseData.isCourseDemoEligible(c)); const noDemo = courses.find(c => !NovaCourseData.isCourseDemoEligible(c));
+  assert(/request a demo/.test(NovaCourseFit.enquiryBlockHtml(demo)) && !/request a demo/.test(NovaCourseFit.enquiryBlockHtml(noDemo)), 'enquiry copy offers a demo only where the course has one');
+  assert(/wa\.me\/919695904440\?text=/.test(NovaCourseFit.enquiryBlockHtml(noDemo)), 'WhatsApp link uses the canonical admissions number when no CONTACT_CONFIG is present');
+  // FAQ data integrity: the Nov 2026 bulk edit had overwritten learning answers with payment / GST boilerplate.
+  const faqFiles = fs.readdirSync(path.join(ROOT, 'data', 'curricula')).filter(f => f.endsWith('.json'));
+  let dupPages = 0, emiSpecific = 0, misanswered = 0;
+  const PAYQ = /\b(fee|fees|tax|taxes|taxed|gst|invoice|billing|billed|price|pricing|cost|costs|pay|payment|payments|payable|refund|refunds|itc|emi|instal\w*|financ\w*|discount\w*|afford\w*|budget|tuition|scholarship|plus)\b/i;
+  faqFiles.forEach(f => {
+    const d = JSON.parse(read('data/curricula/' + f)); const faq = Array.isArray(d.faq) ? d.faq : [];
+    const answers = faq.map(q => String(q.answer || q.a || ''));
+    if (new Set(answers).size !== answers.length) dupPages++;
+    answers.forEach((a, i) => {
+      if (/\d+\s*(to|-|–)\s*\d+-month (card )?EMI|participating banks|partner payment gateways|payment gateway partners|No-Cost EMI/i.test(a)) emiSpecific++;
+      const q = String(faq[i].q || faq[i].question || '');
+      if (/^(Tuition for this intensive|Flexible payment options are available|Yes\. Flexible financing options|Applicable Goods and Services Tax|The approved transparent course fee|The approved regular tuition fee)/.test(a) && !PAYQ.test(q) && f !== 'tally-gst.json') misanswered++;
+    });
+  });
+  assert(dupPages === 0, `no course FAQ repeats the same answer under two questions (${dupPages} pages do)`);
+  assert(emiSpecific === 0, `no FAQ states unverified EMI terms (${emiSpecific} answers do)`);
+  assert(misanswered === 0, `no learning question is answered with payment or tax boilerplate (${misanswered} are)`);
+  const tally = cur('tally-gst');
+  assert(tally && tally.faq.filter(q => /GSTR|GST invoicing|IMS|act as a CA/i.test(q.q)).every(q => !/calculated in accordance with statutory/.test(q.answer || q.a)), 'Tally GST learning questions have their real answers back');
+  const rt = read('course-detail.js') + read('scripts/build-course-pages.js');
+  assert(!/₹0 Free Tier|Zero Hidden Tool Expenses|EMI options available|100% coursework completable|all class recordings/.test(rt), 'runtime and generator no longer assert free tools, recordings or EMI availability');
+}
+
 console.log('\n--- Template ---');
 {
   const t = read('course-detail.html');

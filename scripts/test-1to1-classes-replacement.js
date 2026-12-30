@@ -151,9 +151,10 @@ assert(
 // 8. courses.html
 const coursesPath = path.join(ROOT_DIR, 'courses.html');
 const coursesContent = fs.readFileSync(coursesPath, 'utf8');
+// Phase 05B rewrote the catalogue hero: the subtitle now describes search and filters and makes no 1:1 / 1-on-1 promise at all.
 assert(
-  coursesContent.includes('1:1 live online classes'),
-  'courses.html subtitle contains 1:1 live online classes'
+  coursesContent.includes('class="page-hero-subtitle"') && !/1[:-]1 (live online|mentorship)|1-on-1 mentorship/i.test(coursesContent),
+  'courses.html hero subtitle present (Phase 05 catalogue) and free of 1:1 / 1-on-1 promises'
 );
 assert(
   !coursesContent.includes('1-on-1 mentorship, and placement support'),

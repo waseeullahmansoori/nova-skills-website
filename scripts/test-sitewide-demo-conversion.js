@@ -90,8 +90,10 @@ assert(coursesHtml.includes('2-Day Free Demo Available'), 'courses.html contains
 console.log('\nTest 8: Existing course footer layout remains intact');
 const coursesJs = fs.readFileSync('courses.js', 'utf8');
 assert(coursesJs.includes('course-pricing course-pricing-row'), 'courses.js preserves course-pricing-row');
-assert(coursesJs.includes('btn btn-outline btn-sm">View Syllabus'), 'courses.js preserves View Syllabus button');
-assert(coursesJs.includes('btn btn-primary btn-sm" onclick="openEnrollmentModal'), 'courses.js preserves Enroll Now button');
+// Phase 05B moved the card markup into the shared component js/course-card.js (primary CTA renamed "View Course Details →").
+const cardJs = fs.readFileSync('js/course-card.js', 'utf8');
+assert(cardJs.includes('class="btn btn-primary btn-sm">View Course Details →</a>'), 'shared course card renders the View Course Details primary CTA');
+assert(cardJs.includes('class="btn btn-outline btn-sm" onclick="openEnrollmentModal('), 'shared course card renders the Enroll Now button bound to openEnrollmentModal');
 
 // 9. Enrollment form remains separate and functional
 console.log('\nTest 9: Enrollment form remains separate and functional');

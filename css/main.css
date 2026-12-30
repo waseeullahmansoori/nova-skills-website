@@ -4555,7 +4555,7 @@ html.ns-announcement-hidden #announcement-bar {
   padding: 20px 24px; border-bottom: 1px solid rgba(5,153,168,0.08);
 }
 .filters-header h3 { font-size: 1rem; font-weight: 700; color: var(--navy); }
-.filters-clear { font-size: 0.8125rem; font-weight: 600; color: var(--teal); transition: opacity var(--transition-fast); cursor: pointer; }
+.filters-clear { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 6px; font-size: 0.8125rem; font-weight: 600; color: var(--teal-text); transition: opacity var(--transition-fast); cursor: pointer; }
 .filters-clear:hover { opacity: 0.7; }
 .filters-body {
   padding: 20px 24px; display: flex; flex-direction: column; gap: 24px;
@@ -4583,7 +4583,7 @@ html.ns-announcement-hidden #announcement-bar {
 .filter-option input[type="checkbox"], .filter-option input[type="radio"] {
   width: 18px; height: 18px; accent-color: var(--teal); cursor: pointer; flex-shrink: 0;
 }
-.filter-badge { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--text-light); background: var(--bg-secondary); padding: 2px 8px; border-radius: var(--radius-full); }
+.filter-badge { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); padding: 2px 8px; border-radius: var(--radius-full); }
 .filter-divider { height: 1px; background: rgba(5,153,168,0.08); }
 .price-range-display { display: flex; justify-content: space-between; font-size: 0.8125rem; font-weight: 600; color: var(--navy); margin-top: 10px; }
 input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
@@ -4622,9 +4622,9 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
 .filter-chip {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(5,153,168,0.1); border: 1px solid rgba(5,153,168,0.2);
-  color: var(--teal); padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.8125rem; font-weight: 600;
+  color: #046e7a; /* 5.1:1 on the 10 % teal tint (--teal-text reaches only 4.46:1 here) */ padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.8125rem; font-weight: 600;
 }
-.filter-chip-remove { font-size: 1rem; line-height: 1; cursor: pointer; color: var(--teal); transition: color var(--transition-fast); }
+.filter-chip-remove { font-size: 1rem; line-height: 1; cursor: pointer; color: #046e7a; transition: color var(--transition-fast); }
 .filter-chip-remove:hover { color: var(--navy); }
 .mobile-filter-toggle {
   display: none; align-items: center; gap: 8px;
@@ -7794,7 +7794,7 @@ body.modal-open-hide-widgets #sticky-mobile-bar {
 .sheet-acad-badge {
   font-size: 0.6875rem;
   font-weight: 700;
-  color: #64748B;
+  color: #475569;
   background: #E2E8F0;
   padding: 2px 6px;
   border-radius: 9999px;
@@ -9909,6 +9909,10 @@ body.ns-compare-open { overflow: hidden; }
 .sticky-enroll-bar .price-original { font-size: 0.75rem; }
 body.keyboard-open .sticky-enroll-bar.visible { transform: translateY(100%); opacity: 0; pointer-events: none; }
 body.has-compare-tray .sticky-enroll-bar, body.has-compare-tray .sticky-enroll-bar.visible { bottom: calc(var(--ns-tray-h, 100px) + 8px); }
+/* The mobile rule `#nova-ai-float-btn { bottom: 72px !important }` outranks `body.sticky-bar-active .nova-ai-float-btn` (id vs classes), so the AI launcher sat behind the 73px action bar. Match the id specificity. */
+body.sticky-bar-active #nova-ai-float-btn, body.sticky-bar-active .nova-ai-float-btn { bottom: calc(142px + env(safe-area-inset-bottom, 0px)) !important; }
+body.has-compare-tray #nova-ai-float-btn, body.has-compare-tray .nova-ai-float-btn { bottom: calc(var(--ns-tray-h, 100px) + 84px) !important; }
+.cost-tool-badge.badge-confirm { background: #FFF7ED; color: #9A3412; }
 @media (max-width: 1024px) {
   .fit-grid { grid-template-columns: 1fr; }
 }
