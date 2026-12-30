@@ -11,10 +11,10 @@
     scripts: [
       ['NS_ADVISOR_INDEX', '/js/advisor-index.js?v=859075a2a1'],
       ['NovaAdvisorEngine', '/js/career-advisor-engine.js?v=7246e3a107'],
-      ['NS_COUNSELLOR_KB', '/js/counsellor-knowledge.js?v=43ab5d5996'],
-      ['NovaCounsellorNLU', '/js/counsellor-nlu.min.js?v=457c51bce0'],
-      ['NovaCounsellorDialogue', '/js/counsellor-dialogue.min.js?v=e52b24b4eb'],
-      ['NovaCounsellorUI', '/js/ai-counsellor.min.js?v=74767d4703']
+      ['NS_COUNSELLOR_KB', '/js/counsellor-knowledge.js?v=66086c0352'],
+      ['NovaCounsellorNLU', '/js/counsellor-nlu.min.js?v=854a02f745'],
+      ['NovaCounsellorDialogue', '/js/counsellor-dialogue.min.js?v=3f208ae87c'],
+      ['NovaCounsellorUI', '/js/ai-counsellor.min.js?v=c424e82661']
     ]
   };
   var loading = null;
