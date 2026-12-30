@@ -1913,6 +1913,7 @@ ${sectionsContent}
   <script src="${assetUrl('/nova-ai-widget.js')}" defer></script>
   <script src="${assetUrl('/js/icon-system.js')}" defer></script>
   <script src="${assetUrl('/js/course-card.js')}" defer></script>
+  <script src="${assetUrl('/js/course-shortlist.js')}" defer></script>
   <script src="${assetUrl('/js/academy-detail.min.js')}" defer></script>${heroVisual && heroVisual.enabled ? `\n  <script src="${assetUrl('/js/academy-hero-experiment.js')}" defer></script>` : ''}
 </body>
 </html>

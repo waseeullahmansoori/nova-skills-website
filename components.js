@@ -2099,7 +2099,9 @@ function initAnnouncementBar() {
 
   if (!bar) return;
 
-  if (localStorage.getItem('ns_announcement_closed') === 'true') {
+  let announcementClosed = false;
+  try { announcementClosed = localStorage.getItem('ns_announcement_closed') === 'true'; } catch (e) { /* storage blocked: show the bar */ }
+  if (announcementClosed) {
     bar.style.display = 'none';
     const headerWrapper = document.getElementById('ns-header');
     if (headerWrapper) headerWrapper.style.minHeight = 'auto';
@@ -2235,7 +2237,7 @@ function initAnnouncementBar() {
     bar.style.maxHeight = '0';
     bar.style.opacity = '0';
     bar.style.padding = '0';
-    localStorage.setItem('ns_announcement_closed', 'true');
+    try { localStorage.setItem('ns_announcement_closed', 'true'); } catch (e) { /* storage blocked */ }
     const headerWrapper = document.getElementById('ns-header');
     if (headerWrapper) headerWrapper.style.minHeight = 'auto';
     setTimeout(() => { bar.style.display = 'none'; }, prefersReducedMotion ? 0 : 320);
@@ -2381,7 +2383,8 @@ const POPUP_STORAGE_KEY = 'ns_popup_dismissed';
 const POPUP_RESHOW_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 function shouldShowPopup() {
-  const val = localStorage.getItem(POPUP_STORAGE_KEY);
+  let val = null;
+  try { val = localStorage.getItem(POPUP_STORAGE_KEY); } catch (e) { return false; } // storage blocked: never nag on every load
   if (!val) return true;
   const dismissed = parseInt(val, 10);
   return Date.now() - dismissed > POPUP_RESHOW_MS;
@@ -2435,8 +2438,7 @@ function closeConsultationPopup() {
     overlay.setAttribute('hidden', '');
     document.body.style.overflow = '';
   }, 350);
-  localStorage.setItem(POPUP_STORAGE_KEY, String(Date.now()));
-  sessionStorage.setItem('consultation_popup_dismissed', 'true');
+  try { localStorage.setItem(POPUP_STORAGE_KEY, String(Date.now())); sessionStorage.setItem('consultation_popup_dismissed', 'true'); } catch (e) { /* storage blocked */ }
 }
 
 // Expose globally so inline onclick works
@@ -2664,7 +2666,8 @@ function initFAQAccordion(containerSelector = '.faq-grid') {
 ───────────────────────────────────────────── */
 function handleNavAuthClick(e) {
   if (e) e.preventDefault();
-  const userStr = localStorage.getItem('novaskills_user');
+  let userStr = null;
+  try { userStr = localStorage.getItem('novaskills_user'); } catch (e) { userStr = null; }
   if (userStr) {
     try {
       const user = JSON.parse(userStr);

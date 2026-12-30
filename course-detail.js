@@ -65,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderRelatedCourses(course);
       loadDetailedCourseData(course);
     }
+    initCourseShortlist(course);
     initStickyEnrollBarObserver();
   } else {
     renderCourseNotFound();
@@ -4358,6 +4359,18 @@ function initStickyEnrollBarObserver() {
 /* ============================================================
    5. RELATED COURSES ALGORITHM
    ============================================================ */
+/* Phase 05C: remember this visit, offer Save / Compare in the hero and on the related cards. */
+function initCourseShortlist(course) {
+  if (!course || !course.id || !window.NovaShortlist) return;
+  const S = window.NovaShortlist;
+  try { S.recent.record(course.id); } catch (e) { /* storage unavailable */ }
+  const host = document.getElementById('detail-shortlist');
+  if (host && !host.children.length) host.innerHTML = S.actionButtonsHtml(course.id, { saveLabel: 'Save course', compareLabel: 'Compare' });
+  const related = document.getElementById('related-courses-grid');
+  if (related) S.enableCards(related);
+  S.syncAll();
+}
+
 function renderRelatedCourses(currentCourse, detailData = null) {
   const container = document.getElementById('related-courses-grid');
   if (!container) return;
@@ -4387,10 +4400,12 @@ function renderRelatedCourses(currentCourse, detailData = null) {
     if (uniqueRelated.length >= 3) break;
   }
 
+  container.setAttribute('data-shortlist-source', 'related_courses');
   container.innerHTML = uniqueRelated.map(c => (typeof NovaCourseCard !== 'undefined' && NovaCourseCard.render)
     ? NovaCourseCard.render(c, { headingTag: 'h4', loading: 'lazy', sourceCta: 'related_course_card' })
     : `<div class="course-card" data-category="${c.academyId}" data-course-id="${c.id}"><div class="course-body"><h4 class="course-title"><a href="/course-detail.html?id=${encodeURIComponent(c.id)}">${escapeHTML(c.name)}</a></h4><p class="course-desc">${escapeHTML(c.shortDesc || '')}</p><div class="course-footer course-footer-stack"><div class="course-pricing course-pricing-row"><div><span class="price-current">₹${(c.price || 0).toLocaleString('en-IN')}</span></div></div><div class="course-card-actions"><a href="/course-detail.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm">View Course Details →</a></div></div></div></div>`
   ).join('').trim();
+  if (window.NovaShortlist) window.NovaShortlist.enableCards(container);
 }
 
 /* ============================================================

@@ -1209,4 +1209,5 @@ function renderAcademyLandingPage(academy) {
   `;
 
   mainContainer.innerHTML = html;
+  if (window.NovaShortlist) window.NovaShortlist.enableCards(mainContainer);
 }
