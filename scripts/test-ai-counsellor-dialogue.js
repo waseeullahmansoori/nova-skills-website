@@ -280,6 +280,36 @@ add('business owner', [{ say: 'I run a shop and want more customers online, phon
 add('creator goal', [{ say: 'I want to become a youtuber, laptop, 10000', expect: { profile: { goal: 'become_creator' }, types: ['options'] } }]);
 add('career change', [{ say: 'I want to switch my career to data analytics, laptop, 30000', expect: { fn: (o, st) => st.profile.goal === 'change_career' || st.profile.interests.indexOf('data_analytics') !== -1 } }]);
 
+// review pass 2 regressions (Phase 05F-12)
+add('R2 identity: bot question gets an honest disclosure', [{ say: 'are you a bot?', expect: { includes: 'automated', noCourse: true, quick: 'find' } }]);
+add('R2 identity: who are you', [{ say: 'who are you', expect: { includes: ['automated', 'not a person'] } }]);
+add('R2 prerequisites without a course → published answer', [{ say: 'what are the prerequisites?', expect: { types: ['faq'], includes: 'before starting', quick: 'find' } }]);
+add('R2 monthly budget: words and a bare number are understood', [{ say: 'I want a job in video editing, laptop' }, { say: '5000 per month', expect: { includes: 'total', quick: 'total' } }, { say: 'monthly', expect: { includes: 'whole course' } }, { say: '8000', expect: { types: ['options'], includes: 'instalment', fn: (o, st) => st.profile.budget.max === 8000 && st.profile.budget.monthly === 5000 } }]);
+add('R2 monthly budget: new total typed directly', [{ say: 'canva seekhna hai phone pe' }, { say: '3000 per month' }, { say: '12000 total', expect: { types: ['options'], fn: (o, st) => st.profile.budget.max === 12000 } }]);
+add('R2 monthly budget: "it is per month" answer keeps the monthly hint', [{ say: 'canva seekhna hai phone pe' }, { say: '2500 per month' }, { say: 'that is per month', expect: { includes: 'whole course' } }, { say: 'budget 9000', expect: { types: ['options'], includes: 'instalment' } }]);
+add('R2 "change career" is a goal, not a correction', [{ say: 'I want to change career to design', expect: { excludes: 'Updated', fn: (o, st) => st.profile.goal === 'change_career' } }]);
+add('R2 "change my budget" is a correction', [{ say: 'excel on laptop, budget 5000' }, { say: 'change my budget to 9000', expect: { includes: 'Updated', fn: (o, st) => st.profile.budget.max === 9000 } }]);
+add('R2 emoji-only input gets a reply', [{ say: '😀😀', expect: { includes: 'could not read', quick: 'find' } }]);
+add('R2 abuse reply keeps quick replies', [{ say: 'stupid bot', expect: { quick: 'find', noCourse: true } }]);
+add('R2 placement tier B wording (Professional Programs)', [{ say: 'what about placement in the graphic design pro course?', expect: { includes: ['Career Preparation & Portfolio Review', 'placement support', 'not a guarantee'], excludes: ['introductions to hiring', 'does not include placement'] } }]);
+add('R2 placement tier A wording (Career Programs)', [{ say: 'placement in the AI digital marketing strategist course?', expect: { includes: ['Strategist', 'placement support is included', 'not a guarantee'] } }]);
+add('R2 placement for a children\'s course', [{ say: 'what about placement in the python for kids course?', expect: { includes: 'project showcase', excludes: ['capstone', 'hiring'] } }]);
+add('R2 placement for a certification course', [{ say: 'tell me about reels editing', expect: { includes: 'capstone', excludes: 'Career Preparation' } }]);
+add('R2 placement guarantee question → not a guarantee', [{ say: 'is placement guaranteed?', expect: { types: ['faq'], includes: ['does not guarantee', 'not a guarantee'] } }]);
+add('R2 stale city is not reused for a campus question', [{ say: 'I am from Raipur, want to learn excel on laptop, budget 5000', expect: { types: ['options'] } }, { say: 'where is your campus?', expect: { includes: 'Siddharth Nagar', excludes: ['campus in Raipur', 'Noted'], fn: (o, st) => !st.profile.mode } }, { say: 'is there a centre near me?', expect: { includes: 'Raipur' } }]);
+add('R2 a question about a course does not change my profile', [{ say: 'is the digital marketing course online?', expect: { fn: (o, st) => !st.profile.mode } }, { say: 'does it run on weekends?', expect: { types: ['faq'], includes: 'not published', fn: (o, st) => !st.profile.schedule } }]);
+add('R2 17-year-old: regular courses with an honest note', [{ say: 'my son is 17, he wants to learn coding', expect: { fn: (o, st) => st.profile.childAge === 17 } }, { say: 'laptop, budget 10000', expect: { types: ['options'], includes: 'ages 8', fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => !byId[x.id].kids)) } }]);
+add('R2 6-year-old: too young, said plainly', [{ say: 'course for my 6 year old daughter', expect: { fn: (o, st) => st.profile.forChild && st.profile.childAge === 6 } }, { say: 'laptop' }, { say: '5000', expect: { includes: 'start at age 8' } }]);
+add('R2 bare number while the budget is unknown is the budget', [{ say: 'laptop' }, { say: 'get a job' }, { say: 'digital marketing' }, { say: '7000', expect: { fn: (o, st) => st.profile.budget && st.profile.budget.max === 7000 } }]);
+add('R2 internship → not published', [{ say: 'is there an internship?', expect: { types: ['faq'], includes: 'not published' } }]);
+add('R2 admission deadline → not published', [{ say: 'what is the last date to apply?', expect: { types: ['faq'], includes: 'not published' } }]);
+add('R2 rating → no scores published', [{ say: 'what is your rating?', expect: { types: ['faq'], includes: 'do not publish', excludes: ['4.', '5 star'] } }]);
+add('R2 free course → honest answer', [{ say: 'do you have any free course?', expect: { types: ['faq'], includes: ['no free course', 'Free Demo'] } }]);
+add('R2 smartphone-only course answer is not repetitive', [{ say: 'can I do reels editing on a phone?', expect: { includes: 'smartphone is enough', excludes: 'works on a smartphone' } }]);
+add('R2 Hinglish reaches the provider language rule', [{ say: 'bhai excel seekhna hai laptop pe, budget 5000 hai', expect: { fn: (o, st, ev) => global.__capturedLang === 'hinglish' } }], { consent: true, explain: p => { global.__capturedLang = p.lang; return Promise.resolve({ status: 'ok', reply: 'Stub.', provider: 'cloudflare' }); } });
+add('R2 Hindi handoff shows counselling hours in Hindi', [{ say: 'काउंसलर से बात करनी है', expect: { types: ['handoff'], fn: o => o.messages.some(m => m.type === 'handoff' && /सोम/.test(m.hours)) } }], { lang: 'hi' });
+add('R2 no engine gap codes or empty templates leak', [{ say: 'I want to learn python, I have a laptop, budget 20000, for a job', expect: { types: ['options'], excludes: ['before you start: .', 'PRIOR_KNOWLEDGE', 'To prepare: None'] } }]);
+
 (async () => {
   for (const s of J) await scenario(s);
   for (const s of S) await scenario(s);

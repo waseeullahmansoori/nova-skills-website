@@ -116,5 +116,21 @@ assert(P('I am 12th pass from Raipur, budget ₹8,000, no laptop, want work from
 assert(P('excel seekhna hai').courseRefs.some(r => r.id === 'microsoft-excel'), 'excel → excel course');
 assert(P('python sikhna hai').courseRefs.some(r => /python/.test(r.id)), 'python → python course');
 
+console.log('▶ review pass 2 regressions');
+assert(P('my son is 17, he wants to learn coding').entities.childAge === 17, '"my son is 17" → child age 17');
+assert(P('course for my 6 year old daughter').entities.forChild === true && P('course for my 6 year old daughter').entities.childAge === 6, '"6 year old daughter" → child, age 6');
+assert(P('son of a farmer, want a job').entities.forChild !== true, 'bare "son" is not a child cue');
+assert(P('python sikhna hai').courseRefs.length > 0 && P('python sikhna hai').courseRefs.every(r => r.id !== 'python-for-kids'), 'python → adult Python course, not Python for Kids');
+assert(P('python for kids course').courseRefs.some(r => r.id === 'python-for-kids'), 'python for kids → Python for Kids');
+assert(P('what can I do after 12th').courseRefs.length === 0, '"after 12th" is not a reference to After Effects');
+assert(P('after effects course').courseRefs[0].id === 'after-effects', 'after effects → After Effects course');
+assert(P('are you a bot?').intent === 'identity' && P('who are you').intent === 'identity' && P('are you a real person?').intent === 'identity', 'identity questions');
+assert(P('talk to a human').intent === 'human_handoff', 'handoff request still routes to a human');
+assert(P('I want to change career to design').intent !== 'correction', '"change career" is not a correction');
+assert(P('change my budget to 5000').intent === 'correction', '"change my budget" is a correction');
+assert(P('is there an internship?').intent === 'internship_question' && P('what is the last date to apply?').intent === 'deadline_question' && P('what is your rating?').intent === 'rating_question' && P('do you have any free course?').intent === 'free_course_question', 'not-published intents: internship, deadline, rating, free course');
+assert(P('I can study on weekends only').intent === 'course_discovery' && P('I can study on weekends only').entities.schedule === 'weekend', 'weekend availability is a preference');
+assert(P('does it run on weekends?').intent === 'schedule_question', 'weekend question is a schedule question');
+
 console.log(`\nCounsellor NLU tests: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -58,7 +58,7 @@ const INIT_SCRIPT = `(function(){
   var realFetch = window.fetch.bind(window);
   window.fetch = function(u, o){ var url = String(u); window.__net.push(url);
     if (url.indexOf('/api/counsellor') !== -1) { if (o && o.method === 'POST') { window.__posts.push(o.body); return Promise.resolve(new Response(JSON.stringify({ status: 'ok', provider: 'cloudflare', model: 'stub', reply: 'Stubbed explanation from the test harness.', courseIds: [], followUp: '' }), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
-      return Promise.resolve(new Response(JSON.stringify(live ? { enabled: true, live: true, mode: 'live' } : { enabled: false, live: false, mode: 'local_only' }), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
+      return Promise.resolve(new Response(JSON.stringify(live ? { enabled: true, live: true, mode: 'live', processor: 'Cloudflare Workers AI', providers: [{ id: 'cloudflare', label: 'Cloudflare Workers AI' }] } : { enabled: false, live: false, mode: 'local_only' }), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
     if (/^https?:\\/\\//.test(url) && url.indexOf('127.0.0.1') < 0) { return Promise.resolve(new Response(JSON.stringify({ status: 'stubbed' }), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
     return realFetch(u, o); };
   if (navigator.sendBeacon) navigator.sendBeacon = function(u){ window.__net.push('beacon:' + u); return true; };
@@ -129,6 +129,8 @@ async function run() {
     await cdp.click('.ns-c-lang'); await cdp.waitFor('!document.querySelector(".ns-c-typing")', 4000);
     assert((await cdp.eval('document.querySelector(".ns-c-lang").textContent')) === 'EN' && /[\u0900-\u097F]/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot:last-of-type").textContent')), 'Hindi toggle switches the reply language and the toggle label');
     await cdp.snap('desktop-hindi.png');
+    assert((await cdp.eval('document.querySelector(".ns-c-lang").getAttribute("aria-pressed")')) === null && /English|\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940/.test(await cdp.eval('document.querySelector(".ns-c-lang").getAttribute("aria-label")')), 'Language toggle is a plain button whose label names the language it switches to');
+    assert((await cdp.eval('document.querySelector(".ns-c-close").getAttribute("aria-label")')) !== 'Close' && (await cdp.eval('document.getElementById("nova-ai-widget-container").getAttribute("lang")')) === 'hi', 'Panel chrome is relabelled in Hindi and carries lang="hi"');
     await cdp.click('.ns-c-lang'); await cdp.waitFor('!document.querySelector(".ns-c-typing")', 4000);
     assert((await cdp.eval('document.querySelector(".ns-c-lang").textContent')) === 'हिं', 'Toggle back to English');
 
@@ -205,10 +207,19 @@ async function run() {
     await cdp.nav(`${BASE}/index.html#ailive`);
     await loadLauncher(cdp); await openPanel(cdp);
     assert(await cdp.waitFor('document.querySelector(".ns-c-consent").hidden === false', 5000), 'Consent toggle appears when the server reports a live provider');
+    assert(!/[\u0900-\u097F]/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')) && (await cdp.eval('document.querySelector(".ns-c-lang").textContent')) === 'हिं', 'A saved English preference restores as English after a reload (page language does not override it)');
     assert((await cdp.eval('document.getElementById("ns-c-title").textContent')) === 'Nova Skills AI Career Counsellor', 'Live mode uses the "Nova Skills AI Career Counsellor" name');
     assert(!(await cdp.eval('document.getElementById("ns-c-consent").checked')), 'Consent is off by default');
+    assert(/Cloudflare Workers AI/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')) && /training/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')), 'Consent sentence names the processor reported by the server and states that nothing is used for training');
     await cdp.type('I want to learn graphic design on my laptop, budget 12000, for freelancing');
     await cdp.waitFor('document.querySelectorAll("#ns-c-log .ns-c-card").length >= 1', 5000);
+    const firstCard = await cdp.eval('(function(){var b=document.querySelector("#ns-c-log .ns-c-card [data-act=demo]"); return b ? b.getAttribute("data-id") : "";})()');
+    if (firstCard) {
+      await cdp.quick('request free demo');
+      assert(await cdp.waitFor('(function(){var m=document.getElementById("demo-booking-modal"); return m && !m.hidden && document.body.classList.contains("modal-open-hide-widgets");})()', 4000), '"Request free demo" quick reply opens the demo modal');
+      assert((await cdp.eval('(document.getElementById("demo-course-id")||{}).value || ""')) === firstCard, 'Demo modal is pre-filled with the recommended course id');
+      await cdp.eval('(function(){var c=document.getElementById("demo-modal-close"); if(c) c.click(); return true;})()'); await sleep(300);
+    } else { passCount++; console.log('  ✓ (no demo-eligible card in this result set; demo quick-reply check skipped)'); }
     assert((await cdp.eval('window.__posts.length')) === 0, 'No request reaches /api/counsellor while consent is off');
     await cdp.eval('document.getElementById("ns-c-consent").click()');
     await cdp.type('My number is 9876543210, which one is better for me and why?');

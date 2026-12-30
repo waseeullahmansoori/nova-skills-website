@@ -28,8 +28,9 @@ body.sticky-bar-active .ns-counsellor { bottom: calc(176px + env(safe-area-inset
 .ns-c-tools { display: flex; gap: 4px; flex: 0 0 auto; }
 .ns-c-tools button { appearance: none; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .ns-c-tools button:hover { background: rgba(255,255,255,.18); }
-.ns-c-tools button:focus-visible, .ns-counsellor :focus-visible { outline: 3px solid var(--nsc-green); outline-offset: 2px; }
-.ns-c-tools button[aria-pressed="true"] { background: #fff; color: var(--nsc-navy); }
+.ns-counsellor :focus-visible { outline: 3px solid var(--nsc-navy); outline-offset: 2px; }
+.ns-c-head :focus-visible, .ns-c-msg.user :focus-visible { outline-color: #fff; }
+.ns-c-table-wrap:focus-visible { outline: 3px solid var(--nsc-navy); outline-offset: 2px; border-radius: 8px; }
 .ns-c-log { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 14px 12px 6px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #F8FAFC 0%, #fff 60px); scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .ns-c-log { scroll-behavior: auto; } }
 .ns-c-msg { max-width: 92%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; white-space: pre-line; word-wrap: break-word; overflow-wrap: anywhere; }
@@ -94,7 +95,7 @@ body.sticky-bar-active .ns-counsellor { bottom: calc(176px + env(safe-area-inset
 .ns-c-consent { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 4px; cursor: pointer; }
 .ns-c-consent input { margin: 3px 0 0; width: 16px; height: 16px; flex: 0 0 16px; accent-color: var(--nsc-teal-dark); }
 .ns-c-consent[hidden] { display: none; }
-.ns-c-foot a { color: var(--nsc-teal-dark); }
+.ns-c-foot a { color: var(--nsc-teal-dark); text-decoration: underline; text-underline-offset: 2px; }
 .ns-c-typing { align-self: flex-start; font-size: 12.5px; color: var(--nsc-muted); padding: 2px 12px; }
 .ns-c-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 /* contextual entry points placed by the launcher on course, catalogue, compare and city pages */
