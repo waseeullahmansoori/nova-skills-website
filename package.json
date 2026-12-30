@@ -8,6 +8,8 @@
     "validate:pricing": "node scripts/validate-course-pricing.js",
     "build:data": "node scripts/build-canonical-data.js && node scripts/sync-worker-course-data.js && node scripts/build-homepage-featured.js",
     "build:intelligence": "node scripts/generate-course-intelligence.js",
+    "build:counsellor": "node scripts/build-counsellor-knowledge.js",
+    "test:ai": "node scripts/test-ai-counsellor-nlu.js && node scripts/test-ai-counsellor-dialogue.js && node scripts/test-ai-provider-router.js",
     "validate:intelligence": "node scripts/validate-course-intelligence.js",
     "test:advisor": "node scripts/test-career-advisor-engine.js && node scripts/advisor-coverage-report.js",
     "test:advisor-ui": "node scripts/test-career-advisor-ui-suite.js",
@@ -44,7 +46,7 @@
     "validate:content-seo": "node scripts/test-content-topical-seo-suite.js",
     "validate:technical-seo-deep": "node scripts/test-technical-seo-layers-suite.js",
     "validate:ai-seo": "node scripts/test-ai-seo-suite.js",
-    "build": "npm run build:data && npm run build:intelligence && node scripts/build_min_js.js && node scripts/build-courses-page.js && node scripts/build-academy-pages.js && node scripts/build-course-pages.js && node scripts/build-all-city-pages-phaseF.js && node scripts/build-33-new-city-pages.js && node scripts/build-branches-directory.js && node scripts/apply-institutional-facts.js && node scripts/apply-asset-versions.js && node scripts/generate-sitemap.js && node scripts/check-asset-versions.js"
+    "build": "npm run build:data && npm run build:intelligence && npm run build:counsellor && node scripts/build_min_js.js && node scripts/build-courses-page.js && node scripts/build-academy-pages.js && node scripts/build-course-pages.js && node scripts/build-all-city-pages-phaseF.js && node scripts/build-33-new-city-pages.js && node scripts/build-branches-directory.js && node scripts/apply-institutional-facts.js && node scripts/apply-asset-versions.js && node scripts/generate-sitemap.js && node scripts/check-asset-versions.js"
   },
   "keywords": [
     "education",

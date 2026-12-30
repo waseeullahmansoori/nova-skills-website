@@ -370,7 +370,7 @@
       '<textarea id="ns-compare-help-text" rows="8">' + esc(helpMessage(ids)) + '</textarea>' +
       '<div class="ns-compare-help-actions"><a class="btn btn-primary btn-sm" id="ns-compare-help-open" href="' + esc(whatsappUrl(helpMessage(ids))) + '" target="_blank" rel="noopener noreferrer">Open WhatsApp with this message</a>' +
       '<button type="button" class="btn btn-outline btn-sm" id="ns-compare-help-copy">Copy message</button>' +
-      '<a class="btn btn-outline btn-sm" href="/assessment.html">Ask the Career Advisor</a></div>' +
+      '<button type="button" class="btn btn-outline btn-sm" data-ns-counsellor-entry="compare">Help me decide with the Career Advisor</button></div>' +
       '<p class="ns-compare-help-status" id="ns-compare-help-status" role="status"></p>' +
       '</div></div></div>';
   }

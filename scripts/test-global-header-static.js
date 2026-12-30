@@ -23,7 +23,6 @@ const EXCLUDED_ROUTES = new Set([
   'admin/login/index.html',
   'admin-activity.html',
   'admin-settings.html',
-  'ai-chat.html',
   'portal.html',
   'student.html',
   'login.html',

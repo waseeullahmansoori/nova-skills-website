@@ -1910,7 +1910,6 @@ ${sectionsContent}
   <!-- JavaScript Bundles -->
   <script src="${assetUrl('/js/data.min.js')}" defer></script>
   <script src="${assetUrl('/js/components.min.js')}" defer></script>
-  <script src="${assetUrl('/nova-ai-widget.js')}" defer></script>
   <script src="${assetUrl('/js/icon-system.js')}" defer></script>
   <script src="${assetUrl('/js/course-card.js')}" defer></script>
   <script src="${assetUrl('/js/course-search-index.js')}" defer></script>

@@ -151,7 +151,7 @@ assert(locMatches.length === expectedSitemapTotal, `Total sitemap URL inventory 
 // Negative assertion: Excluded routes
 const excludedRoutes = [
   '404.html', 'admin.html', 'admin-activity.html', 'admin-settings.html',
-  'login.html', 'student.html', 'portal.html', 'register.html', 'ai-chat.html',
+  'login.html', 'student.html', 'portal.html', 'register.html',
   'thank-you', 'lead-success', 'academy-detail.html', 'blog-detail.html'
 ];
 excludedRoutes.forEach(r => {
@@ -201,7 +201,6 @@ const requiredDisallows = [
   'Disallow: /student.html',
   'Disallow: /portal.html',
   'Disallow: /register.html',
-  'Disallow: /ai-chat.html',
   'Disallow: /thank-you/',
   'Disallow: /lead-success/',
   'Disallow: /scripts/',

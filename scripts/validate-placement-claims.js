@@ -137,9 +137,10 @@ check('Homepage includes discoverable Placement Support Legal Notice',
 
 // 5. Audit AI Career Advisor & Serverless Worker Safety
 console.log('\n▶ [5/6] Auditing AI Career Advisor & Serverless Worker Safety...');
-const widgetJs = fs.readFileSync(path.join(ROOT, 'nova-ai-widget.js'), 'utf8');
-check('nova-ai-widget.js has zero unverified "₹4.5 – ₹9.0 LPA" fallback salary', !widgetJs.includes('₹4.5 – ₹9.0 LPA'));
-check('nova-ai-widget.js has zero promissory "100% Dedicated Placement" badge', !widgetJs.includes('100% Dedicated Placement'));
+const widgetJs = ['js/counsellor-dialogue.js', 'js/ai-counsellor.js', 'js/counsellor-knowledge.js', 'lib/ai/prompt.mjs'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+check('Career Counsellor sources have zero unverified "LPA" salary figures', !/\d\s?(LPA|lakh per annum)/i.test(widgetJs));
+check('Career Counsellor sources have zero promissory "100% Dedicated Placement" badge', !widgetJs.includes('100% Dedicated Placement'));
+check('Career Counsellor sources have zero "guaranteed job/placement" promises', !/guaranteed (job|placement|internship)/i.test(widgetJs));
 
 const promptJs = fs.readFileSync(path.join(ROOT, 'worker', 'src', 'services', 'prompt.js'), 'utf8');
 check('worker prompt.js has zero "Guaranteed Internship" promises', !promptJs.includes('Guaranteed Internship Included'));

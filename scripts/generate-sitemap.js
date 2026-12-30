@@ -28,7 +28,6 @@ const EXCLUDED_FILES = new Set([
   'student.html',
   'portal.html',
   'register.html',
-  'ai-chat.html',
   'course-detail.html',
   'academy-detail.html',
   'blog-detail.html'

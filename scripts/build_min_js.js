@@ -40,7 +40,10 @@ function readLf(p) {
 
 // Root runtime sources → js/<name>.min.js (order matters: nova-ai-widget before components is not
 // required because the components.js literal sync below runs after every bundle is written).
-const ROOT_SOURCES = ['data.js', 'components.js', 'main.js', 'nova-ai-widget.js', 'blog.js', 'blog-detail.js', 'academy-detail.js', 'course-detail.js', 'courses.js'];
+const ROOT_SOURCES = ['data.js', 'components.js', 'main.js', 'blog.js', 'blog-detail.js', 'academy-detail.js', 'course-detail.js', 'courses.js'];
+// Career Counsellor bundle (Phase 05F): minified in js/, loaded lazily by the launcher. The launcher is listed last so the
+// literal sync below can point it at the hashed URLs of the files before it.
+const COUNSELLOR_SOURCES = ['js/counsellor-nlu.js', 'js/counsellor-dialogue.js', 'js/ai-counsellor.js', 'js/ai-counsellor-launcher.js'];
 
 /** Every minification target: { id, src (abs), out (abs), kind } */
 function listTargets() {
@@ -56,6 +59,10 @@ function listTargets() {
   if (fs.existsSync(courseDataSrc)) targets.push({ id: 'js/course-data.js', src: courseDataSrc, out: path.join(JS_DIR, 'course-data.min.js'), kind: 'plain' });
   const iconSrc = path.join(JS_DIR, 'icon-system.js');
   if (fs.existsSync(iconSrc)) targets.push({ id: 'js/icon-system.js', src: iconSrc, out: path.join(JS_DIR, 'icon-system.min.js'), kind: 'plain' });
+  for (const rel of COUNSELLOR_SOURCES) {
+    const src = path.join(BASE_DIR, rel);
+    if (fs.existsSync(src)) targets.push({ id: rel, src, out: src.replace(/\.js$/, '.min.js'), kind: 'plain' });
+  }
   const credSrc = path.join(JS_DIR, 'credibility-data.js');
   if (fs.existsSync(credSrc)) targets.push({ id: 'js/credibility-data.js', src: credSrc, out: path.join(JS_DIR, 'credibility-data.min.js'), kind: 'credibility' });
   return targets;
@@ -148,6 +155,20 @@ function build() {
       const compTarget = targets.find(t => t.id === 'components.js');
       if (compTarget) fs.writeFileSync(compTarget.out, renderMinified(compTarget), 'utf8');
       console.log(`✅ Synced ${changes.length} bundle reference(s) inside components.js to content hashes: ${changes.map(c => c.to).join(', ')}`);
+    }
+    clearCache();
+  }
+
+  // Sync the counsellor launcher's lazy-load literals (index, engine, knowledge, NLU, dialogue, UI, stylesheet) to content hashes.
+  const launcherPath = path.join(BASE_DIR, 'js', 'ai-counsellor-launcher.js');
+  if (fs.existsSync(launcherPath)) {
+    const rawL = fs.readFileSync(launcherPath, 'utf8');
+    const { js: jsL, changes: chL } = rewriteJsAssetLiterals(rawL);
+    if (chL.length) {
+      fs.writeFileSync(launcherPath, jsL, 'utf8');
+      const lTarget = targets.find(t => t.id === 'js/ai-counsellor-launcher.js');
+      if (lTarget) fs.writeFileSync(lTarget.out, renderMinified(lTarget), 'utf8');
+      console.log(`✅ Synced ${chL.length} bundle reference(s) inside js/ai-counsellor-launcher.js to content hashes`);
     }
     clearCache();
   }

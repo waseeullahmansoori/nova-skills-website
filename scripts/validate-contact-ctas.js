@@ -342,18 +342,28 @@ assert(
 );
 
 // ---------------------------------------------------------------------------
-// SUITE 7: AI Career Advisor Verification (nova-ai-widget.js)
+// SUITE 7: AI Career Counsellor Verification (js/counsellor-knowledge.js + js/ai-counsellor.js)
 // ---------------------------------------------------------------------------
 console.log('\n▶ SUITE 7: AI Career Advisor Escalation Verification');
-const aiCode = fs.readFileSync(path.join(__dirname, '..', 'nova-ai-widget.js'), 'utf8');
+const aiKb = fs.readFileSync(path.join(__dirname, '..', 'js', 'counsellor-knowledge.js'), 'utf8');
+const aiUi = fs.readFileSync(path.join(__dirname, '..', 'js', 'ai-counsellor.js'), 'utf8');
+const aiDialogue = fs.readFileSync(path.join(__dirname, '..', 'js', 'counsellor-dialogue.js'), 'utf8');
 
 assert(
-  aiCode.includes('[+91 9695904440](tel:+919695904440)'),
-  'AI Career Advisor escalation includes callable telephone markdown link'
+  aiKb.includes('"phone":"+91 9695904440"') && aiKb.includes('"phoneTel":"+919695904440"') && aiKb.includes('"whatsapp":"919695904440"'),
+  'Career Counsellor knowledge file carries the canonical phone, tel and WhatsApp numbers from institutional facts'
 );
 assert(
-  aiCode.includes('Hi%20Nova%20Skills%2C%20I%20would%20like%20free%20career%20counselling'),
-  'AI Career Advisor escalation WhatsApp link uses canonical Section 5 counselling message'
+  aiUi.includes("'https://wa.me/' + m.whatsapp + '?text=' + encodeURIComponent(ta.value") && aiUi.includes("'tel:' + m.phoneTel"),
+  'Career Counsellor handoff builds the WhatsApp link from the student-approved summary at click time and offers a callable tel: link'
+);
+assert(
+  aiDialogue.includes('Hi Nova Skills, I would like free career counselling to help me choose the right course.'),
+  'Career Counsellor fallback summary uses the canonical Section 5 counselling message'
+);
+assert(
+  !fs.existsSync(path.join(__dirname, '..', 'nova-ai-widget.js')) && !fs.existsSync(path.join(__dirname, '..', 'ai-chat.html')),
+  'Legacy scripted chatbot (nova-ai-widget.js, ai-chat.html) removed so the site has one counsellor surface'
 );
 
 // ---------------------------------------------------------------------------

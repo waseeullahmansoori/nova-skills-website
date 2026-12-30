@@ -180,8 +180,8 @@ const locationsDirJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'locatio
 assert(locationsDirJs.includes('openCounsellingModal'), 'Directory locations script routes consultation to openCounsellingModal');
 assert(locationsDirJs.includes('openDemoModal'), 'Directory locations script routes demo to openDemoModal');
 
-const aiWidgetJs = fs.readFileSync(path.join(__dirname, '..', 'nova-ai-widget.js'), 'utf8');
-assert(aiWidgetJs.includes('openDemoModal') && aiWidgetJs.includes('openCounsellingModal'), 'AI Career Advisor routes demo and counselling to respective modals with context');
+const aiWidgetJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'ai-counsellor.js'), 'utf8');
+assert(aiWidgetJs.includes("window.openDemoModal({ courseId: id, courseName: course ? course.n : '', academyName:") && aiWidgetJs.includes("window.openCounsellingModal({ courseId: id, courseName: t.getAttribute('data-name') || '', sourceCta: 'ai_counsellor_handoff' })"), 'AI Career Counsellor routes demo and counselling to the respective modals with course context');
 
 console.log('\n================================================================');
 console.log(`SUMMARY: ${passedTests} PASSED, ${failedTests} FAILED`);

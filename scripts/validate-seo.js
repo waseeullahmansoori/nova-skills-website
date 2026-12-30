@@ -296,12 +296,12 @@ console.log('\n--- 8. JavaScript Optimisation & Bundle Deferral Validation ---')
 const jsDataPath = path.join(__dirname, '..', 'js', 'data.min.js');
 const jsCompPath = path.join(__dirname, '..', 'js', 'components.min.js');
 const jsMainPath = path.join(__dirname, '..', 'js', 'main.min.js');
-const jsAiPath = path.join(__dirname, '..', 'js', 'nova-ai-widget.min.js');
+const jsAiPath = path.join(__dirname, '..', 'js', 'ai-counsellor-launcher.min.js');
 
 assert(fs.existsSync(jsDataPath), 'Minified production bundle js/data.min.js exists');
 assert(fs.existsSync(jsCompPath), 'Minified production bundle js/components.min.js exists');
 assert(fs.existsSync(jsMainPath), 'Minified production bundle js/main.min.js exists');
-assert(fs.existsSync(jsAiPath), 'Minified production bundle js/nova-ai-widget.min.js exists');
+assert(fs.existsSync(jsAiPath), 'Minified production bundle js/ai-counsellor-launcher.min.js exists');
 
 // Query-agnostic: bundles carry a content-hash cache query (?v=<hash>); `defer` must be present regardless of it.
 const deferredBundle = bundle => new RegExp(`<script\\s+src="/js/${bundle.replace(/\./g, '\\.')}(\\?v=[^"]+)?"[^>]*\\sdefer\\b`);
@@ -311,7 +311,7 @@ assert(deferredBundle('main.min.js').test(indexHtml), 'index.html loads js/main.
 
 
 const compJsContent = fs.readFileSync(path.join(__dirname, '..', 'components.js'), 'utf8');
-assert(compJsContent.includes('loadAiWidget') && compJsContent.includes('nova-ai-widget.min.js'), 'components.js implements lazy loading for AI Assistant widget on user interaction / idle window');
+assert(compJsContent.includes('loadCounsellorLauncher') && compJsContent.includes('ai-counsellor-launcher.min.js'), 'components.js implements lazy loading for the Career Counsellor launcher on user interaction / idle window');
 
 // 9. CORE WEB VITALS & CLOUDFLARE PRODUCTION VALIDATION
 console.log('\n--- 9. Core Web Vitals & Cloudflare Production Validation ---');
@@ -394,12 +394,12 @@ assert(componentsJs.includes('href="/refund-policy/"'), 'components.js footer le
 
 // AI widget root-absolute path (no fragile relative path)
 // Query-agnostic: the widget bundle path may carry a content-hash cache query; the path itself must stay root-absolute.
-assert(/aiScript\.src = '\/js\/nova-ai-widget\.min\.js(\?v=[^']+)?'/.test(componentsJs), 'components.js AI widget uses root-absolute /js/nova-ai-widget.min.js');
-assert(!componentsJs.includes("'../js/nova-ai-widget"), 'components.js AI widget has no relative ../js path');
+assert(/aiScript\.src = '\/js\/ai-counsellor-launcher\.min\.js(\?v=[^']+)?'/.test(componentsJs), 'components.js counsellor launcher uses root-absolute /js/ai-counsellor-launcher.min.js');
+assert(!componentsJs.includes("'../js/ai-counsellor"), 'components.js counsellor launcher has no relative ../js path');
 
 // Minified bundle reflects same fixes
 assert(componentsMin.includes('/contact/'), 'components.min.js contains /contact/ link');
-assert(componentsMin.includes('/js/nova-ai-widget.min.js'), 'components.min.js AI widget src is root-absolute');
+assert(componentsMin.includes('/js/ai-counsellor-launcher.min.js'), 'components.min.js counsellor launcher src is root-absolute');
 
 // Directory page existence
 const dirPages = ['contact', 'privacy-policy', 'refund-policy', 'terms-and-conditions', 'thank-you', 'lead-success'];

@@ -101,7 +101,7 @@ async function run() {
     assert((await cdp.eval('document.querySelector("h1").textContent.trim()')) === 'Find the Right Course for Your Career Goals', 'H1 matches the agreed H1');
     assert((await cdp.eval('document.querySelectorAll("h1").length')) === 1, 'Exactly one H1');
     assert((await cdp.eval('sessionStorage.getItem("ns_popup_shown_session")')) === 'true', 'Timed counselling popup suppressed for the session before components.js ran');
-    assert(!(await cdp.eval('!!document.getElementById("nova-ai-widget-root") || !!document.querySelector(".nova-ai-launcher")')), 'Chat widget not loaded on the advisor page');
+    assert(!(await cdp.eval('!!document.getElementById("nova-ai-float-btn") || !!document.getElementById("nova-ai-widget-container") || !!document.getElementById("ns-counsellor-launcher-script")')), 'Career Counsellor launcher not loaded on the advisor page');
     assert((await cdp.eval('document.querySelectorAll("#ca-view-landing [data-ca-lang]").length')) === 2, 'Language switch present on landing');
     assert((await cdp.eval('document.getElementById("ca-view-quiz").hidden && document.getElementById("ca-view-results").hidden')), 'Quiz and results hidden on landing');
     assert((await cdp.eval('document.body.textContent.includes("No phone number required to see your results.")')), 'Reassurance line present (no phone number required)');

@@ -1907,28 +1907,30 @@ function injectComponents() {
     document.body.insertAdjacentHTML('afterbegin', buildScrollProgressHTML());
   }
 
-  // Inject Nova AI Floating Assistant Widget (Lazy Loaded on User Interaction or Idle)
-  if (!document.getElementById('nova-ai-widget-script')) {
-    const loadAiWidget = () => {
-      if (document.getElementById('nova-ai-widget-script')) return;
+  // Inject the Nova Skills Career Counsellor launcher (Phase 05F). The launcher itself is tiny; it loads the
+  // counsellor bundle only when the student clicks it, so nothing auto-opens and no model is downloaded.
+  const onAdvisorPage = (document.body && document.body.classList && document.body.classList.contains('ca-in-advisor')) || /\/assessment\.html$/.test((window.location && window.location.pathname) || '');
+  if (!document.getElementById('ns-counsellor-launcher-script') && !onAdvisorPage) {
+    const loadCounsellorLauncher = () => {
+      if (document.getElementById('ns-counsellor-launcher-script')) return;
       const aiScript = document.createElement('script');
-      aiScript.id = 'nova-ai-widget-script';
-      aiScript.src = '/js/nova-ai-widget.min.js?v=e16f474fb9';
+      aiScript.id = 'ns-counsellor-launcher-script';
+      aiScript.src = '/js/ai-counsellor-launcher.min.js?v=242edb4596';
       aiScript.defer = true;
       document.body.appendChild(aiScript);
-      window.removeEventListener('scroll', loadAiWidget);
-      window.removeEventListener('mousemove', loadAiWidget);
-      window.removeEventListener('touchstart', loadAiWidget);
+      window.removeEventListener('scroll', loadCounsellorLauncher);
+      window.removeEventListener('mousemove', loadCounsellorLauncher);
+      window.removeEventListener('touchstart', loadCounsellorLauncher);
     };
 
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => setTimeout(loadAiWidget, 4000));
+      requestIdleCallback(() => setTimeout(loadCounsellorLauncher, 2500));
     } else {
-      setTimeout(loadAiWidget, 4000);
+      setTimeout(loadCounsellorLauncher, 2500);
     }
-    window.addEventListener('scroll', loadAiWidget, { passive: true, once: true });
-    window.addEventListener('mousemove', loadAiWidget, { passive: true, once: true });
-    window.addEventListener('touchstart', loadAiWidget, { passive: true, once: true });
+    window.addEventListener('scroll', loadCounsellorLauncher, { passive: true, once: true });
+    window.addEventListener('mousemove', loadCounsellorLauncher, { passive: true, once: true });
+    window.addEventListener('touchstart', loadCounsellorLauncher, { passive: true, once: true });
   }
 }
 

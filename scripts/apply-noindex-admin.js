@@ -9,7 +9,6 @@ const files = [
   'admin.html',
   'admin-activity.html',
   'admin-settings.html',
-  'ai-chat.html',
   'admin/login/index.html'
 ];
 

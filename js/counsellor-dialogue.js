@@ -413,6 +413,7 @@
         if (input.action === 'skill_gap') return Promise.resolve(skillGapTurn(out, input.courseId || S.lastCourseId));
         if (input.action === 'edit') { S.expect = null; out.messages.push({ type: 'profile', fields: editableProfile(), text: t('editAnswers') }); out.quickReplies = [{ label: t('qr_find'), action: 'find' }]; return Promise.resolve(out); }
         if (input.action === 'restart') return Promise.resolve(resetTurn(out));
+        if (input.action === 'reask') { var slot = String(input.slot || ''); if (slot === 'interests') { S.profile.interests = []; delete S.profile.undecided; } else if (['goal', 'budget', 'device', 'mode', 'experience', 'schedule'].indexOf(slot) !== -1) delete S.profile[slot]; S.pendingBudget = null; S.lastResult = null; return Promise.resolve(askNext(out)); }
         if (input.set) { var changedQ = apply(input.set, false); if (changedQ.length) out.messages.push({ type: 'text', text: t('noted', { items: changedQ.join(', ') }) }); return Promise.resolve(S.lastResult && ready() ? recommendTurn(out, true) : askNext(out)); }
         if (input.send) input = input.send; else return Promise.resolve(out);
       }
@@ -445,10 +446,10 @@
       if (infoIntents.indexOf(intent) === -1 && ['course_discovery', 'undecided', 'correction', 'affirm', 'deny', 'greeting', 'thanks', 'out_of_scope'].indexOf(intent) !== -1) infoIntents = [];
       if (intent === 'compare' || (intent !== 'course_discovery' && parsed.courseRefs.length >= 2 && parsed.intents.indexOf('compare') !== -1)) {
         var ids = parsed.courseRefs.map(function (r) { return r.id; }); if (ids.length < 2) ids = ids.concat(S.lastOptions.map(function (o) { return o.id; })); if (ids.length < 2) ids = ids.concat(S.compareIds);
-        return Promise.resolve(compareTurn(out, ids));
+        compareTurn(out, ids); return maybeExplain(out, parsed, ids.slice(0, 3));
       }
       if (intent === 'roadmap') return roadmapTurn(out, resolveCourse(parsed));
-      if (intent === 'skill_gap') { var sid = resolveCourse(parsed); if (sid) return Promise.resolve(skillGapTurn(out, sid)); return Promise.resolve(askNext(out)); }
+      if (intent === 'skill_gap') { var sid = resolveCourse(parsed); if (sid) { skillGapTurn(out, sid); return maybeExplain(out, parsed, [sid]); } return Promise.resolve(askNext(out)); }
 
       if (infoIntents.length) {
         var answered = 0;
