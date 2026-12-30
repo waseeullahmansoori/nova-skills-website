@@ -387,8 +387,11 @@
     }
 
     /* ---------------- optional AI explanation ---------------- */
+    function minorPathway() { var p = S.profile; return !!(p.forChild || (p.childAge && p.childAge < 18)); }
     function maybeExplain(out, parsed, courseIds) {
       if (!S.consent || typeof deps.explain !== 'function') return Promise.resolve(out);
+      // 05G §14: children's and teen pathways stay local — nothing about a minor is sent for external processing
+      if (minorPathway()) { track('ai_local_fallback', { reason: 'minor_pathway', lang: S.lang }); return Promise.resolve(out); }
       var payload = { message: parsed.raw, lang: parsed.lang === 'hinglish' && S.lang !== 'hi' ? 'hinglish' : S.lang, prefs: publicPrefs(), courseIds: (courseIds || []).slice(0, 3) };
       return Promise.resolve(deps.explain(payload)).then(function (res) {
         if (res && res.status === 'ok' && res.reply) { out.messages.push({ type: 'text', text: res.reply, ai: true, provider: res.provider || null, note: t('aiNote') }); if (res.followUp) out.messages.push({ type: 'text', text: res.followUp, ai: true }); track('ai_explanation_shown', { provider: res.provider || '', lang: S.lang }); }
@@ -396,7 +399,7 @@
         return out;
       }).catch(function () { track('ai_local_fallback', { reason: 'network', lang: S.lang }); return out; });
     }
-    function publicPrefs() { var p = S.profile; var o = {}; ['goal', 'device', 'mode', 'experience', 'background', 'audience', 'coding', 'schedule', 'language', 'time'].forEach(function (k) { if (p[k]) o[k] = p[k]; }); if (p.interests && p.interests.length) o.interests = p.interests.slice(0, 3); if (p.budget && p.budget.max) o.budget = p.budget.max; if (p.forChild) { o.forChild = true; if (p.childAge >= 4 && p.childAge <= 18) o.childAge = p.childAge; } if (p.undecided) o.undecided = true; return o; }
+    function publicPrefs() { var p = S.profile; var o = {}; ['goal', 'device', 'mode', 'experience', 'background', 'audience', 'coding', 'schedule', 'language', 'time'].forEach(function (k) { if (p[k]) o[k] = p[k]; }); if (p.interests && p.interests.length) o.interests = p.interests.slice(0, 3); if (p.budget && p.budget.max) o.budget = p.budget.max; if (p.forChild) { o.forChild = true; if (p.childAge >= 4 && p.childAge <= 18) o.ageBand = p.childAge <= 12 ? 'child_8_12' : 'teen_13_16'; } if (p.undecided) o.undecided = true; return o; }
 
     /* ---------------- turn handling ---------------- */
     function askNext(out) {

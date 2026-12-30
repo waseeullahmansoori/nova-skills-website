@@ -343,6 +343,8 @@
         }
       });
       if (!ent.forChild) { var yo = /\b(\d{1,2})\s*(year old|years old|yr old|yrs old|saal ka|saal ki|sal ka|sal ki|\u0938\u093e\u0932 \u0915\u093e|\u0938\u093e\u0932 \u0915\u0940)\b/.exec(normalise(raw)); if (yo && +yo[1] >= 3 && +yo[1] <= 16) { ent.forChild = true; ent.childAge = +yo[1]; } }
+      // a learner stating their own age ("I am 17", "main 16", "my age is 15"): minors stay on local guidance (05G §14)
+      if (!ent.childAge) { var sa = /\b(?:i am|i'm|im|main|mai|my age is|age is|meri age|mera age|meri umar|umar)\s+(\d{1,2})\b(?!\s*(?:th|st|nd|rd|vi|vin|class|pass|k|thousand|hazar|hajar|lakh|%|rs|rupees|years? into|months?|weeks?|hours?|hrs?|courses?))/.exec(normalise(raw)); if (sa && +sa[1] >= 8 && +sa[1] <= 19) { ent.childAge = +sa[1]; if (+sa[1] <= 16) ent.forChild = true; } }
       if (ent.forChild) {
         var nraw = normalise(raw);
         var ageM = /\b(\d{1,2})\s*(saal|sal|years?|yrs|yr|varsh|साल|वर्ष|year old|years old)\b/.exec(nraw) || /\b(?:age|umar|उम्र)\s*(?:is|hai|of)?\s*(\d{1,2})\b/.exec(nraw) || /\b(?:is|hai|he is|she is|he's|she's|turned|turning|ka|ki)\s*(\d{1,2})\b(?!\s*(th|vi|vin|class|pass|k|hazar|lakh|%))/.exec(nraw);
