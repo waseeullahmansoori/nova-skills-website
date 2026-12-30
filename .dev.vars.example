@@ -25,3 +25,7 @@ AI_ALLOWED_ORIGINS=https://novaskills.in,https://www.novaskills.in
 # GROQ_API_KEY is a SECRET: set it only as an encrypted secret in the dashboard (never here, never in git).
 # Bindings are not variables: add `AI` (Workers AI) and `AI_USAGE` (KV) under Settings → Bindings, or for local
 # development run: wrangler pages dev . --ai AI --kv AI_USAGE
+
+# Optional (type Secret in the dashboard): keys the per-client daily hash so it cannot be reversed by enumerating addresses.
+# Without it the hash is plain SHA-256(ip|day) — pseudonymous, kept 36 h. Any random string of 32+ characters. Never commit a value.
+AI_CLIENT_HASH_SECRET=

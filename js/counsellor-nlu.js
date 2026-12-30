@@ -23,6 +23,23 @@
   var DEV = /[\u0900-\u097F]/;
 
   var DEV_ALIASES = [['फ़ोटोशॉप', 'photoshop'], ['फोटोशॉप', 'photoshop'], ['एक्सेल', 'excel'], ['कैनवा', 'canva'], ['कैनवा', 'canva'], ['टैली', 'tally'], ['पायथन', 'python'], ['प्रीमियर', 'premiere'], ['इलस्ट्रेटर', 'illustrator'], ['ब्लेंडर', 'blender'], ['वर्डप्रेस', 'wordpress'], ['पावरपॉइंट', 'powerpoint'], ['चैटजीपीटी', 'chatgpt'], ['ऑटोकैड', 'autocad'], ['रील्स', 'reels'], ['रील', 'reels'], ['यूट्यूब', 'youtube'], ['इंस्टाग्राम', 'instagram'], ['फेसबुक', 'facebook'], ['गूगल', 'google'], ['एनीमेशन', 'animation'], ['एनिमेशन', 'animation'], ['ग्राफ़िक', 'graphic'], ['ग्राफिक', 'graphic'], ['डिज़ाइन', 'design'], ['डिजाइन', 'design'], ['एडिटिंग', 'editing'], ['मार्केटिंग', 'marketing'], ['डिजिटल', 'digital'], ['डेवलपमेंट', 'development'], ['कोडिंग', 'coding'], ['अकाउंटिंग', 'accounting'], ['स्पोकन', 'spoken'], ['इंग्लिश', 'english'], ['कंप्यूटर', 'computer'], ['ऑफिस', 'office'], ['वीडियो', 'video'], ['वेब', 'web'], ['डेटा', 'data'], ['एआई', 'ai'], ['ए आई', 'ai'], ['ऑटोमेशन', 'automation'], ['फ्रीलांसिंग', 'freelancing'], ['फ़्रीलांसिंग', 'freelancing'], ['रिज़्यूमे', 'resume'], ['रिज्यूमे', 'resume'], ['प्लेसमेंट', 'placement'], ['डेमो', 'demo'], ['सोशल मीडिया', 'social media'], ['सोशल', 'social'], ['मीडिया', 'media'], ['3डी', '3d'], ['थ्री डी', '3d'], ['स्मार्टफोन', 'smartphone'], ['स्मार्टफ़ोन', 'smartphone'], ['फ़ोन', 'phone'], ['फोन', 'phone'], ['मोबाइल', 'mobile'], ['लैपटॉप', 'laptop'], ['टैबलेट', 'tablet'], ['बजट', 'budget'], ['सिर्फ़', 'sirf'], ['सिर्फ', 'sirf'], ['केवल', 'sirf']];
+  var AGE_WORDS = { eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+  var AGE_NOT = '(?!\\s*(?:th|st|nd|rd|vi|vin|class|pass|k|thousand|hazar|hajar|lakh|lac|%|rs|rupees|rupaye|years?\\s+(?:into|of)|months?|mahine|weeks?|hours?|hrs?|courses?|days?|din|baje|am|pm|km|minutes?|mins?|percent|people|log|logon|logo|seats?|batches?|videos?)\\b|\\s*%)';
+  var AGE_SELF = new RegExp("(?:^|[^a-z\\u0900-\\u097f])(?:i am|i'm|im|i m|main|mai|mein|me|\u092e\u0948\u0902|\u092e\u0948)\\s+(?:a\\s+|an\\s+|only\\s+|just\\s+|sirf\\s+|abhi\\s+)?(\\d{1,2})(?!\\d)" + AGE_NOT);
+  var AGE_WORD = /(?:^|[^a-z\u0900-\u097f])(?:age|aged|umar|umr|aayu|ayu|\u0909\u092e\u094d\u0930|\u0909\u092e\u0930|\u0906\u092f\u0941)\s*(?:is|hai|h|:|-|=|of)?\s*(\d{1,2})(?!\d)/;
+  var AGE_YEARS = /(\d{1,2})\s*(?:-\s*)?(?:years? old|yrs? old|yr old|year-old|years?-old|saal ka|saal ki|saal ke|sal ka|sal ki|saal|sal|baras|varsh|\u0938\u093e\u0932|\u0935\u0930\u094d\u0937|\u092c\u0930\u0938)(?![a-z])/;
+  var AGE_TURNED = /(?:^|[^a-z])(?:turned|turning|hua|hui|ho gaya|ho gayi|\u092a\u0942\u0930\u0947|\u092a\u0942\u0930\u0940)\s+(\d{1,2})(?!\d)/;
+  var AGE_RELATIVE = /(?:^|[^a-z])(?:brother|sister|bhai|behen|bahan|bahen|cousin|nephew|niece|bhatija|bhatiji|bhanja|bhanji|son|daughter|beta|beti|bachcha|bacha|child|kid|he|she|wo|woh|\u092c\u0947\u091f\u093e|\u092c\u0947\u091f\u0940|\u092d\u093e\u0908|\u092c\u0939\u0928|\u092c\u091a\u094d\u091a\u093e|\u0935\u0939)\s+(?:is|hai|h|ki umar|ki age|ka age|age|umar|\u0915\u0940 \u0909\u092e\u094d\u0930)\s*(?:is|hai|h|:)?\s*(\d{1,2})(?!\d)(?!\s*(?:th|vi|vin|class|pass|k|hazar|lakh|%|baje|din|days?|saal se|years? (?:into|of)))/;
+  var MINOR_CUE = /(?:^|[^a-z])(?:i am a minor|i'm a minor|im a minor|a minor|under 18|under-18|under eighteen|nabalig|nabaalig)(?![a-z])|\u0928\u093e\u092c\u093e\u0932\u093f\u0917|(?:^|[^a-z])(?:class|std|standard|grade|kaksha)\s*(?:[5-9]|1[0-2])(?:th|vi|vin)?(?![0-9])(?!\s*(?:pass|passed|complete|completed|done|ke baad|ke bad|after|clear|cleared|tak padha|tak padhi))|(?:^|[^a-z0-9])(?:[5-9]|1[0-2])(?:th|vi|vin)\s*(?:class|std|standard|me|mein|ka|ki|ke|student|me hu|me hoon|mein hoon|me padhta|me padhti)(?![a-z])|\u0915\u0915\u094d\u0937\u093e\s*(?:[5-9]|1[0-2])|(?:^|[^a-z])(?:school student|school me|school mein|in school|school jata|school jati|schoolgoing|school-going)(?![a-z])|\u0938\u094d\u0915\u0942\u0932 \u092e\u0947\u0902|\u0938\u094d\u0915\u0942\u0932 \u091c\u093e\u0924\u093e|\u0938\u094d\u0915\u0942\u0932 \u091c\u093e\u0924\u0940/;
+  var FOR_SELF = /(?:^|[^a-z])(?:for me|for myself|mere liye|mera liye|khud ke liye|apne liye|main khud|mai khud)(?![a-z])|\u092e\u0947\u0930\u0947 \u0932\u093f\u090f|\u0916\u0941\u0926 \u0915\u0947 \u0932\u093f\u090f|\u0905\u092a\u0928\u0947 \u0932\u093f\u090f/;
+  /* mirrors lib/ai/minor.mjs ageSignals(): lower-case, Devanagari digits → ASCII, number words → digits, then the age patterns */
+  function ageSignals(text) {
+    var s = String(text || '').toLowerCase().replace(/[\u2019`\u00B4]/g, "'").replace(/[\u0966-\u096F]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48); }).replace(/\b(eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b/g, function (w) { return String(AGE_WORDS[w]); });
+    function pick(re) { var m = re.exec(s); if (!m) return null; var v = Number(m[1]); return v >= 3 && v <= 99 ? v : null; }
+    var selfAge = pick(AGE_SELF) || pick(AGE_WORD) || pick(AGE_TURNED);
+    var rel = pick(AGE_RELATIVE); var yrs = pick(AGE_YEARS);
+    return { selfAge: selfAge, anyAge: selfAge || yrs || rel, relative: !!rel && !yrs, minorCue: MINOR_CUE.test(s), forSelf: FOR_SELF.test(s) };
+  }
   function normalise(str) {
     var s = String(str == null ? '' : str).toLowerCase();
     try { s = s.normalize('NFKC'); } catch (e) { /* older engines */ }
@@ -195,7 +212,7 @@
     ['scholarship_question', ['scholarship', 'discount', 'concession', 'chhoot', 'chut', 'offer hai', 'koi offer', 'any offer', 'coupon', 'cheaper price', 'kam kar do', 'negotiate', 'छूट', 'स्कॉलरशिप', 'छात्रवृत्ति', 'कोई ऑफ़र']],
     ['govt_recognition', ['government approved', 'govt approved', 'government recognised', 'government recognized', 'govt recognised', 'recognised', 'recognized', 'approved', 'valid certificate', 'certificate valid', 'iso', 'skill india', 'aicte', 'ugc', 'affiliated', 'accredited', 'accreditation', 'sarkari', 'sarkari manyata', 'manyata prapt', 'registered institute', 'genuine', 'legit', 'fraud', 'fake', 'trust', 'सरकारी', 'मान्यता', 'मान्यता प्राप्त', 'रजिस्टर्ड', 'असली', 'भरोसा', 'फ़्रॉड']],
     ['certificate_question', ['certificate', 'certification', 'certified', 'certificate milega', 'certificate milta', 'प्रमाणपत्र', 'प्रमाण पत्र', 'सर्टिफिकेट']],
-    ['placement_question', ['placement', 'placements', 'job guarantee', 'guaranteed job', 'job milegi', 'job milega', 'naukri milegi', 'naukri milega', 'naukri lagegi', 'job lagegi', 'job dilwa', 'job dila', 'hiring', 'interview', 'job support', 'job assistance', 'job after course', 'after course job', 'salary', 'package', 'kitni salary', 'kamai', 'earning', 'earn', 'income', 'प्लेसमेंट', 'नौकरी मिलेगी', 'जॉब मिलेगी', 'सैलरी', 'वेतन', 'कमाई', 'नौकरी की गारंटी']],
+    ['placement_question', ['placement', 'placements', 'job guarantee', 'guaranteed job', 'guarantee', 'guaranty', 'garantee', 'pakki naukri', 'pakki job', 'naukri pakki', 'job pakki', 'pakka job', 'job pakka', 'naukri ki guarantee', 'job ki guarantee', '\u0928\u094c\u0915\u0930\u0940 \u092a\u0915\u094d\u0915\u0940', '\u092a\u0915\u094d\u0915\u0940 \u0928\u094c\u0915\u0930\u0940', '\u0928\u094c\u0915\u0930\u0940 \u092e\u093f\u0932\u0947\u0917\u0940', '\u091c\u0949\u092c \u092e\u093f\u0932\u0947\u0917\u0940', '\u0928\u094c\u0915\u0930\u0940 \u0915\u0940 \u0917\u093e\u0930\u0902\u091f\u0940', 'job milegi', 'job milega', 'naukri milegi', 'naukri milega', 'naukri lagegi', 'job lagegi', 'job dilwa', 'job dila', 'hiring', 'interview', 'job support', 'job assistance', 'job after course', 'after course job', 'salary', 'package', 'kitni salary', 'kamai', 'earning', 'earn', 'income', 'प्लेसमेंट', 'नौकरी मिलेगी', 'जॉब मिलेगी', 'सैलरी', 'वेतन', 'कमाई', 'नौकरी की गारंटी']],
     ['location_question', ['where is', 'where are you', 'address', 'location', 'kahan hai', 'kaha hai', 'kahan par', 'kahan pe', 'centre', 'center', 'branch', 'campus', 'near me', 'mere shehar', 'mere city', 'my city', 'in my city', 'classroom in', 'offline in', 'offline class', 'offline classes', 'coaching centre', 'coaching center', 'institute kahan', 'classroom hai', 'classroom available', 'offline hai', 'offline available', 'क्लासरूम है', 'ऑफ़लाइन है', 'ऑफलाइन है', 'क्लासरूम उपलब्ध', 'कहाँ', 'कहां', 'पता बताओ', 'पता क्या', 'ब्रांच', 'कैंपस', 'सेंटर', 'मेरे शहर', 'ऑफ़लाइन क्लास', 'ऑफलाइन क्लास']],
     ['online_question', ['online hai', 'online available', 'is it online', 'online class', 'online classes', 'live or recorded', 'recorded', 'recording', 'recordings', 'live class', 'live hoti', 'ऑनलाइन है', 'ऑनलाइन क्लास', 'रिकॉर्डिंग', 'रिकॉर्डेड', 'लाइव क्लास']],
     ['schedule_question', ['timing', 'timings', 'time table', 'timetable', 'batch', 'batches', 'next batch', 'on weekends', 'on weekend', 'weekend batch', 'weekend classes', 'weekend class', 'weekends', 'weekend pe', 'weekend me', 'sunday class', 'sunday ko class', 'वीकेंड', 'रविवार को क्लास', 'when does it start', 'when will it start', 'when start', 'start date', 'kab se', 'kab shuru', 'kab start', 'schedule', 'class time', 'class kab', 'samay kya', 'kitne baje', 'duration kya', 'how long', 'kitne din', 'kitne mahine', 'kitna time lagega', 'टाइमिंग', 'बैच', 'कब शुरू', 'कब से', 'समय', 'कितने बजे', 'कितने दिन', 'कितने महीने', 'अवधि']],
@@ -342,13 +359,21 @@
           ent[slot] = V[slot][k][0]; break;
         }
       });
-      if (!ent.forChild) { var yo = /\b(\d{1,2})\s*(year old|years old|yr old|yrs old|saal ka|saal ki|sal ka|sal ki|\u0938\u093e\u0932 \u0915\u093e|\u0938\u093e\u0932 \u0915\u0940)\b/.exec(normalise(raw)); if (yo && +yo[1] >= 3 && +yo[1] <= 16) { ent.forChild = true; ent.childAge = +yo[1]; } }
-      // a learner stating their own age ("I am 17", "main 16", "my age is 15"): minors stay on local guidance (05G §14)
-      if (!ent.childAge) { var sa = /\b(?:i am|i'm|im|main|mai|my age is|age is|meri age|mera age|meri umar|umar)\s+(\d{1,2})\b(?!\s*(?:th|st|nd|rd|vi|vin|class|pass|k|thousand|hazar|hajar|lakh|%|rs|rupees|years? into|months?|weeks?|hours?|hrs?|courses?))/.exec(normalise(raw)); if (sa && +sa[1] >= 8 && +sa[1] <= 19) { ent.childAge = +sa[1]; if (+sa[1] <= 16) ent.forChild = true; } }
+      // Ages (05G §14, review P1-04/P1-08/P2-01/02/06/07). Three distinct signals, mirrored by lib/ai/minor.mjs on the server:
+      //   selfAge   — the learner's own age ("I am 17", "मेरी उम्र 15 है", "i am sixteen"); never marks a child pathway
+      //   childAge  — another person's age ("my son is 12", "6 year old daughter", "my brother is 13"); sets forChild ≤ 16
+      //   minorCue  — "class 10", "school student", "I am a minor" → local guidance only, no external processing
+      var ageSig = ageSignals(raw);
+      if (ageSig.selfAge) ent.selfAge = ageSig.selfAge;
+      if (ageSig.minorCue) ent.minorCue = true;
+      if (ageSig.forSelf) ent.forSelf = true;
+      if (!ent.forChild && !ent.selfAge && ageSig.anyAge && ageSig.anyAge <= 16) { ent.forChild = true; ent.childAge = ageSig.anyAge; }
+      else if (!ent.forChild && !ent.selfAge && ageSig.anyAge && ageSig.anyAge <= 19) { if (ageSig.relative) ent.childAge = ageSig.anyAge; else ent.selfAge = ageSig.anyAge; } // "17 years old" alone is the learner
       if (ent.forChild) {
         var nraw = normalise(raw);
         var ageM = /\b(\d{1,2})\s*(saal|sal|years?|yrs|yr|varsh|साल|वर्ष|year old|years old)\b/.exec(nraw) || /\b(?:age|umar|उम्र)\s*(?:is|hai|of)?\s*(\d{1,2})\b/.exec(nraw) || /\b(?:is|hai|he is|she is|he's|she's|turned|turning|ka|ki)\s*(\d{1,2})\b(?!\s*(th|vi|vin|class|pass|k|hazar|lakh|%))/.exec(nraw);
         if (ageM) { var age = parseInt(ageM[1], 10); if (age >= 3 && age <= 19) ent.childAge = age; }
+        if (!ent.childAge && ageSig.anyAge && ageSig.anyAge <= 19) ent.childAge = ageSig.anyAge; // Devanagari forms ("12 साल का") where \b does not apply
         if (!ent.audience) ent.audience = 'child';
       }
       var bestTime = null, bestLen = 0; TIME.forEach(function (band) { band[1].forEach(function (ph) { var L = folded(ph).length; if (L > bestLen && findPhrase(toks, ph) !== -1) { bestLen = L; bestTime = band[0]; } }); }); if (bestTime) ent.time = bestTime;
@@ -429,7 +454,7 @@
       if (intent === 'device_question' && (ent.device === 'laptop' || ent.device === 'desktop') && !anyPhrase(toks, ['i have', 'mere paas', 'mere pass', 'hai mere', 'laptop hai', 'मेरे पास'])) delete ent.device;
       return { lang: lang, intent: intent, intents: intents, entities: ent, courseRefs: refs, negated: negated, clarify: clarify, tokens: toks, isQuestion: asksHowMuch };
     }
-    return { parse: parse, normalise: normalise, fold: fold, tokens: folded };
+    return { parse: parse, normalise: normalise, fold: fold, tokens: folded, ageSignals: ageSignals };
   }
 
   return { create: create, normalise: normalise, fold: fold, parseAmounts: function (text) { return parseAmounts(folded(text), text); }, version: '2026.12.30-a' };

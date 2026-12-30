@@ -24,14 +24,21 @@
   function saveState() { var s = storage(); if (!s || !dialogue) return; try { var st = dialogue.getState(); s.setItem(STATE_KEY, JSON.stringify({ lang: st.lang, consent: st.consent, profile: st.profile, lastCourseId: st.lastCourseId, compareIds: st.compareIds, leadIntent: st.leadIntent })); } catch (e) { /* quota */ } }
   function clearState() { var s = storage(); if (s) { try { s.removeItem(STATE_KEY); } catch (e) { /* noop */ } } }
   function sessionId() { if (sid) return sid; var s = storage(); try { sid = s && s.getItem(SID_KEY); } catch (e) { sid = null; } if (!sid) { var a = new Uint8Array(12); if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a); else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); sid = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); try { if (s) s.setItem(SID_KEY, sid); } catch (e) { /* noop */ } } return sid; }
-  /* mirrors lib/ai/validate.mjs scrub(): Indian mobiles incl. 5-5 splits, long digit runs, emails and links never leave the browser */
-  function scrubClient(text) { return String(text || '').replace(/\s+/g, ' ').replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]').replace(/\bhttps?:\/\/\S+/gi, '[link]').replace(/(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g, '[number]').replace(/\b\d[\d\s-]{8,}\d\b/g, '[number]').slice(0, 1000); }
-  function processorName() { var p = status && (status.processor || (status.providers && status.providers.length && (status.providers[0].label || status.providers[0].name || status.providers[0]))); return p ? String(p) : (lang === 'hi' ? 'कॉन्फ़िगर किए गए AI प्रदाता' : 'the configured AI provider'); }
-  // 05G §13/§15: optional, off by default, names the processor, says what is sent and why, what to avoid, that replies may be wrong, and that under-18s should ask a guardian
-  function consentSentence() { var p = processorName(); return lang === 'hi' ? 'AI व्याख्या चालू करें (वैकल्पिक)। आपका वर्तमान प्रश्न और चुनी हुई पसंद ' + p + ' को भेजी जाएँगी ताकि उत्तर को बेहतर समझाया जा सके। फ़ोन नंबर, ईमेल या पता न लिखें — फ़ोन और ईमेल अपने आप हटाए जाते हैं, पर हर विवरण पकड़ा नहीं जा सकता। प्रशिक्षण के लिए कुछ भी उपयोग नहीं होता। AI व्याख्या में गलती हो सकती है; फ़ीस और पात्रता काउंसलर से पक्की करें। 18 से कम उम्र हो तो अभिभावक से पूछकर चालू करें। कभी भी बंद कर सकते हैं।' : 'Turn on AI explanations (optional). Your current question and the preferences you have chosen are sent to ' + p + ' to explain the answer in more detail. Do not type phone numbers, e-mail addresses or your address; phone numbers and e-mails are removed automatically, but not every detail can be caught. Nothing is used for training. AI explanations can be wrong; confirm fees and eligibility with a counsellor. If you are under 18, ask a parent or guardian before switching this on. You can switch it off at any time.'; }
-  var UI = { en: { close: 'Close', clear: 'Clear conversation', send: 'Send', placeholder: 'Type your question\u2026', suggested: 'Suggested replies', yourMessage: 'Your message', toHindi: 'Switch language: Hindi', toEnglish: 'Switch language: English', policy: 'Published policy', level: 'Level', coding: 'Coding', demo: 'Demo', placement: 'Placement support', comparison: 'Course comparison', edit: '(edit)', editLabel: 'Change', footer: 'Answers come from Nova Skills\u2019 published course data. Fees, batches and anything unpublished are confirmed by a counsellor. ', privacy: 'Privacy', handoffMsg: 'Message to the counsellor (editable)', handoffHint: 'Edit anything before sending. You do not need to add a phone number or personal details here.', prep: 'prep' }, hi: { close: 'बंद करें', clear: 'बातचीत साफ़ करें', send: 'भेजें', placeholder: 'अपना सवाल लिखें\u2026', suggested: 'सुझाए गए जवाब', yourMessage: 'आपका संदेश', toHindi: 'भाषा बदलें: हिंदी', toEnglish: 'भाषा बदलें: अंग्रेज़ी', policy: 'प्रकाशित नीति', level: 'स्तर', coding: 'कोडिंग', demo: 'डेमो', placement: 'प्लेसमेंट सहायता', comparison: 'कोर्स तुलना', edit: '(बदलें)', editLabel: 'बदलें', footer: 'जवाब Nova Skills की प्रकाशित कोर्स जानकारी से आते हैं। फीस, बैच और अप्रकाशित जानकारी की पुष्टि काउंसलर करते हैं। ', privacy: 'गोपनीयता', handoffMsg: 'काउंसलर के लिए संदेश (संपादन योग्य)', handoffHint: 'भेजने से पहले कुछ भी बदलें। फ़ोन नंबर या निजी जानकारी जोड़ना ज़रूरी नहीं है।', prep: 'तैयारी' } };
+  /* mirrors lib/ai/validate.mjs scrub(): Devanagari digits normalised; Indian mobiles with any separator, long digit runs, e-mails incl. "at/dot" spellings, links and bare domains never leave the browser. Pattern-based, not exhaustive. */
+  function scrubClient(text) { var t = String(text || '').replace(/[\u0966-\u096F]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48); }).replace(/\s+/g, ' ');
+    t = t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]').replace(/\b[A-Z0-9._-]{2,}\s*(?:\(at\)|\[at\]|\sat\s|@)\s*[A-Z0-9-]{2,}(?:\s*(?:\.|\(dot\)|\[dot\]|\sdot\s)\s*[A-Z]{2,})+\b/gi, '[email]');
+    t = t.replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(/\b[A-Z0-9-]+\.(?:com|in|org|net|co|io|me|info|app|xyz|biz|online|site|shop)(?:\.[A-Z]{2})?(?:\/\S*)?/gi, '[link]');
+    t = t.replace(/(\+?91[\s.\-]?)?\b\(?[6-9](?:[\s.\-\/(),]?\d){9}\b/g, function (m) { return /₹|rs\.?|inr/i.test(m) ? m : '[number]'; }).replace(/\b\d[\d\s.\-]{8,}\d\b/g, '[number]');
+    return t.slice(0, 1000); }
+  function processorName() { var p = status && typeof status.processor === 'string' && status.processor ? status.processor : (status && status.providers && status.providers.length && typeof status.providers[0].label === 'string' ? status.providers[0].label : ''); return p || (lang === 'hi' ? 'कॉन्फ़िगर किए गए AI प्रदाता' : 'the configured AI provider'); }
+  // 05G §13/§15 (review P2-04): optional, off by default, names the processor from the live status, says what may be sent while it is on and why,
+  // what not to type, that scrubbing is best-effort, the vendor's training statement only for that vendor, that replies may be wrong, 18+ only, off any time
+  function consentSentence() { var p = processorName(); var cf = /cloudflare/i.test(p); return lang === 'hi'
+    ? 'AI व्याख्या चालू करें (वैकल्पिक)। इसके चालू रहने पर आपके लिखे प्रश्न और इस बातचीत में नोट की गई पसंद (जैसे लक्ष्य, बजट और डिवाइस) अतिरिक्त व्याख्या तैयार करने के लिए ' + p + ' को भेजी जा सकती हैं। नाम, फ़ोन नंबर, ईमेल, घर का पता या अन्य निजी जानकारी न लिखें; फ़ोन नंबर और ईमेल हटाने की कोशिश की जाती है, पर कुछ छूट सकते हैं। ' + (cf ? 'Cloudflare के अनुसार इस सामग्री का उपयोग AI मॉडल को ट्रेन करने में नहीं होता। ' : '') + 'AI व्याख्या में गलती हो सकती है; फ़ीस और पात्रता काउंसलर से पक्की करें। यह विकल्प 18 वर्ष या उससे अधिक उम्र वालों के लिए है; उम्र 18 से कम हो तो इसे बंद रखें। इसे कभी भी बंद किया जा सकता है।'
+    : 'Turn on AI explanations (optional). While this is on, the questions you type and the preferences noted in this chat (such as goal, budget and device) may be sent to ' + p + ' to write an extra explanation. Do not type names, phone numbers, e-mail addresses, your address or other private details; we try to remove phone numbers and e-mails, but some can be missed. ' + (cf ? 'Cloudflare states that it does not use this content to train AI models. ' : '') + 'AI explanations can be wrong; confirm fees and eligibility with a counsellor. This option is for learners aged 18 or over; if you are under 18, please leave it off. You can switch it off at any time.'; }
+  var UI = { en: { close: 'Close', clear: 'Clear conversation', send: 'Send', placeholder: 'Type your question\u2026', suggested: 'Suggested replies', yourMessage: 'Your message', toHindi: 'Switch language: Hindi', toEnglish: 'Switch language: English', policy: 'Published policy', level: 'Level', coding: 'Coding', demo: 'Demo', placement: 'Placement support', comparison: 'Course comparison', edit: '(edit)', editLabel: 'Change', footer: 'Answers come from Nova Skills\u2019 published course data. Fees, batches and anything unpublished are confirmed by a counsellor. ', footerLive: 'Messages marked \u201cAI\u201d are written by an AI service. ', privacy: 'Privacy', handoffMsg: 'Message to the counsellor (editable)', handoffHint: 'Edit anything before sending. You do not need to add a phone number or personal details here.', prep: 'prep' }, hi: { close: 'बंद करें', clear: 'बातचीत साफ़ करें', send: 'भेजें', placeholder: 'अपना सवाल लिखें\u2026', suggested: 'सुझाए गए जवाब', yourMessage: 'आपका संदेश', toHindi: 'भाषा बदलें: हिंदी', toEnglish: 'भाषा बदलें: अंग्रेज़ी', policy: 'प्रकाशित नीति', level: 'स्तर', coding: 'कोडिंग', demo: 'डेमो', placement: 'प्लेसमेंट सहायता', comparison: 'कोर्स तुलना', edit: '(बदलें)', editLabel: 'बदलें', footerLive: '\u201cAI\u201d चिह्न वाले संदेश AI सेवा द्वारा लिखे जाते हैं। ', footer: 'जवाब Nova Skills की प्रकाशित कोर्स जानकारी से आते हैं। फीस, बैच और अप्रकाशित जानकारी की पुष्टि काउंसलर करते हैं। ', privacy: 'गोपनीयता', handoffMsg: 'काउंसलर के लिए संदेश (संपादन योग्य)', handoffHint: 'भेजने से पहले कुछ भी बदलें। फ़ोन नंबर या निजी जानकारी जोड़ना ज़रूरी नहीं है।', prep: 'तैयारी' } };
   function ui(k) { return (UI[lang === 'hi' ? 'hi' : 'en'][k] != null ? UI[lang === 'hi' ? 'hi' : 'en'][k] : UI.en[k]); }
-  var footTextEl = null, privLinkEl = null, labEl = null, consentTextEl = null;
+  var footTextEl = null, privLinkEl = null, labEl = null, consentTextEl = null, inflight = null;
   function assistantName() { return status && status.live ? 'Nova Skills AI Career Counsellor' : 'Nova Skills Career Advisor'; }
   function strings() { return dialogue ? dialogue.strings() : D.strings.en; }
   function inr(n) { return D.inr(n); }
@@ -39,12 +46,12 @@
   /* ---------------- optional AI explanation (consent only) ---------------- */
   function explain(payload) {
     if (!consent || !status || !status.live) return Promise.resolve({ status: 'local_fallback', reason: status && status.enabled === false ? 'disabled' : 'not_live' });
-    var ctrl = typeof AbortController === 'function' ? new AbortController() : null; var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null; inflight = ctrl; var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({ sessionId: sessionId(), message: scrubClient(payload.message), lang: payload.lang, prefs: payload.prefs, courseIds: payload.courseIds }) })
       .then(function (r) { return r.json().catch(function () { return { status: 'local_fallback', reason: 'bad_response' }; }); })
-      .then(function (j) { if (timer) clearTimeout(timer); return j; })
-      .catch(function () { if (timer) clearTimeout(timer); return { status: 'local_fallback', reason: 'network' }; });
+      .then(function (j) { if (timer) clearTimeout(timer); if (inflight === ctrl) inflight = null; return j; })
+      .catch(function () { if (timer) clearTimeout(timer); if (inflight === ctrl) inflight = null; return { status: 'local_fallback', reason: 'network' }; });
   }
   function fetchStatus() {
     return fetch(API, { method: 'GET', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -68,7 +75,7 @@
     if (quick) quick.setAttribute('aria-label', ui('suggested'));
     if (labEl) labEl.textContent = ui('yourMessage');
     if (langBtn) { langBtn.textContent = lang === 'hi' ? 'EN' : 'हिं'; langBtn.setAttribute('aria-label', lang === 'hi' ? ui('toEnglish') : ui('toHindi')); langBtn.setAttribute('lang', lang === 'hi' ? 'en' : 'hi'); }
-    if (footTextEl) footTextEl.textContent = ui('footer');
+    if (footTextEl) footTextEl.textContent = ui('footer') + (status && status.live ? ui('footerLive') : '');
     if (privLinkEl) privLinkEl.textContent = ui('privacy');
   }
   function isFullscreen() { try { return !!(window.matchMedia && window.matchMedia('(max-width: 560px)').matches); } catch (e) { return false; } }
@@ -76,7 +83,7 @@
 
   /* ---------------- panel construction ---------------- */
   function build() {
-    panel = el('div', 'nova-ai-panel ns-counsellor'); panel.id = 'nova-ai-widget-container'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false'); panel.setAttribute('aria-labelledby', 'ns-c-title'); panel.hidden = true;
+    panel = el('div', 'nova-ai-panel ns-counsellor'); panel.id = 'nova-ai-widget-container'; panel.setAttribute('data-clarity-mask', 'true'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'false'); panel.setAttribute('aria-labelledby', 'ns-c-title'); panel.hidden = true;
     var head = el('header', 'ns-c-head');
     var brand = el('div', 'ns-c-brand'); brand.appendChild(el('span', 'ns-c-logo', 'N'));
     var tw = el('div'); titleEl = el('h2', null, assistantName()); titleEl.id = 'ns-c-title'; var sub = el('p', 'ns-c-sub'); modeDot = el('span', 'ns-c-dot'); modeDot.setAttribute('aria-hidden', 'true'); modeText = el('span', null, ''); sub.appendChild(modeDot); sub.appendChild(modeText); tw.appendChild(titleEl); tw.appendChild(sub); brand.appendChild(tw);
@@ -107,9 +114,12 @@
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } });
     input.addEventListener('input', function () { autosize(); var n = input.value.length; countEl.textContent = n > 850 ? n + ' / 1000' : ''; countEl.className = 'ns-c-count' + (n > 950 ? ' warn' : ''); });
     closeBtn.addEventListener('click', close);
-    clearBtn.addEventListener('click', function () { run({ label: 'Clear', action: 'restart' }); });
+    clearBtn.addEventListener('click', function () { // review P2-08: the transcript, the consent box, the session id and the saved state all go
+      if (busy) return; log.textContent = ''; consent = false; consentBox.checked = false; if (dialogue) dialogue.setConsent(false); if (inflight) { try { inflight.abort(); } catch (e) { /* ignore */ } inflight = null; }
+      sid = null; try { var st = storage(); if (st) { st.removeItem(SID_KEY); st.removeItem(STATE_KEY); } } catch (e) { /* ignore */ }
+      run({ label: 'Clear', action: 'restart' }); });
     langBtn.addEventListener('click', function () { run({ label: 'Language', action: 'lang', lang: lang === 'hi' ? 'en' : 'hi' }); });
-    consentBox.addEventListener('change', function () { consent = !!consentBox.checked; if (dialogue) dialogue.setConsent(consent); track(consent ? 'ai_consent_on' : 'ai_consent_off', {}); saveState(); });
+    consentBox.addEventListener('change', function () { consent = !!consentBox.checked; if (dialogue) dialogue.setConsent(consent); if (!consent && inflight) { try { inflight.abort(); } catch (e) { /* ignore */ } inflight = null; } /* review P1-09: withdrawal stops a request already in flight */ track(consent ? 'ai_consent_on' : 'ai_consent_off', {}); saveState(); });
     panel.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
       if (e.key === 'Tab' && isFullscreen()) { var f = focusables(); if (!f.length) return; var first = f[0], last = f[f.length - 1]; if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
@@ -239,6 +249,10 @@
       (out.messages || []).forEach(renderMessage); renderQuick(out.quickReplies || []);
       var st = dialogue.getState(); if (st.lang !== lang) { lang = st.lang; applyStatus(); }
       saveState(); scrollEnd();
+      if (out.pendingAi) { // review P1-11: the deterministic answer is already on screen; the AI explanation is appended when (and if) it arrives
+        var aiTyping = el('div', 'ns-c-typing ai', '…'); aiTyping.setAttribute('aria-hidden', 'true'); log.appendChild(aiTyping); scrollEnd();
+        return Promise.resolve(out.pendingAi).then(function (extra) { if (aiTyping.parentNode) aiTyping.parentNode.removeChild(aiTyping); (extra || []).forEach(renderMessage); if (extra && extra.length) { saveState(); scrollEnd(); } }, function () { if (aiTyping.parentNode) aiTyping.parentNode.removeChild(aiTyping); });
+      }
     }).catch(function () { if (typing.parentNode) typing.parentNode.removeChild(typing); appendBot(strings().outOfScope); }).then(function () { busy = false; sendBtn.disabled = false; });
   }
   function submit() { var text = input.value.trim(); if (!text || busy) return; input.value = ''; autosize(); countEl.textContent = ''; appendUser(text); run(text); }
