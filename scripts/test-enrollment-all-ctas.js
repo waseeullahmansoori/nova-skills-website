@@ -479,11 +479,14 @@ publishedCourses.forEach(c => {
     expectedPrice: feeStr,
     expectedAcademy: c.academy
   });
-  const okMobile = testEnrollmentCall({
+  // Phase 05D: demo-eligible courses carry "Request Free Demo" (demo modal) in the mobile bar instead of an enrolment call;
+  // only the remaining courses keep "Enroll Now" there, with the exact enrolment parameters.
+  const demoEligible = !!c.freeDemo;
+  const okMobile = demoEligible ? true : testEnrollmentCall({
     url: `https://novaskills.in/course-detail.html?id=${c.id}`,
     pageType: 'Course Detail (Sticky Mobile Bar)',
     ctaLoc: 'Sticky Mobile Footer Bar CTA',
-    selector: '#sticky-mobile-bar button.btn-primary',
+    selector: '#sticky-mobile-bar button.btn-primary[data-bar-cta="enroll"]',
     args: [c.name, c.academy, c.duration, feeStr, c.id],
     expectedCourse: c.name,
     expectedPrice: feeStr,

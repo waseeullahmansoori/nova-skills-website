@@ -7,11 +7,27 @@ const { renderCourseIcon, renderAcademyTagHtml } = require(path.join(ROOT_DIR, '
 const NovaCourseData = require(path.join(ROOT_DIR, 'js', 'course-data.js'));
 const NovaCourseCard = require(path.join(ROOT_DIR, 'js', 'course-card.js'));
 const NovaCredibility = require(path.join(ROOT_DIR, 'js', 'credibility-data.js'));
+const NovaCourseFit = require(path.join(ROOT_DIR, 'js', 'course-fit.js'));
+// Phase 04 course intelligence feeds the "Is this course right for you?" block and the alternatives.
+const COURSE_INTEL = (() => {
+  const map = {};
+  try {
+    const ci = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'course-intelligence.json'), 'utf8'));
+    (ci.courses || []).forEach(r => { if (r && r.identity && r.identity.courseId) map[r.identity.courseId] = r; });
+  } catch (e) { /* intelligence optional: the block degrades to curriculum-only facts */ }
+  return map;
+})();
 const { rewriteAssetVersions } = require(path.join(ROOT_DIR, 'lib', 'build', 'asset-versions.js'));
 const FACTS = require(path.join(ROOT_DIR, 'lib', 'build', 'institutional-facts.js')).getPublicFacts();
 
 const NS_COURSES = NovaCourseData.getPublishedCourses();
 const NS_ACADEMIES = NovaCourseData.getAllAcademies();
+const courseLookup = id => NS_COURSES.find(c => c.id === id) || null;
+courseLookup.smartphoneFriendly = course => {
+  const intelOf = c => COURSE_INTEL[c.id];
+  const verifiedMobile = c => { const i = intelOf(c); const m = i && i.deviceAndSoftware && i.deviceAndSoftware.mobileCompatibility; return !!(m && m.value === true && m.evidence === 'VERIFIED'); };
+  return NS_COURSES.find(c => c.id !== course.id && c.academyId === course.academyId && verifiedMobile(c)) || null;
+};
 const COURSE_ALIASES = NovaCourseData.COURSE_ID_ALIASES;
 
 function isCourseDemoEligible(course) {
@@ -692,13 +708,13 @@ function generateStaticCourseHtml(courseId, templateHtml) {
       const isOpenInit = !startAllCollapsed && idx === 0;
       return `
       <div class="curriculum-module ${isOpenInit ? 'open' : ''}">
-        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}">
+        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}" ${NovaCourseFit.moduleAttrs(courseId, idx).headerAttrs}>
           <span class="module-label">${String(mod.module_number || 'Module ' + (idx + 1)).replace(/^Module\s*/i, 'Module ')}</span>
           <span class="module-title">${escapeHTML(mod.module_title || mod.title || 'Module Overview')}</span>
           <span class="module-lessons-count">${Array.isArray(mod.lessons) ? mod.lessons.length : (typeof mod.lessons === "number" ? mod.lessons : (mod.lesson_count || (Array.isArray(mod.topics) ? mod.topics.length : 4)))} Lessons</span>
           <span class="module-chevron">⌄</span>
         </div>
-        <div class="curriculum-module-body">
+        <div class="curriculum-module-body" ${NovaCourseFit.moduleAttrs(courseId, idx).bodyAttrs}>
           <div class="module-purpose-box">
             <strong>Module Focus:</strong> ${escapeHTML(typeof mod.module_purpose === 'string' ? mod.module_purpose : (typeof mod.objective === 'string' ? mod.objective : (typeof mod.what_you_will_learn === 'string' ? mod.what_you_will_learn : 'Practical implementation and commercial standards.')))}
             ${Array.isArray(mod.what_you_will_learn) && mod.what_you_will_learn.length > 0 ? `
@@ -1159,6 +1175,15 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     html = html.replace(/<div\s+id="boundaries-container"[\s\S]*?<\/div>/i, `<div id="boundaries-container" style="max-width:860px;">\n        ${boundariesHtml}\n      </div>`);
   }
 
+  // Phase 05D: conversion blocks generated from verified data (same module as the runtime)
+  const fitAnalysis = NovaCourseFit.analyse(baseCourse, COURSE_INTEL[baseCourse.id] || null, detailData, courseLookup);
+  html = html.replace(/<div\s+class="course-hero-ctas"\s+id="detail-hero-ctas"><\/div>/i, `<div class="course-hero-ctas" id="detail-hero-ctas">${NovaCourseFit.heroCtasHtml(baseCourse)}</div>`);
+  html = html.replace(/<div\s+id="fit-container">[\s\S]*?<\/div>\s*<\/section>/i, `<div id="fit-container">\n        ${NovaCourseFit.fitSectionHtml(baseCourse, fitAnalysis)}\n      </div>\n    </section>`);
+  if (detailData && Array.isArray(detailData.modules) && detailData.modules.length) {
+    html = html.replace(/<div\s+id="curriculum-controls-slot"\s+style="max-width:860px;"><\/div>/i, `<div id="curriculum-controls-slot" style="max-width:860px;">${NovaCourseFit.curriculumControlsHtml(detailData.modules.length)}</div>`);
+  }
+  html = html.replace(/<div\s+id="course-enquiry-slot"\s+style="max-width:860px;"><\/div>/i, `<div id="course-enquiry-slot" style="max-width:860px;">\n        ${NovaCourseFit.enquiryBlockHtml(baseCourse)}\n      </div>`);
+
   // FAQs
   if (faqHtml) {
     html = html.replace(/<div\s+class="faq-grid"[\s\S]*?id="course-faq-grid">[\s\S]*?<\/div>/i, `<div class="faq-grid" style="max-width:860px; margin:0;" id="course-faq-grid">\n        ${faqHtml}\n      </div>`);
@@ -1409,8 +1434,8 @@ function generateStaticCourseHtml(courseId, templateHtml) {
 
   // Sticky Mobile Bar
   html = html.replace(
-    /<div\s+class="sticky-enroll-bar"\s+id="sticky-mobile-bar">[\s\S]*?<\/button>\s*<\/div>/i,
-    `<div class="sticky-enroll-bar" id="sticky-mobile-bar">\n    <div class="price-group">\n      <span class="price-current" id="mobile-price">${priceFormatted}</span>\n      ${origPriceFormatted ? `<span class="price-original" id="mobile-orig-price">${origPriceFormatted}</span>` : '<span class="price-original" id="mobile-orig-price" style="display:none;"></span>'}\n    </div>\n    <button class="btn btn-primary" onclick="openEnrollmentModal('${safeName}', '${safeAcademy}', '${safeDuration}', '${safePrice}', '${safeId}')">Enroll Now →</button>\n  </div>`
+    /<div\s+class="sticky-enroll-bar"\s+id="sticky-mobile-bar">[\s\S]*?<!-- \/sticky-mobile-bar -->/i,
+    NovaCourseFit.mobileBarHtml(baseCourse, priceFormatted, origPriceFormatted ? `<span class="price-original" id="mobile-orig-price">${origPriceFormatted}</span>` : '<span class="price-original" id="mobile-orig-price" style="display:none;"></span>') + '<!-- /sticky-mobile-bar -->'
   );
 
   // Cert Course Display Name

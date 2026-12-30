@@ -66,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
       loadDetailedCourseData(course);
     }
     initCourseShortlist(course);
+    initCourseConversion(course);
     initStickyEnrollBarObserver();
   } else {
     renderCourseNotFound();
@@ -534,6 +535,18 @@ function bindCourseCtas(course) {
     });
   }
   window.currentCourse = course;
+  if (typeof NovaCourseFit !== 'undefined') {
+    const heroCtas = document.getElementById('detail-hero-ctas');
+    if (heroCtas && !heroCtas.children.length) heroCtas.innerHTML = NovaCourseFit.heroCtasHtml(course);
+    renderCourseFit(course, null);
+    renderCourseEnquiryBlock(course);
+    const bar = document.getElementById('sticky-mobile-bar');
+    if (bar && !bar.querySelector('[data-bar-cta="demo"]') && NovaCourseFit.demoEligible(course)) {
+      const priceHtml = '₹' + (course.price ? course.price.toLocaleString('en-IN') : '');
+      const origHtml = (course.originalPrice && course.originalPrice > course.price) ? `<span class="price-original" id="mobile-orig-price">₹${course.originalPrice.toLocaleString('en-IN')}</span>` : '<span class="price-original" id="mobile-orig-price" style="display:none;"></span>';
+      bar.outerHTML = NovaCourseFit.mobileBarHtml(course, priceHtml, origHtml);
+    }
+  }
   const safeFee = '₹' + (course.price ? course.price.toLocaleString('en-IN') : '');
   const enrollBtn = document.querySelector('.btn-enroll-full');
   if (enrollBtn) {
@@ -3585,13 +3598,13 @@ function renderEnrichedCourseDetail(baseCourse, data) {
       const isOpenInit = !startAllCollapsed && idx === 0;
       return `
       <div class="curriculum-module ${isOpenInit ? 'open' : ''}">
-        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}">
+        <div class="curriculum-module-header" role="button" tabindex="0" aria-expanded="${isOpenInit}" ${(typeof NovaCourseFit !== 'undefined') ? NovaCourseFit.moduleAttrs(baseCourse && baseCourse.id, idx).headerAttrs : ''}>
           <span class="module-label">${String(mod.module_number || 'Module ' + (idx + 1)).replace(/^Module\s*/i, 'Module ')}</span>
           <span class="module-title" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-title"' : ''}>${escapeHTML(mod.module_title || mod.title || 'Module Overview')}</span>
           <span class="module-lessons-count" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-lessons-count"' : ''}>${Array.isArray(mod.lessons) ? mod.lessons.length : (typeof mod.lessons === "number" ? mod.lessons : (mod.lesson_count || (Array.isArray(mod.topics) ? mod.topics.length : 4)))} Lessons</span>
           <span class="module-chevron">⌄</span>
         </div>
-        <div class="curriculum-module-body" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-body"' : ''}>
+        <div class="curriculum-module-body" ${idx === 9 && mod.specialization_paths ? 'id="curriculum-module-10-body"' : ((typeof NovaCourseFit !== 'undefined') ? NovaCourseFit.moduleAttrs(baseCourse && baseCourse.id, idx).bodyAttrs : '')}>
           <div class="module-purpose-box">
             <strong>Module Focus:</strong> ${escapeHTML(typeof mod.module_purpose === 'string' ? mod.module_purpose : (typeof mod.objective === 'string' ? mod.objective : (typeof mod.what_you_will_learn === 'string' ? mod.what_you_will_learn : 'Practical implementation and commercial standards.')))}
             ${Array.isArray(mod.what_you_will_learn) && mod.what_you_will_learn.length > 0 ? `
@@ -4128,6 +4141,11 @@ function renderEnrichedCourseDetail(baseCourse, data) {
     `;
   }
 
+  // Phase 05D: curriculum controls, fit block and enquiry block from the shared module
+  renderCurriculumControls(data);
+  renderCourseFit(baseCourse, data);
+  renderCourseEnquiryBlock(baseCourse);
+
   // --- Course-Specific FAQs (Enriched with project names) ---
   const faqGrid = document.getElementById('course-faq-grid');
   if (faqGrid && data.faq && Array.isArray(data.faq) && data.faq.length > 0) {
@@ -4359,6 +4377,106 @@ function initStickyEnrollBarObserver() {
 /* ============================================================
    5. RELATED COURSES ALGORITHM
    ============================================================ */
+/* ============================================================
+   PHASE 05D — CONVERSION BLOCKS (shared with scripts/build-course-pages.js via js/course-fit.js)
+   ============================================================ */
+function renderCourseFit(course, data) {
+  if (typeof NovaCourseFit === 'undefined' || !course) return;
+  const host = document.getElementById('fit-container');
+  if (!host) return;
+  // Pre-rendered pages already carry the generated block (with Phase 04 intelligence): never overwrite it.
+  // On the template path the first render has only the course record; it is replaced once the curriculum arrives.
+  if (host.querySelector('#fit-check') && (host.getAttribute('data-fit-source') !== 'record' || !data)) return;
+  const lookup = id => {
+    const list = (window.NovaCourseData && NovaCourseData.getPublishedCourses) ? NovaCourseData.getPublishedCourses() : (typeof NS_COURSES !== 'undefined' ? NS_COURSES : []);
+    return list.find(c => c.id === id) || null;
+  };
+  const intel = (window.NS_SEARCH_INDEX && Array.isArray(NS_SEARCH_INDEX.courses)) ? (() => {
+    const r = NS_SEARCH_INDEX.courses.find(x => x.id === course.id); if (!r) return null;
+    return { careerMapping: { primaryCareerGoals: r.g1, audiences: r.aud, practicalTasks: r.tasks }, studentReadiness: { beginnerSuitability: r.bs, codingRequirement: r.cr }, deviceAndSoftware: { minimumDevice: r.dev, mobileCompatibility: { value: r.mob === 1 ? true : (r.mob === 0 ? false : null), evidence: r.mobE === 'V' ? 'VERIFIED' : 'UNKNOWN' } }, learningPracticalities: { duration: { weeksEquivalent: r.w }, indicativeWeeklyHours: r.h && r.w ? Math.round(r.h / r.w) : null } };
+  })() : null;
+  host.setAttribute('data-fit-source', data ? 'curriculum' : 'record');
+  host.innerHTML = NovaCourseFit.fitSectionHtml(course, NovaCourseFit.analyse(course, intel, data || null, lookup));
+}
+function renderCourseEnquiryBlock(course) {
+  if (typeof NovaCourseFit === 'undefined' || !course) return;
+  const slot = document.getElementById('course-enquiry-slot');
+  if (slot && !slot.querySelector('#course-enquiry')) slot.innerHTML = NovaCourseFit.enquiryBlockHtml(course);
+}
+function renderCurriculumControls(data) {
+  if (typeof NovaCourseFit === 'undefined') return;
+  const slot = document.getElementById('curriculum-controls-slot');
+  const count = data && Array.isArray(data.modules) ? data.modules.length : document.querySelectorAll('#curriculum-container .curriculum-module').length;
+  if (slot && !slot.querySelector('#curriculum-controls') && count) slot.innerHTML = NovaCourseFit.curriculumControlsHtml(count);
+}
+function setAllModules(open) {
+  document.querySelectorAll('#curriculum-container .curriculum-module').forEach(m => {
+    m.classList.toggle('open', open);
+    const h = m.querySelector('.curriculum-module-header'); if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+function printSyllabus(course) {
+  document.body.classList.add('print-syllabus');
+  setAllModules(true);
+  document.querySelectorAll('#course-faq-grid .faq-question[aria-expanded="false"]').forEach(btn => { /* FAQ stays as is: not part of the syllabus */ });
+  const cleanup = () => { document.body.classList.remove('print-syllabus'); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', cleanup);
+  try { if (window.NovaAnalytics && NovaAnalytics.trackEvent) NovaAnalytics.trackEvent('syllabus_print', { course_id: course ? course.id : '' }); } catch (e) { /* optional */ }
+  try { window.print(); } catch (e) { cleanup(); }
+  setTimeout(cleanup, 60000);
+}
+function runFitCheck(course) {
+  const out = document.getElementById('fit-check-result');
+  if (!out || !course) return;
+  const LABELS = { STRONG_FIT: 'Strong fit', SUITABLE_OPTION: 'Suitable option', EXPLORE_OPTION: 'Worth exploring', NEEDS_CONFIRMATION: 'Needs confirmation' };
+  let ranking = null;
+  try { ranking = JSON.parse(sessionStorage.getItem('ns_advisor_ranking_v1') || 'null'); } catch (e) { ranking = null; }
+  const edit = '<a href="/assessment.html" class="btn btn-outline btn-sm">Edit my answers</a>';
+  let result = 'no_answers', html;
+  if (!ranking || !Array.isArray(ranking.ids) || !ranking.ids.length) {
+    html = `<p><strong>You have not answered the Career Advisor's questions in this session yet.</strong> It takes about two minutes and nothing you enter leaves this browser.</p><a href="/assessment.html" class="btn btn-primary btn-sm">Answer the questions</a>`;
+  } else {
+    const pos = ranking.ids.indexOf(course.id);
+    const label = ranking.labels && ranking.labels[course.id] ? LABELS[ranking.labels[course.id]] || null : null;
+    if (pos >= 0) {
+      result = 'ranked';
+      html = `<p><strong>${label ? label + '. ' : ''}This course ranked #${pos + 1} of ${ranking.ids.length} eligible courses for the answers you gave.</strong> ${pos < 3 ? 'It is among your top matches.' : 'Other courses matched your answers more closely — compare them before you decide.'}</p><div class="fit-check-actions"><a href="/courses.html?sort=recommended#all-courses" class="btn btn-primary btn-sm">See all my matches</a>${edit}</div>`;
+    } else {
+      result = 'not_ranked';
+      html = `<p><strong>Based on your answers, this course was not among your eligible matches.</strong> A budget, device, coding or prerequisite answer may rule it out. If your situation has changed, edit your answers; otherwise a counsellor can explain the difference.</p><div class="fit-check-actions">${edit}<a href="/courses.html?sort=recommended#all-courses" class="btn btn-outline btn-sm">See my matches</a></div>`;
+    }
+  }
+  out.innerHTML = html;
+  out.classList.add('has-result');
+  try { if (window.NovaAnalytics && NovaAnalytics.trackEvent) NovaAnalytics.trackEvent('course_fit_checked', { course_id: course.id, result: result }); } catch (e) { /* optional */ }
+}
+function initCourseConversion(course) {
+  if (!course) return;
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#curriculum-expand-all')) { e.preventDefault(); setAllModules(true); return; }
+    if (t.closest('#curriculum-collapse-all')) { e.preventDefault(); setAllModules(false); return; }
+    if (t.closest('#print-syllabus-btn')) { e.preventDefault(); printSyllabus(course); return; }
+    if (t.closest('#fit-check-btn')) { e.preventDefault(); runFitCheck(course); return; }
+    if (t.closest('#course-enquiry-whatsapp')) {
+      const ta = document.getElementById('course-enquiry-text'); const link = t.closest('#course-enquiry-whatsapp');
+      if (ta && typeof NovaCourseFit !== 'undefined') link.setAttribute('href', NovaCourseFit.whatsappUrl(ta.value));
+      try { if (window.NovaAnalytics && NovaAnalytics.trackEvent) NovaAnalytics.trackEvent('course_enquiry_whatsapp', { course_id: course.id }); } catch (err) { /* optional */ }
+    }
+  });
+  document.addEventListener('input', e => {
+    if (e.target && e.target.id === 'course-enquiry-text' && typeof NovaCourseFit !== 'undefined') {
+      const link = document.getElementById('course-enquiry-whatsapp'); if (link) link.setAttribute('href', NovaCourseFit.whatsappUrl(e.target.value));
+    }
+  });
+  // The compact mobile bar must never sit over the keyboard: hide it while a text field has focus.
+  const isTextField = el => el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && !/^(button|submit|checkbox|radio|range|file|hidden)$/i.test(el.type || 'text')));
+  document.addEventListener('focusin', e => { if (isTextField(e.target)) document.body.classList.add('keyboard-open'); });
+  document.addEventListener('focusout', e => { if (isTextField(e.target)) setTimeout(() => { if (!isTextField(document.activeElement)) document.body.classList.remove('keyboard-open'); }, 80); });
+  renderCurriculumControls(null);
+}
+
 /* Phase 05C: remember this visit, offer Save / Compare in the hero and on the related cards. */
 function initCourseShortlist(course) {
   if (!course || !course.id || !window.NovaShortlist) return;

@@ -324,6 +324,7 @@
       '</div></div>' +
       (ids.length < 2 ? '<p class="ns-compare-tray-hint">Add one more course to compare side by side.</p>' : '');
     trayEl.hidden = false; doc.body.classList.add('has-compare-tray');
+    try { doc.documentElement.style.setProperty('--ns-tray-h', trayEl.offsetHeight + 'px'); } catch (e) { /* layout not ready */ }
   }
 
   /* ---------------- compare dialog ---------------- */

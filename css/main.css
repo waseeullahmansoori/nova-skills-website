@@ -9848,3 +9848,96 @@ body.ns-compare-open { overflow: hidden; }
   .ns-compare-dialog-head h2 { font-size: 1.25rem; }
   .ns-compare-table tbody th { width: 120px; }
 }
+
+/* ============================================================
+   PHASE 05D — COURSE PAGE CONVERSION BLOCKS
+   ============================================================ */
+.section-lead-note { margin: -16px 0 0; font-size: 0.9rem; color: var(--text-muted); max-width: 720px; }
+.btn-outline-light { background: transparent; color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.7); }
+.btn-outline-light:hover, .btn-outline-light:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; color: #ffffff; }
+
+/* Hero CTAs */
+.course-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.course-hero-ctas:empty { display: none; }
+.course-hero-ctas .btn-lg { min-height: 52px; }
+.course-hero-link { background: none; border: none; padding: 10px 4px; min-height: 44px; color: rgba(255, 255, 255, 0.85); text-decoration: underline; text-underline-offset: 3px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.course-hero-link:hover, .course-hero-link:focus-visible { color: #ffffff; outline: none; }
+
+/* Is this course right for you? */
+.course-fit-section { padding-top: 32px; }
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 980px; }
+.fit-col { padding: 22px 24px; border-radius: var(--radius-lg, 16px); border: 1px solid rgba(1, 23, 49, 0.08); background: #ffffff; }
+.fit-col h3 { font-size: 1.0625rem; margin: 0 0 12px; color: var(--navy); }
+.fit-col-yes { border-top: 4px solid var(--green, #7bd381); }
+.fit-col-no { border-top: 4px solid #f0b429; }
+.fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fit-list li { position: relative; padding-left: 26px; color: var(--text-secondary); line-height: 1.5; font-size: 0.95rem; }
+.fit-list li::before { position: absolute; left: 0; top: 1px; font-weight: 800; }
+.fit-list-yes li::before { content: '✓'; color: var(--teal-text); }
+.fit-list-no li::before { content: '→'; color: #b7791f; }
+.fit-alternatives { margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(1, 23, 49, 0.12); }
+.fit-alt-title { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin: 0 0 8px; }
+.fit-alt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fit-alt-list a { font-weight: 700; color: var(--navy); }
+.fit-alt-list a:hover { color: var(--teal-text); }
+.fit-alt-reason { font-size: 0.8125rem; color: var(--text-muted); margin-left: 6px; }
+.fit-check { margin-top: 20px; padding: 20px 24px; max-width: 980px; border-radius: var(--radius-lg, 16px); background: linear-gradient(135deg, rgba(5, 153, 168, 0.08), rgba(123, 211, 129, 0.08)); border: 1px solid rgba(5, 153, 168, 0.2); }
+.fit-check-help { margin: 10px 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.fit-check-result { margin-top: 12px; }
+.fit-check-result.has-result { padding: 14px 16px; background: #ffffff; border-radius: var(--radius-md, 12px); border: 1px solid rgba(1, 23, 49, 0.1); }
+.fit-check-result p { margin: 0 0 10px; color: var(--text-secondary); }
+.fit-check-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Curriculum controls */
+.curriculum-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.curriculum-controls-count { font-size: 0.875rem; color: var(--text-muted); margin-right: auto; }
+
+/* Course-specific enquiry */
+.course-enquiry { margin-top: 28px; padding: 24px; border-radius: var(--radius-lg, 16px); background: #ffffff; border: 1px solid rgba(1, 23, 49, 0.1); box-shadow: 0 10px 30px rgba(1, 23, 49, 0.05); }
+.course-enquiry-head h3 { margin: 0 0 6px; font-size: 1.25rem; color: var(--navy); }
+.course-enquiry-head p { margin: 0 0 14px; color: var(--text-secondary); font-size: 0.95rem; }
+.course-enquiry-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.course-enquiry-label { display: block; font-weight: 700; font-size: 0.875rem; color: var(--navy); margin-bottom: 6px; }
+.course-enquiry-text { width: 100%; font: inherit; font-size: 0.95rem; padding: 12px; border-radius: var(--radius-sm, 8px); border: 1px solid rgba(1, 23, 49, 0.18); resize: vertical; min-height: 120px; margin-bottom: 12px; }
+.course-enquiry-note { font-size: 0.8125rem; color: var(--text-muted); }
+
+/* Compact mobile action bar */
+.sticky-bar-actions { display: flex; gap: 8px; flex: 1 1 auto; }
+.sticky-bar-actions .btn { flex: 1 1 0; min-height: 44px; padding: 10px 12px; font-size: 0.9rem; white-space: nowrap; }
+.sticky-enroll-bar .price-group { flex-direction: column; align-items: flex-start; gap: 0; min-width: 72px; }
+.sticky-enroll-bar .price-current { font-size: 1.125rem; }
+.sticky-enroll-bar .price-original { font-size: 0.75rem; }
+body.keyboard-open .sticky-enroll-bar.visible { transform: translateY(100%); opacity: 0; pointer-events: none; }
+body.has-compare-tray .sticky-enroll-bar, body.has-compare-tray .sticky-enroll-bar.visible { bottom: calc(var(--ns-tray-h, 100px) + 8px); }
+@media (max-width: 1024px) {
+  .fit-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .sticky-enroll-bar .price-group { display: none; }
+}
+
+/* Printable syllabus: only the verified syllabus facts leave the printer */
+@media print {
+  body.print-syllabus > *:not(main),
+  body.print-syllabus main > *:not(.course-detail-hero):not(#outcomes-section):not(#curriculum-section):not(#tools-section):not(#certification-section),
+  body.print-syllabus .course-enroll-card,
+  body.print-syllabus .course-detail-shortlist,
+  body.print-syllabus .course-hero-ctas .btn,
+  body.print-syllabus .course-hero-link,
+  body.print-syllabus .curriculum-controls,
+  body.print-syllabus .sticky-enroll-bar,
+  body.print-syllabus .ns-compare-tray,
+  body.print-syllabus #ns-header,
+  body.print-syllabus #ns-footer,
+  body.print-syllabus .nova-ai-float-btn,
+  body.print-syllabus .whatsapp-float { display: none !important; }
+  body.print-syllabus .course-detail-hero { background: #ffffff !important; padding: 0 !important; color: #000 !important; }
+  body.print-syllabus .course-detail-hero::before { display: none !important; }
+  body.print-syllabus .course-detail-title, body.print-syllabus .course-detail-desc, body.print-syllabus .course-meta-item, body.print-syllabus .course-detail-breadcrumb, body.print-syllabus .course-detail-breadcrumb a { color: #000 !important; }
+  body.print-syllabus .course-detail-grid { display: block !important; }
+  body.print-syllabus .curriculum-module { break-inside: avoid; }
+  body.print-syllabus .curriculum-module .curriculum-module-body { display: block !important; max-height: none !important; opacity: 1 !important; }
+  body.print-syllabus .module-chevron { display: none !important; }
+  body.print-syllabus .syllabus-print-meta { display: block !important; margin: 12px 0 20px; padding: 12px; border: 1px solid #000; font-size: 12pt; }
+}
+.syllabus-print-meta { display: none; }

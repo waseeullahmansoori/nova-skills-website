@@ -53,8 +53,12 @@ for (const file of htmlFiles) {
     ctaParamPass++;
   }
 
-  // Verify mobile sticky CTA has exact course parameters
-  if (content.includes(`id="sticky-mobile-bar"`) && content.includes(`openEnrollmentModal('`)) {
+  // Verify the mobile bar: Phase 05D gives demo-eligible courses "Request Free Demo" (openDemoModal with the course id),
+  // every other course "Enroll Now" with exact enrolment parameters; both carry "Ask a Counsellor".
+  const bar = (content.match(/<div class="sticky-enroll-bar" id="sticky-mobile-bar">[\s\S]*?<!-- \/sticky-mobile-bar -->/) || [])[0] || '';
+  const demoBar = /data-bar-cta="demo"/.test(bar) && new RegExp(`courseId:\\s*'${courseId}'`).test(bar);
+  const enrolBar = /data-bar-cta="enroll"/.test(bar) && bar.includes(`openEnrollmentModal('`) && bar.includes(`'${courseId}'`);
+  if ((demoBar || enrolBar) && /data-bar-cta="counsellor"/.test(bar)) {
     mobileCtaPass++;
   }
 }
@@ -62,7 +66,7 @@ for (const file of htmlFiles) {
 console.log(`  ✅ PASS: Placement courses render accurate includes bullet (${placementPass}/28)`);
 console.log(`  ✅ PASS: Non-placement courses render practical portfolio bullet (${nonPlacementPass}/81)`);
 console.log(`  ✅ PASS: Desktop enroll CTAs pre-filled with exact course parameters (${ctaParamPass}/${htmlFiles.length})`);
-console.log(`  ✅ PASS: Mobile sticky CTAs pre-filled with exact course parameters (${mobileCtaPass}/${htmlFiles.length})`);
+console.log(`  ✅ PASS: Mobile bar CTAs pre-filled with the exact course (demo or enrolment) plus Ask a Counsellor (${mobileCtaPass}/${htmlFiles.length})`);
 
 // 3. Dynamic Modal Lookup Verification
 console.log('\n--- PART 3: Admission Modal Dynamic Resolution Verification ---');
@@ -71,7 +75,7 @@ const mockElements = {};
 global.document = {
   getElementById: (id) => {
     if (!mockElements[id]) {
-      mockElements[id] = { id, value: '', textContent: '', classList: { add: () => {} }, setAttribute: () => {}, removeAttribute: () => {}, focus: () => {} };
+      mockElements[id] = { id, value: '', textContent: '', style: {}, hidden: false, classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => {} }, setAttribute: () => {}, removeAttribute: () => {}, focus: () => {}, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {}, appendChild: () => {} };
     }
     return mockElements[id];
   },
@@ -81,9 +85,13 @@ global.document = {
 };
 global.requestAnimationFrame = (fn) => fn();
 global.injectEnrollmentModalHTML = () => {};
+global.populateEnrollCourseSelect = () => {}; // select population is DOM work outside this resolution check
 global.COURSE_CATALOG_METADATA = {};
 
 const compCode = fs.readFileSync(path.join(ROOT_DIR, 'components.js'), 'utf8');
+// The modal resolves aliases through COURSE_ID_ALIASES (declared above the function in components.js): load that table too.
+const aliasStart = compCode.indexOf('const COURSE_ID_ALIASES');
+eval(compCode.substring(aliasStart, compCode.indexOf('};', aliasStart) + 2).replace('const COURSE_ID_ALIASES', 'global.COURSE_ID_ALIASES')); // const inside eval stays eval-scoped
 eval(compCode.substring(compCode.indexOf('function openEnrollmentModal'), compCode.indexOf('window.openEnrollmentModal = openEnrollmentModal;')));
 
 const sampleCourses = [
@@ -273,17 +281,26 @@ async function runBrowserTests() {
     assert.strictEqual(mobilePriceText, '₹11,999', `Mobile price must be ₹11,999 (got "${mobilePriceText}")`);
     console.log(`  ✅ PASS: Mobile sticky price shows approved fee: "${mobilePriceText}"`);
 
-    // Click mobile sticky enroll button
-    console.log('Testing Mobile Sticky CTA click...');
+    // Click the mobile bar's primary button: demo-eligible courses open the demo modal, the others the enrolment modal (Phase 05D)
+    console.log('Testing Mobile bar primary CTA click...');
+    const mobileCta = await cdp.evaluate('document.querySelector("#sticky-mobile-bar .btn-primary")?.getAttribute("data-bar-cta")');
     await cdp.evaluate('document.querySelector("#sticky-mobile-bar .btn-primary").click()');
     await new Promise(r => setTimeout(r, 500));
-    const mobileModalOpen = await cdp.evaluate('!document.getElementById("course-enrollment-modal")?.hidden');
-    assert.strictEqual(mobileModalOpen, true, 'Mobile sticky button opens enrollment modal');
-    const mobileModalCourse = await cdp.evaluate('document.getElementById("card-course-name")?.textContent.trim()');
-    const mobileModalFee = await cdp.evaluate('document.getElementById("card-fee")?.textContent.trim()');
-    assert.strictEqual(mobileModalCourse, 'Advanced Digital Marketing Professional', 'Mobile modal course name matches');
-    assert.strictEqual(mobileModalFee, '₹11,999', 'Mobile modal fee matches ₹11,999');
-    console.log(`  ✅ PASS: Mobile sticky CTA opens modal pre-filled with "${mobileModalCourse}" and fee "${mobileModalFee}"`);
+    if (mobileCta === 'demo') {
+      const demoOpen = await cdp.evaluate('(function(){var f=document.getElementById("demo-booking-form"); var m=f && f.closest("[class*=modal]"); return !!(m && !m.hidden && getComputedStyle(m).display!=="none");})()');
+      assert.strictEqual(demoOpen, true, 'Mobile bar demo button opens the free demo modal');
+      const demoCourse = await cdp.evaluate('(function(){var f=document.getElementById("demo-booking-form"); var m=f.closest("[class*=modal]"); return m.textContent.includes("Advanced Digital Marketing Professional") || Array.from(m.querySelectorAll("select")).some(function(s){return s.value==="digital-marketing-pro";});})()');
+      assert.strictEqual(demoCourse, true, 'Demo modal is preselected for the course');
+      console.log('  ✅ PASS: Mobile bar "Request Free Demo" opens the demo modal preselected for the course');
+    } else {
+      const mobileModalOpen = await cdp.evaluate('!document.getElementById("course-enrollment-modal")?.hidden');
+      assert.strictEqual(mobileModalOpen, true, 'Mobile bar enrol button opens enrollment modal');
+      const mobileModalCourse = await cdp.evaluate('document.getElementById("card-course-name")?.textContent.trim()');
+      const mobileModalFee = await cdp.evaluate('document.getElementById("card-fee")?.textContent.trim()');
+      assert.strictEqual(mobileModalCourse, 'Advanced Digital Marketing Professional', 'Mobile modal course name matches');
+      assert.strictEqual(mobileModalFee, '₹11,999', 'Mobile modal fee matches ₹11,999');
+      console.log(`  ✅ PASS: Mobile bar "Enroll Now" opens modal pre-filled with "${mobileModalCourse}" and fee "${mobileModalFee}"`);
+    }
 
     console.log('\n========================================');
     console.log('PHASE 5 TEST RESULTS: ALL CHECKS PASSED');

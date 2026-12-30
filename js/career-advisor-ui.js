@@ -481,7 +481,8 @@
     try { // compact ranking for the catalogue's "Recommended for You" sort (ids only, no answers)
       rankedRows = ENGINE.evaluateAll(ENGINE.normaliseProfile(profile, INDEX), INDEX).filter(function (x) { return x.eligible; });
       var ranked = rankedRows.map(function (x) { return x.course.id; });
-      if (ranked.length) sessionStorage.setItem('ns_advisor_ranking_v1', JSON.stringify({ v: 1, engine: ENGINE.VERSION, ids: ranked })); else sessionStorage.removeItem('ns_advisor_ranking_v1');
+      var rankedLabels = {}; rankedRows.forEach(function (x) { rankedLabels[x.course.id] = x.label; }); // lets a course page say how it fits (Phase 05D); still no answers stored
+      if (ranked.length) sessionStorage.setItem('ns_advisor_ranking_v1', JSON.stringify({ v: 1, engine: ENGINE.VERSION, ids: ranked, labels: rankedLabels })); else sessionStorage.removeItem('ns_advisor_ranking_v1');
     } catch (e) { /* storage unavailable */ }
     // compare picks that no longer appear in this result (answers were edited) are dropped, so nothing stale is compared
     // up to three further eligible courses in rank order (beyond best / lower-cost / alternative), so a learner with several interests can compare more than two

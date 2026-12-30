@@ -89,8 +89,12 @@ NS_ACADEMIES.forEach(acad => {
 });
 
 // Check academy-detail.js dynamic rendering
-assert(academyDetailJs.includes("openEnrollmentModal('${safeName}', '${safeAcademy}', '${safeDuration}', '${safePrice}', '${safeId}')"),
-  'academy-detail.js dynamically binds all 5 parameters (including safeId) to openEnrollmentModal');
+// Since Phase 05B academy and related cards come from the shared renderer js/course-card.js, which owns the 5-parameter binding.
+const courseCardJs = fs.readFileSync(path.join(__dirname, '..', 'js', 'course-card.js'), 'utf8');
+assert(courseCardJs.includes("openEnrollmentModal(\\'' + safeName + '\\', \\'' + safeAcademy + '\\', \\'' + safeDuration + '\\', \\'' + safePrice + '\\', \\'' + safeId + '\\')"),
+  'js/course-card.js (shared card) binds all 5 parameters (including safeId) to openEnrollmentModal');
+assert(academyDetailJs.includes('NovaCourseCard.render('),
+  'academy-detail.js renders its course cards through the shared card');
 
 // --- TEST C: Course Detail Primary "Enroll Now" ---
 console.log('\n--- TEST C: Course Detail Primary "Enroll Now" ---');
@@ -103,8 +107,8 @@ assert(renderedCoursesJs.includes('openEnrollmentModal('),
 
 // --- TEST D: Related-Course Cards ---
 console.log('\n--- TEST D: Related-Course Cards ---');
-assert(courseDetailJs.includes("openEnrollmentModal('${relSafeName}', '${relSafeAcademy}', '${relSafeDuration}', '${relSafePrice}', '${c.id}')"), 
-  'course-detail.js related cards pass individual related course details including c.id');
+assert(courseDetailJs.includes("NovaCourseCard.render(c, {"),
+  'course-detail.js related cards render each related course through the shared card (per-course enrolment binding lives in js/course-card.js)');
 
 // --- TEST E: Mobile Sticky CTA ---
 console.log('\n--- TEST E: Mobile Sticky CTA ---');
