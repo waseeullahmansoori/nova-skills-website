@@ -14,7 +14,7 @@
       ['NS_COUNSELLOR_KB', '/js/counsellor-knowledge.js?v=43ab5d5996'],
       ['NovaCounsellorNLU', '/js/counsellor-nlu.min.js?v=c269428e3a'],
       ['NovaCounsellorDialogue', '/js/counsellor-dialogue.min.js?v=0b6444d7b2'],
-      ['NovaCounsellorUI', '/js/ai-counsellor.min.js?v=5e3c44ce24']
+      ['NovaCounsellorUI', '/js/ai-counsellor.min.js?v=29cef8f9f9']
     ]
   };
   var loading = null;
