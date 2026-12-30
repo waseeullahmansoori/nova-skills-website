@@ -210,7 +210,7 @@ async function run() {
     assert(!/[\u0900-\u097F]/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')) && (await cdp.eval('document.querySelector(".ns-c-lang").textContent')) === 'हिं', 'A saved English preference restores as English after a reload (page language does not override it)');
     assert((await cdp.eval('document.getElementById("ns-c-title").textContent')) === 'Nova Skills AI Career Counsellor', 'Live mode uses the "Nova Skills AI Career Counsellor" name');
     assert(!(await cdp.eval('document.getElementById("ns-c-consent").checked')), 'Consent is off by default');
-    assert(/Cloudflare Workers AI/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')) && /training/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')), 'Consent sentence names the processor reported by the server and states that nothing is used for training');
+    assert(/Cloudflare Workers AI/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')) && /Cloudflare states that it does not use this content to train AI models/.test(await cdp.eval('document.querySelector(".ns-c-consent").textContent')), 'Consent sentence names the processor reported by the server and attributes the no-training statement to Cloudflare');
     await cdp.type('I want to learn graphic design on my laptop, budget 12000, for freelancing');
     await cdp.waitFor('document.querySelectorAll("#ns-c-log .ns-c-card").length >= 1', 5000);
     const firstCard = await cdp.eval('(function(){var b=document.querySelector("#ns-c-log .ns-c-card [data-act=demo]"); return b ? b.getAttribute("data-id") : "";})()');
@@ -236,7 +236,7 @@ async function run() {
     assert((await cdp.eval('window.__posts.length')) === 1, 'After withdrawal no further request reaches /api/counsellor');
     assert((await cdp.eval('JSON.stringify(window.__events.map(function(e){return e.n;}))')).indexOf('ai_consent_off') !== -1, 'ai_consent_off event recorded');
     const consentCopy = await cdp.eval('document.querySelector(".ns-c-consent").textContent');
-    assert(/optional/.test(consentCopy) && /under 18/.test(consentCopy) && /can be wrong/.test(consentCopy) && /Do not type phone numbers/.test(consentCopy), 'Consent copy states optional use, the under-18 line, possible inaccuracy and what to avoid');
+    assert(/optional/.test(consentCopy) && /under 18/.test(consentCopy) && /can be wrong/.test(consentCopy) && /Do not type names, phone numbers/.test(consentCopy), 'Consent copy states optional use, the under-18 line, possible inaccuracy and what to avoid');
 
     console.log('[L] Career Advisor page has no launcher');
     await cdp.nav(`${BASE}/assessment.html`);

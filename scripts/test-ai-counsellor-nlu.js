@@ -133,10 +133,17 @@ assert(P('I can study on weekends only').intent === 'course_discovery' && P('I c
 assert(P('does it run on weekends?').intent === 'schedule_question', 'weekend question is a schedule question');
 
 console.log('▶ Phase 05G: a learner stating their own age (minors stay local)');
-assert(P('I am 17 years old').entities.childAge === 17 && P('I am 17 years old').entities.forChild !== true, '"I am 17 years old" → age 17, not a parent');
-assert(P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.childAge === 17 && P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.budget.max === 10000, '"I am 17 and …" → age 17 with the budget intact');
-assert(P('my age is 15').entities.childAge === 15 && P('my age is 15').entities.forChild === true, '"my age is 15" → age 15 on the kids/teen pathway');
-assert(P('im 16, which course?').entities.childAge === 16, '"im 16" → age 16');
+assert(P('I am 17 years old').entities.selfAge === 17 && P('I am 17 years old').entities.forChild !== true && !P('I am 17 years old').entities.childAge, '"I am 17 years old" → own age 17, not a parent, not a child record');
+assert(P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.selfAge === 17 && P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.budget.max === 10000, '"I am 17 and …" → own age 17 with the budget intact');
+assert(P('my age is 15').entities.selfAge === 15 && P('my age is 15').entities.forChild !== true, '"my age is 15" → own age 15, regular recommendations with the under-18 note (not the kids pathway)');
+assert(P('im 16, which course?').entities.selfAge === 16, '"im 16" → own age 16');
+// review pass P2-01/02, P1-04/08: phrasings the first 05G rule missed, and amounts/times it mistook for ages
+[['I am 17, video editing, budget 10000, laptop', 17], ['I am 16 student, graphic design', 16], ["I'm 17 studying commerce", 17], ['i am a 17 year old girl', 17], ['age 16, laptop', 16], ['my age: 15 budget 5000', 15], ['i am sixteen', 16], ['I am only 15', 15], ['I turned 15 last month', 15], ['मेरी उम्र 15 साल है', 15], ['मैं 17 साल का हूँ', 17], ['मैं १५ साल का हूँ', 15], ['main 19 saal ka hoon', 19]].forEach(function (c) { assert(P(c[0]).entities.selfAge === c[1], JSON.stringify(c[0]) + ' → own age ' + c[1]); });
+[['17 years old, want a job', 17], ['fifteen year old', 15], ['my brother is 13, coding', 13], ['मेरा बेटा 12 साल का है, कोडिंग सिखानी है', 12]].forEach(function (c) { var e = P(c[0]).entities; assert((e.childAge === c[1] || e.selfAge === c[1]) && !e.selfAge === (c[1] <= 16 ? true : !e.selfAge), JSON.stringify(c[0]) + ' → stated age ' + c[1] + ' recorded (' + JSON.stringify({ childAge: e.childAge, selfAge: e.selfAge, forChild: e.forChild }) + ')'); });
+['I am 15 days free', 'main 12 baje free hoon', 'budget 15 k', 'I have 10 students', 'after 10th what to do', 'class 12 pass, job chahiye'].forEach(function (s) { var e = P(s).entities; assert(!e.selfAge && !e.childAge && !e.forChild && !e.minorCue, JSON.stringify(s) + ' is not an age or a minor cue (' + JSON.stringify({ selfAge: e.selfAge, childAge: e.childAge, forChild: e.forChild, minorCue: e.minorCue }) + ')'); });
+['i am a school student in 8th', '10th class student', 'class 12', 'I am a minor', 'मैं स्कूल में पढ़ता हूँ'].forEach(function (s) { var e = P(s).entities; assert(e.minorCue === true || e.audience === 'school_student', JSON.stringify(s) + ' is a minor cue'); });
+assert(P('actually it is for me, I am 30, graphic design').entities.forSelf === true && P('actually it is for me, I am 30, graphic design').entities.selfAge === 30, '"for me, I am 30" → forSelf with an adult age');
+assert(P('naukri pakki milegi?').intent === 'placement_question' && P('job guarantee hai kya').intent === 'placement_question' && P('नौकरी पक्की मिलेगी?').intent === 'placement_question', 'job-guarantee phrasings are placement questions (review P2-11)');
 assert(!P('I am 12th pass and want a job').entities.childAge, '"12th pass" is not an age');
 assert(!P('main 15000 tak de sakta hoon').entities.childAge && P('main 15000 tak de sakta hoon').entities.budget.max === 15000, '"main 15000" is a budget, not an age');
 assert(!P('I am 25 and want to switch career').entities.childAge, '"I am 25" is outside the minor range and ignored');

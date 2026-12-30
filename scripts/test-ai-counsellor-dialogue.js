@@ -54,7 +54,7 @@ function courseIds(out) { const ids = []; out.messages.forEach(m => { (m.options
 function types(out) { return out.messages.map(m => m.type); }
 
 async function scenario(s) {
-  const { d, events } = mk(s);
+  const { d, events } = mk(s); global.__currentDialogue = d;
   const started = d.start();
   walk(started.messages[0], s.id, 0);
   userAmounts = new Set(); s.turns.forEach(st => { if (st.say) (String(st.say).match(/\d[\d,]*\.?\d*/g) || []).forEach(m => { const v = Number(m.replace(/,/g, '')); userAmounts.add(v); userAmounts.add(v * 1000); userAmounts.add(v * 100000); }); if (st.qr && st.qr.set) JSON.stringify(st.qr.set).replace(/\d+/g, m => { userAmounts.add(Number(m)); return m; }); });
@@ -64,7 +64,7 @@ async function scenario(s) {
     turnNo++;
     let out;
     if (step.consent !== undefined) d.setConsent(step.consent);
-    try { out = await d.handle(step.qr ? step.qr : step.say); } catch (e) { ok = false; notes.push(`turn ${turnNo} threw ${e.message}`); break; }
+    try { out = await d.handle(step.qr ? step.qr : step.say); if (out.pendingAi) { const extra = await out.pendingAi; if (extra && extra.length) out.messages = out.messages.concat(extra); } } catch (e) { ok = false; notes.push(`turn ${turnNo} threw ${e.message}`); break; }
     out.messages.forEach(m => walk(m, s.id, turnNo));
     const txt = textOf(out), ids = courseIds(out), ty = types(out), ex = step.expect || {};
     const check = (cond, why) => { if (!cond) { ok = false; notes.push(`turn ${turnNo} (${JSON.stringify(step.say || step.qr.label).slice(0, 40)}): ${why}`); } };
@@ -321,6 +321,33 @@ add('R3 consent withdrawn mid-conversation stops external requests', [
 ], { consent: true, explain: () => Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Canva fits because it runs on any laptop.' }) });
 add('R3 payload for an adult carries no child age field', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: () => global.__lastPayload && !('childAge' in global.__lastPayload.prefs) && !('ageBand' in global.__lastPayload.prefs) } }], { consent: true, explain: p => { global.__lastPayload = p; return Promise.resolve({ status: 'local_fallback', reason: 'disabled' }); } });
 
+add('R4 children\'s course asked by name with consent on stays local (review P2-03)', [
+  { consent: true, say: 'young coders fee?', expect: { fn: o => !o.messages.some(m => m.ai) && global.__p203 === undefined } }
+], { explain: p => { global.__p203 = p; return { status: 'ok', provider: 'cloudflare', reply: 'SHOULD NOT APPEAR' }; } });
+add('R4 an adult stating their age is not told "for your child" (review P2-06)', [
+  { say: 'I am 18 and want graphic design on my laptop, budget 12000', expect: { types: ['options'], excludes: ['for your child'], includes: ['age 18'] } }
+]);
+add('R4 a 15-year-old gets regular recommendations with the under-18 note, not the kids pathway (review P2-07)', [
+  { say: 'I am 15 and want graphic design, budget 10000, laptop', expect: { types: ['options'], excludes: ['for your child', 'For children we only show'], includes: ['under 18'], fn: o => !o.messages.some(m => m.type === 'options' && m.options.every(x => /scratch/i.test(x.id))) } }
+]);
+add('R4 "for me" after a child question ends the child pathway (review P2-07)', [
+  { say: 'my son is 12, coding', expect: { fn: o => true } },
+  { say: 'actually it is for me, I am 30, graphic design, laptop, budget 12000', expect: { types: ['options'], excludes: ['For children we only show', 'for your child'] } }
+]);
+add('R4 Hindi parent stating the child\'s age is not asked for it again (review P2-02)', [
+  { say: 'मेरा बेटा 12 साल का है, कोडिंग सिखानी है', expect: { excludes: ['उम्र कितनी'] } }
+]);
+add('R4 the children\'s goal chip is a child cue: nothing goes external afterwards (review P1-04)', [
+  { consent: true, qr: { label: 'For my child', set: { goal: 'learn_for_kids' } }, expect: { fn: o => !o.messages.some(m => m.ai) } },
+  { say: 'which coding course is best?', expect: { fn: o => !o.messages.some(m => m.ai) && global.__chipPayload === undefined } }
+], { explain: p => { global.__chipPayload = p; return { status: 'ok', provider: 'cloudflare', reply: 'SHOULD NOT APPEAR' }; } });
+add('R4 a job-guarantee question is answered, not treated as a goal (review P2-11)', [
+  { say: 'naukri pakki milegi?', expect: { excludes: ['Noted: goal'], fn: o => /placement|guarantee|assistance|no guarantee|नहीं/i.test(o.messages.map(m => m.text || '').join(' ')) } },
+  { say: 'kya certificate sarkari hai? naukri pakki milegi?', expect: { fn: o => { const t = o.messages.map(m => m.text || '').join(' '); return /government|sarkari|सरकारी/i.test(t) && /placement|guarantee|assistance|प्लेसमेंट|गारंटी/i.test(t); } } }
+]);
+add('R4 consent withdrawn while the explanation is in flight drops the reply (review P1-09)', [
+  { consent: true, say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: o => !o.messages.some(m => m.ai) } }
+], { explain: () => { global.__currentDialogue.setConsent(false); return new Promise(res => setTimeout(() => res({ status: 'ok', provider: 'cloudflare', reply: 'LATE REPLY' }), 5)); } });
 for (const s of J) await scenario(s);
   for (const s of S) await scenario(s);
   const total = J.length + S.length;
