@@ -38,8 +38,10 @@ for (const file of htmlFiles) {
   const content = fs.readFileSync(path.join(renderedDir, file), 'utf8');
 
   // Verify includes list accuracy
+  // Current contract: placement-support courses list the tier-A sidebar include from data/placement-support.json;
+  // every other course lists the practical portfolio include (the string the Phase 05D build renders).
   if (course.placementSupport) {
-    if (content.includes('Placement Support &amp; Interviews') || content.includes('Placement Support & Interviews')) {
+    if (content.includes('Placement Assistance &amp; Interview Prep') || content.includes('Placement Assistance & Interview Prep')) {
       placementPass++;
     }
   } else {
@@ -63,29 +65,37 @@ for (const file of htmlFiles) {
   }
 }
 
-console.log(`  ✅ PASS: Placement courses render accurate includes bullet (${placementPass}/28)`);
-console.log(`  ✅ PASS: Non-placement courses render practical portfolio bullet (${nonPlacementPass}/81)`);
+const placementTotal = NS_COURSES.filter(c => c.placementSupport).length;
+const nonPlacementTotal = NS_COURSES.length - placementTotal;
+assert.strictEqual(placementPass, placementTotal, `Every placement-support course must render the placement include (${placementPass}/${placementTotal})`);
+assert.strictEqual(nonPlacementPass, nonPlacementTotal, `Every other course must render the practical portfolio include (${nonPlacementPass}/${nonPlacementTotal})`);
+console.log(`  ✅ PASS: Placement courses render accurate includes bullet (${placementPass}/${placementTotal})`);
+console.log(`  ✅ PASS: Non-placement courses render practical portfolio bullet (${nonPlacementPass}/${nonPlacementTotal})`);
 console.log(`  ✅ PASS: Desktop enroll CTAs pre-filled with exact course parameters (${ctaParamPass}/${htmlFiles.length})`);
 console.log(`  ✅ PASS: Mobile bar CTAs pre-filled with the exact course (demo or enrolment) plus Ask a Counsellor (${mobileCtaPass}/${htmlFiles.length})`);
 
 // 3. Dynamic Modal Lookup Verification
 console.log('\n--- PART 3: Admission Modal Dynamic Resolution Verification ---');
-global.window = { NS_COURSES };
+global.window = { NS_COURSES, location: { pathname: '/courses.html', search: '', href: 'https://novaskills.in/courses.html' } };
+global.sessionStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 const mockElements = {};
 global.document = {
   getElementById: (id) => {
     if (!mockElements[id]) {
-      mockElements[id] = { id, value: '', textContent: '', style: {}, hidden: false, classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => {} }, setAttribute: () => {}, removeAttribute: () => {}, focus: () => {}, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {}, appendChild: () => {} };
+      mockElements[id] = { id, value: '', textContent: '', style: {}, dataset: {}, hidden: false, classList: { add: () => {}, remove: () => {}, contains: () => false, toggle: () => {} }, setAttribute: () => {}, removeAttribute: () => {}, focus: () => {}, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {}, appendChild: () => {} };
     }
     return mockElements[id];
   },
-  body: { classList: { add: () => {}, remove: () => {} }, appendChild: () => {}, style: {} },
+  body: { classList: { add: () => {}, remove: () => {}, contains: () => false }, appendChild: () => {}, style: {}, dataset: {}, getAttribute: () => null, setAttribute: () => {}, removeAttribute: () => {} },
+  activeElement: null,
   createElement: () => ({ style: {}, appendChild: () => {} }),
   addEventListener: () => {}
 };
 global.requestAnimationFrame = (fn) => fn();
 global.injectEnrollmentModalHTML = () => {};
 global.populateEnrollCourseSelect = () => {}; // select population is DOM work outside this resolution check
+global.clearAllFieldErrors = () => {}; // field-error reset is DOM work outside this resolution check
+global.setEnrollModalState = () => {}; // modal state toggling is DOM work outside this resolution check
 global.COURSE_CATALOG_METADATA = {};
 
 const compCode = fs.readFileSync(path.join(ROOT_DIR, 'components.js'), 'utf8');
@@ -94,13 +104,15 @@ const aliasStart = compCode.indexOf('const COURSE_ID_ALIASES');
 eval(compCode.substring(aliasStart, compCode.indexOf('};', aliasStart) + 2).replace('const COURSE_ID_ALIASES', 'global.COURSE_ID_ALIASES')); // const inside eval stays eval-scoped
 eval(compCode.substring(compCode.indexOf('function openEnrollmentModal'), compCode.indexOf('window.openEnrollmentModal = openEnrollmentModal;')));
 
-const sampleCourses = [
-  { id: 'digital-marketing-pro', name: 'Advanced Digital Marketing Professional', expectedPrice: '₹11,999', expectedDuration: '3 Months' },
-  { id: 'dm-mastery', name: 'AI Digital Marketing Master', expectedPrice: '₹31,499', expectedDuration: '6 Months' },
-  { id: 'blender-cert', name: 'Blender', expectedPrice: '₹4,999', expectedDuration: '1 Month' },
-  { id: 'microsoft-excel', name: 'Microsoft Excel', expectedPrice: '₹3,999', expectedDuration: '1 Month' },
-  { id: 'python-developer', name: 'Python Developer Professional', expectedPrice: '₹14,999', expectedDuration: '3 Months' }
-];
+// Expectations derive from the canonical runtime data (the same NS_COURSES the modal resolves against), so a price or
+// duration change in data/courses.json is covered without hard-coded values: the modal must show the current fee.
+const sampleCourses = ['ecommerce-growth-marketing-specialist', 'dm-mastery', 'blender-cert', 'microsoft-excel', 'python-developer'].map((id) => {
+  const c = NS_COURSES.find((x) => x.id === id);
+  assert(c, `Canonical course ${id} must exist for the modal resolution check`);
+  const fee = Number(c.price || c.fee);
+  assert(Number.isFinite(fee) && fee > 0, `Canonical fee for ${id} must be a positive number`);
+  return { id, name: c.name, expectedPrice: '₹' + fee.toLocaleString('en-IN'), expectedDuration: String(c.duration) };
+});
 
 for (const sc of sampleCourses) {
   openEnrollmentModal(sc.name);
@@ -245,8 +257,9 @@ async function runBrowserTests() {
     await cdp.evaluate('document.querySelector(".quick-track-btn[data-track=\'placement\']").click()');
     await new Promise(r => setTimeout(r, 400));
     const placementFilteredCount = await cdp.evaluate('document.querySelectorAll(".course-card").length');
-    assert.strictEqual(placementFilteredCount, 28, `Placement tab must show exactly 28 courses with placement support (found ${placementFilteredCount})`);
-    console.log(`  ✅ PASS: "Placement Support" tab filters to exactly 28 placement courses`);
+    const placementExpected = NS_COURSES.filter(c => c.placementSupport).length;
+    assert.strictEqual(placementFilteredCount, placementExpected, `Placement tab must show exactly the ${placementExpected} courses with placement support (found ${placementFilteredCount})`);
+    console.log(`  ✅ PASS: "Placement Support" tab filters to exactly ${placementExpected} placement courses`);
 
     // Click "All Programs (109)" Tab
     await cdp.evaluate('document.querySelector(".quick-track-btn[data-track=\'all\']").click()');
@@ -257,7 +270,8 @@ async function runBrowserTests() {
 
     // Test Enroll Now modal opening from card
     console.log('Testing Enroll Now CTA click from catalog card...');
-    await cdp.evaluate('document.querySelector(".course-card .btn-primary").click()');
+    // Phase 05B cards: the primary button is "View Course Details"; the enrolment CTA is the outline button that calls openEnrollmentModal.
+    await cdp.evaluate('document.querySelector(".course-card .btn-outline[onclick*=\'openEnrollmentModal\']").click()');
     await new Promise(r => setTimeout(r, 500));
     const modalIsOpen = await cdp.evaluate('!document.getElementById("course-enrollment-modal")?.hidden && document.getElementById("course-enrollment-modal")?.classList.contains("open")');
     assert.strictEqual(modalIsOpen, true, 'Enrollment modal must be open and visible');
@@ -272,13 +286,16 @@ async function runBrowserTests() {
     await new Promise(r => setTimeout(r, 400));
 
     // Test 2: Mobile 390px Viewport on /course-detail.html?id=digital-marketing-pro
-    console.log('\nTesting Mobile 390px on course-detail (digital-marketing-pro)...');
+    const mobileCourse = NS_COURSES.find(c => c.id === 'ecommerce-growth-marketing-specialist');
+    assert(mobileCourse, 'Canonical course ecommerce-growth-marketing-specialist must exist');
+    const mobileExpectedFee = '₹' + Number(mobileCourse.price || mobileCourse.fee).toLocaleString('en-IN');
+    console.log('\nTesting Mobile 390px on course-detail (digital-marketing-pro → ecommerce-growth-marketing-specialist alias)...');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
     await cdp.send('Page.navigate', { url: `http://localhost:${port}/course-detail.html?id=digital-marketing-pro` });
     await new Promise(r => setTimeout(r, 1500));
 
     const mobilePriceText = await cdp.evaluate('document.getElementById("mobile-price")?.textContent.trim()');
-    assert.strictEqual(mobilePriceText, '₹11,999', `Mobile price must be ₹11,999 (got "${mobilePriceText}")`);
+    assert.strictEqual(mobilePriceText, mobileExpectedFee, `Mobile price must be the canonical fee ${mobileExpectedFee} (got "${mobilePriceText}")`);
     console.log(`  ✅ PASS: Mobile sticky price shows approved fee: "${mobilePriceText}"`);
 
     // Click the mobile bar's primary button: demo-eligible courses open the demo modal, the others the enrolment modal (Phase 05D)
@@ -289,16 +306,19 @@ async function runBrowserTests() {
     if (mobileCta === 'demo') {
       const demoOpen = await cdp.evaluate('(function(){var f=document.getElementById("demo-booking-form"); var m=f && f.closest("[class*=modal]"); return !!(m && !m.hidden && getComputedStyle(m).display!=="none");})()');
       assert.strictEqual(demoOpen, true, 'Mobile bar demo button opens the free demo modal');
-      const demoCourse = await cdp.evaluate('(function(){var f=document.getElementById("demo-booking-form"); var m=f.closest("[class*=modal]"); return m.textContent.includes("Advanced Digital Marketing Professional") || Array.from(m.querySelectorAll("select")).some(function(s){return s.value==="digital-marketing-pro";});})()');
-      assert.strictEqual(demoCourse, true, 'Demo modal is preselected for the course');
+      // Preselection contract: the hidden course id the lead submission sends must be the canonical course (text matching
+      // on the modal body was brittle: the context pill renders after the select is populated).
+      const demoCourse = await cdp.evaluate(`(function(){var id=(document.getElementById("demo-course-id")||{}).value; var sel=document.getElementById("demo-course-select"); var opt=sel&&sel.options[sel.selectedIndex]; return id===${JSON.stringify(mobileCourse.id)} || !!(opt&&opt.dataset&&opt.dataset.id===${JSON.stringify(mobileCourse.id)});})()`);
+      const demoDebug = await cdp.evaluate('(function(){var m=document.getElementById("demo-booking-form").closest("[class*=modal]"); return JSON.stringify({courseId: (document.getElementById("demo-course-id")||{}).value, text: m.textContent.replace(/\\s+/g," ").slice(0,160)});})()');
+      assert.strictEqual(demoCourse, true, `Demo modal is preselected for the course (got ${demoDebug})`);
       console.log('  ✅ PASS: Mobile bar "Request Free Demo" opens the demo modal preselected for the course');
     } else {
       const mobileModalOpen = await cdp.evaluate('!document.getElementById("course-enrollment-modal")?.hidden');
       assert.strictEqual(mobileModalOpen, true, 'Mobile bar enrol button opens enrollment modal');
       const mobileModalCourse = await cdp.evaluate('document.getElementById("card-course-name")?.textContent.trim()');
       const mobileModalFee = await cdp.evaluate('document.getElementById("card-fee")?.textContent.trim()');
-      assert.strictEqual(mobileModalCourse, 'Advanced Digital Marketing Professional', 'Mobile modal course name matches');
-      assert.strictEqual(mobileModalFee, '₹11,999', 'Mobile modal fee matches ₹11,999');
+      assert.strictEqual(mobileModalCourse, mobileCourse.name, 'Mobile modal course name matches the canonical course');
+      assert.strictEqual(mobileModalFee, mobileExpectedFee, `Mobile modal fee matches the canonical fee ${mobileExpectedFee}`);
       console.log(`  ✅ PASS: Mobile bar "Enroll Now" opens modal pre-filled with "${mobileModalCourse}" and fee "${mobileModalFee}"`);
     }
 
