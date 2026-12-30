@@ -5144,6 +5144,30 @@ input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
   }
 }
 
+/* Tight desktop band (1025-1140px): the full nav plus helpline text overflowed the
+   container by 40-90px (NEW-P04-01). Keep the helpline as an icon-only control here;
+   its accessible name comes from the title attribute. */
+@media (min-width: 1025px) and (max-width: 1140px) {
+  .nav-phone {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    padding: 10px !important;
+    gap: 0 !important;
+  }
+  .nav-phone svg {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 0 !important;
+  }
+  .nav-link {
+    padding: 0 6px !important;
+    font-size: 0.8125rem !important;
+  }
+  .nav-links {
+    gap: 2px !important;
+  }
+}
+
 /* Responsive Hero Visual Adjustments */
 @media (max-width: 1200px) {
   .hero-card-stack {
