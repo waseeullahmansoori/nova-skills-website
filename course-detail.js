@@ -598,10 +598,16 @@ function bindCourseCtas(course) {
     };
   }
 
+  // Phase 05D renders the bar's primary button as "Request Free Demo" (data-bar-cta="demo") on demo-eligible courses and
+  // "Enroll Now" (data-bar-cta="enroll") elsewhere. Bind by that contract: the old unconditional enrolment binding sent
+  // demo requests from the mobile bar into the enrolment modal (NEW-P05F-01).
   const mobileEnrollBtn = document.querySelector('#sticky-mobile-bar .btn-primary');
   if (mobileEnrollBtn) {
+    const barCta = mobileEnrollBtn.getAttribute('data-bar-cta');
     mobileEnrollBtn.onclick = () => {
-      if (typeof openEnrollmentModal === 'function') {
+      if (barCta === 'demo' && typeof openDemoModal === 'function') {
+        openDemoModal({ courseId: course.id, courseName: course.name, academyName: course.academy, sourceCta: 'mobile_bar_demo' });
+      } else if (typeof openEnrollmentModal === 'function') {
         openEnrollmentModal(course.name, course.academy, course.duration, safeFee, course.id);
       } else if (typeof openConsultationPopup === 'function') {
         openConsultationPopup(course.name);
