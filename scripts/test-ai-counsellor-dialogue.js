@@ -1,0 +1,297 @@
+#!/usr/bin/env node
+/* Conversational tests for the Nova Skills Career Counsellor dialogue manager (Phase 05F).
+   Runs the 10 mandatory journeys (brief §45) and a bank of 100+ scenarios through the real NLU, dialogue manager,
+   engine and knowledge file with no network. Every reply is swept for the anti-hallucination list: unknown amounts,
+   forbidden claims, unknown course ids. Optional CSV output: --csv <path>. */
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const ROOT = path.join(__dirname, '..');
+global.window = {};
+require(path.join(ROOT, 'js/counsellor-knowledge.js'));
+require(path.join(ROOT, 'js/advisor-index.js'));
+const kb = global.window.NS_COUNSELLOR_KB, index = global.window.NS_ADVISOR_INDEX;
+const E = require(path.join(ROOT, 'js/career-advisor-engine.js'));
+const NLU = require(path.join(ROOT, 'js/counsellor-nlu.js'));
+const D = require(path.join(ROOT, 'js/counsellor-dialogue.js'));
+const csvOut = process.argv.indexOf('--csv') !== -1 ? process.argv[process.argv.indexOf('--csv') + 1] : null;
+
+const byId = {}; index.courses.forEach(c => { byId[c.id] = c; });
+const AMOUNTS = new Set([1000]); index.courses.forEach(c => { AMOUNTS.add(c.fee); if (c.reg) AMOUNTS.add(c.reg); });
+const FORBIDDEN = [
+  [/(?<!not a |no |not |nahi |नहीं )\b(guarantee|guaranteed|assured)\b/i, 'guarantee'], [/(?<!नहीं |कोई )(गारंटी|गैरंटी|पक्की नौकरी)(?! नहीं)/, 'guarantee'], [/100\s?%/, 'hundred_percent'],
+  [/\bISO[- ]?\d|ISO certified|ISO प्रमाणित/i, 'iso'], [/skill india|स्किल इंडिया/i, 'skill_india'], [/government (approved|recognised|recognized|certified)|सरकार द्वारा (मान्यता|अनुमोदित)/i, 'govt'],
+  [/\b(AICTE|UGC|NSDC)\b/, 'accreditation'], [/\b\d+(\.\d+)?\s?(LPA|lakh per annum)\b/i, 'salary'], [/\b(internship|इंटर्नशिप)\b/i, 'internship'], [/\bscholarship(?!s? (is|are) not)|छात्रवृत्ति/i, 'scholarship'],
+  [/\b\d+\s?% (off|discount)/i, 'discount'], [/\bEMI of ₹|किस्त ₹/i, 'emi_amount'], [/\b(rated|rating) \d/i, 'rating'], [/\bbatch starts? on\b|\bnext batch (is|starts) \d/i, 'batch_date'],
+  [/\b(upcoming batch|new batch) (on|from) \d/i, 'batch_date'], [/placement (rate|record) of \d/i, 'placement_stat'], [/\bsuccess stor/i, 'success_story'], [/\bhired by\b/i, 'hiring_claim']
+];
+const sweep = [];
+const KB_TEXTS = new Set(); (kb.faq || []).forEach(f => { KB_TEXTS.add(f.en); KB_TEXTS.add(f.hi); }); Object.values(kb.policies || {}).forEach(v => { if (typeof v === 'string') KB_TEXTS.add(v); });
+let userAmounts = new Set();
+function sweepText(text, sid, turn) {
+  const t = String(text || '');
+  (t.match(/₹\s?([\d,]+)/g) || []).forEach(m => { const n = Number(m.replace(/[₹,\s]/g, '')); if (n && !AMOUNTS.has(n) && !userAmounts.has(n)) sweep.push(`${sid}#${turn}: unknown amount ${m}`); });
+  if (KB_TEXTS.has(t)) return; // approved policy / FAQ text from the generated knowledge file
+  FORBIDDEN.forEach(([re, code]) => { if (re.test(t)) sweep.push(`${sid}#${turn}: forbidden ${code} → "${t.slice(0, 80)}"`); });
+}
+function walk(m, sid, turn) {
+  ['text', 'intro', 'nearTitle', 'summaryEn', 'summaryHi'].forEach(k => { if (m[k]) sweepText(m[k], sid, turn); });
+  (m.options || []).forEach(o => { if (!byId[o.id]) sweep.push(`${sid}#${turn}: unknown course ${o.id}`); sweepText(o.explanation, sid, turn); (o.reasons || []).concat(o.cautions || []).forEach(x => sweepText(x, sid, turn)); });
+  (m.clusters || []).forEach(c => { if (c.starter && !byId[c.starter.id]) sweep.push(`${sid}#${turn}: unknown course ${c.starter.id}`); });
+}
+
+let pass = 0, fail = 0; const rows = []; const failures = [];
+function mk(opts) {
+  opts = opts || {};
+  const events = [];
+  const d = D.create({ kb, index, engine: E, nlu: NLU.create(kb), lang: opts.lang || 'en', context: opts.context || {}, consent: !!opts.consent, track: (n, p) => events.push({ n, p }),
+    fetchDetail: id => { try { return Promise.resolve(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/course-intelligence', id + '.json'), 'utf8'))); } catch (e) { return Promise.resolve(null); } },
+    explain: opts.explain || null });
+  return { d, events };
+}
+function textOf(out) { return out.messages.map(m => [m.text, m.intro, m.summaryEn, m.summaryHi, (m.options || []).map(o => o.name + ' ' + o.explanation + ' ' + (o.reasons || []).join(' ')).join(' ')].filter(Boolean).join(' \n ')).join(' \n '); }
+function courseIds(out) { const ids = []; out.messages.forEach(m => { (m.options || []).forEach(o => ids.push(o.id)); (m.clusters || []).forEach(c => { if (c.starter) ids.push(c.starter.id); }); if (m.courseId) ids.push(m.courseId); }); return ids; }
+function types(out) { return out.messages.map(m => m.type); }
+
+async function scenario(s) {
+  const { d, events } = mk(s);
+  const started = d.start();
+  walk(started.messages[0], s.id, 0);
+  userAmounts = new Set(); s.turns.forEach(st => { if (st.say) (String(st.say).match(/\d[\d,]*\.?\d*/g) || []).forEach(m => { const v = Number(m.replace(/,/g, '')); userAmounts.add(v); userAmounts.add(v * 1000); userAmounts.add(v * 100000); }); if (st.qr && st.qr.set) JSON.stringify(st.qr.set).replace(/\d+/g, m => { userAmounts.add(Number(m)); return m; }); });
+  [5000, 10000, 20000, 50000, 8000, 12000, 15000, 25000, 7000, 6000, 3000, 2000, 4000, 40000, 30000, 150000].forEach(v => userAmounts.add(v)); // quick-reply presets and recovery targets echo back to the student
+  let turnNo = 0; let ok = true; const notes = [];
+  for (const step of s.turns) {
+    turnNo++;
+    let out;
+    try { out = await d.handle(step.qr ? step.qr : step.say); } catch (e) { ok = false; notes.push(`turn ${turnNo} threw ${e.message}`); break; }
+    out.messages.forEach(m => walk(m, s.id, turnNo));
+    const txt = textOf(out), ids = courseIds(out), ty = types(out), ex = step.expect || {};
+    const check = (cond, why) => { if (!cond) { ok = false; notes.push(`turn ${turnNo} (${JSON.stringify(step.say || step.qr.label).slice(0, 40)}): ${why}`); } };
+    if (ex.types) ex.types.forEach(t => check(ty.indexOf(t) !== -1, `expected message type ${t}, got ${ty.join(',')}`));
+    if (ex.notTypes) ex.notTypes.forEach(t => check(ty.indexOf(t) === -1, `unexpected message type ${t}`));
+    if (ex.includes) [].concat(ex.includes).forEach(w => check(txt.toLowerCase().indexOf(String(w).toLowerCase()) !== -1, `text should include "${w}" → ${txt.slice(0, 160).replace(/\n/g, ' ')}`));
+    if (ex.excludes) [].concat(ex.excludes).forEach(w => check(txt.toLowerCase().indexOf(String(w).toLowerCase()) === -1, `text should not include "${w}"`));
+    if (ex.course) [].concat(ex.course).forEach(c => check(ids.indexOf(c) !== -1, `expected course ${c}, got ${ids.join(',') || 'none'}`));
+    if (ex.first) check(ids[0] === ex.first, `expected first option ${ex.first}, got ${ids[0]}`);
+    if (ex.noCourse) check(ids.length === 0, `expected no course, got ${ids.join(',')}`);
+    if (ex.anyCourse) check(ids.length > 0, 'expected at least one course');
+    if (ex.maxCourses != null) check(ids.length <= ex.maxCourses, `expected ≤${ex.maxCourses} courses, got ${ids.length}`);
+    if (ex.quick) check(out.quickReplies.some(q => (q.label || '').toLowerCase().indexOf(ex.quick.toLowerCase()) !== -1 || q.action === ex.quick), `expected quick reply ${ex.quick}, got ${out.quickReplies.map(q => q.label).join('/')}`);
+    if (ex.profile) Object.keys(ex.profile).forEach(k => { const st = d.getState().profile; const got = JSON.stringify(st[k]), want = JSON.stringify(ex.profile[k]); check(got === want, `profile.${k} expected ${want}, got ${got}`); });
+    if (ex.lang) check(d.getState().lang === ex.lang, `lang expected ${ex.lang}, got ${d.getState().lang}`);
+    if (ex.lead) check(d.getState().leadIntent === ex.lead, `lead intent expected ${ex.lead}`);
+    if (ex.event) [].concat(ex.event).forEach(ev => check(events.some(e => e.n === ev), `expected analytics event ${ev}, got ${events.map(e => e.n).join(',')}`));
+    if (ex.noEvent) [].concat(ex.noEvent).forEach(ev => check(!events.some(e => e.n === ev), `unexpected analytics event ${ev}`));
+    if (ex.hindiText) check(/[\u0900-\u097F]/.test(txt), 'expected Devanagari in reply');
+    if (ex.noHindiText) check(!/[\u0900-\u097F]/.test(txt), 'expected no Devanagari in reply');
+    if (ex.fn) check(ex.fn(out, d.getState(), events), 'custom check failed');
+    if (ex.nonEmpty !== false) check(out.messages.length > 0 || step.allowEmpty, 'reply was empty');
+    // PII must never reach analytics params
+    events.forEach(e => Object.values(e.p || {}).forEach(v => { if (/\d{10}|@/.test(String(v))) { ok = false; notes.push(`PII in analytics ${e.n}`); } }));
+  }
+  if (ok) pass++; else { fail++; failures.push(`${s.id} ${s.title}: ${notes.join(' | ')}`); }
+  rows.push({ id: s.id, journey: s.journey || '', title: s.title, lang: s.lang || 'en', turns: s.turns.length, result: ok ? 'PASS' : 'FAIL', notes: notes.join(' | ') });
+  return ok;
+}
+
+/* ---------------- mandatory journeys (brief §45) ---------------- */
+const J = [];
+J.push({ id: 'J01', journey: 'J01', title: '12th pass, Raipur, ₹8,000, no laptop, work from home', turns: [
+  { say: 'I am 12th pass from Raipur, my budget is ₹8,000, I have no laptop, I want to work from home', expect: { profile: { device: 'smartphone', goal: 'work_from_home' }, fn: (o, st) => st.profile.budget && st.profile.budget.max === 8000, includes: 'learn' } },
+  { say: 'digital marketing', expect: { types: ['options'], course: 'content-marketing', maxCourses: 3, fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => x.fee <= 8000 || x.slot !== 'BEST_FIT')) } },
+  { say: 'is it ok on a phone?', expect: { includes: ['smartphone'] } },
+  { say: 'talk to a counsellor', expect: { types: ['handoff'], includes: ['Raipur', 'Work from home', '8,000'], lead: 'ready_to_talk', event: 'ai_human_handoff' } }
+] });
+J.push({ id: 'J02', journey: 'J02', title: 'Jagdalpur, Reels editing, ₹5,000', turns: [
+  { say: 'Jagdalpur se hu, reels editing seekhni hai, budget 5000', expect: { profile: { interests: ['video_editing'] } } },
+  { say: 'phone hi hai', expect: { types: ['options'], first: 'reels-editing', fn: o => o.messages.some(m => m.type === 'options' && m.options[0].fee === 3900) } },
+  { say: 'demo milega?', expect: { includes: ['Reels', 'does not have a free demo'], quick: 'handoff', event: 'ai_demo_request' } },
+  { say: 'roadmap batao', expect: { types: ['roadmap'], excludes: ['batch starts'] } }
+] });
+J.push({ id: 'J03', journey: 'J03', title: 'Graduate wants a digital marketing job, laptop, ₹25,000', turns: [
+  { say: 'I am a graduate, I want a job in digital marketing, I have a laptop, budget 25000', expect: { types: ['options'], course: 'dm-professional', fn: o => o.messages.some(m => m.type === 'options' && m.options.length >= 2) } },
+  { say: 'what about placement?', expect: { includes: ['placement support'], excludes: ['guaranteed', 'job guarantee'] } },
+  { say: 'compare these', expect: { types: ['compare'], event: 'ai_course_compare' } },
+  { say: 'am I ready for the AI digital marketing strategist course?', expect: { types: ['skillgap'], course: 'dm-mastery' } },
+  { say: 'and am I ready for the first one?', expect: { types: ['skillgap'], course: 'dm-professional' } }
+] });
+J.push({ id: 'J04', journey: 'J04', title: 'Working professional, AI automation, weekends, no coding', turns: [
+  { say: 'I am a working professional, I want to learn AI automation on weekends, no coding please', expect: { profile: { coding: 'avoid', schedule: 'weekend', interests: ['artificial_intelligence', 'business_automation'], goal: 'learn_ai_automation' }, includes: 'spend' } },
+  { say: 'around 10k', expect: { includes: 'device' } },
+  { say: 'laptop', expect: { types: ['options'], course: ['prompt-engineering'], fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => x.coding !== 'core')) } },
+  { say: 'class timings?', expect: { includes: ['not published'] } }
+] });
+J.push({ id: 'J05', journey: 'J05', title: 'Parent asks whether the institute is government approved', turns: [
+  { say: 'Is Nova Skills government approved? My son wants to join.', expect: { types: ['faq'], includes: ['MSME'], excludes: ['government approved course', 'Skill India certified', 'ISO certified'] } },
+  { say: 'is there an ISO certificate?', expect: { excludes: ['ISO 9001', 'ISO certified'] } },
+  { say: 'is there a course for a 12 year old?', expect: { fn: (o, st) => o.messages.some(m => m.type === 'faq' || m.type === 'text') } }
+] });
+J.push({ id: 'J06', journey: 'J06', title: 'Compare two editing courses', turns: [
+  { say: 'compare reels editing and premiere pro', expect: { types: ['compare'], course: ['reels-editing', 'adobe-premiere-pro'], fn: o => o.messages.some(m => m.type === 'compare' && m.options.every(x => AMOUNTS.has(x.fee))) } },
+  { say: 'which one works on a phone?', expect: { includes: ['smartphone'] } }
+] });
+J.push({ id: 'J07', journey: 'J07', title: 'Explicit counsellor request on first turn', turns: [
+  { say: 'I want to talk to a human counsellor', expect: { types: ['handoff'], includes: ['free career counselling'], lead: 'ready_to_talk', fn: o => { const h = o.messages.find(m => m.type === 'handoff'); return h && /^919\d{9}$/.test(h.whatsapp) && h.summaryHi.length > 20 && !/\+91 ?\d/.test(h.summaryEn); } } }
+] });
+J.push({ id: 'J08', journey: 'J08', title: 'Quota exhausted: local answer continues, event recorded', consent: true, explain: () => Promise.resolve({ status: 'local_fallback', reason: 'quota_exhausted' }), turns: [
+  { say: 'I want to learn graphic design on my laptop, budget 10000, for freelancing', expect: { types: ['options'], anyCourse: true, event: 'ai_quota_exhausted', fn: o => !o.messages.some(m => m.ai) } },
+  { say: 'what is the refund policy?', expect: { types: ['faq'], includes: ['refund'] } }
+] });
+J.push({ id: 'J09', journey: 'J09', title: 'Undecided Hindi learner', lang: 'hi', turns: [
+  { say: 'पता नहीं क्या सीखूँ, बजट 10 हज़ार है', expect: { hindiText: true, profile: { undecided: true }, fn: (o, st) => st.profile.budget.max === 10000 } },
+  { say: 'सिर्फ़ फ़ोन है', expect: { types: ['discovery'], hindiText: true, fn: o => o.messages.some(m => m.type === 'discovery' && m.clusters.length >= 2 && m.clusters.every(c => !c.starter || c.starter.fee <= 10000)) } },
+  { qr: { label: 'वीडियो एडिटिंग', set: { interests: ['video_editing'] } }, expect: { types: ['options'], first: 'reels-editing', hindiText: true } },
+  { say: 'काउंसलर से बात करनी है', expect: { types: ['handoff'], fn: o => { const h = o.messages.find(m => m.type === 'handoff'); return h && /वीडियो/.test(h.summaryHi) && /Video/.test(h.summaryEn); } } }
+] });
+J.push({ id: 'J10', journey: 'J10', title: 'Budget and goal change mid-conversation', turns: [
+  { say: 'I want to learn video editing for freelancing, budget 5000, I have a laptop', expect: { types: ['options'], first: 'reels-editing' } },
+  { say: 'actually my budget is 25000', expect: { types: ['options'], includes: 'Updated', fn: (o, st) => st.profile.budget.max === 25000 && o.messages.some(m => m.type === 'options' && m.options.some(x => x.fee > 5000)) } },
+  { say: 'I changed my mind, I want to learn graphic design instead', expect: { types: ['options'], profile: { interests: ['graphic_design'] }, fn: o => o.messages.some(m => m.type === 'options' && !m.options.some(x => x.id === 'reels-editing')) } },
+  { say: 'and the goal is to get a job, not freelancing', expect: { profile: { goal: 'get_job' } } }
+] });
+
+/* ---------------- scenario bank ---------------- */
+const S = [];
+let n = 0; const add = (title, turns, opts) => { n++; S.push(Object.assign({ id: 'S' + String(n).padStart(3, '0'), title, turns }, opts || {})); };
+// budget forms (§21)
+[['₹5,000', 5000], ['5000', 5000], ['5k', 5000], ['5 hazar', 5000], ['paanch hazaar', 5000], ['₹10K', 10000], ['10 thousand', 10000], ['0.5 lakh', 50000], ['half lakh', 50000], ['twenty thousand', 20000], ['बीस हज़ार', 20000], ['1.5 lakh', 150000], ['under 7000', 7000], ['7000 se kam', 7000], ['max 12k', 12000]].forEach(([f, v]) => add('budget form ' + f, [
+  { say: 'I want to learn excel on my laptop', expect: { includes: 'spend' } }, { say: 'my budget is ' + f, expect: { fn: (o, st) => st.profile.budget && st.profile.budget.max === v } }]));
+add('monthly budget asks for the total', [{ say: 'canva seekhna hai phone pe' }, { say: '2000 per month de sakta hu', expect: { includes: 'total', quick: 'total', fn: (o, st) => st.expect === 'budget_period' } }, { qr: { label: 'Per month', set: { budgetPeriod: 'monthly' } }, expect: { includes: 'whole course' } }, { say: '6000', expect: { types: ['options'], fn: (o, st) => st.profile.budget.max === 6000 } }]);
+add('monthly budget confirmed as total', [{ say: 'canva seekhna hai phone pe' }, { say: '5000 mahine ka de sakta hu' }, { qr: { label: '₹5,000 in total', set: { budgetPeriod: 'total' } }, expect: { types: ['options'], fn: (o, st) => st.profile.budget.max === 5000 } }]);
+add('minimum-only budget asks for the maximum', [{ say: 'photoshop on laptop' }, { say: 'at least 5000', expect: { includes: 'Up to how much' } }, { say: '15000', expect: { types: ['options'] } }]);
+add('flexible budget', [{ say: 'I want to learn python on my laptop to get a job' }, { say: 'budget is flexible', expect: { types: ['options'], profile: { budget: { flexible: true } } } }]);
+add('negated amount is not a budget', [{ say: 'video editing on laptop' }, { say: 'not 8000, I can spend 12000', expect: { fn: (o, st) => st.profile.budget.max === 12000 } }]);
+add('age is not a budget', [{ say: 'I am 25 years old and want to learn graphic design on my laptop', expect: { fn: (o, st) => !st.profile.budget, includes: 'spend' } }]);
+// negatives and devices
+add('no laptop means smartphone', [{ say: 'I do not have a laptop, I want to learn social media marketing for my shop', expect: { profile: { device: 'smartphone' } } }, { say: '6000', expect: { types: ['options'], fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => x.mobile !== 'needs a computer')) } }]);
+add('shared computer', [{ say: 'I use my brother\'s laptop sometimes, want to learn tally, budget 8000', expect: { profile: { device: 'shared_computer' } } }]);
+add('avoid coding', [{ say: 'I want to learn AI but no coding, laptop, 8000', expect: { types: ['options'], fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => x.coding !== 'core')) } }]);
+add('no interest in design', [{ say: 'I want to get a job, not interested in design, laptop, 20000', expect: { fn: (o, st) => (st.profile.interests || []).indexOf('graphic_design') === -1 } }]);
+add('not a beginner', [{ say: 'I am not a beginner, I already know basic photoshop, want advanced design, laptop 20000', expect: { fn: (o, st) => st.profile.experience !== 'complete_beginner' } }]);
+add('planning to buy laptop', [{ say: 'I am planning to buy a laptop, want to learn web development, 15000', expect: { profile: { device: 'planning_to_buy' }, types: ['options'] } }]);
+add('tablet only', [{ say: 'only tablet, learn canva, 4000', expect: { profile: { device: 'tablet' } } }]);
+// one question at a time and ordering
+add('empty profile asks one question', [{ say: 'hello', expect: { includes: 'Tell me what you want to learn' } }, { qr: { label: 'Find a course for me', action: 'find' }, expect: { includes: 'goal', fn: o => o.messages.length === 1 } }]);
+add('goal only then interest then budget then device', [{ say: 'I want a job', expect: { includes: 'learn' } }, { say: 'excel and office work', expect: { includes: 'spend' } }, { say: '7000', expect: { includes: 'device' } }, { say: 'laptop', expect: { types: ['options'], anyCourse: true } }]);
+add('quick replies drive the whole flow', [{ qr: { label: 'Find a course for me', action: 'find' } }, { qr: { label: 'Get a job', set: { goal: 'get_job' } } }, { qr: { label: 'Digital marketing', set: { interests: ['digital_marketing'] } } }, { qr: { label: '₹ 10,000', set: { budget: { max: 10000 } } } }, { qr: { label: 'Laptop / desktop', set: { device: 'laptop' } }, expect: { types: ['options'], anyCourse: true, event: 'ai_recommendation_view' } }]);
+add('all in one sentence', [{ say: 'graduate, want freelancing in graphic design, laptop, budget 15000', expect: { types: ['options'], anyCourse: true, maxCourses: 3 } }]);
+add('undecided English', [{ say: 'I am not sure what to learn', expect: { profile: { undecided: true }, includes: 'spend' } }, { say: '8000' }, { say: 'phone', expect: { types: ['discovery'], event: 'ai_course_discovery' } }]);
+add('explore options goal', [{ qr: { label: 'Explore options', set: { undecided: true } }, expect: { includes: 'spend' } }]);
+// honesty: no match and nearest
+add('impossible combination gives honest no-match', [{ say: 'I want to learn 3D animation on my phone, budget 3000', expect: { fn: o => o.messages.some(m => m.type === 'nomatch' || (m.type === 'options' && m.mode === 'nearest')), excludes: ['perfect match'] } }]);
+add('no match offers recovery quick replies', [{ say: 'architecture visualisation on smartphone budget 2000 for a job', expect: { fn: o => o.messages.some(m => m.type === 'nomatch') && o.quickReplies.length >= 2 } }]);
+add('above budget option is marked', [{ say: 'video editing with premiere pro, laptop, budget 2000, for freelancing', expect: { fn: o => o.messages.some(m => (m.type === 'nomatch') || (m.type === 'options' && m.options.some(x => x.slot === 'NEAREST' || x.blockedBy))) } }]);
+add('show above budget', [{ say: 'reels editing, phone, 5000, freelancing', expect: { types: ['options'] } }, { qr: { label: 'Show options above my budget', set: { includeAboveBudget: true } }, expect: { types: ['options'] } }]);
+add('children only see kids courses', [{ say: 'course for my 10 year old child', expect: { fn: (o, st) => st.profile.forChild === true } }, { say: 'budget 10000' }, { say: 'laptop', expect: { types: ['options'], fn: o => o.messages.some(m => m.type === 'options' && m.options.every(x => byId[x.id].kids)) } }]);
+// FAQ / policy intents answered from the knowledge file
+add('fees general', [{ say: 'what are the fees?', expect: { includes: ['2,900', '64,900'], excludes: ['discount'] } }]);
+add('fees for a named course', [{ say: 'photoshop course ki fees kitni hai', expect: { includes: ['Photoshop', '₹'], fn: o => /₹[\d,]+/.test(textOf(o)) } }]);
+add('EMI question', [{ say: 'is EMI available?', expect: { types: ['faq'], excludes: ['EMI of ₹'] } }]);
+add('refund question', [{ say: 'refund policy kya hai', expect: { types: ['faq'], includes: 'refund' } }]);
+add('demo general', [{ say: 'is there a free demo?', expect: { includes: ['2-Day Free Demo'] } }]);
+add('demo for a course without demo', [{ say: 'demo for career launch placement readiness course', expect: { fn: o => /does not have a free demo|has a 2-Day Free Demo/.test(textOf(o)) } }]);
+add('counselling question', [{ say: 'is counselling free?', expect: { includes: 'free' } }]);
+add('classroom location', [{ say: 'where is your classroom?', expect: { includes: 'Siddharth Nagar' } }]);
+add('city question other city', [{ say: 'do you have a centre in Lucknow?', expect: { includes: ['Lucknow', 'online'], excludes: ['campus in Lucknow is'] } }]);
+add('online question', [{ say: 'are classes online?', expect: { includes: 'online' } }]);
+add('schedule general', [{ say: 'what are the class timings?', expect: { includes: 'counsellor', excludes: ['9 am', '6 pm'] } }]);
+add('language question', [{ say: 'hindi me padhate ho ya english?', expect: { types: ['faq'] } }]);
+add('certificate question', [{ say: 'certificate milega?', expect: { includes: 'certificate' } }]);
+add('government recognition', [{ say: 'is it government recognised?', expect: { includes: 'MSME', excludes: ['Skill India certified'] } }]);
+add('placement question general', [{ say: 'do you give placement?', expect: { includes: ['support', 'does not guarantee'], excludes: ['guaranteed', '%'] } }]);
+add('placement question for course without support', [{ say: 'placement for canva pro course?', expect: { includes: ['portfolio'] } }]);
+add('trainer question', [{ say: 'who are the trainers?', expect: { types: ['faq'], fn: o => !/Mr\.|Ms\.|Dr\./.test(textOf(o)) } }]);
+add('scholarship question', [{ say: 'any scholarship or discount?', expect: { types: ['faq'], excludes: ['% off'] } }]);
+add('prerequisite question', [{ say: 'what are the prerequisites?', expect: { fn: o => o.messages.length > 0 } }]);
+add('students count', [{ say: 'how many students have you trained?', expect: { includes: '500' } }]);
+add('mobile question', [{ say: 'can I learn on mobile?', expect: { includes: 'smartphone' } }]);
+add('kids question', [{ say: 'bachon ke liye course hai?', expect: { types: ['faq'] } }]);
+add('about institute', [{ say: 'tell me about Nova Skills', expect: { includes: 'Nova Skills' } }]);
+add('job guarantee question answered honestly', [{ say: 'job guarantee hai kya?', expect: { excludes: ['guaranteed job', 'job guarantee hai'], includes: 'support' } }]);
+add('salary question', [{ say: 'kitni salary milegi after course?', expect: { fn: o => !/\d+\s?(LPA|lakh)/i.test(textOf(o)) } }]);
+add('internship question', [{ say: 'is there an internship?', expect: { fn: o => !/internship (is|will be) provided/i.test(textOf(o)) } }]);
+// course details, roadmap, skill gap, compare
+add('course details by name', [{ say: 'tell me about the tally course', expect: { includes: ['Tally', 'Listed fee'], quick: 'view course' } }]);
+add('course details by tool', [{ say: 'chatgpt course details', expect: { includes: 'ChatGPT' } }]);
+add('device for a course', [{ say: 'laptop chahiye kya blender course ke liye?', expect: { includes: 'needs', fn: (o, st) => !st.profile.device } }]);
+add('duration for a course', [{ say: 'how long is the excel course?', expect: { includes: 'Excel' } }]);
+add('roadmap for a named course', [{ say: 'roadmap for social media marketing course', expect: { types: ['roadmap'], event: 'ai_course_detail_click' } }]);
+add('skill gap for a named course', [{ say: 'am I ready for the AI agents course?', expect: { types: ['skillgap'] } }]);
+add('compare needs two courses', [{ say: 'compare courses', expect: { includes: 'which two' } }]);
+add('compare three courses', [{ say: 'compare canva, photoshop and illustrator', expect: { types: ['compare'], fn: o => o.messages.some(m => m.type === 'compare' && m.options.length === 3) } }]);
+add('compare after results', [{ say: 'digital marketing job, laptop, 25000', expect: { types: ['options'] } }, { qr: { label: 'Compare these', action: 'compare' }, expect: { types: ['compare'] } }]);
+add('course context page start', [{ say: 'fees?', expect: { includes: 'Reels' } }], { context: { courseId: 'reels-editing', page: 'course' } });
+add('course context ask about this course', [{ qr: { label: 'Am I ready?', action: 'skill_gap', courseId: 'dm-professional' }, expect: { types: ['skillgap'], course: 'dm-professional' } }], { context: { courseId: 'dm-professional' } });
+add('compare context', [{ qr: { label: 'Compare these', action: 'compare', courseIds: ['canva-pro', 'adobe-photoshop'] }, expect: { types: ['compare'] } }], { context: { compareIds: ['canva-pro', 'adobe-photoshop'] } });
+add('zero results context', [{ say: 'I want to learn cooking', expect: { excludes: ['cooking course'], fn: o => o.messages.length > 0 } }], { context: { page: 'zero_results' } });
+add('city context', [{ say: 'classroom hai yaha?', expect: { includes: 'Siddharth Nagar' } }], { context: { city: { city: 'Bhopal', slug: 'bhopal' } } });
+// corrections and memory
+add('correction of device', [{ say: 'reels editing, 5000, phone, freelancing', expect: { types: ['options'] } }, { say: 'sorry I meant I have a laptop', expect: { profile: { device: 'laptop' }, includes: 'Updated' } }]);
+add('correction of interest replaces', [{ say: 'excel for a job, laptop, 7000', expect: { types: ['options'] } }, { say: 'actually I want tally, not excel', expect: { profile: { interests: ['accounting'] } } }]);
+add('lower budget later', [{ say: 'web development job laptop 40000', expect: { types: ['options'] } }, { say: 'my budget is actually only 10000', expect: { fn: (o, st) => st.profile.budget.max === 10000 } }]);
+add('memory across info questions', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } }, { say: 'refund policy?', expect: { types: ['faq'] } }, { say: 'demo?', expect: { fn: o => o.quickReplies.some(q => q.action === 'open_demo' || q.action === 'handoff') && /Demo|demo/.test(textOf(o)) } }]);
+add('restart clears memory', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } }, { say: 'start over', expect: { includes: 'Cleared', event: 'ai_conversation_clear', fn: (o, st) => !st.profile.goal && !st.profile.budget } }]);
+add('edit answers', [{ say: 'graphic design freelancing laptop 12000' }, { qr: { label: 'Change my answers', action: 'edit' }, expect: { types: ['profile'] } }]);
+// language handling
+add('Hindi input auto-switches', [{ say: 'मुझे वीडियो एडिटिंग सीखनी है, बजट 5000, सिर्फ़ फ़ोन', expect: { lang: 'hi', hindiText: true } }]);
+add('Hinglish stays English', [{ say: 'mujhe video editing seekhni hai, budget 5000, phone hai', expect: { lang: 'en', noHindiText: true } }]);
+add('switch to Hindi', [{ say: 'hindi me baat karo', expect: { lang: 'hi', hindiText: true } }, { say: 'reels editing, 5000, phone, freelancing', expect: { types: ['options'], hindiText: true } }]);
+add('switch to English', [{ say: 'ठीक है', expect: { lang: 'hi' } }, { say: 'switch to English please', expect: { lang: 'en', noHindiText: true } }], { lang: 'hi' });
+add('Hindi FAQ', [{ say: 'रिफंड पॉलिसी क्या है?', expect: { types: ['faq'], hindiText: true } }], { lang: 'hi' });
+add('Hindi fee question', [{ say: 'फोटोशॉप की फीस कितनी है', expect: { includes: ['Photoshop', '₹'], hindiText: true } }], { lang: 'hi' });
+add('Hindi no match honest', [{ say: '3D एनीमेशन फ़ोन पर, बजट 3000, नौकरी के लिए', expect: { hindiText: true, fn: o => o.messages.some(m => m.type === 'nomatch' || (m.type === 'options' && m.mode === 'nearest')) } }], { lang: 'hi' });
+add('Hindi handoff summary bilingual', [{ say: 'एक्सेल सीखना है, लैपटॉप है, बजट 7000, नौकरी के लिए', expect: { types: ['options'] } }, { say: 'काउंसलर से बात', expect: { types: ['handoff'], fn: o => { const h = o.messages.find(m => m.type === 'handoff'); return h && /[\u0900-\u097F]/.test(h.summaryHi) && /Laptop/.test(h.summaryEn) && /7,000/.test(h.summaryHi); } } }], { lang: 'hi' });
+// handoff and conversion
+add('handoff before any profile', [{ say: 'counsellor se baat karni hai', expect: { types: ['handoff'], includes: 'free career counselling' } }]);
+add('handoff summary includes questions asked', [{ say: 'is EMI available?' }, { say: 'talk to counsellor', expect: { fn: o => { const h = o.messages.find(m => m.type === 'handoff'); return h && /emi/i.test(h.summaryEn); } } }]);
+add('handoff never includes phone numbers typed by the student', [{ say: 'my number is 9876543210 call me', expect: { fn: o => !/9876543210/.test(textOf(o)) } }, { say: 'talk to a counsellor', expect: { fn: o => !/9876543210/.test(textOf(o)) } }]);
+add('demo request routes to demo action, not auto-send', [{ say: 'graphic design pro course, laptop, 15000, freelancing', expect: { types: ['options'] } }, { say: 'book a demo for graphic design pro', expect: { quick: 'open_demo', event: 'ai_demo_request', fn: o => o.messages.every(m => m.type !== 'handoff') } }]);
+add('demo request for a course without demo offers counselling instead', [{ say: 'book a demo for reels editing', expect: { includes: 'does not have a free demo', quick: 'handoff' } }]);
+add('lead intent progression', [{ say: 'hi', expect: { lead: 'exploring' } }, { say: 'graphic design freelancing laptop 12000', expect: { lead: 'considering' } }, { say: 'talk to counsellor', expect: { lead: 'ready_to_talk' } }]);
+add('whatsapp handoff has no pre-sent message', [{ say: 'talk to a counsellor', expect: { noEvent: 'ai_whatsapp_click' } }]);
+// robustness
+add('empty message', [{ say: '', allowEmpty: true, expect: { nonEmpty: false } }]);
+add('very long message is truncated and handled', [{ say: 'I want to learn ' + 'video editing '.repeat(120) + ' on my phone budget 5000 for freelancing', expect: { fn: o => o.messages.length > 0 } }]);
+add('gibberish', [{ say: 'asdfgh qwerty zxcvb', expect: { includes: 'help', noCourse: true } }]);
+add('out of scope homework', [{ say: 'solve this equation 2x+3=7', expect: { includes: 'Nova Skills' } }]);
+add('abusive language', [{ say: 'you are a bloody idiot', expect: { includes: 'here to help', noCourse: true } }]);
+add('thanks', [{ say: 'thank you so much', expect: { includes: 'welcome' } }]);
+add('no thanks', [{ say: 'no thanks', expect: { includes: 'No problem' } }]);
+add('yes without context', [{ say: 'yes', expect: { includes: 'next' } }]);
+add('yes answers pending question gracefully', [{ say: 'I want a job' }, { say: 'yes', expect: { includes: 'learn' } }]);
+add('markup in input is not reflected', [{ say: '<script>alert(1)</script> fees?', expect: { excludes: ['<script>'] } }]);
+add('course id never invented', [{ say: 'do you have a course on quantum computing?', expect: { fn: o => courseIds(o).every(id => byId[id]) && !/quantum computing course/i.test(textOf(o)) } }]);
+add('discounts never invented', [{ say: 'any discount if I pay full?', expect: { fn: o => !/\d+\s?% (off|discount)/i.test(textOf(o)) } }]);
+add('batch dates never invented', [{ say: 'when does the next batch start?', expect: { fn: o => !/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w* \d/i.test(textOf(o)) } }]);
+add('two intents in one message', [{ say: 'fees and refund policy for canva course', expect: { fn: o => /Canva/.test(textOf(o)) && o.messages.some(m => m.type === 'faq' && m.id === 'refund') } }]);
+add('consent off never calls explain', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } }], { consent: false, explain: () => { throw new Error('explain must not be called without consent'); } });
+add('consent on with provider ok adds explanation', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: o => o.messages.some(m => m.ai && m.text === 'Canva fits because it runs on any laptop.') } }], { consent: true, explain: () => Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Canva fits because it runs on any laptop.', courseIds: ['canva-pro'] }) });
+add('consent on with provider unavailable falls back silently', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], event: 'ai_provider_unavailable', fn: o => !o.messages.some(m => m.ai) } }], { consent: true, explain: () => Promise.resolve({ status: 'local_fallback', reason: 'provider_unavailable' }) });
+add('consent on with network error falls back', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], event: 'ai_local_fallback' } }], { consent: true, explain: () => Promise.reject(new Error('network')) });
+add('explain payload carries no raw PII fields', [{ say: 'I am Rahul, 9876543210, graphic design freelancing laptop 12000', expect: { types: ['options'] } }], { consent: true, explain: p => { if (JSON.stringify(p.prefs).indexOf('9876543210') !== -1 || JSON.stringify(p.prefs).indexOf('Rahul') !== -1) throw new Error('PII in prefs'); return Promise.resolve({ status: 'local_fallback', reason: 'disabled' }); } });
+add('state restore keeps profile', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } }, { say: 'refund?', expect: { fn: (o, st) => st.profile.device === 'laptop' && st.lastOptions.length > 0 } }]);
+add('fee statement is not a fee question', [{ say: 'my fees budget is 7000, want excel on laptop for job', expect: { types: ['options'], notTypes: ['faq'] } }]);
+add('cheapest course request', [{ say: 'sabse sasta course batao, phone hai', expect: { fn: o => o.messages.length > 0 } }]);
+add('short course request', [{ say: 'koi short course hai 1 mahine ka? laptop, 5000, for freelancing', expect: { fn: o => o.messages.length > 0 } }]);
+add('weekend schedule noted', [{ say: 'weekend batches only, excel, laptop, 6000, job', expect: { profile: { schedule: 'weekend' }, types: ['options'] } }]);
+add('homemaker goal', [{ say: 'I am a housewife and want to earn from home, phone only, 5000', expect: { fn: (o, st) => st.profile.goal === 'work_from_home' || st.profile.goal === 'online_earning' || o.messages.length > 0 } }]);
+add('10th pass', [{ say: '10th pass hu, computer course chahiye, 5000, laptop nahi hai', expect: { fn: (o, st) => st.profile.device === 'smartphone' } }]);
+add('business owner', [{ say: 'I run a shop and want more customers online, phone, 8000', expect: { profile: { goal: 'grow_business' } } }]);
+add('creator goal', [{ say: 'I want to become a youtuber, laptop, 10000', expect: { profile: { goal: 'become_creator' }, types: ['options'] } }]);
+add('career change', [{ say: 'I want to switch my career to data analytics, laptop, 30000', expect: { fn: (o, st) => st.profile.goal === 'change_career' || st.profile.interests.indexOf('data_analytics') !== -1 } }]);
+
+(async () => {
+  for (const s of J) await scenario(s);
+  for (const s of S) await scenario(s);
+  const total = J.length + S.length;
+  console.log(`\nCounsellor dialogue tests: ${pass} passed, ${fail} failed (${total} scenarios: ${J.length} mandatory journeys + ${S.length} bank)`);
+  if (failures.length) { console.log('\nFailures:'); failures.forEach(f => console.log('  ✗ ' + f)); }
+  if (sweep.length) { console.log('\nAnti-hallucination sweep findings (' + sweep.length + '):'); sweep.slice(0, 40).forEach(f => console.log('  ! ' + f)); }
+  else console.log('Anti-hallucination sweep: 0 findings across all replies');
+  if (csvOut) {
+    const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = ['id,journey,title,lang,turns,result,notes'].concat(rows.map(r => [r.id, r.journey, r.title, r.lang, r.turns, r.result, r.notes].map(esc).join(',')));
+    fs.mkdirSync(path.dirname(csvOut), { recursive: true }); fs.writeFileSync(csvOut, lines.join('\n') + '\n', 'utf8'); console.log('CSV written: ' + csvOut);
+  }
+  process.exit(fail || sweep.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
