@@ -229,6 +229,14 @@ async function run() {
     assert(/"courseIds":\[/.test(post) && !/"history"/.test(post), 'Request carries course ids and preferences, not the transcript');
     assert(await cdp.waitFor('!!document.querySelector("#ns-c-log .ns-c-msg.ai")', 5000) && /Stubbed explanation/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.ai").textContent')), 'AI explanation renders with the AI badge under the local answer');
     assert((await cdp.eval('JSON.stringify(window.__events.map(function(e){return e.n;}))')).indexOf('ai_explanation_shown') !== -1, 'ai_explanation_shown event recorded');
+    // 05G §15: withdrawing consent stops new external requests immediately
+    await cdp.eval('document.getElementById("ns-c-consent").click()');
+    assert(!(await cdp.eval('document.getElementById("ns-c-consent").checked')), 'Consent can be withdrawn with the same control');
+    await cdp.type('and which one has better placement support?'); await sleep(1500);
+    assert((await cdp.eval('window.__posts.length')) === 1, 'After withdrawal no further request reaches /api/counsellor');
+    assert((await cdp.eval('JSON.stringify(window.__events.map(function(e){return e.n;}))')).indexOf('ai_consent_off') !== -1, 'ai_consent_off event recorded');
+    const consentCopy = await cdp.eval('document.querySelector(".ns-c-consent").textContent');
+    assert(/optional/.test(consentCopy) && /under 18/.test(consentCopy) && /can be wrong/.test(consentCopy) && /Do not type phone numbers/.test(consentCopy), 'Consent copy states optional use, the under-18 line, possible inaccuracy and what to avoid');
 
     console.log('[L] Career Advisor page has no launcher');
     await cdp.nav(`${BASE}/assessment.html`);

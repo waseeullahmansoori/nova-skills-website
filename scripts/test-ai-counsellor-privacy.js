@@ -86,7 +86,7 @@ assert(/connect-src 'self'(?![^;]*https?:\/\/(?!www\.google|www\.clarity|c\.clar
 assert(/^\/api\/\*\s*\n\s*Cache-Control: no-store/m.test(headers), '/api/* is no-store in _headers');
 const routes = JSON.parse(read('_routes.json'));
 assert(routes.include.includes('/api/counsellor'), '_routes.json routes /api/counsellor to the Function');
-assert(/'X-Content-Type-Options': 'nosniff'/.test(read('lib/ai/handler.mjs')) && /'X-Robots-Tag': 'noindex'/.test(read('lib/ai/handler.mjs')), 'API responses carry nosniff and noindex');
+assert(/'X-Content-Type-Options': 'nosniff'/.test(read('lib/ai/handler.mjs')) && /'X-Robots-Tag': 'noindex/.test(read('lib/ai/handler.mjs')), 'API responses carry nosniff and noindex');
 
 // 7. Knowledge / facts carry only institutional contact details
 const kb = read('js/counsellor-knowledge.js'), facts = read('functions/_counsellor_facts.js');
@@ -114,6 +114,17 @@ assert(/notPublished: facts\.unpublished/.test(prompt) && /NEVER invent or imply
 const validate = read('lib/ai/validate.mjs');
 assert(/\[number removed\]/.test(validate) && /\[email removed\]/.test(validate) && /\[link removed\]/.test(validate), 'Server scrub removes numbers, e-mails and links');
 assert(/Workers AI/.test(ui) && /nothing is used for training|training/.test(ui), 'Consent text names the processor and the no-training statement');
+// Phase 05G §13/§15: consent copy is accurate and complete in both languages; headers are explicit; config carries no ids
+const consentLine = (ui.match(/function consentSentence\(\)[^\n]*/) || [''])[0]; const consentEn = consentLine, consentHi = consentLine;
+assert(/optional/.test(consentEn) && /Do not type phone numbers, e-mail addresses or your address/.test(consentEn) && /not every detail can be caught/.test(consentEn) && /can be wrong/.test(consentEn) && /under 18/.test(consentEn) && /switch it off at any time/.test(consentEn), 'English consent copy: optional, what to avoid, scrubbing is not absolute, may be wrong, under-18 guardian line, withdrawal');
+assert(/वैकल्पिक/.test(consentHi) && /फ़ोन नंबर, ईमेल या पता न लिखें/.test(consentHi) && /हर विवरण पकड़ा नहीं जा सकता/.test(consentHi) && /गलती हो सकती है/.test(consentHi) && /18 से कम/.test(consentHi) && /कभी भी बंद/.test(consentHi), 'Hindi consent copy carries the same six elements');
+assert(!/all personal details are removed|never stored/i.test(ui), 'Consent copy makes no absolute removal/never-stored claim');
+const handlerSrc = read('lib/ai/handler.mjs');
+assert(/'Referrer-Policy': 'no-referrer'/.test(handlerSrc) && /'Content-Security-Policy'/.test(handlerSrc) && /'X-Frame-Options': 'DENY'/.test(handlerSrc) && /do NOT inherit `_headers`/.test(handlerSrc), 'API handler sets its own protective headers (Pages Functions ignore _headers)');
+assert(/minorPathway\(\)/.test(dialogue) && /ageBand/.test(dialogue) && !/o\.childAge = /.test(dialogue), 'Dialogue keeps minors local and never puts an exact child age in the request');
+assert(/forChild \|\| prefs\.ageBand\) return fallback\('minor_pathway'\)/.test(read('lib/ai/router.mjs')), 'Server refuses external processing on the kids pathway as well');
+const wr = read('wrangler.jsonc'); assert(!/kv_namespaces|"id"\s*:\s*"[0-9a-f]{32}"|account_id|GROQ|secret/i.test(wr), 'wrangler.jsonc carries no namespace ids, account ids or secrets');
+assert(/^AI_KV_DAILY_WRITE_BUDGET=500$/m.test(example) && /^AI_GLOBAL_DAILY_REQUESTS=150$/m.test(example) && /^AI_CLOUDFLARE_DAILY_NEURONS=5000$/m.test(example), '.dev.vars.example documents the Phase 05G free-tier defaults');
 assert(/privacy-policy\//.test(ui), 'Panel links the privacy policy');
 
 console.log(`Counsellor privacy & security checks: ${passed} passed, ${failed} failed`);

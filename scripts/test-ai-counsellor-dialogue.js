@@ -63,6 +63,7 @@ async function scenario(s) {
   for (const step of s.turns) {
     turnNo++;
     let out;
+    if (step.consent !== undefined) d.setConsent(step.consent);
     try { out = await d.handle(step.qr ? step.qr : step.say); } catch (e) { ok = false; notes.push(`turn ${turnNo} threw ${e.message}`); break; }
     out.messages.forEach(m => walk(m, s.id, turnNo));
     const txt = textOf(out), ids = courseIds(out), ty = types(out), ex = step.expect || {};
@@ -311,7 +312,16 @@ add('R2 Hindi handoff shows counselling hours in Hindi', [{ say: 'काउं�
 add('R2 no engine gap codes or empty templates leak', [{ say: 'I want to learn python, I have a laptop, budget 20000, for a job', expect: { types: ['options'], excludes: ['before you start: .', 'PRIOR_KNOWLEDGE', 'To prepare: None'] } }]);
 
 (async () => {
-  for (const s of J) await scenario(s);
+  // ---- Phase 05G: minors stay local, consent withdrawal, age never leaves as a number
+add('R3 kids pathway never calls explain even with consent', [{ say: 'coding course for my 10 year old son, budget 5000, we have a laptop', expect: { anyCourse: true, event: 'ai_local_fallback' } }], { consent: true, explain: () => { throw new Error('explain must not be called on the kids pathway'); } });
+add('R3 17-year-old learner never calls explain even with consent', [{ say: 'I am 17 and want to learn video editing on my laptop, budget 10000', expect: { anyCourse: true, event: 'ai_local_fallback' } }], { consent: true, explain: () => { throw new Error('explain must not be called for a minor'); } });
+add('R3 consent withdrawn mid-conversation stops external requests', [
+  { say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: o => o.messages.some(m => m.ai) } },
+  { consent: false, say: 'compare the first two', expect: { fn: o => !o.messages.some(m => m.ai) } }
+], { consent: true, explain: () => Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Canva fits because it runs on any laptop.' }) });
+add('R3 payload for an adult carries no child age field', [{ say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: () => global.__lastPayload && !('childAge' in global.__lastPayload.prefs) && !('ageBand' in global.__lastPayload.prefs) } }], { consent: true, explain: p => { global.__lastPayload = p; return Promise.resolve({ status: 'local_fallback', reason: 'disabled' }); } });
+
+for (const s of J) await scenario(s);
   for (const s of S) await scenario(s);
   const total = J.length + S.length;
   console.log(`\nCounsellor dialogue tests: ${pass} passed, ${fail} failed (${total} scenarios: ${J.length} mandatory journeys + ${S.length} bank)`);

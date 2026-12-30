@@ -132,5 +132,15 @@ assert(P('is there an internship?').intent === 'internship_question' && P('what 
 assert(P('I can study on weekends only').intent === 'course_discovery' && P('I can study on weekends only').entities.schedule === 'weekend', 'weekend availability is a preference');
 assert(P('does it run on weekends?').intent === 'schedule_question', 'weekend question is a schedule question');
 
+console.log('▶ Phase 05G: a learner stating their own age (minors stay local)');
+assert(P('I am 17 years old').entities.childAge === 17 && P('I am 17 years old').entities.forChild !== true, '"I am 17 years old" → age 17, not a parent');
+assert(P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.childAge === 17 && P('I am 17 and want to learn video editing on my laptop, budget 10000').entities.budget.max === 10000, '"I am 17 and …" → age 17 with the budget intact');
+assert(P('my age is 15').entities.childAge === 15 && P('my age is 15').entities.forChild === true, '"my age is 15" → age 15 on the kids/teen pathway');
+assert(P('im 16, which course?').entities.childAge === 16, '"im 16" → age 16');
+assert(!P('I am 12th pass and want a job').entities.childAge, '"12th pass" is not an age');
+assert(!P('main 15000 tak de sakta hoon').entities.childAge && P('main 15000 tak de sakta hoon').entities.budget.max === 15000, '"main 15000" is a budget, not an age');
+assert(!P('I am 25 and want to switch career').entities.childAge, '"I am 25" is outside the minor range and ignored');
+assert(!P('I am 2 years into my job').entities.childAge, '"2 years into" is not an age');
+
 console.log(`\nCounsellor NLU tests: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
