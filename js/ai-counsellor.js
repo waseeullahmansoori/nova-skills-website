@@ -208,9 +208,10 @@
     log.appendChild(card);
   }
   function openDemo(id) {
+    id = id || '';
     var course = id ? index.courses.filter(function (c) { return c.id === id; })[0] : null;
     track('ai_demo_request', { course_id: id || '', stage: 'modal_opened' });
-    if (typeof window.openDemoModal === 'function') window.openDemoModal({ courseId: id || '', courseName: course ? course.n : '', academyName: course ? ((index.academies[course.a] || {}).n || '') : '', sourceCta: 'ai_counsellor' });
+    if (typeof window.openDemoModal === 'function') window.openDemoModal({ courseId: id, courseName: course ? course.n : '', academyName: course ? ((index.academies[course.a] || {}).n || '') : '', sourceCta: 'ai_counsellor' });
     else window.location.href = course ? '/course-detail.html?id=' + encodeURIComponent(id) : '/contact.html';
   }
   function onLogClick(e) {
