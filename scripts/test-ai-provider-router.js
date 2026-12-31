@@ -31,24 +31,28 @@ function aiMock(replies, log) {
   let i = 0;
   return { run: async (model, opts) => { log.push({ model, opts }); const r = replies[Math.min(i++, replies.length - 1)]; if (r instanceof Error) throw r; if (typeof r === 'function') return r(opts); return { response: typeof r === 'string' ? r : JSON.stringify(r), usage: { prompt_tokens: 900, completion_tokens: 120 } }; } };
 }
-const ENABLED = { AI_COUNSELLOR_ENABLED: 'true' };
+// 05I: the activation boundary is part of every "enabled" fixture — a preview host under test with a one-hour window.
+// Handler tests address that host; direct router calls declare it through deps.requestHost (the handler passes the request's own hostname).
+const HOST = '63b59f4a.nova-skills-website.pages.dev';
+const ACTIVATION = { AI_ACTIVATION_HOSTS: HOST, AI_ACTIVATION_EXPIRES: new Date(Date.now() + 3600 * 1000).toISOString() };
+const ENABLED = Object.assign({ AI_COUNSELLOR_ENABLED: 'true' }, ACTIVATION);
 const base = { sessionId: 'sess-abcdef12', lang: 'en', message: 'Why is this course a good fit for me?', prefs: { goal: 'get_job', budget: 25000, device: 'laptop' }, courseIds: ['dm-professional'] };
 const goodReply = { reply: 'The Advanced Digital Marketing Professional course (₹19,900, 3 Months) matches your goal of getting a job and needs no coding. A counsellor confirms batch timings.', courseIds: ['dm-professional'], followUp: 'Do you prefer weekend classes?' };
 
 (async () => {
   console.log('▶ 1. defaults: external inference OFF, fail closed');
-  { const log = []; const r = createRouter({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv() }, { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv() }, { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'disabled', 'disabled by default → local_fallback/disabled'); assert(log.length === 0, 'no provider call when disabled');
     assert(DEFAULTS.AI_COUNSELLOR_ENABLED === false && DEFAULTS.AI_EXTERNAL_FALLBACK_ENABLED === false && DEFAULTS.AI_ALLOW_PAID_USAGE === false, 'all three safety flags default to false'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log) }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log) }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'no_usage_store', 'enabled without KV → no_usage_store'); assert(log.length === 0, 'no provider call without the usage store'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_ALLOW_PAID_USAGE: 'true' }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_ALLOW_PAID_USAGE: 'true' }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'paid_usage_flag_set', 'AI_ALLOW_PAID_USAGE=true refuses to run'); assert(log.length === 0, 'no provider call with paid flag'); }
-  { const log = []; const r = createRouter(Object.assign({ AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter(Object.assign({ AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'not_configured', 'enabled + KV but no AI binding → not_configured'); }
 
   console.log('▶ 2. happy path: reservation, reconciliation, validation');
-  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'ok' && out.provider === 'cloudflare', 'ok via cloudflare'); assert(out.reply.indexOf('₹19,900') !== -1 && out.courseIds[0] === 'dm-professional', 'reply and ids pass validation');
     assert(log[0].model === DEFAULTS.AI_CLOUDFLARE_MODEL && log[0].opts.max_tokens === 350, 'default model and 350 max_tokens');
     const dump = kv._dump(); const dayKey = Object.keys(dump).find(k => /^day:/.test(k)); const u = JSON.parse(dump[dayKey]);
@@ -59,7 +63,7 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(user.indexOf('dm-professional') !== -1 && user.indexOf('19900') !== -1 && !/dm-mastery/.test(user), 'user payload carries only the requested course facts');
     assert(!/sess-abcdef12/.test(user) && !/history/.test(user), 'payload has no session id and no conversation history');
     assert(/"notPublished"/.test(user) && /batch_timings/.test(user), 'payload lists what is not published'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock(['Sure! ' + JSON.stringify(goodReply) + ' hope this helps'], log), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock(['Sure! ' + JSON.stringify(goodReply) + ' hope this helps'], log), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'ok', 'JSON embedded in prose is extracted'); }
 
   console.log('▶ 3. output validation rejects invented facts');
@@ -86,11 +90,11 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(!v.ok && v.code === 'guarantee', 'Hindi text: the word गारंटी is caught as a guarantee claim even when negated (conservative) → ' + (v.reason || 'ok')); }
   { const v = validateReply({ reply: 'यह कोर्स ₹19,900 का है और 3 महीने चलता है। प्लेसमेंट सहायता मिलती है।', courseIds: ['dm-professional'] }, { courses: [DM] });
     assert(v.ok, 'Hindi reply with canonical fee and duration passes'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([{ reply: 'Guaranteed job after this ₹19,900 course.', courseIds: ['dm-professional'] }, goodReply], log), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([{ reply: 'Guaranteed job after this ₹19,900 course.', courseIds: ['dm-professional'] }, goodReply], log), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'validation_failed' && out.code === 'forbidden_claim', 'router falls back locally on a forbidden claim'); assert(log.length === 1, 'no retry spend after a validation failure'); }
 
   console.log('▶ 4. limits: session, global, provider ceiling, breaker, timeout');
-  { const log = []; const kv = memoryKv(); let t = 1767100000000; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, now: () => t });
+  { const log = []; const kv = memoryKv(); let t = 1767100000000; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED, { AI_ACTIVATION_EXPIRES: new Date(t + 3600 * 1000).toISOString() }), { facts: FACTS, requestHost: HOST, now: () => t });
     const outs = []; for (let i = 0; i < 6; i++) outs.push(await r.explain(base));
     assert(outs.slice(0, 5).every(o => o.status === 'ok') && outs[5].reason === 'session_limit' && outs[5].code === 'session_minute', '6th request within a minute → session_limit (minute)');
     t += 61000; const more = []; for (let i = 0; i < 5; i++) more.push(await r.explain(base));
@@ -98,34 +102,34 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     t += 61000; for (let i = 0; i < 6; i++) more.push(await r.explain(base));
     assert(more.slice(5, 10).every(o => o.status === 'ok'), 'third minute allows five more (15 total)'); assert(more[10].reason === 'session_limit' && more[10].code === 'session_total', '16th request in the session → session_total');
     assert(log.length === 15, 'exactly 15 provider calls for a 17-request session'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_GLOBAL_DAILY_REQUESTS: '2' }, ENABLED), { facts: FACTS });
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_GLOBAL_DAILY_REQUESTS: '2' }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000001' })); const b = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' })); const c = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000003' }));
     assert(a.status === 'ok' && b.status === 'ok' && c.reason === 'quota_exhausted' && c.code === 'global_requests_ceiling', 'global daily request ceiling enforced across sessions'); assert(log.length === 2, 'no provider call past the global ceiling'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_CLOUDFLARE_DAILY_NEURONS: '30' }, ENABLED), { facts: FACTS });
+  { const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv(), AI_CLOUDFLARE_DAILY_NEURONS: '30' }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000001' })); const b = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' }));
     assert(a.status === 'ok', 'first request fits the 30-neuron ceiling'); assert(b.status === 'local_fallback' && b.reason === 'quota_exhausted', 'worst-case reservation above the neuron ceiling → quota_exhausted before any call'); assert(log.length === 1, 'reservation happens before the provider call'); }
-  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('3040: Daily neuron quota exceeded'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('3040: Daily neuron quota exceeded'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(base); const b = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' }));
     assert(a.status === 'local_fallback' && a.reason === 'quota_exhausted', 'provider quota error → quota_exhausted'); assert(b.reason === 'provider_unavailable' && b.code === 'breaker_open', 'breaker opens immediately after a quota error'); assert(log.length === 1, 'no further provider calls while the breaker is open');
     const u = JSON.parse(kv._dump()[Object.keys(kv._dump()).find(k => /^day:/.test(k))]); const brk = JSON.parse(kv._dump()['brk:cloudflare']); assert(u.units.cloudflare > 0 && u.requests === 1 && brk.openUntil > Date.now(), 'failed call keeps its worst-case reservation and the breaker is recorded in its own key (never the day record)'); }
-  { const log = []; const r = createRouter(Object.assign({ AI: { run: () => new Promise(() => {}) }, AI_USAGE: memoryKv(), AI_REQUEST_TIMEOUT_MS: '30' }, ENABLED), { facts: FACTS });
+  { const log = []; const r = createRouter(Object.assign({ AI: { run: () => new Promise(() => {}) }, AI_USAGE: memoryKv(), AI_REQUEST_TIMEOUT_MS: '30' }, ENABLED), { facts: FACTS, requestHost: HOST });
     const t0 = Date.now(); const a = await r.explain(base); assert(a.status === 'local_fallback' && a.code === 'timeout' && Date.now() - t0 < 2000, 'hanging provider → timeout → local_fallback'); }
-  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom'), new Error('boom'), new Error('boom'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+  { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom'), new Error('boom'), new Error('boom'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const outs = []; for (let i = 0; i < 4; i++) outs.push(await r.explain(Object.assign({}, base, { sessionId: 'sess-0000000' + i })));
     assert(outs.slice(0, 3).every(o => o.reason === 'provider_unavailable') && outs[3].code === 'breaker_open', 'three consecutive provider errors open the breaker'); }
 
   console.log('▶ 5. Groq secondary: gated, mocked, never by default');
   const groqFetch = (status, body) => async (url, init) => ({ ok: status === 200, status, headers: { get: () => null }, json: async () => body, _init: init, _url: url });
   { const calls = []; const f = async (u, i) => { calls.push({ u, i }); return groqFetch(200, { choices: [{ message: { content: JSON.stringify(goodReply) } }], usage: { prompt_tokens: 800, completion_tokens: 100 } })(u, i); };
-    const r = createRouter(Object.assign({ AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000' }, ENABLED), { facts: FACTS, fetchImpl: f }); const out = await r.explain(base);
+    const r = createRouter(Object.assign({ AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000' }, ENABLED), { facts: FACTS, requestHost: HOST, fetchImpl: f }); const out = await r.explain(base);
     assert(out.reason === 'not_configured' && calls.length === 0, 'Groq is not tried while AI_EXTERNAL_FALLBACK_ENABLED=false'); }
   { const calls = []; const f = async (u, i) => { calls.push({ u, i }); return groqFetch(200, { choices: [{ message: { content: JSON.stringify(goodReply) } }], usage: { prompt_tokens: 800, completion_tokens: 100 } })(u, i); };
-    const kv = memoryKv(); const r = createRouter(Object.assign({ AI_USAGE: kv, GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, fetchImpl: f }); const out = await r.explain(base);
+    const kv = memoryKv(); const r = createRouter(Object.assign({ AI_USAGE: kv, GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, requestHost: HOST, fetchImpl: f }); const out = await r.explain(base);
     assert(out.status === 'ok' && out.provider === 'groq', 'Groq used when enabled and Cloudflare is not bound'); assert(/api\.groq\.com\/openai\/v1\/chat\/completions/.test(calls[0].u) && /^Bearer gsk_/.test(calls[0].i.headers.Authorization), 'OpenAI-compatible endpoint with Bearer auth');
     const u = JSON.parse(kv._dump()[Object.keys(kv._dump()).find(k => /^day:/.test(k))]); assert(u.units.groq > 350 && u.providerRequests.groq === 1, 'Groq worst-case usage counted in tokens (' + u.units.groq + ')'); }
-  { const f = groqFetch(429, {}); const r = createRouter(Object.assign({ AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, fetchImpl: f }); const out = await r.explain(base);
+  { const f = groqFetch(429, {}); const r = createRouter(Object.assign({ AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, requestHost: HOST, fetchImpl: f }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'quota_exhausted', 'Groq 429 → quota_exhausted'); }
-  { const log = []; const f = groqFetch(200, { choices: [{ message: { content: JSON.stringify(goodReply) } }] }); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom')], log), AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, fetchImpl: f }); const out = await r.explain(base);
+  { const log = []; const f = groqFetch(200, { choices: [{ message: { content: JSON.stringify(goodReply) } }] }); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom')], log), AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_test_not_a_real_key_000', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED), { facts: FACTS, requestHost: HOST, fetchImpl: f }); const out = await r.explain(base);
     assert(out.status === 'ok' && out.provider === 'groq' && out.attempts[0].provider === 'cloudflare', 'primary failure falls through to the secondary when enabled'); }
 
   console.log('▶ 6. scrubbing, prefs whitelist, estimates');
@@ -142,22 +146,22 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   { const cfg = readConfig({ AI_COUNSELLOR_ENABLED: 'yes', AI_MAX_OUTPUT_TOKENS: 'abc', AI_SESSION_TOTAL: '-3' }); assert(cfg.AI_COUNSELLOR_ENABLED === true && cfg.AI_MAX_OUTPUT_TOKENS === 350 && cfg.AI_SESSION_TOTAL === 15, 'config: truthy strings parsed, invalid numbers fall back to defaults'); }
 
   console.log('▶ 7. HTTP handler');
-  const req = (method, body, headers) => new Request('https://novaskills.in/api/counsellor', { method, headers: Object.assign({ 'Content-Type': 'application/json', Origin: 'https://novaskills.in' }, headers || {}), body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)) });
-  { const res = await handleRequest(req('GET'), { GROQ_API_KEY: 'gsk_secret_value_123456' }, { facts: FACTS }); const j = await res.json(); const txt = JSON.stringify(j);
+  const req = (method, body, headers) => new Request('https://' + HOST + '/api/counsellor', { method, headers: Object.assign({ 'Content-Type': 'application/json', Origin: 'https://' + HOST }, headers || {}), body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)) });
+  { const res = await handleRequest(req('GET'), { GROQ_API_KEY: 'gsk_secret_value_123456' }, { facts: FACTS, requestHost: HOST }); const j = await res.json(); const txt = JSON.stringify(j);
     assert(res.status === 200 && j.enabled === false && j.mode === 'local_only' && j.live === false, 'GET status: disabled → local_only'); assert(txt.indexOf('gsk_secret') === -1 && j.providers[1].configured === true, 'status never echoes secret values (boolean only)');
     assert(res.headers.get('Cache-Control').indexOf('no-store') !== -1, 'no-store on API responses'); assert(j.kbVersion === FACTS.kbVersion, 'status carries the knowledge version'); }
-  { const res = await handleRequest(req('GET'), { AI_COUNSELLOR_ENABLED: 'true', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, { facts: FACTS }); const j = await res.json(); assert(j.live === true && j.mode === 'live' && j.processor === 'Cloudflare Workers AI', 'GET status: live when enabled + AI + KV'); }
-  { const res = await handleRequest(req('POST', base, { Origin: 'https://evil.example' }), {}, { facts: FACTS }); assert(res.status === 403, 'foreign Origin → 403'); }
-  { const res = await handleRequest(req('POST', base, { Origin: 'http://localhost:8097' }), {}, { facts: FACTS }); assert(res.status === 403, 'localhost Origin against the production host → 403'); }
-  { const r2 = new Request('http://localhost:8788/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:8788' }, body: JSON.stringify(base) }); const res = await handleRequest(r2, {}, { facts: FACTS }); const j = await res.json(); assert(res.status === 200 && j.status === 'local_fallback', 'local dev same-origin allowed'); }
-  { const res = await handleRequest(req('POST', '{bad json'), {}, { facts: FACTS }); assert(res.status === 400, 'invalid JSON → 400'); }
-  { const res = await handleRequest(req('POST', base, { 'Content-Type': 'text/plain' }), {}, { facts: FACTS }); assert(res.status === 415, 'non-JSON content type → 415'); }
-  { const res = await handleRequest(req('POST', { a: 'x'.repeat(9000) }), {}, { facts: FACTS }); assert(res.status === 413, 'oversized body → 413'); }
-  { const res = await handleRequest(req('PUT', base), {}, { facts: FACTS }); assert(res.status === 405, 'PUT → 405'); }
-  { const env = { AI_COUNSELLOR_ENABLED: 'true', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', Object.assign({}, base, { message: 'y'.repeat(1001) })), env, { facts: FACTS }); assert(res.status === 400 && (await res.json()).reason === 'message_too_long', 'message over 1,000 chars → 400'); }
-  { const env = { AI_COUNSELLOR_ENABLED: 'true', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', Object.assign({}, base, { sessionId: 'x' })), env, { facts: FACTS }); assert(res.status === 400, 'malformed session id → 400'); }
-  { const env = { AI_COUNSELLOR_ENABLED: 'true', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', base), env, { facts: FACTS }); const j = await res.json(); assert(res.status === 200 && j.status === 'ok' && j.reply && !('model_raw' in j), 'POST ok returns the validated reply only'); }
-  { const env = { AI_COUNSELLOR_ENABLED: 'true', AI: { run: () => { throw new TypeError('internal detail /secret/path'); } }, AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', base), env, { facts: FACTS }); const j = await res.json(); assert(j.status === 'local_fallback' && JSON.stringify(j).indexOf('/secret/path') === -1, 'provider exceptions never leak detail to the client'); }
+  { const res = await handleRequest(req('GET'), { ...ENABLED, AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, { facts: FACTS, requestHost: HOST }); const j = await res.json(); assert(j.live === true && j.mode === 'live' && j.processor === 'Cloudflare Workers AI', 'GET status: live when enabled + AI + KV'); }
+  { const res = await handleRequest(req('POST', base, { Origin: 'https://evil.example' }), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 403, 'foreign Origin → 403'); }
+  { const res = await handleRequest(req('POST', base, { Origin: 'http://localhost:8097' }), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 403, 'localhost Origin against the production host → 403'); }
+  { const r2 = new Request('http://localhost:8788/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:8788' }, body: JSON.stringify(base) }); const res = await handleRequest(r2, {}, { facts: FACTS, requestHost: HOST }); const j = await res.json(); assert(res.status === 200 && j.status === 'local_fallback', 'local dev same-origin allowed'); }
+  { const res = await handleRequest(req('POST', '{bad json'), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 400, 'invalid JSON → 400'); }
+  { const res = await handleRequest(req('POST', base, { 'Content-Type': 'text/plain' }), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 415, 'non-JSON content type → 415'); }
+  { const res = await handleRequest(req('POST', { a: 'x'.repeat(9000) }), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 413, 'oversized body → 413'); }
+  { const res = await handleRequest(req('PUT', base), {}, { facts: FACTS, requestHost: HOST }); assert(res.status === 405, 'PUT → 405'); }
+  { const env = { ...ENABLED, AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', Object.assign({}, base, { message: 'y'.repeat(1001) })), env, { facts: FACTS, requestHost: HOST }); assert(res.status === 400 && (await res.json()).reason === 'message_too_long', 'message over 1,000 chars → 400'); }
+  { const env = { ...ENABLED, AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', Object.assign({}, base, { sessionId: 'x' })), env, { facts: FACTS, requestHost: HOST }); assert(res.status === 400, 'malformed session id → 400'); }
+  { const env = { ...ENABLED, AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', base), env, { facts: FACTS, requestHost: HOST }); const j = await res.json(); assert(res.status === 200 && j.status === 'ok' && j.reply && !('model_raw' in j), 'POST ok returns the validated reply only'); }
+  { const env = { ...ENABLED, AI: { run: () => { throw new TypeError('internal detail /secret/path'); } }, AI_USAGE: memoryKv() }; const res = await handleRequest(req('POST', base), env, { facts: FACTS, requestHost: HOST }); const j = await res.json(); assert(j.status === 'local_fallback' && JSON.stringify(j).indexOf('/secret/path') === -1, 'provider exceptions never leak detail to the client'); }
 
   console.log('▶ 14. review pass 1 regressions (Hindi claims, follow-up gate, suffix amounts, prefs vocabulary, timeout accounting, per-client cap, response shaping)');
   { const hi = [
@@ -180,13 +184,13 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   }
   { // timeout keeps the worst-case reservation (the inference may still complete and bill)
     const kv = memoryKv(); const env = Object.assign({ AI: { run: () => new Promise(() => {}) }, AI_USAGE: kv, AI_REQUEST_TIMEOUT_MS: '60' }, ENABLED);
-    const r = createRouter(env, { facts: FACTS }); const out = await r.explain(base);
+    const r = createRouter(env, { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     const day = new Date().toISOString().slice(0, 10); const usage = JSON.parse(kv._dump()['day:' + day] || '{}');
     assert(out.status === 'local_fallback' && usage.units.cloudflare > 0 && usage.requests === 1, 'timeout keeps the worst-case Neuron reservation (' + JSON.stringify(usage.units) + ')');
   }
   { // per-client daily cap across rotating session ids
     const kv = memoryKv(); const env = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv, AI_IP_DAILY_REQUESTS: '3' }, ENABLED);
-    const r = createRouter(env, { facts: FACTS }); let last;
+    const r = createRouter(env, { facts: FACTS, requestHost: HOST }); let last;
     for (let i = 0; i < 4; i++) last = await r.explain(Object.assign({}, base, { sessionId: 'rotating-' + i + 'abcdef' }), { clientHash: 'deadbeef' });
     assert(last.status === 'local_fallback' && last.reason === 'session_limit' && last.code === 'client_daily', '4th request from one client hash in a day → client_daily even with new session ids');
     const other = await r.explain(Object.assign({}, base, { sessionId: 'another-client-1' }), { clientHash: 'cafebabe' });
@@ -194,17 +198,17 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(!Object.keys(kv._dump()).some(k => /\d+\.\d+\.\d+\.\d+/.test(k)), 'no raw address stored in KV keys');
   }
   { // handler shaping: no attempts/usage/latency in the public response; CF-Connecting-IP feeds the cap
-    const env = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_IP_DAILY_REQUESTS: '2' }, ENABLED);
-    const mk = (i) => new Request('https://novaskills.in/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://novaskills.in', 'CF-Connecting-IP': '203.0.113.9' }, body: JSON.stringify(Object.assign({}, base, { sessionId: 'ipsess-' + i + 'abcdef' })) });
-    const j1 = await (await handleRequest(mk(1), env, { facts: FACTS })).json();
+    const env = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_IP_DAILY_REQUESTS: '2' }, ENABLED, { AI_ACTIVATION_HOSTS: HOST + ',localhost' }); // localhost listed explicitly for the local-dev request below
+    const mk = (i) => new Request('https://' + HOST + '/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://' + HOST, 'CF-Connecting-IP': '203.0.113.9' }, body: JSON.stringify(Object.assign({}, base, { sessionId: 'ipsess-' + i + 'abcdef' })) });
+    const j1 = await (await handleRequest(mk(1), env, { facts: FACTS, requestHost: HOST })).json();
     assert(j1.status === 'ok' && j1.reply && !('attempts' in j1) && !('usage' in j1) && !('latencyMs' in j1) && !('model' in j1), 'public POST response carries status/provider/reply/courseIds/followUp only');
-    await handleRequest(mk(2), env, { facts: FACTS });
-    const j3 = await (await handleRequest(mk(3), env, { facts: FACTS })).json();
+    await handleRequest(mk(2), env, { facts: FACTS, requestHost: HOST });
+    const j3 = await (await handleRequest(mk(3), env, { facts: FACTS, requestHost: HOST })).json();
     assert(j3.status === 'local_fallback' && j3.reason === 'session_limit' && !('code' in j3), 'third request from the same address in a day falls back (reason only, no code)');
     const noIp = new Request('http://localhost:8788/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:8788' }, body: JSON.stringify(base) });
-    assert((await (await handleRequest(noIp, env, { facts: FACTS })).json()).status === 'ok', 'without CF-Connecting-IP (local dev) the client cap is skipped');
-    const refLocal = new Request('https://novaskills.in/api/counsellor', { method: 'GET', headers: { Referer: 'http://localhost:3000/x' } });
-    assert((await handleRequest(refLocal, env, { facts: FACTS })).status === 403, 'localhost Referer against the production host → 403');
+    assert((await (await handleRequest(noIp, env, { facts: FACTS, requestHost: HOST })).json()).status === 'ok', 'without CF-Connecting-IP (local dev) the client cap is skipped');
+    const refLocal = new Request('https://' + HOST + '/api/counsellor', { method: 'GET', headers: { Referer: 'http://localhost:3000/x' } });
+    assert((await handleRequest(refLocal, env, { facts: FACTS, requestHost: HOST })).status === 403, 'localhost Referer against the production host → 403');
   }
 
 
@@ -212,31 +216,31 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   const { WRITES_PER_ADMITTED_REQUEST, WRITES_PER_FAILURE } = require(path.join(ROOT, 'lib/ai/quota.mjs'));
   const { JSON_HEADERS } = require(path.join(ROOT, 'lib/ai/handler.mjs'));
   function countingKv(initial) { const kv = memoryKv(initial); const ops = { reads: 0, writes: 0, keys: {} }; const g = kv.get.bind(kv), p = kv.put.bind(kv); kv.get = async k => { ops.reads++; return g(k); }; kv.put = async (k, v, o) => { ops.writes++; ops.keys[k] = (ops.keys[k] || 0) + 1; return p(k, v, o); }; kv.ops = ops; return kv; }
-  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base, { clientHash: 'c0ffee' });
-    assert(out.status === 'ok' && kv.ops.writes === WRITES_PER_ADMITTED_REQUEST && kv.ops.reads === 4, 'one successful request costs exactly 4 KV reads (day, breaker, session, client) and 3 KV writes (was 6/6)');
+  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base, { clientHash: 'c0ffee' });
+    assert(out.status === 'ok' && kv.ops.writes === WRITES_PER_ADMITTED_REQUEST && kv.ops.reads === 5, 'one successful request costs exactly 5 KV reads (kill switch, day, breaker, session, client) and 3 KV writes (was 6/6; +1 read for the 05I kill switch)');
     assert(Object.values(kv.ops.keys).every(n => n === 1), 'every key is written once per request (no same-key double write)');
     const day = JSON.parse(kv._dump()[Object.keys(kv._dump()).find(k => /^day:/.test(k))]); assert(day.kvWrites === 3 && day.requests === 1, 'the day record accounts for its own KV writes'); }
-  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom')], []), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base, { clientHash: 'c0ffee' });
+  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([new Error('boom')], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base, { clientHash: 'c0ffee' });
     assert(out.status === 'local_fallback' && kv.ops.writes === WRITES_PER_ADMITTED_REQUEST + WRITES_PER_FAILURE, 'a failed provider call costs one extra write (breaker) — 4 in total'); }
-  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv, AI_GLOBAL_DAILY_REQUESTS: '1' }, ENABLED), { facts: FACTS });
+  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv, AI_GLOBAL_DAILY_REQUESTS: '1' }, ENABLED), { facts: FACTS, requestHost: HOST });
     await r.explain(base, { clientHash: 'a1' }); kv.ops.writes = 0; kv.ops.reads = 0; const out = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' }), { clientHash: 'a2' });
     assert(out.reason === 'quota_exhausted' && out.code === 'global_requests_ceiling' && kv.ops.writes === 0, 'a global-ceiling refusal writes nothing'); }
   { const kv = countingKv(); kv.put('sess:sess-abcdef12', JSON.stringify({ total: 15, minuteStart: Date.now(), minuteCount: 0 })); kv.ops.writes = 0;
-    const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base, { clientHash: 'c0ffee' });
+    const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base, { clientHash: 'c0ffee' });
     assert(out.reason === 'session_limit' && kv.ops.writes === 0, 'a session-limit refusal writes nothing'); }
-  { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv, AI_KV_DAILY_WRITE_BUDGET: '6' }, ENABLED), { facts: FACTS });
+  { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv, AI_KV_DAILY_WRITE_BUDGET: '6' }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000001' })); const b = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' }));
     assert(a.status === 'ok' && b.status === 'local_fallback' && b.reason === 'quota_exhausted' && b.code === 'kv_write_budget' && log.length === 1, 'KV write budget is enforced like a ceiling (second request refused before the provider call)'); }
   { const kv = countingKv(); const realPut = kv.put; kv.put = async () => { throw new Error('KV PUT failed: 429 Too Many Requests'); }; const log = [];
-    const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base, { clientHash: 'c0ffee' });
+    const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base, { clientHash: 'c0ffee' });
     assert(out.status === 'local_fallback' && out.reason === 'usage_store_error' && out.code === 'write_rate_limited' && log.length === 0, 'same-key 429 on the usage store → local answer, no provider call (fail closed)'); kv.put = realPut; }
   { const kv = memoryKv(); kv.get = async () => { throw new Error('KV GET failed: 500'); }; const log = [];
-    const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
-    assert(out.status === 'local_fallback' && out.reason === 'usage_store_error' && log.length === 0, 'usage store read failure → local answer, no provider call'); }
-  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+    const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
+    assert(out.status === 'local_fallback' && out.reason === 'activation_store_error' && log.length === 0, 'usage store read failure → local answer, no provider call (05I: the kill-switch read is the first KV read, so the reason is activation_store_error)'); }
+  { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const outs = await Promise.all([1, 2, 3, 4, 5].map(i => r.explain(Object.assign({}, base, { sessionId: 'sess-concurr' + i }), { clientHash: 'h' + i })));
     assert(outs.every(o => o.status === 'ok') && kv.ops.writes === 15 && Math.max(...Object.values(kv.ops.keys)) === 5, '5 concurrent requests: 3 writes each; the shared day key is the only key written more than once'); }
-  { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+  { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(Object.assign({}, base, { prefs: { goal: 'learn_for_kids', forChild: true, ageBand: 'child_8_12' } })); const opsAfterA = { reads: kv.ops.reads, writes: kv.ops.writes, calls: log.length }; const b = await r.explain(Object.assign({}, base, { prefs: { goal: 'get_job', childAge: 15 } }));
     assert(a.status === 'local_fallback' && a.reason === 'minor_pathway' && opsAfterA.calls === 0 && opsAfterA.writes === 0 && opsAfterA.reads === 0, 'kids pathway → local answer before any KV operation or provider call');
     assert(b.status === 'local_fallback' && b.reason === 'minor_pathway' && log.length === 0, 'a bare childAge under 18 is a minor context on the server too — no provider call (review P1-04)');
@@ -246,37 +250,37 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     const required = ['Content-Type', 'Cache-Control', 'X-Content-Type-Options', 'X-Robots-Tag', 'Referrer-Policy', 'X-Frame-Options', 'Content-Security-Policy', 'Cross-Origin-Resource-Policy'];
     const check = (res, name) => { const miss = required.filter(h => !res.headers.get(h)); assert(miss.length === 0 && /no-store/.test(res.headers.get('Cache-Control')) && /^application\/json/.test(res.headers.get('Content-Type')) && /nosniff/.test(res.headers.get('X-Content-Type-Options')) && /noindex/.test(res.headers.get('X-Robots-Tag')), name + ' carries every protective header' + (miss.length ? ' (missing ' + miss.join(',') + ')' : '')); };
     const okEnv = () => Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED);
-    check(await handleRequest(req('GET'), {}, { facts: FACTS }), 'status (GET 200)');
-    check(await handleRequest(req('POST', base), okEnv(), { facts: FACTS }), 'successful explanation (200 ok)');
-    check(await handleRequest(req('POST', base), { AI_USAGE: memoryKv() }, { facts: FACTS }), 'disabled (200 local_fallback)');
-    check(await handleRequest(req('POST', '{bad'), {}, { facts: FACTS }), 'invalid JSON (400)');
-    check(await handleRequest(req('POST', base, { Origin: 'https://evil.example' }), {}, { facts: FACTS }), 'foreign origin (403)');
-    check(await handleRequest(req('PUT', base), {}, { facts: FACTS }), 'method not allowed (405)');
-    check(await handleRequest(req('POST', { a: 'x'.repeat(9000) }), {}, { facts: FACTS }), 'payload too large (413)');
-    check(await handleRequest(req('POST', base, { 'Content-Type': 'text/plain' }), {}, { facts: FACTS }), 'unsupported media type (415)');
-    { const kv = memoryKv(); await kv.put('sess:sess-abcdef12', JSON.stringify({ total: 15, minuteStart: Date.now(), minuteCount: 0 })); check(await handleRequest(req('POST', base), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS }), 'rate-limit refusal (200 session_limit)'); }
-    check(await handleRequest(req('POST', base), Object.assign({ AI: aiMock([new Error('boom')], []), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS }), 'provider failure (200 local_fallback)');
-    check(await handleRequest(req('POST', base), Object.assign({ AI: { run: () => new Promise(() => {}) }, AI_USAGE: memoryKv(), AI_REQUEST_TIMEOUT_MS: '20' }, ENABLED), { facts: FACTS }), 'provider timeout (200 local_fallback)');
+    check(await handleRequest(req('GET'), {}, { facts: FACTS, requestHost: HOST }), 'status (GET 200)');
+    check(await handleRequest(req('POST', base), okEnv(), { facts: FACTS, requestHost: HOST }), 'successful explanation (200 ok)');
+    check(await handleRequest(req('POST', base), { AI_USAGE: memoryKv() }, { facts: FACTS, requestHost: HOST }), 'disabled (200 local_fallback)');
+    check(await handleRequest(req('POST', '{bad'), {}, { facts: FACTS, requestHost: HOST }), 'invalid JSON (400)');
+    check(await handleRequest(req('POST', base, { Origin: 'https://evil.example' }), {}, { facts: FACTS, requestHost: HOST }), 'foreign origin (403)');
+    check(await handleRequest(req('PUT', base), {}, { facts: FACTS, requestHost: HOST }), 'method not allowed (405)');
+    check(await handleRequest(req('POST', { a: 'x'.repeat(9000) }), {}, { facts: FACTS, requestHost: HOST }), 'payload too large (413)');
+    check(await handleRequest(req('POST', base, { 'Content-Type': 'text/plain' }), {}, { facts: FACTS, requestHost: HOST }), 'unsupported media type (415)');
+    { const kv = memoryKv(); await kv.put('sess:sess-abcdef12', JSON.stringify({ total: 15, minuteStart: Date.now(), minuteCount: 0 })); check(await handleRequest(req('POST', base), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }), 'rate-limit refusal (200 session_limit)'); }
+    check(await handleRequest(req('POST', base), Object.assign({ AI: aiMock([new Error('boom')], []), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS, requestHost: HOST }), 'provider failure (200 local_fallback)');
+    check(await handleRequest(req('POST', base), Object.assign({ AI: { run: () => new Promise(() => {}) }, AI_USAGE: memoryKv(), AI_REQUEST_TIMEOUT_MS: '20' }, ENABLED), { facts: FACTS, requestHost: HOST }), 'provider timeout (200 local_fallback)');
     const errRes = await handleRequest(req('POST', base), okEnv(), { facts: { courses: {}, get institution() { throw new Error('boom'); } } }); check(errRes, 'unexpected server error (200 handler_error)'); assert((await errRes.json()).reason === 'handler_error', 'unexpected error path still answers local_fallback');
     assert(!JSON_HEADERS['Access-Control-Allow-Origin'], 'no CORS header: the API is same-origin only'); }
   { // status endpoint accuracy
-    const res = await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS }); const j = await res.json(); const txt = JSON.stringify(j);
+    const res = await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED), { facts: FACTS, requestHost: HOST }); const j = await res.json(); const txt = JSON.stringify(j);
     assert(j.live === true && j.liveMeaning === 'configuration_only' && j.providerVerified === null && j.consentRequired === true, 'status distinguishes configuration from verification and states consent is required');
     assert(!('perClientDay' in j.limits) && !/[0-9a-f]{32}/.test(txt) && !/account_id|namespace_id|api_token|secret/i.test(txt), 'status exposes no per-client cap, account ids, namespace ids or secrets');
-    const off = await (await handleRequest(req('GET'), { AI_COUNSELLOR_ENABLED: 'true', AI: aiMock([goodReply], []) }, { facts: FACTS })).json(); assert(off.live === false && off.usageStore === false && off.mode === 'local_only', 'missing usage binding → not live');
-    const noAi = await (await handleRequest(req('GET'), { AI_COUNSELLOR_ENABLED: 'true', AI_USAGE: memoryKv() }, { facts: FACTS })).json(); assert(noAi.live === false && noAi.processor === null, 'missing provider binding → not live, no processor named');
-    const paid = await (await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_ALLOW_PAID_USAGE: 'true' }, ENABLED), { facts: FACTS })).json(); assert(paid.live === false && paid.paidUsageAllowed === true, 'paid-usage flag set → not live (tripwire visible)'); }
+    const off = await (await handleRequest(req('GET'), { ...ENABLED, AI: aiMock([goodReply], []) }, { facts: FACTS, requestHost: HOST })).json(); assert(off.live === false && off.usageStore === false && off.mode === 'local_only', 'missing usage binding → not live');
+    const noAi = await (await handleRequest(req('GET'), { ...ENABLED, AI_USAGE: memoryKv() }, { facts: FACTS, requestHost: HOST })).json(); assert(noAi.live === false && noAi.processor === null, 'missing provider binding → not live, no processor named');
+    const paid = await (await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_ALLOW_PAID_USAGE: 'true' }, ENABLED), { facts: FACTS, requestHost: HOST })).json(); assert(paid.live === false && paid.paidUsageAllowed === true, 'paid-usage flag set → not live (tripwire visible)'); }
   { assert(DEFAULTS.AI_GLOBAL_DAILY_REQUESTS * WRITES_PER_ADMITTED_REQUEST <= DEFAULTS.AI_KV_DAILY_WRITE_BUDGET && DEFAULTS.AI_KV_DAILY_WRITE_BUDGET <= 500 && DEFAULTS.AI_CLOUDFLARE_DAILY_NEURONS <= 5000, 'defaults: global cap × 3 writes fits the KV write budget; budget ≤ half of the Free plan; Neuron ceiling ≤ half of the free allowance');
     const worst = estimateNeurons(DEFAULTS.AI_CLOUDFLARE_MODEL, 2100, DEFAULTS.AI_MAX_OUTPUT_TOKENS); assert(DEFAULTS.AI_GLOBAL_DAILY_REQUESTS * worst <= DEFAULTS.AI_CLOUDFLARE_DAILY_NEURONS, 'defaults: global cap × worst-case Neurons (' + worst + ') fits the Neuron ceiling'); }
 
   console.log('▶ 16. Phase 05G review passes: provider allowlist, clamps, day boundary, partial writes, corrupt records, breaker under the same-key limit, server-side minor detection, scrubbing');
   { // P1-03: Groq can never be primary; a typo leaves nothing runnable; status and router agree
     const env = Object.assign({ AI_PRIMARY_PROVIDER: 'groq', GROQ_API_KEY: 'gsk_dummy_key_for_tests', AI_USAGE: memoryKv() }, ENABLED);
-    const r = createRouter(env, { facts: FACTS, fetchImpl: async () => { throw new Error('MUST NOT CALL'); } });
+    const r = createRouter(env, { facts: FACTS, requestHost: HOST, fetchImpl: async () => { throw new Error('MUST NOT CALL'); } });
     const out = await r.explain(base); const st = publicStatus(readConfig(env), env);
     assert(out.status === 'local_fallback' && out.reason === 'not_configured' && !st.live && st.processor === null, 'AI_PRIMARY_PROVIDER=groq runs nothing and the status is not live (P1-03)');
     const env2 = Object.assign({ AI_PRIMARY_PROVIDER: 'gemini', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED);
-    assert(!publicStatus(readConfig(env2), env2).live && (await createRouter(env2, { facts: FACTS }).explain(base)).status === 'local_fallback', 'a typo in the primary provider leaves nothing runnable (P1-03)');
+    assert(!publicStatus(readConfig(env2), env2).live && (await createRouter(env2, { facts: FACTS, requestHost: HOST }).explain(base)).status === 'local_fallback', 'a typo in the primary provider leaves nothing runnable (P1-03)');
     const env3 = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_dummy_key_for_tests', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED);
     const st3 = publicStatus(readConfig(env3), env3); assert(st3.processor === 'Cloudflare Workers AI / Groq' && resolveProviders(readConfig(env3), env3).filter(p => p.runnable).length === 2, 'when two providers can run, both are named to the student');
     const env4 = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED); assert(publicStatus(readConfig(env4), env4).processor === 'Cloudflare Workers AI', 'with Workers AI alone only Cloudflare is named');
@@ -307,16 +311,16 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(!a.ok && a.reason === 'usage_store_error' && a.code === 'corrupt_record', 'an unreadable day record refuses external inference instead of resetting the counters (P1-16)'); }
   { // P1-01/P1-02: breaker in its own key — a fast failure right after admission is never a same-key second write; a success never rewrites the day record
     const last = {}; const kv = { store: {}, async get(k) { return this.store[k] || null; }, async put(k, v) { const n = Date.now(); if (last[k] && n - last[k] < 1000) throw new Error('KV PUT failed: 429 Too Many Requests'); last[k] = n; this.store[k] = v; } };
-    const log = []; const r = createRouter(Object.assign({ AI: aiMock([new Error('3040: Daily neuron quota exceeded'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+    const log = []; const r = createRouter(Object.assign({ AI: aiMock([new Error('3040: Daily neuron quota exceeded'), goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const a = await r.explain(base); const b = await r.explain(Object.assign({}, base, { sessionId: 'sess-00000002' }));
     assert(a.reason === 'quota_exhausted' && b.code === 'breaker_open' && kv.store['brk:cloudflare'] && JSON.parse(kv.store['brk:cloudflare']).openUntil > Date.now() && log.length === 1, 'the breaker opens under the 1 write/s same-key rule because it lives in brk:<provider> (P1-01)');
     const dayKey = Object.keys(kv.store).find(k => /^day:/.test(k)); assert(dayKey && !/breaker/.test(kv.store[dayKey]), 'the day record carries no breaker state');
-    const kv2 = memoryKv(); const log2 = []; const r2 = createRouter(Object.assign({ AI: aiMock([new Error('boom'), goodReply], log2), AI_USAGE: kv2 }, ENABLED), { facts: FACTS });
+    const kv2 = memoryKv(); const log2 = []; const r2 = createRouter(Object.assign({ AI: aiMock([new Error('boom'), goodReply], log2), AI_USAGE: kv2 }, ENABLED), { facts: FACTS, requestHost: HOST });
     await r2.explain(base); const dayKey2 = Object.keys(kv2._dump()).find(k => /^day:/.test(k)); const before = JSON.parse(kv2._dump()[dayKey2]);
     const ok2 = await r2.explain(Object.assign({}, base, { sessionId: 'sess-00000002' })); const after = JSON.parse(kv2._dump()[dayKey2]);
     assert(ok2.status === 'ok' && after.requests === 2 && after.units.cloudflare === before.units.cloudflare * 2 && JSON.parse(kv2._dump()['brk:cloudflare']).failures === 0, 'a success after a failure clears only the breaker key; the day record keeps both reservations (P1-02)'); }
   { // P1-07 (honesty): parallel admissions on an eventually consistent store under-count; the test records the fact rather than hiding it
-    const kv = memoryKv(); const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply, goodReply, goodReply, goodReply, goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+    const kv = memoryKv(); const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply, goodReply, goodReply, goodReply, goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const outs = await Promise.all([1, 2, 3, 4, 5].map(i => r.explain(Object.assign({}, base, { sessionId: 'sess-0000000' + i }))));
     const day = JSON.parse(kv._dump()[Object.keys(kv._dump()).find(k => /^day:/.test(k))]);
     assert(outs.every(o => o.status === 'ok') && day.requests >= 1 && day.requests <= 5, 'concurrent admissions are best-effort: the stored count (' + day.requests + ' of 5) can lag; documented in 04 §2, bounded by per-client caps and the Free plan hard stop'); }
@@ -324,7 +328,7 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     const log = []; const facts = { courses: { 'young-coders': { id: 'young-coders', name: 'Young Coders', fee: 4999, forChildren: true, age: '8-12' }, canva: { id: 'canva', name: 'Canva', fee: 3000 } }, institution: {}, policies: {}, unpublished: [] };
     const canvaReply = { reply: 'Canva fits your budget and runs on any laptop.', courseIds: ['canva'], followUp: null };
     const plainReply = { reply: 'The options above fit your goal.', courseIds: [], followUp: null };
-    const r = createRouter(Object.assign({ AI: aiMock([canvaReply, plainReply], log), AI_USAGE: memoryKv() }, ENABLED), { facts });
+    const r = createRouter(Object.assign({ AI: aiMock([canvaReply, plainReply], log), AI_USAGE: memoryKv() }, ENABLED), { facts, requestHost: HOST });
     const cases = [['I am 17, video editing, budget 10000, laptop', {}], ['मैं 17 साल का हूँ, कौन सा कोर्स?', {}], ['मेरी उम्र 15 है', {}], ['10th class student, which course', {}], ['which course is best for me', { goal: 'learn_for_kids' }], ['fee?', { interests: ['kids_coding'] }], ['fee?', { audience: 'school_student' }], ['I am 15', { childAge: 15 }]];
     for (const [msg, prefs] of cases) { const o = await r.explain(Object.assign({}, base, { message: msg, prefs })); assert(o.status === 'local_fallback' && o.reason === 'minor_pathway', 'server minor gate: ' + JSON.stringify(msg) + ' ' + JSON.stringify(prefs)); }
     const k = await r.explain(Object.assign({}, base, { message: 'what is the fee?', courseIds: ['young-coders'] })); assert(k.reason === 'minor_pathway', 'a children\'s course among the explained courses is a minor context on the server');
@@ -335,7 +339,7 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     const s = scrub('call ९८७६५४३२१० or 987.654.3210 or 98765 43210 or ravi at gmail dot com or instagram.com/ravi or www.ravi.in, fee ₹15,000, 12th pass');
     assert(!/[0-9]{5}\s?[0-9]{5}|987\.654|९८७६/.test(s) && !/gmail|instagram|ravi\.in/.test(s) && /₹15,000/.test(s) && /12th pass/.test(s), 'scrub removes Devanagari-digit and dotted mobiles, spoken e-mails, bare domains; keeps amounts and class phrases → ' + s);
     assert(estimateTokens('த'.repeat(1000)) >= 1000 && estimateTokens('1234567890') >= 10 && estimateTokens('a'.repeat(350)) === 104, 'non-ASCII code units and digits count one token each; ASCII at 3.5 chars/token (P1-14)');
-    const bad = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_CLOUDFLARE_MODEL: '@cf/unknown/model' }, ENABLED), { facts: FACTS });
+    const bad = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_CLOUDFLARE_MODEL: '@cf/unknown/model' }, ENABLED), { facts: FACTS, requestHost: HOST });
     assert((await bad.explain(base)).status === 'local_fallback', 'a model without a published rate is never called (P1-14)'); }
 
   console.log('▶ 17. Phase 05H.1: children\'s privacy phrases against the server-side rule (message text alone, then raw prefs)');
@@ -348,11 +352,65 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(isMinorContext({ selfAge: 16 }, 'which course is best?', []) === true, 'raw prefs selfAge 16 blocks');
     assert(isMinorContext({}, 'which course is best?', [{ id: 'python-for-kids', kids: true }]) === true, 'a children\'s course among the explained courses blocks');
     assert(isMinorContext({ selfAge: 18 }, 'which course is best? I have 17 video editing projects', []) === false, 'an adult with a project count is admitted');
-    const kv = memoryKv(); const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+    const kv = memoryKv(); const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     for (const m of ['Mere bete ke liye course chahiye.', 'Main 16 saal ka hoon', 'My daughter is in class 8']) { const out = await r.explain(Object.assign({}, base, { message: m, sessionId: 'sess-0000minr' })); assert(out.status === 'local_fallback' && out.reason === 'minor_pathway', `router refuses before any provider call: ${JSON.stringify(m)} → ${out.status}/${out.reason}`); }
     assert(log.length === 0, 'no provider call was made for any children phrase');
     const ok = await r.explain(Object.assign({}, base, { message: 'I am 18 and I have 17 video editing projects, which course?', sessionId: 'sess-0000adlt' })); assert(ok.status === 'ok' && log.length === 1, 'the adult phrase with a project count reaches the (mocked) provider once'); }
 
+
+  console.log('▶ 18. Phase 05I: fail-closed activation boundary (host allowlist, expiry window, branch pin, KV kill switch) — mocks only');
+  {
+    const { evaluateActivation, PRODUCTION_HOSTS, KILL_KEY } = require(path.join(ROOT, 'lib/ai/activation.mjs'));
+    const mkRouter = (envExtra, depsExtra, log) => createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: countingKv() }, ENABLED, envExtra || {}), Object.assign({ facts: FACTS, requestHost: HOST }, depsExtra || {}));
+    const closed = async (label, envExtra, depsExtra, reason) => { const log = []; const r = mkRouter(envExtra, depsExtra, log); const kv = r.store ? null : null; const out = await r.explain(base); assert(out.status === 'local_fallback' && out.reason === reason && log.length === 0, label + ' → local answer, reason ' + reason + ', no provider call' + (out.reason !== reason ? ' (got ' + out.reason + ')' : '')); return out; };
+    // no window configured at all (an "enabled" dashboard without the 05I variables) → off
+    await closed('enabled without AI_ACTIVATION_HOSTS', { AI_ACTIVATION_HOSTS: '' }, null, 'activation_hosts_missing');
+    await closed('host not in the allowlist', null, { requestHost: 'other-branch.nova-skills-website.pages.dev' }, 'activation_host_refused');
+    await closed('empty request host', null, { requestHost: '' }, 'activation_host_refused');
+    for (const h of PRODUCTION_HOSTS) await closed('production host ' + h + ' listed explicitly', { AI_ACTIVATION_HOSTS: h }, { requestHost: h }, 'activation_host_refused');
+    await closed('expiry missing', { AI_ACTIVATION_EXPIRES: '' }, null, 'activation_expiry_missing');
+    await closed('expiry malformed', { AI_ACTIVATION_EXPIRES: 'tomorrow' }, null, 'activation_expiry_missing');
+    await closed('expiry in the past', { AI_ACTIVATION_EXPIRES: new Date(Date.now() - 1000).toISOString() }, null, 'activation_expired');
+    await closed('window longer than 7 days', { AI_ACTIVATION_EXPIRES: new Date(Date.now() + 8 * 86400 * 1000).toISOString() }, null, 'activation_window_too_long');
+    await closed('branch pin mismatch (runtime exposes CF_PAGES_BRANCH)', { AI_ACTIVATION_BRANCH: 'improvement/nova-skills-audit-2027', CF_PAGES_BRANCH: 'main' }, null, 'activation_branch_mismatch');
+    { const log = []; const r = mkRouter({ AI_ACTIVATION_BRANCH: 'improvement/nova-skills-audit-2027', CF_PAGES_BRANCH: 'improvement/nova-skills-audit-2027' }, null, log); assert((await r.explain(base)).status === 'ok' && log.length === 1, 'branch pin matches the exposed CF_PAGES_BRANCH → admitted'); }
+    { const log = []; const r = mkRouter({ AI_ACTIVATION_BRANCH: 'improvement/nova-skills-audit-2027' }, null, log); assert((await r.explain(base)).status === 'ok' && log.length === 1, 'branch pin with no runtime branch visible → host rule stands alone (documented limitation)'); }
+    // kill switch: any value under ctl:kill in the usage namespace turns inference off everywhere, without a redeploy
+    { const log = []; const kv = countingKv({ [KILL_KEY]: '1' }); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
+      assert(out.status === 'local_fallback' && out.reason === 'activation_killed' && log.length === 0 && kv.ops.writes === 0, 'kill switch set → local answer, no provider call, no KV write'); }
+    { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
+      assert((await r.explain(base)).status === 'ok' && log.length === 1, 'kill switch absent → admitted (1 provider call)');
+      await kv.put(KILL_KEY, new Date().toISOString());
+      const after = await r.explain(Object.assign({}, base, { sessionId: 'sess-kill0002' })); assert(after.status === 'local_fallback' && after.reason === 'activation_killed' && log.length === 1, 'kill switch set between two requests stops the second one on the same deployment (shutdown without redeploy)'); }
+    // server-side expiry: the same deployment switches itself off when the window closes (injected clock)
+    { const log = []; let t = Date.parse('2026-12-31T16:00:00.000Z'); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: memoryKv() }, ENABLED, { AI_ACTIVATION_EXPIRES: '2026-12-31T16:10:00.000Z' }), { facts: FACTS, requestHost: HOST, now: () => t });
+      assert((await r.explain(base)).status === 'ok' && log.length === 1, 'inside the window → admitted');
+      t = Date.parse('2026-12-31T16:10:00.001Z');
+      const late = await r.explain(Object.assign({}, base, { sessionId: 'sess-expire002' })); assert(late.status === 'local_fallback' && late.reason === 'activation_expired' && log.length === 1, 'one millisecond after expiry → local answer, no provider call (server-side expiry)'); }
+    // the boundary is evaluated before any KV write and before the provider, but after the pure checks (children's pathway costs no KV read)
+    { const log = []; const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: 'nope.nova-skills-website.pages.dev' });
+      const out = await r.explain(Object.assign({}, base, { message: 'I am 16, which course?' })); assert(out.reason === 'minor_pathway' && kv.ops.reads === 0 && kv.ops.writes === 0, 'children\'s pathway is answered before the boundary (no KV read at all)');
+      const out2 = await r.explain(base); assert(out2.reason === 'activation_host_refused' && kv.ops.reads === 0 && kv.ops.writes === 0 && log.length === 0, 'host refusal costs no KV operation and no provider call'); }
+    // the browser can never open the boundary: body fields are ignored, the handler evaluates it from the request URL
+    { const envClosed = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED, { AI_ACTIVATION_HOSTS: 'elsewhere.nova-skills-website.pages.dev' });
+      const j = await (await handleRequest(req('POST', Object.assign({}, base, { activation: { active: true }, hostname: 'elsewhere.nova-skills-website.pages.dev' })), envClosed, { facts: FACTS })).json();
+      assert(j.status === 'local_fallback' && j.reason === 'activation_host_refused', 'POST body cannot supply activation or hostname (handler uses the request URL)'); }
+    { const r = mkRouter(null, null, []); const forced = await r.explain(base, { activation: { active: false, reason: 'handler_said_no' } }); assert(forced.status === 'local_fallback' && forced.reason === 'handler_said_no', 'router honours a closed evaluation passed by the handler'); }
+    // status endpoint: booleans only, never the configured values; live only when the boundary is open on this host
+    { const open = await (await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), CF_PAGES_BRANCH: 'improvement/nova-skills-audit-2027', CF_PAGES_COMMIT_SHA: '6a5e9d80bfaefe5957b360afd5c488e108eadf35' }, ENABLED), { facts: FACTS })).json();
+      assert(open.live === true && open.activation && open.activation.active === true && open.activation.hostAllowed === true && open.activation.expired === false && open.activation.killSwitch === false && typeof open.activation.expiresAt === 'string', 'GET status: live with the boundary open on the allowed host');
+      assert(open.runtime && open.runtime.cfPagesBranchVisible === true && open.runtime.cfPagesCommitVisible === true && open.runtime.commitShort === '6a5e9d80' && JSON.stringify(open).indexOf('improvement/nova-skills-audit-2027') === -1, 'GET status reports runtime visibility as booleans and a short commit, never the branch name');
+      const prodReq = new Request('https://novaskills.in/api/counsellor', { method: 'GET', headers: { Origin: 'https://novaskills.in' } });
+      const prod = await (await handleRequest(prodReq, Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED, { AI_ACTIVATION_HOSTS: 'novaskills.in' }), { facts: FACTS })).json();
+      assert(prod.live === false && prod.mode === 'local_only' && prod.activation.active === false && prod.activation.reason === 'activation_host_refused' && prod.processor === 'Cloudflare Workers AI', 'GET status on the production host with production listed: not live (host refused by code), processor still named for transparency');
+      const killed = await (await handleRequest(req('GET'), Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv({ [KILL_KEY]: 'x' }) }, ENABLED), { facts: FACTS })).json();
+      assert(killed.live === false && killed.activation.killSwitch === true && killed.activation.reason === 'activation_killed', 'GET status shows the kill switch');
+      const off = await (await handleRequest(req('GET'), { AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, { facts: FACTS })).json();
+      assert(off.live === false && off.activation.active === false && off.activation.reason === 'disabled', 'GET status with AI_COUNSELLOR_ENABLED unset: boundary reported as disabled'); }
+    // direct evaluation: a failing KV read is treated as killed
+    { const e = await evaluateActivation({ env: ENABLED, hostname: HOST, kv: { get: async () => { throw new Error('kv down'); } } }); assert(e.active === false && e.reason === 'activation_store_error' && e.killSwitch === true, 'KV read failure → off (fail closed)'); }
+    { const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_HOSTS: ' ' + HOST.toUpperCase() + ' , localhost ' }), hostname: HOST, kv: memoryKv() }); assert(e.active === true, 'host list tolerates spaces and case; localhost may be listed explicitly for wrangler pages dev'); }
+  }
   console.log(`\nAI provider router tests: ${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
