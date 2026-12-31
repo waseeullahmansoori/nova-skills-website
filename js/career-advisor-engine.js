@@ -361,10 +361,13 @@
       if (!byInterest[k]) byInterest[k] = [];
       byInterest[k].push(r);
     });
+    // 05J review B P1-05: a phone-only learner sees the smartphone-confirmed starter of each cluster first, and the clusters that have one first
+    var phoneOnly = p.device === 'smartphone';
+    var mobileOk = function (r) { return r.course.mob === 1 ? 1 : 0; };
     var clusters = Object.keys(byInterest).map(function (k) {
-      var list = byInterest[k].slice().sort(function (a, b) { return (index.experienceRank[a.course.bs] - index.experienceRank[b.course.bs]) || (a.course.fee - b.course.fee); });
-      return { interest: k, courseCount: list.length, starter: toOption(list[0], 'DISCOVERY'), cheapestFee: Math.min.apply(null, list.map(function (r) { return r.course.fee; })) };
-    }).sort(function (a, b) { return b.courseCount - a.courseCount || a.cheapestFee - b.cheapestFee; });
+      var list = byInterest[k].slice().sort(function (a, b) { return (phoneOnly ? mobileOk(b) - mobileOk(a) : 0) || (index.experienceRank[a.course.bs] - index.experienceRank[b.course.bs]) || (a.course.fee - b.course.fee); });
+      return { interest: k, courseCount: list.length, starter: toOption(list[0], 'DISCOVERY'), starterMobile: mobileOk(list[0]), cheapestFee: Math.min.apply(null, list.map(function (r) { return r.course.fee; })) };
+    }).sort(function (a, b) { return (phoneOnly ? b.starterMobile - a.starterMobile : 0) || b.courseCount - a.courseCount || a.cheapestFee - b.cheapestFee; });
     return { clusters: clusters.slice(0, 8), totalEligible: eligible.length };
   }
 

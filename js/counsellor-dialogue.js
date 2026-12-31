@@ -41,6 +41,7 @@
       f_city: 'city {v}', f_state: 'location {v}',
       locationState: 'We do not have a campus in {state}. Live online classes are available there (subject to course availability); classroom training is only at our Siddharth Nagar campus in Uttar Pradesh.',
       locationHome: 'Our classroom campus is in Siddharth Nagar, Uttar Pradesh; live online classes are available across the state and India (subject to course availability).',
+      locationAnywhere: 'Live online classes are available across India (subject to course availability); classroom training is only at our Siddharth Nagar campus in Uttar Pradesh.',
       welcomeAcademy: 'Hi! You are browsing the {academy}. Tell me your goal, budget and device and I will shortlist courses from this academy or anywhere else that fits you better.',
       qr_continueCourse: 'Continue with {course}', continueCourse: 'Continuing with {course}.',
       qr_find: 'Find a course for me', qr_undecided: 'I\u2019m not sure what to learn', qr_fees: 'Fees & EMI', qr_demo: 'Free demo', qr_talk: 'Talk to a counsellor', qr_compare: 'Compare courses', qr_hindi: '\u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902', qr_english: 'English',
@@ -52,6 +53,7 @@
       d_smartphone: 'Smartphone only', d_laptop: 'Laptop / desktop', d_shared_computer: 'Shared computer', d_planning_to_buy: 'Planning to buy a laptop', d_tablet: 'Tablet', d_not_sure: 'Not sure',
       e_complete_beginner: 'Complete beginner', e_basic_knowledge: 'Basic knowledge', e_intermediate: 'Intermediate', e_experienced: 'Experienced', e_unsure: 'Not sure',
       m_online: 'Live online', m_classroom: 'Classroom (Siddharth Nagar)', m_either: 'Either',
+      f_budget_unknown: 'budget not decided yet', aboveTitle: 'Above your stated budget \u2014 shown only because you asked; listed fees apply:', aboveNone: 'No further course is held back only by your budget.', k_over_budget: '\u20b9{n} above the budget you gave', whyLocal: 'From our records, {name} fits what you told me because: {reasons}', whyLocalNone: '{name} is the closest match to the goal, budget and device you gave; a counsellor can walk you through the fit in detail.', youngQuick: 'Ask when my child can start',
       noted: 'Noted: {items}.', updated: 'Updated: {items}.', f_goal: 'goal {v}', f_interests: 'interest {v}', f_budget: 'budget up to \u20b9{v}', f_budget_flex: 'flexible budget', f_device: 'device {v}', f_experience: 'level {v}', f_mode: 'mode {v}', f_background: 'background {v}', f_schedule: 'schedule {v}', f_coding: 'coding: {v}', f_child: 'for your child (age {v})', f_age: 'age {v}', f_city: 'city {v}',
       c_avoid: 'prefer to avoid', c_open: 'a little is fine', c_want: 'want to learn',
       resultsIntro: 'Based on what you told me, here is what fits from our {total} courses. Listed fees and durations are from the course pages; anything not published is marked for a counsellor to confirm.',
@@ -82,7 +84,7 @@
       restart: 'Cleared. We can start again whenever you like.', langSwitched: 'Okay, I will continue in English.', thanks: 'You are welcome! Ask me anything else, or talk to a counsellor when you are ready.', greeting: 'Hello! Tell me what you want to learn, or your goal and budget, and I will find courses for you.',
       outOfScope: 'I can help with Nova Skills courses, fees, demos, refunds and admissions. Could you tell me what you would like to learn, or ask about a course?', abuse: 'I am here to help with courses and admissions. Let me know what you would like to learn.',
       affirmNoContext: 'Great. What would you like to do next?', denyNoContext: 'No problem. Tell me if you want to look at other courses or ask something else.',
-      aiNote: 'Written by AI and may contain mistakes. The course cards and policy answers come from Nova Skills\u2019 records.', aiUnavailable: '',
+      aiNote: 'Written by AI and may contain mistakes. The course cards and policy answers come from Nova Skills\u2019 records.', aiUnavailable: '', aiWaiting: 'Still waiting for the AI explanation\u2026 the answer above is from Nova Skills\u2019 records.', removed: 'Removed: {items}.',
       more: 'More options', alsoAnswers: 'Also:', editAnswers: 'Change my answers', refine: 'Refine', viewCourse: 'View course', askCounsellor: 'Ask a counsellor', requestDemo: 'Request free demo', openWhatsApp: 'Open WhatsApp', callUs: 'Call {phone}', bookCounselling: 'Request a call back', compareThese: 'Compare these', roadmapFor: 'Roadmap', readiness: 'Am I ready?', showAbove: 'Show options above my budget',
       childNote: 'For children we only show courses designed for their age group.', selfMinorNote: 'Since you are under 18, please involve a parent or guardian; a counsellor will confirm which courses suit your age before enrolment.', monthlyNote: 'Listed fees are for the whole course; exact instalment terms are confirmed by a counsellor.',
       teenNote: 'Our children\u2019s courses are designed for ages 8\u201316, so for a {age}-year-old I look at the regular beginner courses instead.', youngNote: 'Our children\u2019s courses start at age 8 (ages 8\u201316). There is no course for a {age}-year-old yet; a counsellor can suggest when to start.',
@@ -100,6 +102,7 @@
       welcomeCity: '\u0928\u092e\u0938\u094d\u0924\u0947! {city} \u092e\u0947\u0902 \u0932\u093e\u0907\u0935 \u0911\u0928\u0932\u093e\u0907\u0928 \u0915\u094d\u0932\u093e\u0938\u0947\u0902 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902 (\u0915\u094b\u0930\u094d\u0938 \u0915\u0940 \u0909\u092a\u0932\u092c\u094d\u0927\u0924\u093e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930); \u0915\u094d\u0932\u093e\u0938\u0930\u0942\u092e \u091f\u094d\u0930\u0947\u0928\u093f\u0902\u0917 \u0938\u093f\u0930\u094d\u092b\u093c \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u0915\u0947 \u0938\u093f\u0926\u094d\u0927\u093e\u0930\u094d\u0925 \u0928\u0917\u0930 \u0915\u0948\u0902\u092a\u0938 \u092e\u0947\u0902 \u0939\u0948\u0964 \u092c\u0924\u093e\u0907\u090f \u0906\u092a \u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0928\u093e \u091a\u093e\u0939\u0924\u0947 \u0939\u0948\u0902, \u0906\u092a\u0915\u0947 \u0932\u093f\u090f \u0911\u0928\u0932\u093e\u0907\u0928 \u0915\u094b\u0930\u094d\u0938 \u0916\u094b\u091c\u0947 \u091c\u093e\u090f\u0901\u0917\u0947\u0964',
       f_city: '\u0936\u0939\u0930 {v}', f_state: '\u0938\u094d\u0925\u093e\u0928 {v}',
       locationState: '{state} \u092e\u0947\u0902 \u0939\u092e\u093e\u0930\u093e \u0915\u0948\u0902\u092a\u0938 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0935\u0939\u093e\u0901 \u0932\u093e\u0907\u0935 \u0911\u0928\u0932\u093e\u0907\u0928 \u0915\u094d\u0932\u093e\u0938\u0947\u0902 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902 (\u0915\u094b\u0930\u094d\u0938 \u0915\u0940 \u0909\u092a\u0932\u092c\u094d\u0927\u0924\u093e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930); \u0915\u094d\u0932\u093e\u0938\u0930\u0942\u092e \u091f\u094d\u0930\u0947\u0928\u093f\u0902\u0917 \u0915\u0947\u0935\u0932 \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u0915\u0947 \u0938\u093f\u0926\u094d\u0927\u093e\u0930\u094d\u0925 \u0928\u0917\u0930 \u0915\u0948\u0902\u092a\u0938 \u092e\u0947\u0902 \u0939\u0948\u0964',
+      locationAnywhere: '\u092a\u0942\u0930\u0947 \u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0932\u093e\u0907\u0935 \u0911\u0928\u0932\u093e\u0907\u0928 \u0915\u094d\u0932\u093e\u0938\u0947\u0902 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902 (\u0915\u094b\u0930\u094d\u0938 \u0915\u0940 \u0909\u092a\u0932\u092c\u094d\u0927\u0924\u093e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930); \u0915\u094d\u0932\u093e\u0938\u0930\u0942\u092e \u091f\u094d\u0930\u0947\u0928\u093f\u0902\u0917 \u0915\u0947\u0935\u0932 \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u0915\u0947 \u0938\u093f\u0926\u094d\u0927\u093e\u0930\u094d\u0925 \u0928\u0917\u0930 \u0915\u0948\u0902\u092a\u0938 \u092e\u0947\u0902 \u0939\u0948\u0964',
       locationHome: '\u0939\u092e\u093e\u0930\u093e \u0915\u094d\u0932\u093e\u0938\u0930\u0942\u092e \u0915\u0948\u0902\u092a\u0938 \u0938\u093f\u0926\u094d\u0927\u093e\u0930\u094d\u0925 \u0928\u0917\u0930, \u0909\u0924\u094d\u0924\u0930 \u092a\u094d\u0930\u0926\u0947\u0936 \u092e\u0947\u0902 \u0939\u0948; \u0932\u093e\u0907\u0935 \u0911\u0928\u0932\u093e\u0907\u0928 \u0915\u094d\u0932\u093e\u0938\u0947\u0902 \u092a\u0942\u0930\u0947 \u0930\u093e\u091c\u094d\u092f \u0914\u0930 \u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902 (\u0915\u094b\u0930\u094d\u0938 \u0915\u0940 \u0909\u092a\u0932\u092c\u094d\u0927\u0924\u093e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930)\u0964',
       welcomeAcademy: '\u0928\u092e\u0938\u094d\u0924\u0947! \u0906\u092a {academy} \u0926\u0947\u0916 \u0930\u0939\u0947 \u0939\u0948\u0902\u0964 \u0905\u092a\u0928\u093e \u0932\u0915\u094d\u0937\u094d\u092f, \u092c\u091c\u091f \u0914\u0930 \u0921\u093f\u0935\u093e\u0907\u0938 \u092c\u0924\u093e\u090f\u0901 \u2014 \u0907\u0938 \u0905\u0915\u093e\u0926\u092e\u0940 \u092f\u093e \u0915\u093f\u0938\u0940 \u092d\u0940 \u0905\u0928\u094d\u092f \u0938\u0947 \u0906\u092a\u0915\u0947 \u0932\u093f\u090f \u0938\u0939\u0940 \u0915\u094b\u0930\u094d\u0938 \u0916\u094b\u091c\u0947 \u091c\u093e\u090f\u0901\u0917\u0947\u0964',
       qr_continueCourse: '{course} \u092a\u0930 \u091c\u093e\u0930\u0940 \u0930\u0916\u0947\u0902', continueCourse: '{course} \u092a\u0930 \u091c\u093e\u0930\u0940 \u0930\u0916\u0924\u0947 \u0939\u0948\u0902\u0964',
@@ -112,6 +115,7 @@
       d_smartphone: '\u0938\u093f\u0930\u094d\u092b\u093c \u0938\u094d\u092e\u093e\u0930\u094d\u091f\u092b\u093c\u094b\u0928', d_laptop: '\u0932\u0948\u092a\u091f\u0949\u092a / \u0921\u0947\u0938\u094d\u0915\u091f\u0949\u092a', d_shared_computer: '\u0938\u093e\u091d\u093e \u0915\u0902\u092a\u094d\u092f\u0942\u091f\u0930', d_planning_to_buy: '\u0932\u0948\u092a\u091f\u0949\u092a \u0932\u0947\u0928\u0947 \u0935\u093e\u0932\u093e/\u0935\u093e\u0932\u0940 \u0939\u0942\u0901', d_tablet: '\u091f\u0948\u092c\u0932\u0947\u091f', d_not_sure: '\u092a\u0915\u094d\u0915\u093e \u0928\u0939\u0940\u0902',
       e_complete_beginner: '\u092c\u093f\u0932\u094d\u0915\u0941\u0932 \u0936\u0941\u0930\u0941\u0906\u0924\u0940', e_basic_knowledge: '\u092c\u0941\u0928\u093f\u092f\u093e\u0926\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940', e_intermediate: '\u092e\u0927\u094d\u092f\u092e', e_experienced: '\u0905\u0928\u0941\u092d\u0935\u0940', e_unsure: '\u092a\u0915\u094d\u0915\u093e \u0928\u0939\u0940\u0902',
       m_online: '\u0932\u093e\u0907\u0935 \u0911\u0928\u0932\u093e\u0907\u0928', m_classroom: '\u0915\u094d\u0932\u093e\u0938\u0930\u0942\u092e (\u0938\u093f\u0926\u094d\u0927\u093e\u0930\u094d\u0925 \u0928\u0917\u0930)', m_either: '\u0926\u094b\u0928\u094b\u0902 \u091a\u0932\u0947\u0902\u0917\u0947',
+      f_budget_unknown: '\u092c\u091c\u091f \u0905\u092d\u0940 \u0924\u092f \u0928\u0939\u0940\u0902', aboveTitle: '\u0906\u092a\u0915\u0947 \u092c\u0924\u093e\u090f \u092c\u091c\u091f \u0938\u0947 \u090a\u092a\u0930 \u2014 \u0938\u093f\u0930\u094d\u092b\u093c \u0906\u092a\u0915\u0947 \u092a\u0942\u091b\u0928\u0947 \u092a\u0930 \u0926\u093f\u0916\u093e\u090f \u0917\u090f; \u0938\u0942\u091a\u0940\u092c\u0926\u094d\u0927 \u092b\u0940\u0938 \u0932\u093e\u0917\u0942:', aboveNone: '\u0938\u093f\u0930\u094d\u092b\u093c \u092c\u091c\u091f \u0915\u0940 \u0935\u091c\u0939 \u0938\u0947 \u0915\u094b\u0908 \u0914\u0930 \u0915\u094b\u0930\u094d\u0938 \u0930\u0941\u0915\u093e \u0928\u0939\u0940\u0902 \u0939\u0948\u0964', k_over_budget: '\u0906\u092a\u0915\u0947 \u092c\u0924\u093e\u090f \u092c\u091c\u091f \u0938\u0947 \u20b9{n} \u090a\u092a\u0930', whyLocal: '\u0939\u092e\u093e\u0930\u0947 \u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 {name} \u0906\u092a\u0915\u0940 \u092c\u0924\u093e\u0908 \u092c\u093e\u0924\u094b\u0902 \u092a\u0930 \u0907\u0938\u0932\u093f\u090f \u092b\u093f\u091f \u0939\u0948: {reasons}', whyLocalNone: '{name} \u0906\u092a\u0915\u0947 \u092c\u0924\u093e\u090f \u0932\u0915\u094d\u0937\u094d\u092f, \u092c\u091c\u091f \u0914\u0930 \u0921\u093f\u0935\u093e\u0907\u0938 \u0915\u0947 \u0938\u092c\u0938\u0947 \u0915\u0930\u0940\u092c \u0939\u0948; \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u0935\u093f\u0938\u094d\u0924\u093e\u0930 \u0938\u0947 \u0938\u092e\u091d\u093e \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964', youngQuick: '\u092a\u0942\u091b\u0947\u0902 \u092e\u0947\u0930\u093e \u092c\u091a\u094d\u091a\u093e \u0915\u092c \u0936\u0941\u0930\u0942 \u0915\u0930 \u0938\u0915\u0924\u093e \u0939\u0948',
       noted: '\u0928\u094b\u091f \u0915\u093f\u092f\u093e: {items}\u0964', updated: '\u092c\u0926\u0932 \u0926\u093f\u092f\u093e: {items}\u0964', f_goal: '\u0932\u0915\u094d\u0937\u094d\u092f {v}', f_interests: '\u0930\u0941\u091a\u093f {v}', f_budget: '\u092c\u091c\u091f \u20b9{v} \u0924\u0915', f_budget_flex: '\u0932\u091a\u0940\u0932\u093e \u092c\u091c\u091f', f_device: '\u0921\u093f\u0935\u093e\u0907\u0938 {v}', f_experience: '\u0938\u094d\u0924\u0930 {v}', f_mode: '\u092e\u094b\u0921 {v}', f_background: '\u092a\u0943\u0937\u094d\u0920\u092d\u0942\u092e\u093f {v}', f_schedule: '\u0938\u092e\u092f {v}', f_coding: '\u0915\u094b\u0921\u093f\u0902\u0917: {v}', f_child: '\u0906\u092a\u0915\u0947 \u092c\u091a\u094d\u091a\u0947 \u0915\u0947 \u0932\u093f\u090f (\u0909\u092e\u094d\u0930 {v})', f_age: '\u0909\u092e\u094d\u0930 {v}', f_city: '\u0936\u0939\u0930 {v}',
       c_avoid: '\u0928\u0939\u0940\u0902 \u091a\u093e\u0939\u093f\u090f', c_open: '\u0925\u094b\u0921\u093c\u0940 \u0920\u0940\u0915 \u0939\u0948', c_want: '\u0938\u0940\u0916\u0928\u093e \u0939\u0948',
       resultsIntro: '\u0906\u092a\u0915\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0915\u0947 \u0906\u0927\u093e\u0930 \u092a\u0930 \u0939\u092e\u093e\u0930\u0947 {total} \u0915\u094b\u0930\u094d\u0938 \u092e\u0947\u0902 \u0938\u0947 \u092f\u0947 \u0909\u092a\u092f\u0941\u0915\u094d\u0924 \u0939\u0948\u0902\u0964 \u092b\u0940\u0938 \u0914\u0930 \u0905\u0935\u0927\u093f \u0915\u094b\u0930\u094d\u0938 \u092a\u0947\u091c \u0938\u0947 \u0939\u0948\u0902; \u091c\u094b \u092a\u094d\u0930\u0915\u093e\u0936\u093f\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948 \u0909\u0938\u0947 \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u0938\u0947 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0947 \u0932\u093f\u090f \u091a\u093f\u0939\u094d\u0928\u093f\u0924 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964',
@@ -142,7 +146,7 @@
       restart: '\u0938\u093e\u092b\u093c \u0915\u0930 \u0926\u093f\u092f\u093e\u0964 \u091c\u092c \u091a\u093e\u0939\u0947\u0902 \u092b\u093f\u0930 \u0938\u0947 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902\u0964', langSwitched: '\u0920\u0940\u0915 \u0939\u0948, \u0905\u092c \u092c\u093e\u0924\u091a\u0940\u0924 \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u0939\u094b\u0917\u0940\u0964', thanks: '\u0906\u092a\u0915\u093e \u0938\u094d\u0935\u093e\u0917\u0924 \u0939\u0948! \u0915\u0941\u091b \u0914\u0930 \u092a\u0942\u091b\u0947\u0902, \u092f\u093e \u0924\u0948\u092f\u093e\u0930 \u0939\u094b\u0902 \u0924\u094b \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u0938\u0947 \u092c\u093e\u0924 \u0915\u0930\u0947\u0902\u0964', greeting: '\u0928\u092e\u0938\u094d\u0924\u0947! \u092c\u0924\u093e\u0907\u090f \u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0928\u093e \u0939\u0948, \u092f\u093e \u0905\u092a\u0928\u093e \u0932\u0915\u094d\u0937\u094d\u092f \u0914\u0930 \u092c\u091c\u091f \u2014 \u0909\u0938\u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0915\u094b\u0930\u094d\u0938 \u0916\u094b\u091c\u0947 \u091c\u093e\u090f\u0901\u0917\u0947\u0964',
       outOfScope: 'Nova Skills \u0915\u0947 \u0915\u094b\u0930\u094d\u0938, \u092b\u0940\u0938, \u0921\u0947\u092e\u094b, \u0930\u093f\u092b\u0902\u0921 \u0914\u0930 \u090f\u0921\u092e\u093f\u0936\u0928 \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u092e\u0941\u091d\u0938\u0947 \u092a\u0942\u091b\u0947\u0902\u0964 \u092c\u0924\u093e\u0907\u090f \u0906\u092a \u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0928\u093e \u091a\u093e\u0939\u0924\u0947 \u0939\u0948\u0902, \u092f\u093e \u0915\u093f\u0938\u0940 \u0915\u094b\u0930\u094d\u0938 \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u092a\u0942\u091b\u0947\u0902\u0964', abuse: '\u092e\u0948\u0902 \u0915\u094b\u0930\u094d\u0938 \u0914\u0930 \u090f\u0921\u092e\u093f\u0936\u0928 \u092e\u0947\u0902 \u092e\u0926\u0926 \u0915\u0947 \u0932\u093f\u090f \u0939\u0942\u0901\u0964 \u092c\u0924\u093e\u0907\u090f \u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0928\u093e \u0939\u0948\u0964',
       affirmNoContext: '\u092c\u0922\u093c\u093f\u092f\u093e\u0964 \u0905\u092c \u0906\u092a \u0915\u094d\u092f\u093e \u0915\u0930\u0928\u093e \u091a\u093e\u0939\u0947\u0902\u0917\u0947?', denyNoContext: '\u0915\u094b\u0908 \u092c\u093e\u0924 \u0928\u0939\u0940\u0902\u0964 \u0926\u0942\u0938\u0930\u0947 \u0915\u094b\u0930\u094d\u0938 \u0926\u0947\u0916\u0928\u0947 \u0939\u094b\u0902 \u092f\u093e \u0915\u0941\u091b \u092a\u0942\u091b\u0928\u093e \u0939\u094b \u0924\u094b \u092c\u0924\u093e\u0907\u090f\u0964',
-      aiNote: '\u092f\u0939 AI \u0928\u0947 \u0932\u093f\u0916\u093e \u0939\u0948 \u0914\u0930 \u0907\u0938\u092e\u0947\u0902 \u0917\u0932\u0924\u0940 \u0939\u094b \u0938\u0915\u0924\u0940 \u0939\u0948\u0964 \u0915\u094b\u0930\u094d\u0938 \u0915\u093e\u0930\u094d\u0921 \u0914\u0930 \u0928\u0940\u0924\u093f \u0915\u0947 \u091c\u0935\u093e\u092c Nova Skills \u0915\u0947 \u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u0938\u0947 \u0939\u0948\u0902\u0964', selfMinorNote: '18 \u0938\u0947 \u0915\u092e \u0909\u092e\u094d\u0930 \u0939\u094b\u0928\u0947 \u092a\u0930 \u0915\u0943\u092a\u092f\u093e \u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u092f\u093e \u0905\u092d\u093f\u092d\u093e\u0935\u0915 \u0915\u094b \u0938\u093e\u0925 \u0930\u0916\u0947\u0902; \u0928\u093e\u092e\u093e\u0902\u0915\u0928 \u0938\u0947 \u092a\u0939\u0932\u0947 \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0930\u0947\u0902\u0917\u0947 \u0915\u093f \u0915\u094c\u0928 \u0938\u0947 \u0915\u094b\u0930\u094d\u0938 \u0906\u092a\u0915\u0940 \u0909\u092e\u094d\u0930 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u0941\u0915\u094d\u0924 \u0939\u0948\u0902\u0964', aiUnavailable: '',
+      aiNote: '\u092f\u0939 AI \u0928\u0947 \u0932\u093f\u0916\u093e \u0939\u0948 \u0914\u0930 \u0907\u0938\u092e\u0947\u0902 \u0917\u0932\u0924\u0940 \u0939\u094b \u0938\u0915\u0924\u0940 \u0939\u0948\u0964 \u0915\u094b\u0930\u094d\u0938 \u0915\u093e\u0930\u094d\u0921 \u0914\u0930 \u0928\u0940\u0924\u093f \u0915\u0947 \u091c\u0935\u093e\u092c Nova Skills \u0915\u0947 \u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u0938\u0947 \u0939\u0948\u0902\u0964', aiWaiting: 'AI \u0915\u0940 \u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u0905\u092d\u0940 \u0906 \u0930\u0939\u0940 \u0939\u0948\u2026 \u090a\u092a\u0930 \u0915\u093e \u091c\u0935\u093e\u092c Nova Skills \u0915\u0947 \u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u0938\u0947 \u0939\u0948\u0964', removed: '\u0939\u091f\u093e\u092f\u093e: {items}\u0964', selfMinorNote: '18 \u0938\u0947 \u0915\u092e \u0909\u092e\u094d\u0930 \u0939\u094b\u0928\u0947 \u092a\u0930 \u0915\u0943\u092a\u092f\u093e \u092e\u093e\u0924\u093e-\u092a\u093f\u0924\u093e \u092f\u093e \u0905\u092d\u093f\u092d\u093e\u0935\u0915 \u0915\u094b \u0938\u093e\u0925 \u0930\u0916\u0947\u0902; \u0928\u093e\u092e\u093e\u0902\u0915\u0928 \u0938\u0947 \u092a\u0939\u0932\u0947 \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0930\u0947\u0902\u0917\u0947 \u0915\u093f \u0915\u094c\u0928 \u0938\u0947 \u0915\u094b\u0930\u094d\u0938 \u0906\u092a\u0915\u0940 \u0909\u092e\u094d\u0930 \u0915\u0947 \u0932\u093f\u090f \u0909\u092a\u092f\u0941\u0915\u094d\u0924 \u0939\u0948\u0902\u0964', aiUnavailable: '',
       more: '\u0914\u0930 \u0935\u093f\u0915\u0932\u094d\u092a', alsoAnswers: '\u0938\u093e\u0925 \u0939\u0940:', editAnswers: '\u0905\u092a\u0928\u0947 \u091c\u0935\u093e\u092c \u092c\u0926\u0932\u0947\u0902', refine: '\u0914\u0930 \u0938\u091f\u0940\u0915 \u0915\u0930\u0947\u0902', viewCourse: '\u0915\u094b\u0930\u094d\u0938 \u0926\u0947\u0916\u0947\u0902', askCounsellor: '\u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u0938\u0947 \u092a\u0942\u091b\u0947\u0902', requestDemo: '\u092b\u094d\u0930\u0940 \u0921\u0947\u092e\u094b \u092e\u093e\u0901\u0917\u0947\u0902', openWhatsApp: 'WhatsApp \u0916\u094b\u0932\u0947\u0902', callUs: '{phone} \u092a\u0930 \u0915\u0949\u0932 \u0915\u0930\u0947\u0902', bookCounselling: '\u0915\u0949\u0932 \u092c\u0948\u0915 \u092e\u093e\u0901\u0917\u0947\u0902', compareThese: '\u0907\u0928\u0915\u0940 \u0924\u0941\u0932\u0928\u093e \u0915\u0930\u0947\u0902', roadmapFor: '\u0930\u094b\u0921\u092e\u0948\u092a', readiness: '\u0915\u094d\u092f\u093e \u092e\u0948\u0902 \u0924\u0948\u092f\u093e\u0930 \u0939\u0942\u0901?', showAbove: '\u092c\u091c\u091f \u0938\u0947 \u090a\u092a\u0930 \u0915\u0947 \u0935\u093f\u0915\u0932\u094d\u092a \u0926\u093f\u0916\u093e\u090f\u0901',
       childNote: '\u092c\u091a\u094d\u091a\u094b\u0902 \u0915\u0947 \u0932\u093f\u090f \u0939\u092e \u0938\u093f\u0930\u094d\u092b\u093c \u0909\u0928\u0915\u0940 \u0906\u092f\u0941 \u0915\u0947 \u0932\u093f\u090f \u092c\u0928\u0947 \u0915\u094b\u0930\u094d\u0938 \u0926\u093f\u0916\u093e\u0924\u0947 \u0939\u0948\u0902\u0964', monthlyNote: '\u0938\u0942\u091a\u0940\u092c\u0926\u094d\u0927 \u092b\u0940\u0938 \u092a\u0942\u0930\u0947 \u0915\u094b\u0930\u094d\u0938 \u0915\u0940 \u0939\u0948; \u0915\u093f\u0938\u094d\u0924 \u0915\u0940 \u0938\u091f\u0940\u0915 \u0936\u0930\u094d\u0924\u0947\u0902 \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u092c\u0924\u093e\u0924\u0947 \u0939\u0948\u0902\u0964',
       teenNote: '\u092c\u091a\u094d\u091a\u094b\u0902 \u0915\u0947 \u0915\u094b\u0930\u094d\u0938 8\u201316 \u0935\u0930\u094d\u0937 \u0915\u0947 \u0932\u093f\u090f \u092c\u0928\u0947 \u0939\u0948\u0902, \u0907\u0938\u0932\u093f\u090f {age} \u0935\u0930\u094d\u0937 \u0915\u0947 \u0932\u093f\u090f \u0928\u093f\u092f\u092e\u093f\u0924 \u0936\u0941\u0930\u0941\u0906\u0924\u0940 \u0915\u094b\u0930\u094d\u0938 \u0926\u0947\u0916\u0947 \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964', youngNote: '\u092c\u091a\u094d\u091a\u094b\u0902 \u0915\u0947 \u0915\u094b\u0930\u094d\u0938 8 \u0935\u0930\u094d\u0937 \u0938\u0947 \u0936\u0941\u0930\u0942 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902 (8\u201316 \u0935\u0930\u094d\u0937)\u0964 {age} \u0935\u0930\u094d\u0937 \u0915\u0947 \u0932\u093f\u090f \u0905\u092d\u0940 \u0915\u094b\u0908 \u0915\u094b\u0930\u094d\u0938 \u0928\u0939\u0940\u0902 \u0939\u0948; \u0915\u093e\u0909\u0902\u0938\u0932\u0930 \u092c\u0924\u093e \u0938\u0915\u0924\u0947 \u0939\u0948\u0902 \u0915\u093f \u0915\u092c \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902\u0964',
@@ -166,7 +170,7 @@
 
     var S; // state
     function fresh() {
-      return { lang: deps.lang || 'en', consent: !!deps.consent, profile: {}, expect: null, pendingBudget: null, lastResult: null, lastOptions: [], lastCourseId: (deps.context && deps.context.courseId) || null, compareIds: (deps.context && deps.context.compareIds) || [], city: (deps.context && deps.context.city) || null, page: (deps.context && deps.context.page) || null, history: [], questions: [], leadIntent: 'exploring', turns: 0, started: now() };
+      return { lang: deps.lang || 'en', consent: !!deps.consent, profile: {}, expect: null, pendingBudget: null, lastResult: null, lastOptions: [], lastCourseId: (deps.context && deps.context.courseId) || null, compareIds: (deps.context && deps.context.compareIds) || [], city: (deps.context && deps.context.city) || null, page: (deps.context && deps.context.page) || null, history: [], questions: [], convLang: null, aiSeq: 0, stage: 'A', leadIntent: 'exploring', turns: 0, started: now() };
     }
     S = fresh();
     function L() { return S.lang === 'hi' ? 'hi' : 'en'; }
@@ -189,28 +193,34 @@
       if (S.city && !inp.city) inp.city = S.city.slug || S.city;
       return inp;
     }
-    function ready() { var p = S.profile; var topic = p.undecided || (p.interests && p.interests.length) || p.forChild || p.goal === 'explore_options'; var budget = !!p.budget; var device = !!p.device; return topic && budget && device && !S.pendingBudget; }
+    function ready() { var p = S.profile; if (p.forChild && p.childAge && p.childAge < 8) return true; var topic = p.undecided || (p.interests && p.interests.length) || p.forChild || p.goal === 'explore_options'; var budget = !!p.budget; var device = !!p.device; return topic && budget && device && !S.pendingBudget; }
     function nextQuestion() {
       var p = S.profile;
       if (S.pendingBudget === 'period') return { key: 'askBudgetPeriod', params: { n: inr(p.budget.raw) }, expect: 'budget_period', quick: [{ label: t('qr_total', { n: inr(p.budget.raw) }), set: { budgetPeriod: 'total' } }, { label: t('qr_monthly'), set: { budgetPeriod: 'monthly' } }] };
       if (S.pendingBudget === 'min') return { key: 'askBudgetMax', expect: 'budget', quick: budgetQuick() };
       if (p.forChild && !p.childAge) return { key: 'askChildAge', expect: 'child_age', quick: [8, 10, 12, 14, 16].map(function (a) { return { label: String(a), set: { childAge: a } }; }) };
+      if (p.forChild && p.childAge && p.childAge < 8) return null; // review B P1-04: nothing to recommend yet — recommendTurn shows the honest age note
       if (!p.undecided && !p.goal && !(p.interests && p.interests.length) && !p.forChild) return { key: 'askGoal', expect: 'goal', quick: ['get_job', 'start_freelancing', 'work_from_home', 'learn_ai_automation', 'creative_skills', 'upgrade_skills', 'learn_for_kids', 'explore_options'].map(function (g) { return { label: labelGoal(g), set: g === 'explore_options' ? { undecided: true } : { goal: g } }; }) };
       if (!p.undecided && !(p.interests && p.interests.length) && !p.forChild && p.goal !== 'explore_options') return { key: 'askInterest', expect: 'interest', quick: ['digital_marketing', 'video_editing', 'graphic_design', 'artificial_intelligence', 'office_administration', 'web_development', 'communication'].map(function (i) { return { label: labelInterest(i), set: { interests: [i] } }; }).concat([{ label: t('qr_undecided'), set: { undecided: true } }]) };
       if (!p.budget) return { key: 'askBudget', expect: 'budget', quick: budgetQuick() };
       if (!p.device) return { key: 'askDevice', expect: 'device', quick: ['smartphone', 'laptop', 'shared_computer', 'planning_to_buy', 'not_sure'].map(function (d) { return { label: t('d_' + d), set: { device: d } }; }) };
       return null;
     }
-    function budgetQuick() { return [{ label: '\u20b9 5,000', set: { budget: { max: 5000 } } }, { label: '\u20b9 10,000', set: { budget: { max: 10000 } } }, { label: '\u20b9 20,000', set: { budget: { max: 20000 } } }, { label: '\u20b9 50,000', set: { budget: { max: 50000 } } }, { label: t('qr_flexible'), set: { budget: { flexible: true } } }]; }
+    var WHY_RE = /\b(why|kyu|kyun|kyon|kyo|better for me|best for me|right for me|good for me|suit me|suits me|mere liye|sahi rahega|theek rahega|sahi hai kya|sahi rhega)\b|\u0915\u094d\u092f\u094b\u0902|\u092e\u0947\u0930\u0947 \u0932\u093f\u090f|\u0938\u0939\u0940 \u0930\u0939\u0947\u0917\u093e/i;
+    function budgetQuick() { return [{ label: '\u20b9 5,000', set: { budget: { max: 5000 } } }, { label: '\u20b9 10,000', set: { budget: { max: 10000 } } }, { label: '\u20b9 20,000', set: { budget: { max: 20000 } } }, { label: '\u20b9 50,000', set: { budget: { max: 50000 } } }, { label: t('qr_notsure_budget'), set: { budget: { unknown: true } } }, { label: t('qr_flexible'), set: { budget: { flexible: true } } }]; }
 
     /* ---------------- applying extracted entities ---------------- */
     function apply(ent, isCorrection) {
       var p = S.profile; var changed = [];
-      if (ent.undecided) { p.undecided = true; p.interests = []; changed.push(t('qr_undecided')); }
-      if (ent.goal && ent.goal !== p.goal) { p.goal = ent.goal; if (ent.goal !== 'explore_options') delete p.undecided; changed.push(t('f_goal', { v: labelGoal(ent.goal) })); }
+      // 05J.05: "konsa best rahega?" after cards are on screen is a question about the options, not a reset to undecided
+      if (ent.undecided && !(S.lastOptions.length && !ent.interests.length && !isCorrection && !ent.undecidedExplicit)) { p.undecided = true; p.interests = []; changed.push(t('qr_undecided')); }
+      // 05J.06: a goal is not an interest — a student who said they are undecided stays in discovery mode until they name a skill
+      // review B P1-02: a topic's default goal ("video editing" → creative skills) never overwrites a goal the student stated; only an explicit goal word, a correction or a chip does
+      if (ent.goal && ent.goal !== p.goal && (!p.goal || ent.goalExplicit || isCorrection)) { p.goal = ent.goal; changed.push(t('f_goal', { v: labelGoal(ent.goal) })); }
       if (ent.interests && ent.interests.length) { var merged = isCorrection ? ent.interests.slice() : uniq((p.interests || []).concat(ent.interests)).slice(0, 3); p.interests = merged; delete p.undecided; changed.push(t('f_interests', { v: ent.interests.map(labelInterest).join(', ') })); }
       if (ent.budget) {
         if (ent.budget.flexible) { p.budget = { flexible: true }; S.pendingBudget = null; changed.push(t('f_budget_flex')); }
+        else if (ent.budget.unknown) { p.budget = { unknown: true, monthly: p.budget && p.budget.monthly ? p.budget.monthly : null }; S.pendingBudget = null; changed.push(t('f_budget_unknown')); } // review B P1-01: "not sure yet" at the budget step is an answer, not a reset
         else {
           var prevMonthly = p.budget && p.budget.monthly && S.pendingBudget === 'min' ? p.budget.monthly : null;
           p.budget = { max: ent.budget.max || null, min: ent.budget.min || null, raw: ent.budget.raw, period: ent.budget.period };
@@ -222,6 +232,7 @@
       }
       if (ent.budgetPeriod === 'total' && p.budget) { S.pendingBudget = null; p.budget.max = p.budget.max || p.budget.raw; p.budget.period = 'total'; changed.push(t('f_budget', { v: inr(p.budget.max) })); }
       if (ent.budgetPeriod === 'monthly' && p.budget) { S.pendingBudget = 'min'; p.budget.period = 'monthly'; p.budget.monthly = p.budget.raw; p.budget.max = null; }
+      if (ent.budgetTotalUnknown && p.budget) { S.pendingBudget = null; p.budget.max = null; p.budget.unknown = true; changed.push(t('f_budget_unknown')); } // review B P1-06: "per month, total pata nahi" — monthly amount kept, no total forced
       if (ent.device) { p.device = ent.device; changed.push(t('f_device', { v: t('d_' + ent.device) })); }
       if (ent.mode) { p.mode = ent.mode; changed.push(t('f_mode', { v: t('m_' + ent.mode) })); }
       if (ent.experience) { p.experience = ent.experience; changed.push(t('f_experience', { v: t('e_' + ent.experience) })); }
@@ -252,6 +263,7 @@
     function optionCard(o) {
       var reasons = (o.reasons || []).slice(0, 3).map(function (r) { var k = 'r_' + r.code; var s = T[L()][k] || T.en[k]; return s ? fmt(s, { goal: labelGoal(r.goal), interest: labelInterest(r.interest), task: r.task }) : null; }).filter(Boolean);
       var cautions = (o.cautions || []).slice(0, 2).map(function (c) { var k = 'k_' + c.code; var s = T[L()][k] || T.en[k]; return s ? fmt(s, { text: c.text }) : null; }).filter(Boolean);
+      if (o.overBudgetBy) cautions.unshift(t('k_over_budget', { n: inr(o.overBudgetBy) }));
       var confirms = uniq((o.constraints || []).filter(function (c) { return c.status === 'NEEDS_CONFIRMATION'; }).map(function (c) { return t('cf_' + c.code); }));
       var mobile = o.device && o.device.mobile === 1 ? t('mobileOk') : o.device && o.device.mobile === 0 ? t('mobileNo') : t('mobileUnknown');
       return {
@@ -286,7 +298,16 @@
 
     /* ---------------- core: recommendation ---------------- */
     function recommendTurn(out, isUpdate) {
+      S.stage = 'C'; // 05J.08 stage C: a recommendation is on screen
       var inp = engineInput(); var r;
+      // review B P1-04: no course exists for a child under 8 — say so instead of showing an 8+ course as "best fit"
+      if (S.profile.forChild && S.profile.childAge && S.profile.childAge < 8) {
+        S.lastOptions = []; S.lastResult = null; S.leadIntent = 'considering';
+        out.messages.push({ type: 'text', text: t('youngNote', { age: S.profile.childAge }) });
+        out.quickReplies = [{ label: t('youngQuick'), action: 'handoff' }, { label: t('editAnswers'), action: 'edit' }];
+        track('ai_course_discovery', { mode: 'too_young', lang: S.lang });
+        return out;
+      }
       try { r = E.recommend(inp, index); } catch (e) { out.messages.push({ type: 'text', text: t('outOfScope') }); return out; }
       S.lastResult = { mode: r.mode, options: r.options.map(function (o) { return o.courseId; }), at: now() };
       S.leadIntent = 'considering';
@@ -318,6 +339,12 @@
       S.lastOptions = cards; S.lastCourseId = cards[0].id;
       out.messages.push({ type: 'text', text: t(r.mode === 'nearest' ? 'resultsNearest' : 'resultsIntro', { total: total }) + (S.profile.forChild ? ' ' + (S.profile.childAge > 16 ? t('teenNote', { age: S.profile.childAge }) : S.profile.childAge && S.profile.childAge < 8 ? t('youngNote', { age: S.profile.childAge }) : t('childNote')) : (S.profile.selfAge && S.profile.selfAge < 18 ? ' ' + t('selfMinorNote') : '')) + (S.profile.budget && S.profile.budget.monthly ? ' ' + t('monthlyNote') : '') });
       out.messages.push({ type: 'options', mode: r.mode, options: cards, weak: !!r.weakMatch });
+      // review B P1-03: the "show options above my budget" request renders the engine's above-budget rows, each marked with how far over it is
+      if (S.profile.includeAboveBudget) {
+        var above = (r.aboveBudget || []).slice(0, 3).map(optionCard);
+        if (above.length) { out.messages.push({ type: 'text', text: t('aboveTitle') }); out.messages.push({ type: 'options', mode: 'above_budget', options: above }); S.lastOptions = S.lastOptions.concat(above); }
+        else out.messages.push({ type: 'text', text: t('aboveNone') });
+      }
       var gapItems = (r.skillGap && r.skillGap.gaps ? r.skillGap.gaps : []).map(function (g) { if (g.text && !/^none\.?$/i.test(String(g.text).trim())) return g.text; var tpl = T[L()]['k_' + g.code] || T.en['k_' + g.code]; return tpl && !/\{text\}/.test(tpl) ? t('k_' + g.code) : null; }).filter(Boolean);
       if (gapItems.length) out.messages.push({ type: 'text', text: t('sg_gaps', { items: gapItems.join('; ') }) });
       var qr2 = [];
@@ -395,6 +422,7 @@
       return lines.join('\n');
     }
     function handoffTurn(out, courseId) {
+      S.stage = 'E'; // 05J.08 stage E: handover summary shown (nothing is sent until the student acts)
       S.leadIntent = 'ready_to_talk';
       var course = courseId ? courseById[courseId] : (S.lastOptions[0] ? courseById[S.lastOptions[0].id] : null);
       out.messages.push({ type: 'text', text: t('handoffIntro') });
@@ -424,10 +452,15 @@
       if (!S.consent || typeof deps.explain !== 'function') return Promise.resolve(out);
       // 05H.1 §11: once a conversation has shown a minor signal, the lock stays for the tab session, through "Start again" and reloads
       if (S.minorLock || minorPathway(courseIds, parsed.raw)) { S.minorLock = true; track('ai_local_fallback', { reason: 'minor_pathway', lang: S.lang }); return Promise.resolve(out); }
-      var payload = { message: parsed.raw, lang: parsed.lang === 'hinglish' && S.lang !== 'hi' ? 'hinglish' : S.lang, prefs: publicPrefs(), courseIds: (courseIds || []).slice(0, 3) };
+      // 05J.04: a short message with no language marker ("fees", "ok") keeps the language the conversation has been using
+      var msgLang = parsed.msgLang || parsed.lang;
+      var payload = { message: parsed.raw, lang: msgLang === 'hinglish' && S.lang !== 'hi' ? 'hinglish' : S.lang, prefs: publicPrefs(), courseIds: (courseIds || []).slice(0, 3) };
+      // 05J.07: every later turn or reset moves the sequence on; an explanation that arrives after that is dropped, never rendered late
+      var seq = S.aiSeq;
       // review P1-11: the deterministic answer is returned at once; the explanation arrives later through `out.pendingAi`
       // (an array of extra messages, or null). Review P1-09: a withdrawal while the request is in flight drops the reply.
       out.pendingAi = Promise.resolve().then(function () { return deps.explain(payload); }).then(function (res) {
+        if (seq !== S.aiSeq) { track('ai_local_fallback', { reason: 'stale', lang: S.lang }); return null; }
         if (!S.consent) { track('ai_local_fallback', { reason: 'consent_withdrawn', lang: S.lang }); return null; }
         if (res && res.status === 'ok' && res.reply) { var extra = [{ type: 'text', text: res.reply, ai: true, provider: res.provider || null, note: t('aiNote') }]; if (res.followUp) extra.push({ type: 'text', text: res.followUp, ai: true }); track('ai_explanation_shown', { provider: res.provider || '', lang: S.lang }); extra.forEach(function (m) { remember('bot', m.text); }); return extra; }
         track(res && (res.reason === 'quota_exhausted') ? 'ai_quota_exhausted' : res && (res.reason === 'provider_unavailable' || res.reason === 'not_configured' || res.reason === 'disabled') ? 'ai_provider_unavailable' : 'ai_local_fallback', { reason: res ? (res.reason || res.status || 'none') : 'no_response', lang: S.lang });
@@ -439,6 +472,7 @@
 
     /* ---------------- turn handling ---------------- */
     function askNext(out) {
+      if (S.stage === 'A') S.stage = 'B'; // 05J.08 stage B: profiling questions
       var q = nextQuestion();
       if (!q) return recommendTurn(out);
       S.expect = q.expect;
@@ -463,7 +497,7 @@
 
     function handle(input) {
       var out = { messages: [], quickReplies: [], events: [] };
-      S.turns++;
+      S.turns++; S.aiSeq++;
       if (S.turns === 1) track('ai_conversation_start', { lang: S.lang, page: S.page || '' });
       if (input && typeof input === 'object') {
         track('ai_quick_reply_select', { action: input.action || (input.set ? 'set:' + Object.keys(input.set).join('+') : 'send'), lang: S.lang });
@@ -477,7 +511,7 @@
         if (input.action === 'edit') { S.expect = null; out.messages.push({ type: 'profile', fields: editableProfile(), text: t('editAnswers') }); out.quickReplies = [{ label: t('qr_find'), action: 'find' }]; return Promise.resolve(out); }
         if (input.action === 'restart') return Promise.resolve(resetTurn(out));
         if (input.action === 'reask') { var slot = String(input.slot || ''); if (slot === 'interests') { S.profile.interests = []; delete S.profile.undecided; } else if (['goal', 'budget', 'device', 'mode', 'experience', 'schedule'].indexOf(slot) !== -1) delete S.profile[slot]; S.pendingBudget = null; S.lastResult = null; return Promise.resolve(askNext(out)); }
-        if (input.set) { var changedQ = apply(input.set, false); if (changedQ.length) out.messages.push({ type: 'text', text: t('noted', { items: changedQ.join(', ') }) }); return Promise.resolve(S.lastResult && ready() ? recommendTurn(out, true) : askNext(out)); }
+        if (input.set) { if (input.set.goal) input.set.goalExplicit = true; var changedQ = apply(input.set, false); if (changedQ.length) out.messages.push({ type: 'text', text: t('noted', { items: changedQ.join(', ') }) }); return Promise.resolve(S.lastResult && ready() ? recommendTurn(out, true) : askNext(out)); }
         if (input.send) input = input.send; else return Promise.resolve(out);
       }
       var text = String(input || '').slice(0, 1000);
@@ -487,6 +521,9 @@
       if (parsed.intent === 'correction' && !parsed.entities.interests.length && parsed.courseRefs.length) { var refC2 = courseById[parsed.courseRefs[0].id]; var refInts2 = refC2 && refC2.int ? (Array.isArray(refC2.int) ? refC2.int : String(refC2.int).split(',')) : []; if (refInts2.length) parsed.entities.interests = [refInts2[0]]; }
       parsed.raw = text;
       if (parsed.lang === 'hi' && S.lang !== 'hi' && !parsed.entities.language) { /* auto-follow Devanagari input */ setLang('hi'); }
+      // 05J.04: remember the conversation's Roman-script language from confident messages; short ambiguous ones inherit it
+      if (parsed.lang === 'hinglish' || (parsed.lang === 'en' && parsed.tokens.length >= 4)) S.convLang = parsed.lang;
+      parsed.msgLang = parsed.lang === 'en' && parsed.tokens.length <= 3 && S.convLang === 'hinglish' ? 'hinglish' : parsed.lang;
       var intent = parsed.intent; var ent = parsed.entities;
       track('ai_intent', { intent: intent, lang: parsed.lang });
 
@@ -495,16 +532,20 @@
       if (intent === 'identity') { out.messages.push({ type: 'text', text: t('identity') }); out.quickReplies = start().quickReplies; return Promise.resolve(out); }
       if (intent === 'restart') return Promise.resolve(resetTurn(out));
       if (intent === 'switch_language') { setLang(ent.language === 'hindi' ? 'hi' : 'en'); out.messages.push({ type: 'text', text: t('langSwitched') }); return Promise.resolve(S.lastOptions.length ? out : askOrWelcome(out)); }
-      if (intent === 'human_handoff') return Promise.resolve(handoffTurn(out, resolveCourse(parsed)));
+      if (intent === 'human_handoff') { apply(ent, false); return Promise.resolve(handoffTurn(out, resolveCourse(parsed))); } // 05J.07: preferences stated in the same message are kept for the summary
 
       /* pending clarifications */
       if (S.expect === 'budget_period') {
         var lowT = text.toLowerCase();
         var saysMonthly = /\b(month|monthly|mahine|mahina|mahino|per month|pm)\b|\u092e\u0939\u0940\u0928|\u092e\u093e\u0939/.test(lowT);
         var saysTotal = /\b(total|whole|overall|kul|pura|poora|one ?time|ek baar|full|lump ?sum)\b|\u0915\u0941\u0932|\u092a\u0942\u0930\u093e|\u092a\u0942\u0930\u0947|\u090f\u0915 \u092c\u093e\u0930/.test(lowT);
+        // review B P1-06: "total pata nahi" / "not sure about the total" is an unknown total, not a total
+        var totalUnknown = /\b(total|kul|pura|poora|overall)\b[^.,;]{0,14}\b(pata nahi|pata nhi|nahi pata|nhi pata|not sure|dont know|don't know|no idea|decide nahi|tay nahi|unknown|abhi nahi)\b|\b(pata nahi|pata nhi|nahi pata|not sure|dont know|don't know|no idea)\b[^.,;]{0,16}\b(total|kul|pura|poora)\b|\u0915\u0941\u0932 \u092a\u0924\u093e \u0928\u0939\u0940\u0902/.test(lowT);
+        if (totalUnknown) saysTotal = false;
         var numM = /(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|hazar|hazaar|hajar|lakh|lac)?\b/i.exec(text); var newN = null;
         if (numM) { newN = Number(numM[1].replace(/,/g, '')); if (numM[2]) newN *= /^(k|thousand|hazar|hazaar|hajar)$/i.test(numM[2]) ? 1000 : 100000; if (!(newN >= 500 && newN <= 500000)) newN = null; }
-        if (newN) { ent.budget = { raw: newN, max: saysMonthly && !saysTotal ? null : newN, period: saysMonthly && !saysTotal ? 'monthly' : 'total', confirmedMonthly: saysMonthly && !saysTotal }; delete ent.budgetPeriod; }
+        if (newN) { ent.budget = { raw: newN, max: saysMonthly && !saysTotal ? null : newN, period: saysMonthly && !saysTotal ? 'monthly' : 'total', confirmedMonthly: saysMonthly && !saysTotal }; delete ent.budgetPeriod; if (totalUnknown && saysMonthly) ent.budgetTotalUnknown = true; }
+        else if (totalUnknown && S.profile.budget && S.profile.budget.raw) { ent.budgetPeriod = 'monthly'; ent.budgetTotalUnknown = true; }
         else if (saysMonthly && !saysTotal) ent.budgetPeriod = 'monthly';
         else if (saysTotal || intent === 'affirm') ent.budgetPeriod = 'total';
         else if (intent === 'deny') ent.budgetPeriod = 'monthly';
@@ -517,10 +558,29 @@
       if ((parsed.isQuestion || /\?/.test(text)) && !ownsCue && (INFO_Q.indexOf(intent) !== -1 || parsed.courseRefs.length)) { delete ent.mode; delete ent.device; delete ent.schedule; delete ent.experience; }
 
       if (!ent.budget && !S.profile.budget && S.expect !== 'child_age' && S.expect !== 'budget_period') { var bareM = /^\s*(?:rs\.?|\u20b9|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|hazar|hazaar|hajar|lakh|lac)?\s*(?:rs|rupees|rupay|rupaye|\u0930\u0941\u092a\u092f\u0947|\u0930\u0941|tak|only|max)?\s*$/i.exec(text); if (bareM) { var bareN = Number(bareM[1].replace(/,/g, '')); if (bareM[2]) bareN *= /^(k|thousand|hazar|hazaar|hajar)$/i.test(bareM[2]) ? 1000 : 100000; if (bareN >= 500 && bareN <= 500000) { ent.budget = { raw: bareN, max: bareN, period: 'total' }; if (intent === 'out_of_scope' || intent === 'course_details') intent = 'course_discovery'; } } }
+      // review B P1-01: "pata nahi" / "not sure" while the budget is being asked (or next to a budget word) is about the budget, not about what to learn
+      var learnCue = /\b(kya sikhu|kya sikhun|kya seekhu|kya karu|kya karun|what to learn|what should i learn|which course|konsa course|kaunsa course|kaun sa course|help me choose|options batao|suggest)\b|\u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0942\u0901|\u0915\u094d\u092f\u093e \u0915\u0930\u0942\u0901|\u0915\u094c\u0928 \u0938\u093e \u0915\u094b\u0930\u094d\u0938/i.test(text);
+      var hasAmount = !!(ent.budget && (ent.budget.max || ent.budget.min || ent.budget.raw));
+      if (ent.undecided && !ent.interests.length && !learnCue && (S.expect === 'budget_period' || (!hasAmount && (S.expect === 'budget' || /\b(budget|spend|afford|kharch|kharcha|paisa|paise|paison|amount|fees?)\b|\u092c\u091c\u091f|\u0916\u0930\u094d\u091a|\u092a\u0948\u0938\u0947/i.test(text))))) {
+        delete ent.undecided;
+        if (!ent.budget && !ent.budgetPeriod && !ent.budgetTotalUnknown) { if (S.expect === 'budget_period' && S.profile.budget && S.profile.budget.raw) { ent.budgetPeriod = 'monthly'; ent.budgetTotalUnknown = true; } else ent.budget = { unknown: true }; }
+        if (intent === 'undecided' || intent === 'out_of_scope') intent = 'course_discovery';
+      }
       var isCorrection = intent === 'correction';
+      // review A P2-3: "I am confused, I don't know what I want to learn" after cards is a genuine reset; "konsa best rahega?" is a question about the cards
+      if (ent.undecided && /\b(confused|confuse|confusion|dont know what|don't know what|do not know what|not sure what|samajh nahi|samjh nahi|kya sikhu|kya sikhun|kya karu|kya karun|what to learn|kuch samajh)\b|\u0938\u092e\u091d \u0928\u0939\u0940\u0902|\u0915\u094d\u092f\u093e \u0938\u0940\u0916\u0942\u0901|\u0915\u094d\u092f\u093e \u0915\u0930\u0942\u0901/i.test(text)) ent.undecidedExplicit = true;
+      // review B P1-02 / S200: ruling out the current goal ("career change nahi karna, business grow karna hai") makes the new goal explicit
+      if (ent.goal && parsed.negated && parsed.negated.goals && parsed.negated.goals.length && S.profile.goal && parsed.negated.goals.indexOf(S.profile.goal) !== -1) ent.goalExplicit = true;
+      // 05J.05/07: "digital marketing nahi, video editing" removes the ruled-out interest; "career change nahi karna" drops that goal
+      var removed = [];
+      if (parsed.negated && parsed.negated.interests.length && S.profile.interests && S.profile.interests.length) { var keep = S.profile.interests.filter(function (i) { return parsed.negated.interests.indexOf(i) === -1 || ent.interests.indexOf(i) !== -1; }); if (keep.length !== S.profile.interests.length) { S.profile.interests.filter(function (i) { return keep.indexOf(i) === -1; }).forEach(function (i) { removed.push(labelInterest(i)); }); S.profile.interests = keep; S.lastResult = null; } }
+      if (parsed.negated && parsed.negated.goals && parsed.negated.goals.length && S.profile.goal && parsed.negated.goals.indexOf(S.profile.goal) !== -1 && (!ent.goal || ent.goal === S.profile.goal)) { var oldGoal = S.profile.goal; removed.push(labelGoal(oldGoal)); delete S.profile.goal; if (ent.goal === oldGoal) delete ent.goal; S.lastResult = null; }
+      if (removed.length) out.messages.push({ type: 'text', text: t('removed', { items: removed.join(', ') }) });
       var changed = apply(ent, isCorrection);
       if (changed.length) out.messages.push({ type: 'text', text: t(isCorrection ? 'updated' : 'noted', { items: changed.join(', ') }) });
+      if (ent.childAge && S.profile.forChild && S.profile.childAge && S.profile.childAge < 8 && ['restart', 'human_handoff', 'switch_language', 'identity'].indexOf(intent) === -1) { S.expect = null; return Promise.resolve(recommendTurn(out)); } // review B P1-04
       // a stated location gets one honest line about delivery (online across India, classroom only in Siddharth Nagar), never repeated
+      if (ent.placeText && !ent.city && !ent.state && !S.locationNoted && intent !== 'location_question') { S.locationNoted = true; out.messages.push({ type: 'text', text: t('locationAnywhere') }); } // 05J: a town we do not list still gets the honest delivery line
       if ((ent.city || ent.state) && !S.locationNoted && intent !== 'location_question') { S.locationNoted = true; var place = ent.city ? ent.city.city : ent.state; out.messages.push({ type: 'text', text: (place === 'Siddharth Nagar' || place === 'Uttar Pradesh') ? t('locationHome') : ent.city ? t('locationCity', { city: place }) : t('locationState', { state: place }) }); }
 
       /* informational intents: answered locally from the knowledge file / index; several at once are allowed */
@@ -528,10 +588,21 @@
       if (infoIntents.indexOf(intent) === -1 && ['course_discovery', 'undecided', 'correction', 'affirm', 'deny', 'greeting', 'thanks', 'out_of_scope'].indexOf(intent) !== -1) infoIntents = [];
       if (intent === 'compare' || (intent !== 'course_discovery' && parsed.courseRefs.length >= 2 && parsed.intents.indexOf('compare') !== -1)) {
         var ids = parsed.courseRefs.map(function (r) { return r.id; }); if (ids.length < 2) ids = ids.concat(S.lastOptions.map(function (o) { return o.id; })); if (ids.length < 2) ids = ids.concat(S.compareIds);
-        compareTurn(out, ids); return maybeExplain(out, parsed, ids.slice(0, 3));
+        compareTurn(out, ids);
+        // 05J.02: a structured comparison is complete without the provider; a judgement question on top of it ("which one is better for me and why?")
+        // gets the optional explanation after the table — the table itself is never changed by the model
+        if (WHY_RE.test(parsed.raw) || /\b(which (one )?is better|which is best|behtar|better|should i|recommend|kya karu)\b/i.test(parsed.raw)) return maybeExplain(out, parsed, ids.slice(0, 3));
+        return Promise.resolve(out);
+      }
+      // review B P2-02 / A P3-2: "why is this right for me?" after cards gets the card's own reasons from our records (minors and students without consent get this alone)
+      if (S.lastOptions.length && !changed.length && !parsed.courseRefs.length && WHY_RE.test(parsed.raw) && ['out_of_scope', 'affirm', 'deny', 'undecided', 'course_details', 'course_discovery', 'compare'].indexOf(intent) !== -1) {
+        var whyCard = S.lastOptions[0]; var whyReasons = (whyCard.reasons || []).slice(0, 3).join('; ');
+        out.messages.push({ type: 'text', text: whyReasons ? t('whyLocal', { name: whyCard.name, reasons: whyReasons }) : t('whyLocalNone', { name: whyCard.name }) });
+        out.quickReplies = [{ label: t('roadmapFor'), action: 'roadmap', courseId: whyCard.id }, { label: t('editAnswers'), action: 'edit' }, { label: t('qr_talk'), action: 'handoff' }];
+        return maybeExplain(out, parsed, S.lastOptions.slice(0, 2).map(function (o) { return o.id; }));
       }
       if (intent === 'roadmap') return roadmapTurn(out, resolveCourse(parsed));
-      if (intent === 'skill_gap') { var sid = resolveCourse(parsed); if (sid) { skillGapTurn(out, sid); return maybeExplain(out, parsed, [sid]); } var fp = faqAnswer('prerequisite_question'); if (fp) { out.messages.push(fp); out.quickReplies = [{ label: t('qr_find'), action: 'find' }, { label: t('qr_talk'), action: 'handoff' }]; return Promise.resolve(out); } return Promise.resolve(askNext(out)); }
+      if (intent === 'skill_gap') { var sid = resolveCourse(parsed); if (sid) { skillGapTurn(out, sid); return Promise.resolve(out); } var fp = faqAnswer('prerequisite_question'); if (fp) { out.messages.push(fp); out.quickReplies = [{ label: t('qr_find'), action: 'find' }, { label: t('qr_talk'), action: 'handoff' }]; return Promise.resolve(out); } return Promise.resolve(askNext(out)); }
 
       if (infoIntents.length) {
         var answered = 0;
@@ -554,8 +625,10 @@
           var f = faqAnswer(i); if (f) { out.messages.push(f); answered++; }
         });
         if (!answered) out.messages.push({ type: 'text', text: t('outOfScope') });
+        if (S.lastOptions.length) S.stage = 'D';
         if (!out.quickReplies.length) out.quickReplies = S.lastOptions.length ? [{ label: t('qr_talk'), action: 'handoff' }, { label: t('editAnswers'), action: 'edit' }] : [{ label: t('qr_find'), action: 'find' }, { label: t('qr_talk'), action: 'handoff' }];
-        return maybeExplain(out, parsed, c ? [c.id] : []);
+        // 05J.02: factual answers (fee, duration, refund, device, certificate…) come from the records alone; the provider is asked only when nothing local answered
+        return answered ? Promise.resolve(out) : maybeExplain(out, parsed, c ? [c.id] : []);
       }
 
       if (intent === 'greeting') { out.messages.push({ type: 'text', text: t('greeting') }); out.quickReplies = start().quickReplies; return Promise.resolve(out); }
@@ -574,13 +647,13 @@
       return Promise.resolve(askNext(out));
     }
     function askOrWelcome(out) { var w = start(); out.messages = out.messages.concat(w.messages); out.quickReplies = w.quickReplies; return out; }
-    function resetTurn(out) { var lang = S.lang, lock = S.minorLock; S = fresh(); S.lang = lang; S.minorLock = lock; out.messages.push({ type: 'text', text: t('restart') }); out.quickReplies = start().quickReplies; track('ai_conversation_clear', { lang: S.lang }); return out; }
+    function resetTurn(out) { var lang = S.lang, lock = S.minorLock, seq = S.aiSeq + 1, cl = S.convLang; S = fresh(); S.lang = lang; S.minorLock = lock; S.aiSeq = seq; S.convLang = cl; out.messages.push({ type: 'text', text: t('restart') }); out.quickReplies = start().quickReplies; track('ai_conversation_clear', { lang: S.lang }); return out; }
     function editableProfile() { var p = S.profile; return { goal: p.goal || null, interests: p.interests || [], budget: p.budget || null, device: p.device || null, mode: p.mode || null, experience: p.experience || null, schedule: p.schedule || null, forChild: !!p.forChild, childAge: p.childAge || null }; }
     function setLang(l) { S.lang = l === 'hi' ? 'hi' : 'en'; }
     function setConsent(b) { S.consent = !!b; }
-    function getState() { return { lang: S.lang, consent: S.consent, profile: clone(S.profile), lastCourseId: S.lastCourseId, compareIds: S.compareIds.slice(), city: S.city, leadIntent: S.leadIntent, minorLock: !!S.minorLock, turns: S.turns, expect: S.expect, lastOptions: S.lastOptions.map(function (o) { return o.id; }) }; }
-    function restore(state) { if (!state) return; S.lang = state.lang === 'hi' ? 'hi' : 'en'; S.consent = !!state.consent; S.profile = clone(state.profile || {}); S.lastCourseId = state.lastCourseId || S.lastCourseId; S.compareIds = state.compareIds || []; S.city = state.city || S.city; S.leadIntent = state.leadIntent || 'exploring'; if (state.minorLock) S.minorLock = true; }
-    function reset() { var lang = S.lang; S = fresh(); S.lang = lang; }
+    function getState() { return { lang: S.lang, convLang: S.convLang, stage: S.stage, consent: S.consent, profile: clone(S.profile), lastCourseId: S.lastCourseId, compareIds: S.compareIds.slice(), city: S.city, leadIntent: S.leadIntent, minorLock: !!S.minorLock, turns: S.turns, expect: S.expect, lastOptions: S.lastOptions.map(function (o) { return o.id; }) }; }
+    function restore(state) { if (!state) return; S.lang = state.lang === 'hi' ? 'hi' : 'en'; S.convLang = state.convLang === 'hinglish' ? 'hinglish' : (state.convLang === 'en' ? 'en' : null); if (state.stage) S.stage = state.stage; S.consent = !!state.consent; S.profile = clone(state.profile || {}); S.lastCourseId = state.lastCourseId || S.lastCourseId; S.compareIds = state.compareIds || []; S.city = state.city || S.city; S.leadIntent = state.leadIntent || 'exploring'; if (state.minorLock) S.minorLock = true; }
+    function reset() { var lang = S.lang, seq = S.aiSeq + 1; S = fresh(); S.lang = lang; S.aiSeq = seq; }
 
     return { start: start, handle: handle, reset: reset, setLang: setLang, setConsent: setConsent, getState: getState, restore: restore, summary: summaryText, strings: function () { return T[L()]; }, version: VERSION };
   }

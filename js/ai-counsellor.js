@@ -28,6 +28,10 @@
   function scrubClient(text) { var t = String(text || '').replace(/[\u0966-\u096F]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0966 + 48); }).replace(/\s+/g, ' ');
     t = t.replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]').replace(/\b[A-Z0-9._-]{2,}\s*(?:\(at\)|\[at\]|\sat\s|@)\s*[A-Z0-9-]{2,}(?:\s*(?:\.|\(dot\)|\[dot\]|\sdot\s)\s*[A-Z]{2,})+\b/gi, '[email]');
     t = t.replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link]').replace(/\b[A-Z0-9-]+\.(?:com|in|org|net|co|io|me|info|app|xyz|biz|online|site|shop)(?:\.[A-Z]{2})?(?:\/\S*)?/gi, '[link]');
+    // 05J.11: self-introductions are removed before the text leaves the browser (mirrors lib/ai/validate.mjs scrub)
+    t = t.replace(/(^|[^A-Za-z])([Mm]y name is|[Mm]y name's|I am|I'm|I m|Im|[Tt]his is|[Mm]yself|[Nn]ame is|[Nn]ame:)\s+((?:[A-Z][a-z]+\.?\s?){1,3})(?=$|[\s,.;!?]|\bfrom\b)/g, function (m, pre, cue, name) { return /^(A|An|The|Not|Also|Only|Just|From|In|At|On|Very|Still|Now|Currently|Working|Looking|Interested|Confused|New|Indian|Ready|Sure|Fine|Okay|Ok|Here|Done|Graduate|Student|Teacher|Housewife|Homemaker|Engineer|Doctor|Nurse|Farmer|Fresher|Beginner|Learner|Freelancer|Hindi|English|Canva|Excel|Figma|Blender|Photoshop|Digital|Video|Graphic|Nova|Skills|Google|Microsoft|Adobe|Scratch|Python|Java|Business|Marketing|Design|Data|Web|Content|Social|Office|Class|Course|Unemployed|Married|Single|Working|Studying|Learning|Trying|Planning|Thinking|Asking|Sorry|Thanks|Thank|Hello|Hi|Good|Bad|Happy|Free|Busy|Able|Unable|Open|Based|Located|Living|Staying|Pass|Passed|Complete|Completed|Doing|Done|Already|Always|Never|Really|Totally|Completely|Mostly|Quite|Pretty|Too|So|Much|More|Most|Less|Least|Back|Again|Yes|No|Yeah|Nope|Okay)\b/.test(name.replace(/\s+$/, '')) ? m : pre + cue + ' [name] '; });
+    t = t.replace(/\b(mera naam|mera nam|mera name|meri naam|my naam|naam mera|name mera)\s+((?:[A-Za-z]+\s?){1,3}?)\s*(hai|h|he|hain|hu|hoon)\b/gi, function (m, cue, name, tail) { return cue + ' [name] ' + tail; });
+    t = t.replace(/(\u092e\u0947\u0930\u093e \u0928\u093e\u092e)\s+((?:[\u0900-\u097F]+\s?){1,3}?)\s*(\u0939\u0948|\u0939\u0942\u0901|\u0939\u0942\u0902)/g, function (m, cue, name, tail) { return cue + ' [name] ' + tail; });
     t = t.replace(/(\+?91[\s.\-]?)?\b\(?[6-9](?:[\s.\-\/(),]?\d){9}\b/g, function (m) { return /₹|rs\.?|inr/i.test(m) ? m : '[number]'; }).replace(/\b\d[\d\s.\-]{8,}\d\b/g, '[number]');
     return t.slice(0, 1000); }
   function processorName() { var p = status && typeof status.processor === 'string' && status.processor ? status.processor : (status && status.providers && status.providers.length && typeof status.providers[0].label === 'string' ? status.providers[0].label : ''); return p || (lang === 'hi' ? 'कॉन्फ़िगर किए गए AI प्रदाता' : 'the configured AI provider'); }
@@ -38,7 +42,7 @@
     : 'Turn on AI explanations (optional). While this is on, the questions you type and the preferences noted in this chat (such as goal, budget and device) may be sent to ' + p + ' to write an extra explanation. Do not type names, phone numbers, e-mail addresses, your address or other private details; we try to remove phone numbers and e-mails, but some can be missed. ' + (cf ? 'Cloudflare states that it does not use this content to train AI models. ' : '') + 'AI explanations can be wrong; confirm fees and eligibility with a counsellor. This option is for learners aged 18 or over; if you are under 18, please leave it off. You can switch it off at any time.'; }
   var UI = { en: { close: 'Close', clear: 'Clear conversation', send: 'Send', placeholder: 'Type your question\u2026', suggested: 'Suggested replies', yourMessage: 'Your message', toHindi: 'Switch language: Hindi', toEnglish: 'Switch language: English', policy: 'Published policy', level: 'Level', coding: 'Coding', demo: 'Demo', placement: 'Placement support', comparison: 'Course comparison', edit: '(edit)', editLabel: 'Change', footer: 'Answers come from Nova Skills\u2019 published course data. Fees, batches and anything unpublished are confirmed by a counsellor. ', footerLive: 'Messages marked \u201cAI\u201d are written by an AI service. ', privacy: 'Privacy', handoffMsg: 'Message to the counsellor (editable)', handoffHint: 'Edit anything before sending. You do not need to add a phone number or personal details here.', prep: 'prep' }, hi: { close: 'बंद करें', clear: 'बातचीत साफ़ करें', send: 'भेजें', placeholder: 'अपना सवाल लिखें\u2026', suggested: 'सुझाए गए जवाब', yourMessage: 'आपका संदेश', toHindi: 'भाषा बदलें: हिंदी', toEnglish: 'भाषा बदलें: अंग्रेज़ी', policy: 'प्रकाशित नीति', level: 'स्तर', coding: 'कोडिंग', demo: 'डेमो', placement: 'प्लेसमेंट सहायता', comparison: 'कोर्स तुलना', edit: '(बदलें)', editLabel: 'बदलें', footerLive: '\u201cAI\u201d चिह्न वाले संदेश AI सेवा द्वारा लिखे जाते हैं। ', footer: 'जवाब Nova Skills की प्रकाशित कोर्स जानकारी से आते हैं। फीस, बैच और अप्रकाशित जानकारी की पुष्टि काउंसलर करते हैं। ', privacy: 'गोपनीयता', handoffMsg: 'काउंसलर के लिए संदेश (संपादन योग्य)', handoffHint: 'भेजने से पहले कुछ भी बदलें। फ़ोन नंबर या निजी जानकारी जोड़ना ज़रूरी नहीं है।', prep: 'तैयारी' } };
   function ui(k) { return (UI[lang === 'hi' ? 'hi' : 'en'][k] != null ? UI[lang === 'hi' ? 'hi' : 'en'][k] : UI.en[k]); }
-  var footTextEl = null, privLinkEl = null, labEl = null, consentTextEl = null, inflight = null;
+  var footTextEl = null, privLinkEl = null, labEl = null, consentTextEl = null, inflight = null, aiTypingEl = null, aiSlowTimer = null;
   function assistantName() { return status && status.live ? 'Nova Skills AI Career Counsellor' : 'Nova Skills Career Advisor'; }
   function strings() { return dialogue ? dialogue.strings() : D.strings.en; }
   function inr(n) { return D.inr(n); }
@@ -115,7 +119,7 @@
     input.addEventListener('input', function () { autosize(); var n = input.value.length; countEl.textContent = n > 850 ? n + ' / 1000' : ''; countEl.className = 'ns-c-count' + (n > 950 ? ' warn' : ''); });
     closeBtn.addEventListener('click', close);
     clearBtn.addEventListener('click', function () { // review P2-08: the transcript, the consent box, the session id and the saved state all go
-      if (busy) return; log.textContent = ''; consent = false; consentBox.checked = false; if (dialogue) dialogue.setConsent(false); if (inflight) { try { inflight.abort(); } catch (e) { /* ignore */ } inflight = null; }
+      if (busy) return; dropPendingAi(); log.textContent = ''; consent = false; consentBox.checked = false; if (dialogue) dialogue.setConsent(false);
       sid = null; try { var st = storage(); if (st) { st.removeItem(SID_KEY); st.removeItem(STATE_KEY); } } catch (e) { /* ignore */ }
       run({ label: 'Clear', action: 'restart' }); });
     langBtn.addEventListener('click', function () { run({ label: 'Language', action: 'lang', lang: lang === 'hi' ? 'en' : 'hi' }); });
@@ -244,16 +248,26 @@
     if (!dialogue || busy) return Promise.resolve();
     busy = true; sendBtn.disabled = true; renderQuick([]);
     var typing = el('div', 'ns-c-typing', '…'); typing.setAttribute('aria-hidden', 'true'); log.appendChild(typing); scrollEnd();
+    dropPendingAi(); // 05J.07/09: a new turn supersedes an explanation still in flight; the dialogue ignores its late result
     return dialogue.handle(inputValue).then(function (out) {
       if (typing.parentNode) typing.parentNode.removeChild(typing);
       (out.messages || []).forEach(renderMessage); renderQuick(out.quickReplies || []);
       var st = dialogue.getState(); if (st.lang !== lang) { lang = st.lang; applyStatus(); }
       saveState(); scrollEnd();
-      if (out.pendingAi) { // review P1-11: the deterministic answer is already on screen; the AI explanation is appended when (and if) it arrives
-        var aiTyping = el('div', 'ns-c-typing ai', '…'); aiTyping.setAttribute('aria-hidden', 'true'); log.appendChild(aiTyping); scrollEnd();
-        return Promise.resolve(out.pendingAi).then(function (extra) { if (aiTyping.parentNode) aiTyping.parentNode.removeChild(aiTyping); (extra || []).forEach(renderMessage); if (extra && extra.length) { saveState(); scrollEnd(); } }, function () { if (aiTyping.parentNode) aiTyping.parentNode.removeChild(aiTyping); });
-      }
+      if (out.pendingAi) watchAi(out.pendingAi); // review P1-11 / 05J.09: the local answer is on screen and the input is free again; the AI explanation is appended when (and if) it arrives
     }).catch(function () { if (typing.parentNode) typing.parentNode.removeChild(typing); appendBot(strings().outOfScope); }).then(function () { busy = false; sendBtn.disabled = false; });
+  }
+  function dropPendingAi() {
+    if (aiSlowTimer) { clearTimeout(aiSlowTimer); aiSlowTimer = null; }
+    if (aiTypingEl && aiTypingEl.parentNode) aiTypingEl.parentNode.removeChild(aiTypingEl); aiTypingEl = null;
+    if (inflight) { try { inflight.abort(); } catch (e) { /* ignore */ } inflight = null; }
+  }
+  function watchAi(pending) {
+    var aiTyping = el('div', 'ns-c-typing ai', '…'); aiTyping.setAttribute('aria-hidden', 'true'); log.appendChild(aiTyping); scrollEnd(); aiTypingEl = aiTyping;
+    // 05J.09/13: after 6 s the indicator says, in words, that the AI explanation is still on its way (the local answer is already shown)
+    aiSlowTimer = setTimeout(function () { if (aiTyping.parentNode) { aiTyping.textContent = strings().aiWaiting || '…'; aiTyping.removeAttribute('aria-hidden'); aiTyping.setAttribute('role', 'status'); scrollEnd(); } }, 6000);
+    var done = function (extra) { if (aiSlowTimer) { clearTimeout(aiSlowTimer); aiSlowTimer = null; } if (aiTyping.parentNode) aiTyping.parentNode.removeChild(aiTyping); if (aiTypingEl === aiTyping) aiTypingEl = null; (extra || []).forEach(renderMessage); if (extra && extra.length) { saveState(); scrollEnd(); } };
+    Promise.resolve(pending).then(done, function () { done(null); });
   }
   function submit() { var text = input.value.trim(); if (!text || busy) return; input.value = ''; autosize(); countEl.textContent = ''; appendUser(text); run(text); }
 

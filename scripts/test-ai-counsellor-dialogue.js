@@ -30,7 +30,9 @@ const KB_TEXTS = new Set(); (kb.faq || []).forEach(f => { KB_TEXTS.add(f.en); KB
 let userAmounts = new Set();
 function sweepText(text, sid, turn) {
   const t = String(text || '');
-  (t.match(/₹\s?([\d,]+)/g) || []).forEach(m => { const n = Number(m.replace(/[₹,\s]/g, '')); if (n && !AMOUNTS.has(n) && !userAmounts.has(n)) sweep.push(`${sid}#${turn}: unknown amount ${m}`); });
+  // a gap "₹900 above the budget you gave" is listed fee − a stated amount (05J.17 B P1-03); any other amount must be a listed fact or the student's own
+  const isGap = n => [...userAmounts].some(u => u > 0 && [...AMOUNTS].some(f => f - u === n));
+  (t.match(/₹\s?([\d,]+)/g) || []).forEach(m => { const n = Number(m.replace(/[₹,\s]/g, '')); if (n && !AMOUNTS.has(n) && !userAmounts.has(n) && !isGap(n)) sweep.push(`${sid}#${turn}: unknown amount ${m}`); });
   if (KB_TEXTS.has(t)) return; // approved policy / FAQ text from the generated knowledge file
   FORBIDDEN.forEach(([re, code]) => { if (re.test(t)) sweep.push(`${sid}#${turn}: forbidden ${code} → "${t.slice(0, 80)}"`); });
 }
@@ -429,6 +431,120 @@ add('R4 a job-guarantee question is answered, not treated as a goal (review P2-1
 add('R4 consent withdrawn while the explanation is in flight drops the reply (review P1-09)', [
   { consent: true, say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: o => !o.messages.some(m => m.ai) } }
 ], { explain: () => { global.__currentDialogue.setConsent(false); return new Promise(res => setTimeout(() => res({ status: 'ok', provider: 'cloudflare', reply: 'LATE REPLY' }), 5)); } });
+/* Phase 05J: local-first routing, negation, conversation language, stale explanations, stages */
+add('05J fee question is answered from the records and never sent to the provider', [
+  { say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } },
+  { say: 'fees kitni h', expect: { includes: '₹', fn: () => global.__j05_calls === 1 } }
+], { consent: true, explain: () => { global.__j05_calls = (global.__j05_calls || 0) + 1; return Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Canva fits because it runs on any laptop.' }); } });
+add('05J compare and skill-gap turns are complete without the provider', [
+  { say: 'compare canva and graphic design professional', expect: { types: ['compare'], fn: () => !global.__j05b } },
+  { say: 'what do I need to know before graphic design professional?', expect: { fn: () => !global.__j05b } },
+  { say: 'which one is better for me and why?', expect: { types: ['compare'], fn: (o, st) => !!global.__j05b && !st.profile.undecided } }
+], { consent: true, explain: () => { global.__j05b = true; return Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'x' }); } });
+add('05J an open question after the cards still reaches the provider', [
+  { say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } },
+  { say: 'kya ye mere liye sahi rahega long term?', expect: { fn: o => o.messages.some(m => m.ai) } }
+], { consent: true, explain: () => Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Mock explanation.' }) });
+add('05J "digital marketing nahi, video editing" removes the ruled-out interest', [
+  { say: 'mujhe digital marketing sikhni hai job ke liye, laptop hai, budget 20000', expect: { types: ['options'], profile: { interests: ['digital_marketing'] } } },
+  { say: 'Mujhe digital marketing nahi, video editing seekhni hai', expect: { includes: 'Removed', profile: { interests: ['video_editing'] } } }
+]);
+add('05J "career change nahi karna" drops the earlier goal and keeps the new one', [
+  { say: 'I want to change career, laptop, budget 20000', expect: { profile: { goal: 'change_career' } } },
+  { say: 'Main career change nahi karna chahta. Apna business grow karna hai', expect: { profile: { goal: 'grow_business' } } }
+]);
+add('05J a short message inherits the conversation language for the provider ("fees" after Hinglish)', [
+  { say: 'bhai excel seekhna hai laptop pe, budget 5000 hai', expect: { types: ['options'] } },
+  { say: 'kya ye sahi rahega?', expect: { fn: () => global.__j05lang === 'hinglish' } },
+  { say: 'ok', expect: { fn: (o, st) => st.convLang === 'hinglish' } }
+], { consent: true, explain: p => { global.__j05lang = p.lang; return Promise.resolve({ status: 'ok', provider: 'cloudflare', reply: 'Mock.' }); } });
+add('05J an explanation that arrives after "Start again" is dropped, never rendered late', [
+  { say: 'graphic design freelancing laptop 12000', expect: { types: ['options'] } },
+  { qr: { label: 'Clear', action: 'restart' }, expect: { fn: (o, st, ev) => Object.keys(st.profile).length === 0 } }
+], { consent: true, explain: () => new Promise(res => setTimeout(() => res({ status: 'ok', provider: 'cloudflare', reply: 'LATE REPLY' }), 30)) });
+add('05J Chhattisgarh confused student, phone only, ₹8,000: honest location line, no centre implied, phone-friendly cards', [
+  { say: 'Main Chhattisgarh se hoon. Mujhe samajh nahi aa raha kaunsa course karu.', expect: { includes: ['do not have a campus in Chhattisgarh', 'online'], excludes: ['our centre in Chhattisgarh', 'branch in Chhattisgarh', 'campus is in Chhattisgarh'] } },
+  { say: '12th pass hu, ghar se kaam karna chahta hu', expect: {} },
+  { say: 'sirf phone hai, budget 8000', expect: { anyCourse: true, fn: o => { const opts = (o.messages.find(m => m.options) || { options: [] }).options; const starters = ((o.messages.find(m => m.clusters) || { clusters: [] }).clusters).map(c => c.starter).filter(Boolean); const list = opts.length ? opts : starters; return list.length > 0 && list.every(x => byId[x.id] && (byId[x.id].dev === 'smartphone_ok' || byId[x.id].dev === 'unknown' || x.blockedBy || x.overBudgetBy || (x.cautions || []).length)); } } }
+], { lang: 'en' });
+add('05J Chhattisgarh graduate with a laptop and ₹25,000 wanting a job gets a job-oriented best fit', [
+  { say: 'Main Chhattisgarh se hoon. Mujhe samajh nahi aa raha kaunsa course karu.', expect: { includes: 'Chhattisgarh' } },
+  { say: 'graduate hu, job chahiye, laptop hai, budget 25000', expect: { anyCourse: true, fn: (o, st) => st.stage === 'C' && st.profile.goal === 'get_job' } }
+]);
+add('05J stage moves A → B → C → D → E', [
+  { say: 'mai confuse hu', expect: { fn: (o, st) => st.stage === 'B' } },
+  { say: 'job chahiye, laptop hai, budget 20000, digital marketing', expect: { anyCourse: true, fn: (o, st) => st.stage === 'C' } },
+  { say: 'fees kitni h', expect: { fn: (o, st) => st.stage === 'D' } },
+  { qr: { label: 'Talk to a counsellor', action: 'handoff' }, expect: { types: ['handoff'], fn: (o, st) => st.stage === 'E' } }
+]);
+add('05J "Can I switch my career at 30?" is a career-change discovery, not out of scope', [
+  { say: 'Can I switch my career at 30?', expect: { profile: { goal: 'change_career' }, excludes: 'I can only help with' } }
+]);
+add('05J "kya aap insaan ho" is an identity question with no spurious interest', [
+  { say: 'kya aap insaan ho', expect: { includes: 'automated', fn: (o, st) => !(st.profile.interests || []).length } }
+]);
+/* ---- Phase 05J.17 review fixes (Reviewer B P1-01…P1-06, Reviewer A P2-3 / P3-1) ---- */
+add('05J.17 B P1-01 "not sure" at the budget question keeps the interest and moves on (EN)', [
+  { say: 'graphic design', expect: { profile: { interests: ['graphic_design'] } } },
+  { say: 'I\'m not sure about my budget yet', expect: { includes: 'budget not decided yet', excludes: 'not sure what to learn', fn: (o, st) => !st.profile.undecided && st.profile.interests[0] === 'graphic_design' && st.profile.budget && st.profile.budget.unknown } },
+  { say: 'laptop', expect: { types: ['options'], anyCourse: true } }
+]);
+add('05J.17 B P1-01 "पता नहीं" at the budget step is a budget answer (HI)', [
+  { say: 'मुझे नौकरी चाहिए' }, { say: 'डिजिटल मार्केटिंग' },
+  { say: 'पता नहीं', expect: { includes: 'बजट अभी तय नहीं', fn: (o, st) => !st.profile.undecided && st.profile.interests[0] === 'digital_marketing' } },
+  { say: 'लैपटॉप', expect: { types: ['options'], anyCourse: true } }
+], { lang: 'hi' });
+add('05J.17 B P1-01 the budget chips offer an honest "Not sure yet" exit', [
+  { say: 'video editing', expect: { quick: 'Not sure yet' } },
+  { qr: { label: 'Not sure yet', set: { budget: { unknown: true } } }, expect: { includes: 'budget not decided yet', fn: (o, st) => st.profile.interests[0] === 'video_editing' } }
+]);
+add('05J.17 B P1-01 "pata nahi kya sikhu, budget 10 hazaar" is still undecided (a learn cue with an amount)', [
+  { say: 'pata nahi kya sikhu, budget 10 hazaar hai', expect: { profile: { undecided: true }, fn: (o, st) => st.profile.budget && st.profile.budget.max === 10000 } }
+]);
+add('05J.17 B P1-06 "2000 per month, total pata nahi" keeps the monthly amount, forces no total and keeps the interest', [
+  { say: 'graphic design' }, { say: 'mera budget 2000 mahine ka hai', expect: { includes: 'per month' } },
+  { say: '2000 per month hi de sakta hu, total pata nahi', expect: { excludes: ['not sure what to learn', 'budget up to'], fn: (o, st) => st.profile.interests[0] === 'graphic_design' && !st.profile.undecided && st.profile.budget.monthly === 2000 && !st.profile.budget.max } },
+  { say: 'laptop hai', expect: { types: ['options'], anyCourse: true, includes: 'instalment', excludes: 'No course meets' } }
+]);
+add('05J.17 B P1-02 a later topic never overwrites the stated goal; an explicit goal word does', [
+  { say: 'mujhe digital marketing seekhni hai, job ke liye', expect: { profile: { goal: 'get_job' } } }, { say: '20000' }, { say: 'laptop', expect: { types: ['options'] } },
+  { say: 'Mujhe digital marketing nahi, video editing seekhni hai', expect: { includes: 'Removed: Digital marketing', excludes: 'goal Develop creative skills', profile: { goal: 'get_job', interests: ['video_editing'] } } },
+  { say: 'compare reels editing and premiere pro', expect: { types: ['compare'], profile: { goal: 'get_job' } } },
+  { say: 'mujhe freelancing karni hai', expect: { includes: 'goal Start freelancing', profile: { goal: 'start_freelancing' } } },
+  { say: 'counsellor se baat karni hai', expect: { types: ['handoff'], includes: 'Start freelancing', excludes: 'Develop creative skills' } }
+]);
+add('05J.17 B P1-03 "Show options above my budget" renders the over-budget courses with the gap stated', [
+  { say: 'graphic design for freelancing' }, { say: '5000' }, { say: 'laptop', expect: { types: ['options'], quick: 'above my budget' } },
+  { qr: { label: 'Show options above my budget', set: { includeAboveBudget: true } }, expect: { includes: 'Above your stated budget', fn: (o, st) => { const above = o.messages.filter(m => m.type === 'options' && m.mode === 'above_budget'); return above.length === 1 && above[0].options.length >= 1 && above[0].options.every(c => c.slot === 'ABOVE_BUDGET' && c.overBudgetBy > 0 && c.fee > 5000 && c.cautions.some(x => /above the budget/.test(x))) && !o.quickReplies.some(q => /above my budget/i.test(q.label)); } } }
+]);
+add('05J.17 B P1-04 a child under 8 gets the honest age note and no 8+ course card (HI, age in the first message)', [
+  { say: 'मेरी बेटी 6 साल की है, उसके लिए कोई कोर्स?', expect: { noCourse: true, includes: '8 वर्ष से शुरू', excludes: 'सबसे उपयुक्त', quick: 'handoff', fn: (o, st) => st.profile.childAge === 6 && st.minorLock } }
+], { lang: 'hi' });
+add('05J.17 B P1-04 a child under 8 via the age chip: no budget/device questions, no cards', [
+  { say: 'course for my daughter', expect: { quick: '8' } },
+  { qr: { label: '6', set: { childAge: 6 } }, expect: { noCourse: true, includes: 'start at age 8', excludes: ['Best fit', 'spend'], quick: 'handoff' } },
+  { say: 'coding', expect: { noCourse: true, includes: 'start at age 8' } }
+]);
+add('05J.17 B P1-05 a phone-only undecided student sees smartphone-confirmed starters first', [
+  { say: 'Main Chhattisgarh se hoon. Mujhe samajh nahi aa raha kaunsa course karu.' }, { say: '8000' },
+  { say: 'sirf phone hai', expect: { types: ['discovery'], fn: o => { const d = o.messages.find(m => m.type === 'discovery'); const starters = d.clusters.map(c => c.starter).filter(Boolean); const okIdx = starters.map((s, i) => /works on a smartphone/i.test(s.mobile) ? i : -1).filter(i => i >= 0); return starters.length >= 4 && okIdx.length >= 2 && okIdx[0] === 0 && okIdx.every((v, i) => v === i) && starters.some(s => s.id === 'reels-editing'); } } }
+]);
+add('05J.17 A P2-3 explicit confusion after cards is a genuine reset; "konsa best rahega" is a question about the cards', [
+  { say: 'video editing' }, { say: '5000' }, { say: 'laptop', expect: { types: ['options'] } },
+  { say: 'konsa best rahega?', expect: { fn: (o, st) => !st.profile.undecided && st.profile.interests[0] === 'video_editing' } },
+  { say: 'actually I am confused, I dont know what I want to learn', expect: { includes: 'not sure what to learn', types: ['discovery'], profile: { undecided: true } } }
+]);
+add('05J.17 A P3-1 ruling out the current goal does not re-note the same goal', [
+  { say: 'I want to change career, laptop, budget 20000', expect: { profile: { goal: 'change_career' } } },
+  { say: 'career change nahi karna, naya career chahiye', expect: { includes: 'Removed: Change career', excludes: 'goal Change career', fn: (o, st) => !st.profile.goal } }
+]);
+add('05J.17 B P2-02 "why is this right for me?" gets the card\'s own reasons locally, also for a minor with consent', [
+  { say: 'main 16 saal ka hu, video editing sikhna hai' }, { say: '5000' }, { say: 'phone', expect: { types: ['options'], first: 'reels-editing' } },
+  { say: 'ye course mere liye sahi rahega kyun?', expect: { includes: ['From our records', 'Reels'], excludes: 'I can help with Nova Skills courses', fn: o => !o.pendingAi } }
+], { consent: true });
+add('05J.17 A P2-4 an adult\'s "12 saal se" experience statement is not an age and does not lock the minor pathway', [
+  { say: 'main 12 saal se padha raha hu, excel sikhna hai', expect: { excludes: 'age 12', fn: (o, st) => !st.minorLock && !st.profile.selfAge } }
+]);
 for (const s of J) await scenario(s);
   for (const s of S) await scenario(s);
   /* Phase 05H.1: welcome messages per page context (dialogue start) */
