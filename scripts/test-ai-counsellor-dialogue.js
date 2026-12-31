@@ -226,6 +226,87 @@ add('course context ask about this course', [{ qr: { label: 'Am I ready?', actio
 add('compare context', [{ qr: { label: 'Compare these', action: 'compare', courseIds: ['canva-pro', 'adobe-photoshop'] }, expect: { types: ['compare'] } }], { context: { compareIds: ['canva-pro', 'adobe-photoshop'] } });
 add('zero results context', [{ say: 'I want to learn cooking', expect: { excludes: ['cooking course'], fn: o => o.messages.length > 0 } }], { context: { page: 'zero_results' } });
 add('city context', [{ say: 'classroom hai yaha?', expect: { includes: 'Siddharth Nagar' } }], { context: { city: { city: 'Bhopal', slug: 'bhopal' } } });
+/* Phase 05H.1 (NEW-P05H-11): page context is explicit; a fee question without a course clarifies the course; a saved course is offered, never assumed */
+add('05H1 home: ambiguous fee question gives the published range and asks which course, never the first card', [
+  { say: 'Fees kitni hai?', expect: { includes: ['2,900', '64,900', 'which course'], noCourse: true, quick: 'find', excludes: ['AI Digital Marketing Specialist', '19,900'] } },
+  { say: 'reels editing', expect: { fn: (o, st) => /3,900|Reels/.test(o.messages.map(m => m.text || '').join(' ')) || (st.profile.interests || []).includes('video_editing') } }
+], { context: { page: 'home' } });
+add('05H1 home: "Fees & EMI" chip without a course asks which course', [
+  { qr: { label: 'Fees & EMI', send: 'Fees & EMI' }, expect: { includes: ['which course'], noCourse: true } }
+], { context: { page: 'home' } });
+add('05H1 catalogue: no course assumed; course from the previous page is offered as "Continue with"', [
+  { say: 'hi', expect: { quick: 'Continue with Reels', noCourse: true, fn: (o, st) => st.lastCourseId === null } },
+  { qr: { label: 'Continue with Reels', action: 'resume_course', courseId: 'reels-editing' }, expect: { includes: ['Reels', '3,900'], fn: (o, st) => st.lastCourseId === 'reels-editing' } },
+  { say: 'fees?', expect: { includes: '3,900' } }
+], { context: { page: 'catalogue', resumeCourseId: 'reels-editing' } });
+add('05H1 resume offer is not applied when the student asks for something else', [
+  { say: 'I want to learn graphic design on my laptop, budget 12000, for freelancing', expect: { types: ['options'], fn: (o, st) => st.lastCourseId !== 'reels-editing' } }
+], { context: { page: 'home', resumeCourseId: 'reels-editing' } });
+add('05H1 academy page: no course assumed, fee question clarifies', [
+  { say: 'fees kitni hai', expect: { includes: 'which course', noCourse: true } }
+], { context: { page: 'academy', academy: { id: 'ai', name: 'AI Academy' } } });
+add('05H1 course page: validated course answers fees directly and "Find a course for me" leaves the course', [
+  { say: 'Fees kitni hai?', expect: { includes: ['Reels', '3,900'] } },
+  { qr: { label: 'Find a course for me', action: 'find' }, expect: { fn: o => o.messages.length > 0 } }
+], { context: { page: 'course', courseId: 'reels-editing' } });
+add('05H1 unknown course id on the course route falls back to the neutral conversation', [
+  { say: 'fees?', expect: { includes: 'which course', noCourse: true } }
+], { context: { page: 'course', courseId: 'no-such-course' } });
+add('05H1 Hindi home: fee question clarifies in Hindi', [
+  { say: 'फीस कितनी है?', expect: { hindiText: true, noCourse: true, fn: o => /किस कोर्स/.test(o.messages.map(m => m.text || '').join(' ')) } }
+], { context: { page: 'home' }, lang: 'hi' });
+/* Phase 05H.1 §09 conversation accuracy */
+add('05H1 "konsa course karu" is undecided, not a career change', [
+  { say: 'Mujhe samajh nahi aa raha konsa course karu.', expect: { excludes: ['Change career', 'change career'], fn: (o, st) => st.profile.undecided === true && !st.profile.goal } }
+]);
+add('05H1 "career options" is exploring, "career change" is a change', [
+  { say: 'I want to explore career options', expect: { profile: { goal: 'explore_options' } } },
+  { say: 'actually I want a career change', expect: { profile: { goal: 'change_career' } } }
+]);
+add('05H1 a state is a location, not out of scope; delivery line once; flow continues', [
+  { say: 'Main Chhattisgarh se hoon.', expect: { includes: ['Chhattisgarh', 'Siddharth Nagar', 'online'], excludes: ['I can help with Nova Skills courses'], fn: o => o.messages.length >= 2 } },
+  { say: 'Mujhe job chahiye.', expect: { excludes: ['Siddharth Nagar'], profile: { goal: 'get_job' } } }
+]);
+add('05H1 Hindi state statement', [
+  { say: 'मैं बिहार से हूँ', expect: { includes: ['Bihar', 'सिद्धार्थ नगर'], hindiText: true } }
+], { lang: 'hi' });
+add('05H1 a city statement is acknowledged with the delivery line and does not repeat it', [
+  { say: 'Main Raipur se hoon', expect: { includes: ['Raipur', 'Siddharth Nagar'] } },
+  { say: 'Mere paas sirf mobile hai.', expect: { excludes: ['Siddharth Nagar'], profile: { device: 'smartphone' } } }
+]);
+add('05H1 Uttar Pradesh is not told "we do not have a campus"', [
+  { say: 'I am from Uttar Pradesh', expect: { includes: ['Siddharth Nagar'], excludes: ['do not have a campus'] } }
+]);
+add('05H1 "12th ke baad kya karu" records school background and asks one question', [
+  { say: '12th ke baad kya karu?', expect: { profile: { background: 'school_12' }, fn: o => o.messages.filter(m => /\?/.test(m.text || '')).length <= 1 } }
+]);
+/* Phase 05H.1 §11 children's privacy: every listed phrase stays local even with consent on; a reset does not bypass the lock */
+[['Main 16 saal ka hoon.', 'hinglish self age'], ['I am 16.', 'english self age'], ['class 9 mein hoon', 'class cue'], ['My daughter is in class 8.', 'child class cue'], ['मैं १६ साल का हूँ', 'devanagari digits'], ['मेरा बेटा 12 साल का है', 'hindi parent']].forEach(function (c) {
+  add('05H1 minor phrase stays local with consent on: ' + c[1], [
+    { consent: true, say: c[0], expect: { fn: o => !o.messages.some(m => m.ai) && global.__p05h1m === undefined } },
+    { say: 'which course is best for a job?', expect: { fn: (o, st) => !o.messages.some(m => m.ai) && global.__p05h1m === undefined && st.minorLock === true } }
+  ], { explain: p => { global.__p05h1m = p; return { status: 'ok', provider: 'cloudflare', reply: 'SHOULD NOT APPEAR' }; } });
+});
+add('05H1 "Start again" after a minor signal does not re-enable external explanations in the same tab session', [
+  { consent: true, say: 'I am 16 and want to learn video editing', expect: { fn: o => global.__p05h1r === undefined } },
+  { qr: { label: 'Start again', action: 'restart' }, expect: { fn: (o, st) => st.minorLock === true && !st.profile.selfAge } },
+  { say: 'graphic design freelancing laptop 12000', expect: { types: ['options'], fn: o => !o.messages.some(m => m.ai) && global.__p05h1r === undefined } }
+], { explain: p => { global.__p05h1r = p; return { status: 'ok', provider: 'cloudflare', reply: 'SHOULD NOT APPEAR' }; } });
+add('05H1 adult phrases are explained: "I am 18" and a project count are not ages under 18', [
+  { consent: true, say: 'I am 18, I have 17 video editing projects, want freelancing on my laptop, budget 12000', expect: { types: ['options'], fn: (o, st) => !st.minorLock && global.__p05h1a !== undefined && global.__p05h1a.prefs && !global.__p05h1a.prefs.selfAge } }
+], { explain: p => { global.__p05h1a = p; return { status: 'ok', provider: 'cloudflare', reply: 'Adult explanation.' }; } });
+add('05H1 Hindi FAQ answer carries the counsellor handoff (NEW-P05H-07 regression)', [
+  { say: 'रिफंड पॉलिसी क्या है?', expect: { types: ['faq'], quick: 'handoff' } },
+  { say: 'EMI milega?', expect: { quick: 'handoff' } }
+], { lang: 'hi' });
+add('05H1 Hinglish FAQ answer carries the counsellor handoff (NEW-P05H-07 regression)', [
+  { say: 'refund policy kya hai?', expect: { types: ['faq'], quick: 'handoff' } },
+  { say: 'certificate sarkari hai?', expect: { quick: 'handoff' } }
+]);
+add('05H1 "Mere bete ke liye course chahiye" opens the children pathway and never goes external', [
+  { consent: true, say: 'Mere bete ke liye course chahiye.', expect: { fn: (o, st) => st.profile.forChild === true && !o.messages.some(m => m.ai) } },
+  { say: 'AI seekhna hai', expect: { fn: o => !o.messages.some(m => m.ai) && global.__p05h1 === undefined } }
+], { explain: p => { global.__p05h1 = p; return { status: 'ok', provider: 'cloudflare', reply: 'SHOULD NOT APPEAR' }; } });
 // corrections and memory
 add('correction of device', [{ say: 'reels editing, 5000, phone, freelancing', expect: { types: ['options'] } }, { say: 'sorry I meant I have a laptop', expect: { profile: { device: 'laptop' }, includes: 'Updated' } }]);
 add('correction of interest replaces', [{ say: 'excel for a job, laptop, 7000', expect: { types: ['options'] } }, { say: 'actually I want tally, not excel', expect: { profile: { interests: ['accounting'] } } }]);
@@ -350,7 +431,26 @@ add('R4 consent withdrawn while the explanation is in flight drops the reply (re
 ], { explain: () => { global.__currentDialogue.setConsent(false); return new Promise(res => setTimeout(() => res({ status: 'ok', provider: 'cloudflare', reply: 'LATE REPLY' }), 5)); } });
 for (const s of J) await scenario(s);
   for (const s of S) await scenario(s);
-  const total = J.length + S.length;
+  /* Phase 05H.1: welcome messages per page context (dialogue start) */
+  const startCases = [
+    ['home → generic welcome, no course', { page: 'home' }, s => /Career Advisor/.test(s.messages[0].text) && !/looking at/.test(s.messages[0].text)],
+    ['catalogue → generic welcome', { page: 'catalogue' }, s => /Career Advisor/.test(s.messages[0].text)],
+    ['academy → academy welcome names the academy, no course', { page: 'academy', academy: { id: 'ai', name: 'AI Academy' } }, s => /AI Academy/.test(s.messages[0].text) && !/looking at/.test(s.messages[0].text)],
+    ['unknown academy id → generic welcome', { page: 'academy', academy: { id: 'nope', name: 'x' } }, s => /Career Advisor/.test(s.messages[0].text)],
+    ['course → course welcome', { page: 'course', courseId: 'reels-editing' }, s => /looking at Reels/.test(s.messages[0].text)],
+    ['course with unknown id → generic welcome', { page: 'course', courseId: 'no-such-course' }, s => /Career Advisor/.test(s.messages[0].text)],
+    ['city → city welcome', { page: 'city', city: { city: 'Lucknow', slug: 'lucknow' } }, s => /Lucknow/.test(s.messages[0].text)],
+    ['blog article → generic welcome, nothing resumed', { page: 'article' }, s => /Career Advisor/.test(s.messages[0].text) && !s.quickReplies.some(q => q.action === 'resume_course')],
+    ['404 → generic welcome', { page: 'notfound' }, s => /Career Advisor/.test(s.messages[0].text)],
+    ['home with a saved course → "Continue with" offered first, welcome stays generic', { page: 'home', resumeCourseId: 'reels-editing' }, s => /Career Advisor/.test(s.messages[0].text) && s.quickReplies[0].action === 'resume_course' && /Reels/.test(s.quickReplies[0].label)],
+    ['home with an unknown saved course → nothing offered', { page: 'home', resumeCourseId: 'ghost' }, s => !s.quickReplies.some(q => q.action === 'resume_course')],
+    ['course page with a different saved course → page course wins, no resume chip', { page: 'course', courseId: 'dm-professional', resumeCourseId: 'reels-editing' }, s => /looking at AI Digital Marketing Specialist/.test(s.messages[0].text) && !s.quickReplies.some(q => q.action === 'resume_course')],
+    ['Hindi academy welcome', { page: 'academy', academy: { id: 'design', name: 'Design Academy' } }, s => /Design Academy/.test(s.messages[0].text) && /[\u0900-\u097F]/.test(s.messages[0].text), 'hi']
+  ];
+  let startPass = 0;
+  for (const [title, context, fn, lang] of startCases) { const { d } = mk({ context, lang: lang || 'en' }); const st = d.start(); if (fn(st, d.getState())) { pass++; startPass++; } else { fail++; failures.push('start: ' + title + ' → ' + JSON.stringify(st.messages[0].text).slice(0, 120) + ' quick=' + st.quickReplies.map(q => q.label).join('/')); } }
+  console.log(`Start-context checks: ${startPass}/${startCases.length}`);
+  const total = J.length + S.length + startCases.length;
   console.log(`\nCounsellor dialogue tests: ${pass} passed, ${fail} failed (${total} scenarios: ${J.length} mandatory journeys + ${S.length} bank)`);
   if (failures.length) { console.log('\nFailures:'); failures.forEach(f => console.log('  ✗ ' + f)); }
   if (sweep.length) { console.log('\nAnti-hallucination sweep findings (' + sweep.length + '):'); sweep.slice(0, 40).forEach(f => console.log('  ! ' + f)); }

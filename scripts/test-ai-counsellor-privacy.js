@@ -58,8 +58,11 @@ const saveMatch = ui.match(/s\.setItem\(STATE_KEY, JSON\.stringify\(\{([^}]*)\}\
 assert(!!saveMatch, 'State is persisted through one JSON.stringify of a literal object');
 if (saveMatch) {
   const keys = saveMatch[1].split(',').map(k => k.split(':')[0].trim());
-  const allowed = ['lang', 'consent', 'profile', 'lastCourseId', 'compareIds', 'leadIntent'];
-  assert(keys.every(k => allowed.includes(k)), 'Persisted keys ⊆ {lang, consent, profile, lastCourseId, compareIds, leadIntent}: ' + keys.join(','));
+  // Phase 05H.1 §11: minorLock is a boolean safety flag (no personal data) that keeps external explanations off for the
+  // rest of the tab session after a minor signal, including after "Start again" and a reload.
+  const allowed = ['lang', 'consent', 'profile', 'lastCourseId', 'compareIds', 'leadIntent', 'minorLock'];
+  assert(keys.every(k => allowed.includes(k)), 'Persisted keys ⊆ {lang, consent, profile, lastCourseId, compareIds, leadIntent, minorLock}: ' + keys.join(','));
+  assert(/minorLock: !!st\.minorLock/.test(ui), 'minorLock is persisted as a boolean only');
 }
 assert(/consent = false;/.test(ui) && /dialogue\.restore\(\{ lang: saved\.lang, consent: false/.test(ui), 'Consent is reset to false on every load/restore');
 assert(/consentWrap\.hidden = true/.test(ui) && /consentWrap\.hidden = !live/.test(ui), 'Consent toggle hidden by default and shown only when the server reports live');

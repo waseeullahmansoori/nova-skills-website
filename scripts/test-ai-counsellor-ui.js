@@ -53,6 +53,7 @@ class CDP {
   close() { try { this.ws.close(); } catch (e) { /* ignore */ } }
 }
 const INIT_SCRIPT = `(function(){
+  try { Object.defineProperty(navigator, 'webdriver', { get: function () { return true; }, configurable: true }); } catch (e) {} // automation flag: analytics loader test hook
   window.__net = []; window.__opened = []; window.__events = []; window.__posts = []; window.__stubbed = true;
   var live = location.hash === '#ailive';
   var realFetch = window.fetch.bind(window);
@@ -109,7 +110,7 @@ async function run() {
     assert((await cdp.eval('document.getElementById("ns-c-title").textContent')) === 'Nova Skills Career Advisor', 'Local mode uses the "Nova Skills Career Advisor" name (no AI claim)');
     assert(await cdp.waitFor('document.querySelector(".ns-c-consent").hidden === true', 3000), 'Consent toggle hidden while no live provider is configured');
     assert((await cdp.eval('document.getElementById("ns-c-log").getAttribute("role")')) === 'log' && (await cdp.eval('document.getElementById("ns-c-log").getAttribute("aria-live")')) === 'polite', 'Conversation log is a polite live region');
-    assert((await cdp.eval('document.activeElement && document.activeElement.id')) === 'ns-c-input', 'Focus moves to the composer');
+    assert(await cdp.waitFor('document.activeElement && document.activeElement.id === "ns-c-input"', 3000), 'Focus moves to the composer');
     assert((await cdp.eval('document.querySelectorAll("#ns-c-quick button").length')) >= 3, 'Welcome offers quick replies');
     assert((await cdp.eval('document.getElementById("nova-ai-float-btn").getAttribute("aria-expanded")')) === 'true', 'Launcher aria-expanded flips to true');
     assert((await cdp.eval('document.getElementById("ns-c-input").maxLength')) === 1000, 'Composer enforces the 1,000-character limit');
@@ -203,6 +204,42 @@ async function run() {
     assert(await cdp.waitFor('(function(){var p=document.getElementById("nova-ai-widget-container"); return p && !p.hidden && /No course matched/.test(document.getElementById("ns-c-log").textContent);})()', 12000), 'Zero-results entry opens the counsellor with the zero-results welcome');
     await cdp.snap('zero-results.png');
 
+    console.log('[J2] Page context resolution (NEW-P05H-11)');
+    await cdp.nav(`${BASE}/index.html`); await cdp.eval('sessionStorage.clear()');
+    await loadLauncher(cdp);
+    assert((await cdp.eval('document.getElementById("nova-ai-float-btn").textContent.trim()')) === 'Career Advisor', 'Launcher reads "Career Advisor" on the home page (not "Course help")');
+    assert((await cdp.eval('window.NovaCounsellorLauncher.context("launcher").page')) === 'home' && !(await cdp.eval('window.NovaCounsellorLauncher.context("launcher").courseId')), 'Home page context is page:"home" with no courseId although course cards with data-course-id are on the page');
+    assert(await openPanel(cdp), 'Panel opens on the home page');
+    const homeWelcome = await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent');
+    assert(/I am the Nova Skills Career Advisor/.test(homeWelcome) && !/looking at/.test(homeWelcome), 'Home page opens with the generic welcome, not a course welcome');
+    await cdp.type('Fees kitni hai?');
+    const homeFee = await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot:last-of-type").textContent');
+    assert(/Which course/.test(homeFee) && !/19,900|Digital Marketing Specialist/.test(homeFee), 'Ambiguous fee question on the home page asks which course instead of quoting the first card');
+    assert(!(await cdp.eval('JSON.parse(sessionStorage.getItem("ns_counsellor_state_v1")||"{}").lastCourseId')), 'No course id is saved from the home page conversation');
+    await cdp.nav(`${BASE}/course-detail.html?id=reels-editing`); await loadLauncher(cdp);
+    assert((await cdp.eval('document.getElementById("nova-ai-float-btn").textContent.trim()')) === 'Course help', 'Launcher reads "Course help" on a course page');
+    assert(await openPanel(cdp) && /Reels/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')), 'Course page opens with the course welcome');
+    await cdp.type('fees?'); // one turn on the course page, as a student would, so the course is in the saved session state
+    assert((await cdp.eval('JSON.parse(sessionStorage.getItem("ns_counsellor_state_v1")||"{}").lastCourseId')) === 'reels-editing', 'The course page conversation saves the course in session state');
+    await cdp.nav(`${BASE}/courses.html`); await loadLauncher(cdp);
+    assert((await cdp.eval('window.NovaCounsellorLauncher.context("launcher").page')) === 'catalogue' && !(await cdp.eval('window.NovaCounsellorLauncher.context("launcher").courseId')), 'Catalogue context is page:"catalogue" with no courseId (109 rendered cards do not select a course)');
+    assert(await openPanel(cdp), 'Panel opens on the catalogue');
+    const catWelcome = await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent');
+    assert(!/looking at/.test(catWelcome), 'A course visited earlier does not follow the student to the catalogue');
+    assert(await cdp.waitFor('[].slice.call(document.querySelectorAll("#ns-c-quick button")).some(function(b){return /Continue with Reels/.test(b.textContent);})', 3000), 'The earlier course is offered as a "Continue with Reels…" choice instead');
+    await cdp.quick('continue with reels');
+    assert(/Reels/.test(await cdp.eval(logText())) && /3,900/.test(await cdp.eval(logText())), 'Tapping the choice brings the course back into context with its facts');
+    await cdp.nav(`${BASE}/academies/ai/index.html`); await loadLauncher(cdp);
+    assert(await openPanel(cdp) && /AI Academy/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')), 'Academy page opens with the academy welcome, no course assumed');
+    assert((await cdp.eval('JSON.stringify(window.NovaCounsellorLauncher.context("launcher"))')).indexOf('"page":"academy"') !== -1, 'Academy context resolved from the route');
+    await cdp.nav(`${BASE}/branches/lucknow/index.html`); await loadLauncher(cdp);
+    assert((await cdp.eval('JSON.stringify(window.NovaCounsellorLauncher.context("launcher"))')).indexOf('"page":"city"') !== -1 && await openPanel(cdp) && /Lucknow/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')), 'Location page keeps the city welcome (online availability, no campus implied)');
+    await cdp.nav(`${BASE}/404.html`); await loadLauncher(cdp);
+    assert((await cdp.eval('window.NovaCounsellorLauncher.context("launcher").page')) === 'notfound' && await openPanel(cdp) && !/looking at/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')), '404 page opens with a neutral welcome');
+    await cdp.nav(`${BASE}/course-detail.html?id=not-a-course`); await loadLauncher(cdp);
+    assert(await openPanel(cdp) && !/looking at/.test(await cdp.eval('document.querySelector("#ns-c-log .ns-c-msg.bot").textContent')), 'Unknown course id on the course route falls back to the neutral welcome');
+    await cdp.eval('sessionStorage.clear()');
+
     console.log('[K] Consent-gated AI call (stubbed live status)');
     await cdp.nav(`${BASE}/index.html#ailive`);
     await loadLauncher(cdp); await openPanel(cdp);
@@ -242,6 +279,51 @@ async function run() {
     await cdp.nav(`${BASE}/assessment.html`);
     await cdp.eval('window.dispatchEvent(new Event("scroll"))'); await sleep(3500);
     assert(!(await cdp.eval('!!document.getElementById("nova-ai-float-btn") || !!document.getElementById("ns-counsellor-launcher-script")')), 'No counsellor launcher on the Career Advisor page');
+
+    console.log('[N] Analytics isolation and Clarity consent (NEW-P05H-09 / -10)');
+    await cdp.nav(`${BASE}/index.html`); await cdp.eval('localStorage.removeItem("ns_consent_v1")');
+    assert(await cdp.waitFor('!!window.NovaAnalyticsEnv', 5000), 'Shared analytics loader present on the page');
+    const envStatus = JSON.parse(await cdp.eval('JSON.stringify(window.NovaAnalyticsEnv.status())'));
+    assert(envStatus.production === false && envStatus.reason === 'host_not_allowlisted', 'Localhost is not production: ' + JSON.stringify(envStatus));
+    assert((await cdp.eval('document.querySelectorAll("script[data-ns-analytics]").length')) === 0, 'No GA / Clarity tag injected on localhost');
+    assert((await cdp.eval('!!document.getElementById("ns-consent-banner")')) === false, 'No consent banner on localhost');
+    assert((await cdp.eval('(window.dataLayer||[]).length')) === 0 || !(await cdp.eval('(window.dataLayer||[]).some(function(a){return a && a[0] === "config";})')), 'No gtag config queued on localhost');
+    assert(!(await cdp.eval('document.documentElement.outerHTML.indexOf("clarity.ms/tag") !== -1 || document.documentElement.outerHTML.indexOf("gtag/js?id=") !== -1')), 'No inline Clarity / gtag loader in the served page');
+    // simulated production (automation-only hook): consent banner before any Clarity request
+    assert((await cdp.eval('window.NovaAnalyticsEnv.__simulate({ clarityActivated: true })')) === true, 'Automation can simulate the production decision');
+    assert(await cdp.waitFor('!!document.getElementById("ns-consent-banner")', 3000), 'Consent banner appears in simulated production');
+    assert((await cdp.eval('document.querySelectorAll("script[data-ns-analytics=\'clarity\']").length')) === 0, 'Clarity not requested before consent');
+    await cdp.eval('window.dispatchEvent(new Event("pointerdown"))'); // index.html defers GA to the first interaction (data-ga-load="interaction")
+    assert(await cdp.waitFor('document.querySelectorAll("script[data-ns-analytics=\'ga\']").length === 1', 3000), 'GA tag element created once in simulated production after the first interaction (request blocked by the harness)');
+    await cdp.eval('window.dispatchEvent(new Event("pointerdown")); window.dispatchEvent(new Event("scroll"))');
+    assert((await cdp.eval('document.querySelectorAll("script[data-ns-analytics=\'ga\']").length')) === 1, 'No duplicate GA init on further interactions');
+    const bannerText = await cdp.eval('document.getElementById("ns-consent-banner").textContent');
+    assert(/Microsoft Clarity/.test(bannerText) && /Privacy Policy/.test(bannerText), 'Banner names Microsoft Clarity and links the Privacy Policy');
+    assert((await cdp.eval('document.getElementById("ns-consent-banner").getAttribute("role")')) === 'dialog', 'Banner is an accessible dialog with buttons');
+    // 05H.1 responsive check: while the banner is open the floating launcher must sit above it, not underneath (phones and tablets)
+    const overlapJs = '(function(){var b=document.getElementById("ns-consent-banner").getBoundingClientRect(),l=document.getElementById("nova-ai-float-btn").getBoundingClientRect();return {overlap:b.left<l.right&&b.right>l.left&&b.top<l.bottom&&b.bottom>l.top,launcherBottom:l.bottom,vh:innerHeight,flag:document.documentElement.classList.contains("ns-consent-open")};})()';
+    await cdp.setVP(390, 844); await sleep(400);
+    const o390 = JSON.parse(await cdp.eval('JSON.stringify(' + overlapJs + ')'));
+    assert(o390.flag === true && o390.overlap === false && o390.launcherBottom <= o390.vh, 'Open banner lifts the launcher above itself at 390 px (no overlap, launcher in viewport)');
+    await cdp.setVP(768, 1024); await sleep(400);
+    const o768 = JSON.parse(await cdp.eval('JSON.stringify(' + overlapJs + ')'));
+    assert(o768.overlap === false && o768.launcherBottom <= o768.vh, 'Open banner lifts the launcher above itself at 768 px');
+    await cdp.setVP(1280, 900); await sleep(300);
+    await cdp.click('#ns-consent-banner [data-ns-consent="allow"]');
+    assert(await cdp.waitFor('!document.documentElement.classList.contains("ns-consent-open")', 2000), 'Closing the banner releases the floating buttons');
+    assert(await cdp.waitFor('document.querySelectorAll("script[data-ns-analytics=\'clarity\']").length === 1', 3000), 'Allow → Clarity tag element created once (request blocked by the harness)');
+    assert((await cdp.eval('JSON.parse(localStorage.getItem("ns_consent_v1")).analytics')) === 'granted', 'Choice stored locally');
+    assert((await cdp.eval('!!document.getElementById("ns-consent-banner")')) === false, 'Banner closes after the choice');
+    assert(await cdp.waitFor('!!document.querySelector("[data-ns-consent=\'open\']")', 5000), 'Footer offers "Privacy choices"');
+    await cdp.eval('document.querySelector("[data-ns-consent=\'open\']").click()');
+    assert(await cdp.waitFor('!!document.getElementById("ns-consent-banner")', 3000) && /Current choice: allowed/.test(await cdp.eval('document.getElementById("ns-consent-banner").textContent')), 'Privacy choices reopens the banner showing the current choice');
+    await cdp.click('#ns-consent-banner [data-ns-consent="deny"]');
+    const afterDeny = JSON.parse(await cdp.eval('JSON.stringify(window.NovaAnalyticsEnv.status())'));
+    assert(afterDeny.consent === 'denied' && afterDeny.calls.indexOf('consent:false') !== -1, 'Withdrawal stores "denied" and calls clarity("consent", false)');
+    assert((await cdp.eval('document.querySelectorAll("script[data-ns-analytics=\'clarity\']").length')) === 1, 'Withdrawal injects nothing new');
+    await cdp.eval('localStorage.removeItem("ns_consent_v1")');
+    await cdp.nav(`${BASE}/courses.html`);
+    assert(await cdp.waitFor('!!window.NovaAnalyticsEnv', 5000) && (await cdp.eval('document.querySelectorAll("script[data-ns-analytics]").length')) === 0, 'Next page on localhost: still no analytics tag');
 
     console.log('[M] Network and console hygiene');
     assert(external.size === 0, external.size ? 'External requests observed: ' + [...external].join(', ') : 'No request left 127.0.0.1 during the whole run');

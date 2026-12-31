@@ -50,7 +50,7 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   console.log('▶ 2. happy path: reservation, reconciliation, validation');
   { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS }); const out = await r.explain(base);
     assert(out.status === 'ok' && out.provider === 'cloudflare', 'ok via cloudflare'); assert(out.reply.indexOf('₹19,900') !== -1 && out.courseIds[0] === 'dm-professional', 'reply and ids pass validation');
-    assert(log[0].model === DEFAULTS.AI_CLOUDFLARE_MODEL && log[0].opts.max_tokens === 350, 'default model and 350 max_tokens'); 
+    assert(log[0].model === DEFAULTS.AI_CLOUDFLARE_MODEL && log[0].opts.max_tokens === 350, 'default model and 350 max_tokens');
     const dump = kv._dump(); const dayKey = Object.keys(dump).find(k => /^day:/.test(k)); const u = JSON.parse(dump[dayKey]);
     const inTok = log[0].opts.messages.reduce((n, m) => n + estimateTokens(m.content), 0);
     assert(u.requests === 1 && u.providerRequests.cloudflare === 1 && u.units.cloudflare === estimateNeurons(DEFAULTS.AI_CLOUDFLARE_MODEL, inTok, 350) && u.kvWrites === 3, 'day record holds the worst-case reservation (never reconciled downwards) and 3 KV writes (' + u.units.cloudflare + ' neurons)');
@@ -337,6 +337,21 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(estimateTokens('த'.repeat(1000)) >= 1000 && estimateTokens('1234567890') >= 10 && estimateTokens('a'.repeat(350)) === 104, 'non-ASCII code units and digits count one token each; ASCII at 3.5 chars/token (P1-14)');
     const bad = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), AI_CLOUDFLARE_MODEL: '@cf/unknown/model' }, ENABLED), { facts: FACTS });
     assert((await bad.explain(base)).status === 'local_fallback', 'a model without a published rate is never called (P1-14)'); }
+
+  console.log('▶ 17. Phase 05H.1: children\'s privacy phrases against the server-side rule (message text alone, then raw prefs)');
+  { const { messageIndicatesMinor, isMinorContext } = require(path.join(ROOT, 'lib/ai/minor.mjs'));
+    const minors = ['Main 16 saal ka hoon', 'I am 16', 'I am 16.', 'class 9 mein hoon', 'mere bete ke liye course chahiye', 'Mere bete ke liye course chahiye.', 'My daughter is in class 8', 'for my daughter', 'course for my son', 'bachchon ke liye coding', 'kids course batao', 'मेरी बेटी के लिए कोर्स', 'मैं १६ साल का हूँ', 'मेरा बेटा 12 साल का है', 'I am 17 and want to learn video editing', 'my kid wants to learn python', 'main school me padhta hu', 'Age 15', 'my son is 17'];
+    const adults = ['I am 18', '17 video editing projects', 'I have 17 video editing projects', 'main 10th pass hoon', 'budget 15 hazar', 'I am 25, graphic design, laptop, 12000', 'actually it is for me, I am 30', 'mere liye graphic design course', '12 months EMI possible?', 'batch 9 baje hai?'];
+    minors.forEach(m => assert(messageIndicatesMinor(m) === true, `minor phrase blocks external processing: ${JSON.stringify(m)}`));
+    adults.forEach(m => assert(messageIndicatesMinor(m) === false, `adult phrase is not mistaken for a minor: ${JSON.stringify(m)}`));
+    assert(isMinorContext({ forChild: true }, 'which course is best?', []) === true, 'raw prefs forChild blocks even a neutral message');
+    assert(isMinorContext({ selfAge: 16 }, 'which course is best?', []) === true, 'raw prefs selfAge 16 blocks');
+    assert(isMinorContext({}, 'which course is best?', [{ id: 'python-for-kids', kids: true }]) === true, 'a children\'s course among the explained courses blocks');
+    assert(isMinorContext({ selfAge: 18 }, 'which course is best? I have 17 video editing projects', []) === false, 'an adult with a project count is admitted');
+    const kv = memoryKv(); const log = []; const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS });
+    for (const m of ['Mere bete ke liye course chahiye.', 'Main 16 saal ka hoon', 'My daughter is in class 8']) { const out = await r.explain(Object.assign({}, base, { message: m, sessionId: 'sess-0000minr' })); assert(out.status === 'local_fallback' && out.reason === 'minor_pathway', `router refuses before any provider call: ${JSON.stringify(m)} → ${out.status}/${out.reason}`); }
+    assert(log.length === 0, 'no provider call was made for any children phrase');
+    const ok = await r.explain(Object.assign({}, base, { message: 'I am 18 and I have 17 video editing projects, which course?', sessionId: 'sess-0000adlt' })); assert(ok.status === 'ok' && log.length === 1, 'the adult phrase with a project count reaches the (mocked) provider once'); }
 
   console.log(`\nAI provider router tests: ${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
