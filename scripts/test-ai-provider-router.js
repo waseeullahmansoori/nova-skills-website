@@ -10,6 +10,8 @@
 'use strict';
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
+// Tripwire (review 05I-A-06): every provider is a stub; if any test ever reaches the real network this throws instead.
+globalThis.fetch = () => { throw new Error('network forbidden in tests: a provider adapter was called without a mock'); };
 const { createRouter, sanitisePrefs } = require(path.join(ROOT, 'lib/ai/router.mjs'));
 const { handleRequest } = require(path.join(ROOT, 'lib/ai/handler.mjs'));
 const { memoryKv } = require(path.join(ROOT, 'lib/ai/quota.mjs'));
@@ -237,6 +239,9 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   { const kv = memoryKv(); kv.get = async () => { throw new Error('KV GET failed: 500'); }; const log = [];
     const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
     assert(out.status === 'local_fallback' && out.reason === 'activation_store_error' && log.length === 0, 'usage store read failure → local answer, no provider call (05I: the kill-switch read is the first KV read, so the reason is activation_store_error)'); }
+  { const kv = memoryKv(); const realGet = kv.get.bind(kv); kv.get = async (k, o) => { if (k === 'ctl:kill') return realGet(k, o); throw new Error('KV GET failed: 500'); }; const log = [];
+    const r = createRouter(Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST }); const out = await r.explain(base);
+    assert(out.status === 'local_fallback' && out.reason === 'usage_store_error' && log.length === 0, 'usage store read failure after an open boundary → usage_store_error, no provider call (admission read path still covered)'); }
   { const kv = countingKv(); const r = createRouter(Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
     const outs = await Promise.all([1, 2, 3, 4, 5].map(i => r.explain(Object.assign({}, base, { sessionId: 'sess-concurr' + i }), { clientHash: 'h' + i })));
     assert(outs.every(o => o.status === 'ok') && kv.ops.writes === 15 && Math.max(...Object.values(kv.ops.keys)) === 5, '5 concurrent requests: 3 writes each; the shared day key is the only key written more than once'); }
@@ -277,10 +282,10 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
   { // P1-03: Groq can never be primary; a typo leaves nothing runnable; status and router agree
     const env = Object.assign({ AI_PRIMARY_PROVIDER: 'groq', GROQ_API_KEY: 'gsk_dummy_key_for_tests', AI_USAGE: memoryKv() }, ENABLED);
     const r = createRouter(env, { facts: FACTS, requestHost: HOST, fetchImpl: async () => { throw new Error('MUST NOT CALL'); } });
-    const out = await r.explain(base); const st = publicStatus(readConfig(env), env);
+    const out = await r.explain(base); const st = publicStatus(readConfig(env), env, { active: true });
     assert(out.status === 'local_fallback' && out.reason === 'not_configured' && !st.live && st.processor === null, 'AI_PRIMARY_PROVIDER=groq runs nothing and the status is not live (P1-03)');
     const env2 = Object.assign({ AI_PRIMARY_PROVIDER: 'gemini', AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED);
-    assert(!publicStatus(readConfig(env2), env2).live && (await createRouter(env2, { facts: FACTS, requestHost: HOST }).explain(base)).status === 'local_fallback', 'a typo in the primary provider leaves nothing runnable (P1-03)');
+    assert(!publicStatus(readConfig(env2), env2, { active: true }).live && (await createRouter(env2, { facts: FACTS, requestHost: HOST }).explain(base)).status === 'local_fallback', 'a typo in the primary provider leaves nothing runnable (P1-03)');
     const env3 = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv(), GROQ_API_KEY: 'gsk_dummy_key_for_tests', AI_EXTERNAL_FALLBACK_ENABLED: 'true' }, ENABLED);
     const st3 = publicStatus(readConfig(env3), env3); assert(st3.processor === 'Cloudflare Workers AI / Groq' && resolveProviders(readConfig(env3), env3).filter(p => p.runnable).length === 2, 'when two providers can run, both are named to the student');
     const env4 = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED); assert(publicStatus(readConfig(env4), env4).processor === 'Cloudflare Workers AI', 'with Workers AI alone only Cloudflare is named');
@@ -410,6 +415,32 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     // direct evaluation: a failing KV read is treated as killed
     { const e = await evaluateActivation({ env: ENABLED, hostname: HOST, kv: { get: async () => { throw new Error('kv down'); } } }); assert(e.active === false && e.reason === 'activation_store_error' && e.killSwitch === true, 'KV read failure → off (fail closed)'); }
     { const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_HOSTS: ' ' + HOST.toUpperCase() + ' , localhost ' }), hostname: HOST, kv: memoryKv() }); assert(e.active === true, 'host list tolerates spaces and case; localhost may be listed explicitly for wrangler pages dev'); }
+    // --- review pass A (05I) additions ---
+    { const e = await evaluateActivation({ env: ENABLED, hostname: HOST, kv: memoryKv({ [KILL_KEY]: '' }) }); assert(e.active === false && e.reason === 'activation_killed' && e.killSwitch === true, 'kill key with an EMPTY value still kills (presence = killed)'); }
+    { const e = await evaluateActivation({ env: ENABLED, hostname: HOST, kv: memoryKv(), now: () => NaN }); assert(e.active === false && e.reason === 'activation_clock_invalid', 'a non-finite clock closes the boundary'); }
+    for (const [raw, label] of [['2027-01-02T10:00', 'zone-less'], ['2027-01-02', 'date-only'], ['Jan 3 2027', 'locale text'], ['1/3/2027', 'US numeric'], ['2027', 'year only'], ['2027-02-30T10:00:00Z', 'rolled-over calendar date']]) {
+      const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_EXPIRES: raw }), hostname: HOST, kv: memoryKv() }); assert(e.active === false && e.reason === 'activation_expiry_missing', 'expiry "' + raw + '" (' + label + ') is rejected: only ISO-8601 with an explicit zone is accepted'); }
+    { const t = Date.parse('2026-12-31T12:00:00Z'); const kv = memoryKv();
+      const ok = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_EXPIRES: '2026-12-31T18:30:00+05:30' }), hostname: HOST, kv, now: () => t }); assert(ok.active === true && ok.expiresAt === '2026-12-31T13:00:00.000Z', 'an offset expiry is converted correctly (18:30 IST = 13:00 UTC)');
+      const edge = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_EXPIRES: '2027-01-07T12:00:00Z' }), hostname: HOST, kv, now: () => t }); assert(edge.active === true, 'exactly 7 days ahead is accepted (inclusive bound, documented)');
+      const over = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_EXPIRES: '2027-01-07T12:00:01Z' }), hostname: HOST, kv, now: () => t }); assert(over.active === false && over.reason === 'activation_window_too_long', '7 days + 1 s is refused'); }
+    for (const [h, label] of [[HOST + '.', 'trailing dot'], ['xn--nvaskills-02h.in', 'IDN look-alike (punycode)'], ['[::1]', 'IPv6 literal'], [HOST + ':443', 'host with port'], ['novaskills.in.evil.example', 'suffix look-alike']]) {
+      const e = await evaluateActivation({ env: ENABLED, hostname: h, kv: memoryKv() }); assert(e.active === false && e.reason === 'activation_host_refused', 'request host "' + h + '" (' + label + ') is refused'); }
+    { const e = await evaluateActivation({ env: ENABLED, hostname: HOST.toUpperCase(), kv: memoryKv() }); assert(e.active === true, 'request host case is normalised (URL hostnames are lowercase anyway)'); }
+    { const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_HOSTS: '*, *.nova-skills-website.pages.dev, ' + HOST + ':443' }), hostname: HOST, kv: memoryKv() }); assert(e.active === false && e.reason === 'activation_hosts_missing', 'wildcards and host:port entries are dropped; an all-invalid list means no hosts'); }
+    // handler path: the kill-switch read happens only after the pure checks (review 05I-A-02)
+    { const kv = countingKv(); const env = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: kv }, ENABLED);
+      await handleRequest(req('POST', Object.assign({}, base, { message: 'I am 16, which course?' })), env, { facts: FACTS }); assert(kv.ops.reads === 0 && kv.ops.writes === 0, 'handler: children\'s POST costs no KV read');
+      await handleRequest(req('PUT', base), env, { facts: FACTS }); await handleRequest(req('POST', '{not json'), env, { facts: FACTS }); await handleRequest(req('POST', base, { 'Content-Type': 'text/plain' }), env, { facts: FACTS }); await handleRequest(req('POST', Object.assign({}, base, { sessionId: 'x' })), env, { facts: FACTS });
+      assert(kv.ops.reads === 0 && kv.ops.writes === 0, 'handler: 405 / 400 / 415 / invalid-session paths cost no KV read');
+      const j = await (await handleRequest(req('POST', base, { 'CF-Connecting-IP': '203.0.113.7' }), env, { facts: FACTS })).json(); assert(j.status === 'ok' && kv.ops.reads === 5 && kv.ops.writes === 3, 'handler: an admitted POST costs 5 reads (kill switch, day, breaker, session, client) and 3 writes (got ' + kv.ops.reads + '/' + kv.ops.writes + ')');
+      const g = await handleRequest(req('GET'), env, { facts: FACTS }); assert(g.status === 200 && kv.ops.reads === 6, 'handler: GET status costs exactly 1 read (the kill switch) (total ' + kv.ops.reads + ')'); }
+    { for (const h of PRODUCTION_HOSTS) { const kv = countingKv(); const log = []; const env = Object.assign({ AI: aiMock([goodReply], log), AI_USAGE: kv }, ENABLED, { AI_ACTIVATION_HOSTS: h });
+        const rq = new Request('https://' + h + '/api/counsellor', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://' + h }, body: JSON.stringify(base) });
+        const j = await (await handleRequest(rq, env, { facts: FACTS })).json(); assert(j.status === 'local_fallback' && j.reason === 'activation_host_refused' && log.length === 0 && kv.ops.reads === 0, 'handler POST on ' + h + ' with it listed → refused, no provider call, no KV read'); } }
+    { const env = Object.assign({ AI: aiMock([goodReply], []), AI_USAGE: memoryKv() }, ENABLED, { AI_ACTIVATION_HOSTS: HOST + ',secret-host.nova-skills-website.pages.dev', AI_ACTIVATION_EXPIRES: '2026-12-31T23:59:00+05:30' });
+      const body = JSON.stringify(await (await handleRequest(req('GET'), env, { facts: FACTS })).json());
+      assert(body.indexOf('secret-host') === -1 && body.indexOf('+05:30') === -1 && body.indexOf('AI_ACTIVATION') === -1, 'status body carries neither the host list nor the raw expiry string'); }
   }
   console.log(`\nAI provider router tests: ${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
