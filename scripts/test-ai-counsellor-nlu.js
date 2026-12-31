@@ -149,5 +149,34 @@ assert(!P('main 15000 tak de sakta hoon').entities.childAge && P('main 15000 tak
 assert(!P('I am 25 and want to switch career').entities.childAge, '"I am 25" is outside the minor range and ignored');
 assert(!P('I am 2 years into my job').entities.childAge, '"2 years into" is not an age');
 
+console.log('▶ Phase 05J.04/05: SMS-style Hinglish, pronouns, confusion, corrections and the brief\'s example messages');
+[['mujhe dm sikhna h', 'hinglish', 'course_discovery'], ['fees kitni h', 'hinglish', 'fee_question'], ['job milegi kya', 'hinglish', 'placement_question'], ['mere pass laptop nhi hai', 'hinglish', 'course_discovery'],
+ ['mai 12th pass hu', 'hinglish', 'course_discovery'], ['budget 5k h', 'hinglish', 'course_discovery'], ['konsa course best rhega', 'hinglish', 'undecided'], ['online kr skte hai kya', 'hinglish', 'course_discovery'],
+ ['mujhe AI automation sikhna hai', 'hinglish', 'course_discovery'], ['Can I switch my career at 30?', 'en', 'course_discovery'], ['मैं घर से काम करना चाहती हूँ', 'hi', 'course_discovery'], ['mai confuse hu', 'hinglish', 'undecided'],
+ ['kuch samajh nahi aa raha', 'hinglish', 'undecided'], ['Main Chhattisgarh se hoon. Mujhe samajh nahi aa raha kaunsa course karu.', 'hinglish', 'undecided'], ['Actually mera budget 15k hai', 'hinglish', 'correction']
+].forEach(([t, lang, intent]) => { const p = P(t); assert(p.lang === lang && p.intent === intent, `${JSON.stringify(t)} → ${lang}/${intent} (got ${p.lang}/${p.intent})`); });
+assert(eq(P('mujhe dm sikhna h').entities.interests, ['digital_marketing']), '"dm" is digital marketing');
+assert(P('budget 5k h').entities.budget && P('budget 5k h').entities.budget.max === 5000, '"budget 5k h" → ₹5,000');
+assert(P('mere paas sirf 3000 hai').entities.budget && P('mere paas sirf 3000 hai').entities.budget.max === 3000, '"mere paas sirf 3000 hai" → ₹3,000 budget');
+assert(P('Can I switch my career at 30?').entities.goal === 'change_career' && !P('Can I switch my career at 30?').entities.budget, '"switch my career at 30" → change_career goal, 30 is not money');
+assert(P('kya aap insaan ho').intent === 'identity' && !P('kya aap insaan ho').entities.interests.length, '"aap" never becomes an app-development interest');
+assert(!P('kya aap raipur me ho').entities.interests.length && P('kya aap raipur me ho').entities.city && P('kya aap raipur me ho').entities.city.city === 'Raipur', '"kya aap raipur me ho" → Raipur, no spurious interest');
+assert(P('app development sikhna hai').entities.interests.length > 0, 'a real "app" interest still matches');
+{ const p = P('Mujhe digital marketing nahi, video editing seekhni hai'); assert(eq(p.entities.interests, ['video_editing']) && p.negated.interests.indexOf('digital_marketing') !== -1, 'ruled-out interest is negated, the wanted one kept'); }
+{ const p = P('Main career change nahi karna chahta. Apna business grow karna hai'); assert(p.entities.goal === 'grow_business' && eq(p.negated.goals, ['change_career']), 'negated goal recorded, stated goal kept'); }
+assert(P('I want to change career').negated.goals.length === 0, 'an affirmed goal is not negated');
+['help me choose a good course', 'I am looking for a job after graduation', 'main goal is a job', 'which one is cheaper'].forEach(t => assert(P(t).lang === 'en', `${JSON.stringify(t)} stays English (got ${P(t).lang})`));
+
+console.log('▶ Phase 05J.17 review fixes: explicit vs default goals, non-place words, durations vs ages, "from scratch"');
+assert(P('mujhe job chahiye').entities.goalExplicit === true, '"job chahiye" is an explicit goal');
+assert(P('video editing sikhna hai').entities.goal === 'creative_skills' && !P('video editing sikhna hai').entities.goalExplicit, 'a topic\'s default goal is not explicit');
+assert(P('compare reels editing and premiere pro').entities.goalExplicit !== true, 'a comparison request carries no explicit goal');
+['I want to learn from scratch', 'main kal se shuru karna chahta hu', 'main abhi se padhna chahta hu', 'main pehle se excel janta hu', 'main kab se shuru kar sakta hu', 'main yahan se padhunga', 'starting from zero'].forEach(t => assert(!P(t).entities.placeText, `no place in ${JSON.stringify(t)} (got ${P(t).entities.placeText})`));
+assert(/^itwa$/i.test(P('main Itwa se hu').entities.placeText || ''), 'an unlisted town is still captured');
+['main 12 saal se padha raha hu', 'main das saal se kaam kar raha hu', 'main 16 saal se job kar raha hu', 'mere paas 5 saal ka experience hai'].forEach(t => { const e = P(t).entities; assert(!e.selfAge && !e.childAge, `${JSON.stringify(t)} is a duration, not an age (self=${e.selfAge} child=${e.childAge})`); });
+assert(P('main 16 saal ka hu').entities.selfAge === 16, 'a genuine self age still parses');
+{ const p = P('I want to learn from scratch'); assert(!(p.entities.interests || []).includes('kids_coding') && !p.courseRefs.includes('scratch-programming') && /beginner/.test(p.entities.experience || ''), '"from scratch" is a beginner level, not the Scratch tool'); }
+assert(P('scratch programming for my son').courseRefs.includes('scratch-programming') || (P('scratch programming for my son').entities.interests || []).includes('kids_coding'), 'Scratch for a child still resolves');
+
 console.log(`\nCounsellor NLU tests: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
