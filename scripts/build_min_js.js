@@ -59,6 +59,8 @@ function listTargets() {
   if (fs.existsSync(courseDataSrc)) targets.push({ id: 'js/course-data.js', src: courseDataSrc, out: path.join(JS_DIR, 'course-data.min.js'), kind: 'plain' });
   const iconSrc = path.join(JS_DIR, 'icon-system.js');
   if (fs.existsSync(iconSrc)) targets.push({ id: 'js/icon-system.js', src: iconSrc, out: path.join(JS_DIR, 'icon-system.min.js'), kind: 'plain' });
+  const analyticsSrc = path.join(JS_DIR, 'ns-analytics.js'); // Phase 05H.1 shared analytics loader (every page head + every generator)
+  if (fs.existsSync(analyticsSrc)) targets.push({ id: 'js/ns-analytics.js', src: analyticsSrc, out: path.join(JS_DIR, 'ns-analytics.min.js'), kind: 'plain' });
   for (const rel of COUNSELLOR_SOURCES) {
     const src = path.join(BASE_DIR, rel);
     if (fs.existsSync(src)) targets.push({ id: rel, src, out: src.replace(/\.js$/, '.min.js'), kind: 'plain' });

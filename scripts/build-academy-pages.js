@@ -836,14 +836,9 @@ ACADEMIES_LIST.forEach(acad => {
   const htmlContent = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zjqpcoerb8");
-  </script>
+  <!-- Analytics: shared loader (production hosts only; Microsoft Clarity after consent) - js/ns-analytics.js -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
+  <script src="${assetUrl('/js/ns-analytics.min.js')}" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${pageTitle}</title>

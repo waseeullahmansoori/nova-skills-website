@@ -1,48 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zjqpcoerb8");
-  </script>
-  <!-- Google tag (gtag.js) - Performance-Optimized Non-Blocking Architecture -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9WN9N2KF12', { 'send_page_view': true });
-
-    (function() {
-      var gaLoaded = false;
-      function loadGtag() {
-        if (gaLoaded) return;
-        gaLoaded = true;
-        ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function(evt) {
-          window.removeEventListener(evt, loadGtag, { passive: true });
-        });
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9WN9N2KF12';
-        document.head.appendChild(script);
-      }
-
-      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function(evt) {
-        window.addEventListener(evt, loadGtag, { once: true, passive: true });
-      });
-
-      window.addEventListener('load', function() {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(function() { setTimeout(loadGtag, 5000); });
-        } else {
-          setTimeout(loadGtag, 7000);
-        }
-      });
-    })();
-  </script>
+  <!-- Analytics: shared loader (production hosts only; Microsoft Clarity after consent) - js/ns-analytics.js -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
+  <script src="/js/ns-analytics.min.js?v=d61858ff35" data-ga-load="interaction" defer></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2226,6 +2187,7 @@
           <p>© 2026 Nova Skills. All rights reserved.</p>
           <div class="footer-legal">
             <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/privacy-policy/#section-4" data-ns-consent="open">Privacy choices</a>
             <a href="/terms-and-conditions/">Terms of Service</a>
             <a href="/refund-policy/">Refund &amp; Cancellation Policy</a>
             <a href="/verify">Verify Certificate</a>
@@ -2251,7 +2213,7 @@
   <!-- JavaScript -->
   <script src="/js/data.min.js?v=7bfcb99d8b" defer></script>
   <script src="/js/credibility-data.min.js?v=3c1acf8171" defer></script>
-  <script src="/js/components.min.js?v=44d358c8fb" defer></script>
+  <script src="/js/components.min.js?v=bd1de7a1e5" defer></script>
   <script src="/js/main.min.js?v=98238b88a1" defer></script>
 </body>
 </html>
