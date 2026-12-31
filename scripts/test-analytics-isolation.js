@@ -48,7 +48,7 @@ console.log('▶ 1. decision function: strict production allowlist');
   ['novaskills.in', 'www.novaskills.in', 'NovaSkills.in'].forEach(h => { const r = decide({ hostname: h, protocol: 'https:', port: '', pathname: '/courses', webdriver: false }); assert(r.production === true, `${h} https default → production (got ${JSON.stringify(r)})`); });
   assert(decide({ hostname: 'novaskills.in', protocol: 'https:', port: '443', pathname: '/', webdriver: false }).production === true, 'explicit :443 is the default port');
   assert(decide({ hostname: 'novaskills.in', protocol: 'https:', port: '', pathname: '/', webdriver: true }).reason === 'automation', 'automated browsers (navigator.webdriver) never send production analytics');
-  ['/admin', '/admin.html', '/admin/login/', '/login', '/login.html', '/portal', '/register.html', '/verify', '/verify.html'].forEach(p => assert(decide({ hostname: 'novaskills.in', protocol: 'https:', port: '', pathname: p, webdriver: false }).reason === 'sensitive_path', `${p} is never recorded`));
+  ['/admin', '/admin.html', '/admin/login/', '/admin-activity.html', '/admin-settings.html', '/student.html', '/student/', '/login', '/login.html', '/portal', '/register.html', '/verify', '/verify.html'].forEach(p => assert(decide({ hostname: 'novaskills.in', protocol: 'https:', port: '', pathname: p, webdriver: false }).reason === 'sensitive_path', `${p} is never recorded`));
   ['/', '/courses', '/course-detail?id=x', '/academies/ai/', '/branches/lucknow/', '/privacy-policy/', '/verify-me/', '/administration/'].forEach(p => assert(decide({ hostname: 'novaskills.in', protocol: 'https:', port: '', pathname: p, webdriver: false }).production === true, `${p} is a normal page`));
   assert(!/endsWith\(|includes\(|indexOf\(['"]\.pages|\.pages\.dev|startsWith\(/.test(SRC.slice(SRC.indexOf('function decide'), SRC.indexOf('var state'))), 'decision uses exact hostname matching only (no substring / suffix rules)');
   assert(/var PRODUCTION_HOSTS = \['novaskills\.in', 'www\.novaskills\.in'\];/.test(SRC), 'production allowlist is exactly novaskills.in and www.novaskills.in');
@@ -116,7 +116,7 @@ console.log('▶ 4. runtime: automation-only simulation exercises the consent fl
 console.log('▶ 5. static: pages and generators carry only the shared loader');
 {
   const SKIP = ['_rendered_courses', 'docs', 'node_modules', '.git', 'cloudflare-worker', 'scratch', path.join('scripts', 'canvases')];
-  const SENSITIVE = ['admin.html', 'login.html', 'portal.html', 'register.html', 'verify.html', 'admin/login/index.html'];
+  const SENSITIVE = ['admin.html', 'admin-activity.html', 'admin-settings.html', 'student.html', 'login.html', 'portal.html', 'register.html', 'verify.html', 'admin/login/index.html'];
   const pages = [];
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); const rel = path.relative(ROOT, p).split(path.sep).join('/'); if (SKIP.some(s => rel.split('/').includes(s) || rel.startsWith(s.split(path.sep).join('/')))) continue; const st = fs.statSync(p); if (st.isDirectory()) walk(p); else if (f.endsWith('.html')) pages.push(rel); } })(ROOT);
   let inlineLoaders = [], multi = [], none = [], sensitiveWith = [];

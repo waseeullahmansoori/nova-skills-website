@@ -25,7 +25,9 @@
   var CLARITY_ACTIVATED = false;
   var PRODUCTION_HOSTS = ['novaskills.in', 'www.novaskills.in'];
   var CONSENT_KEY = 'ns_consent_v1';
-  var SENSITIVE_PATHS = /^\/(admin|login|portal|register|verify)(\/|\.html$|$)/i;
+  // review 05I-B-01: hyphenated admin pages (admin-activity, admin-settings) and the student portal are sensitive too;
+  // the stem must be exact or hyphen-extended so an unrelated word such as /administration/ stays a normal page
+  var SENSITIVE_PATHS = /^\/(admin(?:-[a-z0-9-]+)?|student(?:-[a-z0-9-]+)?|login|portal|register|verify)(\/|\.html$|$)/i;
 
   /* Pure decision: environment facts in, verdict out. Exact hostname match only (no substring, no suffix rules). */
   function decide(env) {
@@ -74,9 +76,19 @@
     c('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); state.calls.push('consentv2:granted');
     injectScript('https://www.clarity.ms/tag/' + CLARITY_PROJECT, 'clarity');
   }
+  // review 05I-B-02: withdrawal must clear Clarity's cookies even on a page where the tag did not load this time
+  var CLARITY_COOKIES = ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'];
+  function expireClarityCookies() {
+    try {
+      var host = (w.location && w.location.hostname) || ''; var parts = host.split('.'); var domains = [''];
+      if (host) { domains.push(host); if (parts.length >= 2) domains.push('.' + parts.slice(-2).join('.')); }
+      CLARITY_COOKIES.forEach(function (name) { domains.forEach(function (dom) { d.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (dom ? '; domain=' + dom : '') + '; SameSite=Lax'; }); });
+      state.calls.push('cookies:expired');
+    } catch (e) { /* noop */ }
+  }
   function withdrawClarity() {
-    if (!state.clarityLoaded) return;
-    try { var c = clarityQueue(); c('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); c('consent', false); state.calls.push('consent:false'); } catch (e) { /* noop */ }
+    if (state.clarityLoaded) { try { var c = clarityQueue(); c('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); c('consent', false); state.calls.push('consent:false'); } catch (e) { /* noop */ } }
+    expireClarityCookies();
   }
 
   /* ---------------- consent banner (built with createElement / textContent only) ---------------- */
@@ -99,7 +111,7 @@
     if (state.bannerEl) return; ensureCss();
     var cur = readConsent();
     var box = el('div', 'ns-consent'); box.id = 'ns-consent-banner'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-live', 'polite'); box.setAttribute('aria-label', 'Privacy choices');
-    var p = el('p', null, 'Nova Skills uses Microsoft Clarity to understand how visitors use this website (anonymised heatmaps and session replays; typed text is masked). It runs only if you allow it. Google Analytics measures page visits as described in our ');
+    var p = el('p', null, 'Nova Skills would like to use Microsoft Clarity to understand how visitors use this website (anonymised heatmaps and session replays; typed text is masked). It runs only if you allow it. Google Analytics measures page visits as described in our ');
     var a = el('a', null, 'Privacy Policy'); a.href = '/privacy-policy/#section-4'; p.appendChild(a); p.appendChild(d.createTextNode('.' + (cur ? ' Current choice: ' + (cur.analytics === 'granted' ? 'allowed' : 'not allowed') + '.' : '')));
     var actions = el('div', 'ns-consent-actions');
     var allow = el('button', 'ns-consent-allow', 'Allow Clarity'); allow.type = 'button'; allow.setAttribute('data-ns-consent', 'allow');
