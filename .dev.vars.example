@@ -22,6 +22,13 @@ AI_GROQ_MODEL=openai/gpt-oss-20b
 AI_GROQ_DAILY_REQUESTS=80
 AI_GROQ_DAILY_TOKENS=150000
 AI_ALLOWED_ORIGINS=https://novaskills.in,https://www.novaskills.in
+# Phase 05I activation boundary — ALL required for inference to run while AI_COUNSELLOR_ENABLED=true (otherwise local answers):
+# exact hostnames allowed to run inference (comma-separated; production hostnames are refused by code even if listed),
+# an ISO-8601 UTC expiry at most 7 days ahead (after it, every deployment answers locally again), and optionally the branch
+# that must match CF_PAGES_BRANCH when the runtime exposes it. KV key `ctl:kill` in AI_USAGE (any value) switches inference off everywhere.
+AI_ACTIVATION_HOSTS=
+AI_ACTIVATION_EXPIRES=
+AI_ACTIVATION_BRANCH=
 # GROQ_API_KEY is a SECRET: set it only as an encrypted secret in the dashboard (never here, never in git).
 # Bindings are not variables: add `AI` (Workers AI) and `AI_USAGE` (KV) under Settings → Bindings, or for local
 # development run: wrangler pages dev . --ai AI --kv AI_USAGE
