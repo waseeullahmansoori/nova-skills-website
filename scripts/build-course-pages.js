@@ -1628,6 +1628,10 @@ export async function onRequest(context) {
   const { request } = context;
   const url = new URL(request.url);
   const pathname = url.pathname.replace(/\\/$/, '');
+  // Redirect base (NEW-P05H-04): stay on the deployment that served the request when it is a known Nova Skills host
+  // (production, a Pages preview / branch alias, or a local dev server); anything else goes to production.
+  const KNOWN_HOST = /^(?:(?:www\\.)?novaskills\\.in|(?:[a-z0-9-]+\\.)?nova-skills-website\\.pages\\.dev|localhost|127\\.0\\.0\\.1)$/i;
+  const base = KNOWN_HOST.test(url.hostname) ? url.origin : 'https://novaskills.in';
 
   // Intercept /course-detail and /course-detail.html
   if (pathname === '/course-detail' || pathname === '/course-detail.html') {
@@ -1635,13 +1639,13 @@ export async function onRequest(context) {
 
     // 1. If no course ID is specified, redirect permanently to course catalog
     if (!rawId) {
-      return Response.redirect('https://novaskills.in/courses', 301);
+      return Response.redirect(base + '/courses', 301);
     }
     const retiredCourseRedirects = {
-      'twinmotion-cert': 'https://novaskills.in/academies/3d/'
+      'twinmotion-cert': '/academies/3d/'
     };
     if (Object.prototype.hasOwnProperty.call(retiredCourseRedirects, rawId.toLowerCase())) {
-      return Response.redirect(retiredCourseRedirects[rawId.toLowerCase()], 301);
+      return Response.redirect(base + retiredCourseRedirects[rawId.toLowerCase()], 301);
     }
 
     // 2. Resolve alias or legacy parameter
@@ -1652,7 +1656,7 @@ export async function onRequest(context) {
 
     // 3. Permanent 301 redirect if using legacy parameter, alias ID, or path without .html
     if (hasLegacyCourseParam || isAliased || !isCleanPath) {
-      const redirectUrl = new URL('https://novaskills.in/course-detail.html');
+      const redirectUrl = new URL(base + '/course-detail.html');
       redirectUrl.searchParams.set('id', id);
       for (const [key, value] of url.searchParams.entries()) {
         if (key !== 'id' && key !== 'course') {
@@ -1663,7 +1667,7 @@ export async function onRequest(context) {
     }
 
     // 4. Environment-specific robots tag (production index vs preview noindex)
-    const isProduction = url.hostname === 'novaskills.in';
+    const isProduction = url.hostname === 'novaskills.in' || url.hostname === 'www.novaskills.in';
     const robotsTag = isProduction ? 'index, follow' : 'noindex, nofollow';
 
     // 5. If pre-rendered, return course-specific HTML with status 200 OK
