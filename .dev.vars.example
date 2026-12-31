@@ -27,6 +27,8 @@ AI_ALLOWED_ORIGINS=https://novaskills.in,https://www.novaskills.in
 # an ISO-8601 UTC expiry at most 7 days ahead (after it, every deployment answers locally again), and optionally the branch
 # that must match CF_PAGES_BRANCH when the runtime exposes it. KV key `ctl:kill` in AI_USAGE (its presence, any value, even empty;
 # write it WITHOUT a TTL) switches inference off everywhere within ~60 s; the expiry is the backstop. Expiry must carry a zone (Z or +hh:mm).
+# GET /api/counsellor reports activation.config = { hosts, expires: absent|invalid|valid, branch: absent|present } (never the values):
+# 'invalid' means the dashboard holds the variable but its value does not parse (e.g. quotes, https://, a pasted NAME=value).
 AI_ACTIVATION_HOSTS=
 AI_ACTIVATION_EXPIRES=
 AI_ACTIVATION_BRANCH=
