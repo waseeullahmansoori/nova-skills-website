@@ -21,7 +21,7 @@
   function track(name, params) { try { if (window.NovaAnalytics && typeof window.NovaAnalytics.trackEvent === 'function') window.NovaAnalytics.trackEvent(name, Object.assign({ surface: 'ai_counsellor' }, params || {})); } catch (e) { /* analytics must never break the UI */ } }
   function storage() { try { return window.sessionStorage; } catch (e) { return null; } }
   function loadState() { var s = storage(); if (!s) return null; try { return JSON.parse(s.getItem(STATE_KEY) || 'null'); } catch (e) { return null; } }
-  function saveState() { var s = storage(); if (!s || !dialogue) return; try { var st = dialogue.getState(); s.setItem(STATE_KEY, JSON.stringify({ lang: st.lang, consent: st.consent, profile: st.profile, lastCourseId: st.lastCourseId, compareIds: st.compareIds, leadIntent: st.leadIntent })); } catch (e) { /* quota */ } }
+  function saveState() { var s = storage(); if (!s || !dialogue) return; try { var st = dialogue.getState(); s.setItem(STATE_KEY, JSON.stringify({ lang: st.lang, consent: st.consent, profile: st.profile, lastCourseId: st.lastCourseId, minorLock: !!st.minorLock, compareIds: st.compareIds, leadIntent: st.leadIntent })); } catch (e) { /* quota */ } }
   function clearState() { var s = storage(); if (s) { try { s.removeItem(STATE_KEY); } catch (e) { /* noop */ } } }
   function sessionId() { if (sid) return sid; var s = storage(); try { sid = s && s.getItem(SID_KEY); } catch (e) { sid = null; } if (!sid) { var a = new Uint8Array(12); if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a); else for (var i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); sid = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); try { if (s) s.setItem(SID_KEY, sid); } catch (e) { /* noop */ } } return sid; }
   /* mirrors lib/ai/validate.mjs scrub(): Devanagari digits normalised; Indian mobiles with any separator, long digit runs, e-mails incl. "at/dot" spellings, links and bare domains never leave the browser. Pattern-based, not exhaustive. */
@@ -263,10 +263,14 @@
     if (!panel) build();
     if (!dialogue) {
       var saved = loadState(); lang = saved && saved.lang ? (saved.lang === 'hi' ? 'hi' : 'en') : ((document.documentElement.lang || '').toLowerCase().indexOf('hi') === 0 ? 'hi' : 'en'); consent = false;
-      dialogue = D.create({ kb: kb, index: index, engine: E, nlu: NLU.create(kb), lang: lang, context: context, consent: false, track: track, assistantName: assistantName,
+      // NEW-P05H-11: a course saved from an earlier page is NOT restored as the current context. It is offered as a
+      // "Continue with <course>" quick reply (dialogue start) and only becomes the context when the student taps it.
+      var resumeId = !context.courseId && saved && typeof saved.lastCourseId === 'string' ? saved.lastCourseId : null;
+      var ctxForDialogue = resumeId ? Object.assign({}, context, { resumeCourseId: resumeId }) : context;
+      dialogue = D.create({ kb: kb, index: index, engine: E, nlu: NLU.create(kb), lang: lang, context: ctxForDialogue, consent: false, track: track, assistantName: assistantName,
         fetchDetail: function (id) { return fetch('/data/course-intelligence/' + encodeURIComponent(id) + '.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); },
         explain: explain });
-      if (saved) { dialogue.restore({ lang: saved.lang, consent: false, profile: saved.profile, lastCourseId: context.courseId || saved.lastCourseId, compareIds: context.compareIds || saved.compareIds, leadIntent: saved.leadIntent }); }
+      if (saved) { dialogue.restore({ lang: saved.lang, consent: false, profile: saved.profile, lastCourseId: context.courseId || null, compareIds: context.compareIds || saved.compareIds, leadIntent: saved.leadIntent, minorLock: !!saved.minorLock }); }
     }
     panel.hidden = false; panel.classList.add('open'); document.body.classList.add('ns-counsellor-open'); panel.setAttribute('aria-modal', isFullscreen() ? 'true' : 'false');
     var lb = document.getElementById('nova-ai-float-btn'); if (lb) lb.setAttribute('aria-expanded', 'true');
@@ -289,6 +293,6 @@
   function toggle(ctx) { if (panel && !panel.hidden) close(); else open(ctx); }
   function isOpen() { return !!(panel && !panel.hidden); }
 
-  window.NovaCounsellorUI = { open: open, close: close, toggle: toggle, isOpen: isOpen, clearState: clearState, version: '2026.12.30-a' };
+  window.NovaCounsellorUI = { open: open, close: close, toggle: toggle, isOpen: isOpen, clearState: clearState, version: '2026.12.31-a' };
   document.dispatchEvent(new CustomEvent('ns:counsellor-ready'));
 })(typeof window !== 'undefined' ? window : null, typeof document !== 'undefined' ? document : null);
