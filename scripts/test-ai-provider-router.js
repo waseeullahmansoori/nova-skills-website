@@ -15,7 +15,7 @@ globalThis.fetch = () => { throw new Error('network forbidden in tests: a provid
 const { createRouter, sanitisePrefs } = require(path.join(ROOT, 'lib/ai/router.mjs'));
 const { handleRequest } = require(path.join(ROOT, 'lib/ai/handler.mjs'));
 const { memoryKv } = require(path.join(ROOT, 'lib/ai/quota.mjs'));
-const { scrub, validateReply, parseModelJson } = require(path.join(ROOT, 'lib/ai/validate.mjs'));
+const { scrub, validateReply, studentAmountsFrom, parseModelJson } = require(path.join(ROOT, 'lib/ai/validate.mjs'));
 const { estimateNeurons, estimateTokens } = require(path.join(ROOT, 'lib/ai/providers/cloudflare.mjs'));
 const { buildMessages } = require(path.join(ROOT, 'lib/ai/prompt.mjs'));
 const { readConfig, DEFAULTS, publicStatus, resolveProviders, HARD_MAX } = require(path.join(ROOT, 'lib/ai/config.mjs'));
@@ -178,6 +178,12 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     assert(!fu.ok && fu.reason === 'forbidden_claim', 'followUp goes through the forbidden-claim gate');
     const fu2 = validateReply({ reply: 'This course suits your goal.', courseIds: ['dm-professional'], followUp: 'The fee is ₹15,000, shall we proceed?' }, { courses: [DM] });
     assert(!fu2.ok && fu2.reason === 'unknown_amount', 'followUp goes through the unknown-amount gate');
+    // 05I smoke test 02: the student's own figures are allowed for that request only
+    { const sa = studentAmountsFrom({ budget: 10000 }, 'Main 28 saal ka hoon, budget 10000 hai, 15,000 rupees tak bhi chalega'); assert(sa.includes(10000) && sa.includes(15000) && sa.length === 2, 'studentAmountsFrom: the budget preference and amounts typed in a recognised form (15,000 rupees) are collected; bare words like 15k are not (' + sa.join(',') + ')');
+      const ok = validateReply({ reply: 'Aapka budget ₹10,000 hai, isliye Canva Pro fit hai.', courseIds: [] }, { courses: [DM], studentAmounts: sa }); assert(ok.ok, 'a reply echoing the student\'s stated budget passes');
+      const still = validateReply({ reply: 'Aapka budget ₹10,000 hai; fees sirf ₹7,499 hai.', courseIds: [] }, { courses: [DM], studentAmounts: sa }); assert(!still.ok && still.reason === 'unknown_amount' && still.code === '7499', 'an invented fee is still refused even when the budget is allowed');
+      const none = validateReply({ reply: 'Aapka budget ₹10,000 hai.', courseIds: [] }, { courses: [DM] }); assert(!none.ok && none.reason === 'unknown_amount', 'without the student context the same figure is still unknown (the allowance is per request)');
+      const fu = validateReply({ reply: 'Theek hai.', courseIds: [], followUp: 'Kya ₹10,000 ek baar me dena hai?' }, { courses: [DM], studentAmounts: sa }); assert(fu.ok, 'the follow-up may also echo the student\'s budget'); }
     const suf = [['The fee is 5000 rupees.', 5000], ['फीस 5000 रुपये है', 5000], ['Fee is 15000 only.', 15000], ['It costs 12,000/-', 12000], ['course fee: 15 thousand rupees', 15000]];
     for (const [text, n] of suf) { const v = validateReply({ reply: text, courseIds: [] }, { courses: [DM] }); assert(!v.ok && v.reason === 'unknown_amount' && v.code === String(n), 'suffix / bare fee amount caught: ' + text + ' → ' + (v.ok ? 'ok' : v.reason + ':' + v.code)); }
     const sufOk = validateReply({ reply: 'The listed fee is 19,900 rupees for 3 months.', courseIds: ['dm-professional'] }, { courses: [DM] });
@@ -424,6 +430,10 @@ const goodReply = { reply: 'The Advanced Digital Marketing Professional course (
     { const e = await evaluateActivation({ env: ENABLED, hostname: HOST, kv: memoryKv(), now: () => NaN }); assert(e.active === false && e.reason === 'activation_clock_invalid', 'a non-finite clock closes the boundary'); }
     for (const [raw, label] of [['2027-01-02T10:00', 'zone-less'], ['2027-01-02', 'date-only'], ['Jan 3 2027', 'locale text'], ['1/3/2027', 'US numeric'], ['2027', 'year only'], ['2027-02-30T10:00:00Z', 'rolled-over calendar date']]) {
       const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_EXPIRES: raw }), hostname: HOST, kv: memoryKv() }); assert(e.active === false && e.reason === 'activation_expiry_invalid' && e.config.expires === 'invalid', 'expiry "' + raw + '" (' + label + ') is rejected as INVALID (present but unparseable): only ISO-8601 with an explicit zone is accepted'); }
+    { const log = []; const kv = memoryKv(); const r = createRouter(Object.assign({ AI: aiMock([{ reply: 'Aapka budget ₹10,000 hai, isliye yeh course fit baithta hai.', courseIds: [], followUp: null }], log), AI_USAGE: kv }, ENABLED), { facts: FACTS, requestHost: HOST });
+      const out = await r.explain(Object.assign({}, base, { sessionId: 'sess-budget-echo', prefs: Object.assign({}, base.prefs, { budget: 10000 }) }), { clientHash: 'c0ffee' });
+      assert(out.status === 'ok' && /10,000/.test(out.reply), 'router: a genuine reply that echoes the student\'s stated budget is delivered (smoke test 02 regression)');
+      const diag = JSON.parse(kv._dump()['diag:last']); assert(diag.outcome === 'ok' && typeof diag.usage.inTokens === 'number', 'router: the diagnostic record shows ok with usage for the delivered reply'); }
     // --- operator diagnostics (incident 1208e18e): absent vs present-but-invalid, never the value ---
     { const e = await evaluateActivation({ env: Object.assign({}, ENABLED, { AI_ACTIVATION_HOSTS: undefined }), hostname: HOST, kv: memoryKv() }); assert(e.reason === 'activation_hosts_missing' && e.config.hosts === 'absent' && e.config.expires === 'valid' && e.config.branch === 'absent', 'hosts variable absent → hosts_missing; the other variables are still described'); }
     for (const [v, label] of [['https://' + HOST, 'scheme prefix'], [HOST + '/', 'trailing slash'], ['"' + HOST + '"', 'quoted'], ['AI_ACTIVATION_HOSTS=' + HOST, 'NAME=value pasted as the value'], [HOST + ' ,  ', 'trailing comma and spaces (still valid)']]) {
