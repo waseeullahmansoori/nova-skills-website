@@ -1,23 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Microsoft Clarity -->
-  <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "zjqpcoerb8");
-  </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9WN9N2KF12"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-9WN9N2KF12');
-  </script>
+  <!-- Analytics: shared loader (production hosts only; Microsoft Clarity after consent) - js/ns-analytics.js -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
+  <script src="/js/ns-analytics.min.js?v=d61858ff35" defer></script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -286,9 +272,9 @@
           Transparency and security are fundamental to Nova Skills Education Institute. Learn how we handle your personal information.
         </p>
         <div class="legal-meta-bar">
-          <span>📅 Effective Date: July 29, 2026</span>
-          <span>🔄 Last Updated: July 29, 2026</span>
-          <span>🛡️ Version: 2.1 (GDPR & IT Act Compliant)</span>
+          <span>📅 Effective Date: December 31, 2026</span>
+          <span>🔄 Last Updated: December 31, 2026</span>
+          <span>🛡️ Version: 2.2 (GDPR, IT Act & DPDP-aware)</span>
         </div>
       </div>
     </section>
@@ -305,14 +291,15 @@
           <li><a href="#section-3">3. Automated Information</a></li>
           <li><a href="#section-4">4. Cookies & Tracking</a></li>
           <li><a href="#section-5">5. Third-Party Services</a></li>
-          <li><a href="#section-6">6. How We Use Information</a></li>
-          <li><a href="#section-7">7. Data Sharing & Disclosure</a></li>
-          <li><a href="#section-8">8. Security & Retention</a></li>
-          <li><a href="#section-9">9. Your Privacy Rights</a></li>
-          <li><a href="#section-10">10. Children's Privacy</a></li>
-          <li><a href="#section-11">11. External Links Disclaimer</a></li>
-          <li><a href="#section-12">12. Policy Updates</a></li>
-          <li><a href="#section-13">13. Contact Information</a></li>
+          <li><a href="#section-6">6. AI-Assisted Career Guidance</a></li>
+          <li><a href="#section-7">7. How We Use Information</a></li>
+          <li><a href="#section-8">8. Data Sharing & Disclosure</a></li>
+          <li><a href="#section-9">9. Security & Retention</a></li>
+          <li><a href="#section-10">10. Your Privacy Rights</a></li>
+          <li><a href="#section-11">11. Children's Privacy</a></li>
+          <li><a href="#section-12">12. External Links Disclaimer</a></li>
+          <li><a href="#section-13">13. Policy Updates</a></li>
+          <li><a href="#section-14">14. Contact Information</a></li>
         </ul>
       </aside>
 
@@ -350,7 +337,7 @@
         <!-- SECTION 3 -->
         <section id="section-3" class="legal-section">
           <h2>3. Information Collected Automatically</h2>
-          <p>When you navigate through our website, our servers and embedded analytical tools automatically collect technical and usage data to ensure system performance, security, and user experience optimisation.</p>
+          <p>When you navigate through our website, our servers and embedded analytical tools automatically collect technical and usage data to ensure system performance, security, and user experience optimisation. Google Analytics 4 runs on our production website (novaskills.in). Microsoft Clarity session recordings and heatmaps run only after you allow them through the "Privacy choices" prompt (see Section 4). Neither tool is loaded on our preview, test or development environments.</p>
 
           <h3>Automated Technical Data Includes:</h3>
           <ul>
@@ -369,10 +356,11 @@
           <h3>Types of Cookies We Use:</h3>
           <ul>
             <li><strong>Essential Cookies:</strong> Required for fundamental website operations, secure form submission, and session navigation.</li>
-            <li><strong>Analytics Cookies:</strong> Help us measure visitor interactions, page performance, and popular course topics.</li>
-            <li><strong>Marketing & Attribution Cookies:</strong> Track campaign effectiveness across ad networks to deliver relevant course recommendations.</li>
+            <li><strong>Analytics Cookies (Google Analytics 4):</strong> Help us measure visitor interactions, page performance, and popular course topics. Google Analytics is loaded on novaskills.in without a separate prompt; you can opt out with Google's browser add-on (<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">tools.google.com/dlpage/gaoptout</a>) or by blocking cookies for this site.</li>
+            <li><strong>Session-Replay Cookies (Microsoft Clarity):</strong> Set only after you choose "Allow Clarity" in the "Privacy choices" prompt shown on your first visit. Clarity records anonymised heatmaps and session replays so we can improve page layouts. Text you type into forms and into the Career Advisor chat is masked in recordings. You can change or withdraw this choice at any time from the "Privacy choices" link in the website footer; withdrawing stops further Clarity recording and clears its cookies, as documented by Microsoft.</li>
+            <li><strong>Marketing & Attribution Storage:</strong> We keep the campaign parameters of the link you arrived from (utm_source, utm_medium, utm_campaign and similar) in your browser so that an enquiry you later submit can be attributed to that campaign.</li>
           </ul>
-          <p>You can choose to disable cookies through your browser settings. However, doing so may limit your access to certain interactive website features and AI tools.</p>
+          <p>Your "Privacy choices" selection is stored in your browser (local storage key <code>ns_consent_v1</code>) and is not sent to our servers. You can also disable cookies through your browser settings; doing so may limit your access to certain interactive website features.</p>
         </section>
 
         <!-- SECTION 5 -->
@@ -381,9 +369,11 @@
           <p>To deliver enterprise-grade performance, analytics, advertising measurement, and interactive content, Nova Skills integrates with verified third-party technology providers:</p>
 
           <ul>
-            <li><strong>Google Analytics 4 (GA4) & Google Tag Manager (GTM):</strong> Used to gather aggregated, anonymised statistics regarding website usage and conversion events.</li>
+            <li><strong>Google Analytics 4 (GA4):</strong> Used to gather aggregated statistics regarding website usage and conversion events on novaskills.in (loaded through Google's gtag.js; we do not currently use Google Tag Manager).</li>
+            <li><strong>Microsoft Clarity:</strong> Session replay and heatmap analytics, loaded only after your consent (Section 4). Microsoft processes this data under its own privacy statement; sensitive content and all input fields are masked.</li>
+            <li><strong>Cloudflare Workers AI:</strong> Generates optional AI explanations inside the Career Advisor when you turn them on (Section 6).</li>
             <li><strong>Google Search Console:</strong> Used for technical site indexing and search query optimization.</li>
-            <li><strong>Meta Pixel (Facebook / Instagram):</strong> Used to measure advertising conversion actions and present relevant skill development programs on Meta platforms.</li>
+            <li><strong>Meta Pixel (Facebook / Instagram):</strong> Not currently loaded on this website. If we enable it for advertising measurement in future, this section and the "Privacy choices" prompt will be updated first.</li>
             <li><strong>Cloudflare (Security Gateway & Edge Worker):</strong> Provides DDoS mitigation, security header enforcement, edge caching, and API rate limiting.</li>
             <li><strong>Google Maps & YouTube Embeds:</strong> Interactive maps for campus locations and embedded video players for course previews.</li>
             <li><strong>WhatsApp Business API / Direct Chat:</strong> Facilitates student inquiries, admission support, and instant batch updates.</li>
@@ -392,7 +382,39 @@
 
         <!-- SECTION 6 -->
         <section id="section-6" class="legal-section">
-          <h2>6. How We Use Information</h2>
+          <h2>6. AI-Assisted Career Guidance (Career Advisor)</h2>
+          <p>The Nova Skills Career Advisor on this website helps visitors explore learning options using Nova Skills' published course information. Its course suggestions, fees, durations and eligibility checks are produced on our website from that published information and do not require any external AI processing.</p>
+
+          <h3>Optional AI explanations</h3>
+          <p>You may choose to turn on <strong>AI explanations</strong>. While this option is on, the questions you type and the preferences noted in the conversation (such as your goal, budget range, device, preferred mode and schedule) may be sent to <strong>Cloudflare Workers AI</strong>, which generates a plain-language explanation of the suggestions you have already received. According to Cloudflare's published Workers AI data-usage terms, Cloudflare does not use this content to train AI models and does not retain it beyond processing the request. Nova Skills does not store your conversation on its servers. AI explanations are off by default, must be switched on in every new browser session, and are only available when Nova Skills has enabled the feature; otherwise the Career Advisor works entirely from the published information.</p>
+
+          <h3>What to avoid typing</h3>
+          <p>Please avoid entering your name, phone number, e-mail address, residential address or other personal information into the conversation. We use safeguards that try to remove common formats of phone numbers, e-mail addresses and links before anything is sent, but they cannot detect every detail typed in free text.</p>
+
+          <h3>Learners under 18</h3>
+          <p>AI explanations are intended for learners aged 18 or over. When the conversation indicates that it is about a child or a learner under 18 (a stated age, a school class, a children's course, or a course for someone's child), the Career Advisor is designed to answer without external AI, and our server checks this again independently before any request is made. Because this depends on what is typed, please leave AI explanations off for under-18s.</p>
+
+          <h3>Technical usage information</h3>
+          <p>To keep the service reliable and within fair-use limits we process limited technical usage information: a random session identifier that lives in your browser tab, a one-way hash of your network address combined with the date, and daily request counts. These are kept for up to 36 hours. They contain no name, contact detail or message text, and we do not use them to identify you. Our website analytics record that the Career Advisor was used (event names only, no conversation text); where Microsoft Clarity is allowed, the text of the conversation is masked from session recordings.</p>
+
+          <h3>Accuracy and your controls</h3>
+          <p>AI-generated explanations may contain inaccuracies. Please confirm fees, eligibility, batch availability and admission conditions with Nova Skills before making an enrolment decision. You can turn AI explanations off at any time using the same control, clear the conversation from the chat window (which also resets the saved preferences and consent), and continue using the standard Career Advisor without any external AI processing.</p>
+
+          <div lang="hi" class="legal-hindi">
+            <h3>AI-सहायता से करियर मार्गदर्शन (हिंदी सारांश)</h3>
+            <p>इस वेबसाइट का Nova Skills करियर एडवाइज़र Nova Skills की प्रकाशित कोर्स जानकारी से आपको सीखने के विकल्प समझने में मदद करता है। कोर्स सुझाव, फ़ीस, अवधि और पात्रता की जाँच हमारी वेबसाइट पर उसी प्रकाशित जानकारी से तैयार होती है; इसके लिए किसी बाहरी AI की ज़रूरत नहीं है।</p>
+            <p>आप चाहें तो <strong>AI व्याख्या</strong> चालू कर सकते हैं। इसके चालू रहने पर आपके लिखे प्रश्न और बातचीत में नोट की गई पसंद (जैसे लक्ष्य, बजट सीमा, डिवाइस, पसंदीदा मोड और समय) <strong>Cloudflare Workers AI</strong> को भेजी जा सकती हैं, जो पहले से मिले सुझावों की सरल व्याख्या तैयार करता है। Cloudflare की प्रकाशित Workers AI डेटा-उपयोग शर्तों के अनुसार, Cloudflare इस सामग्री का उपयोग AI मॉडल को ट्रेन करने में नहीं करता और अनुरोध पूरा होने के बाद उसे नहीं रखता। Nova Skills आपकी बातचीत अपने सर्वर पर संग्रहीत नहीं करता। AI व्याख्या शुरू में बंद रहती है, हर नए ब्राउज़र सत्र में फिर से चालू करनी होती है, और केवल तभी उपलब्ध है जब Nova Skills ने यह सुविधा सक्षम की हो।</p>
+            <p>कृपया बातचीत में नाम, फ़ोन नंबर, ईमेल, घर का पता या अन्य निजी जानकारी न लिखें। भेजने से पहले फ़ोन नंबर, ईमेल और लिंक के सामान्य प्रारूप हटाने की कोशिश की जाती है, पर स्वतंत्र पाठ में लिखा हर विवरण पकड़ा नहीं जा सकता।</p>
+            <p>AI व्याख्या 18 वर्ष या उससे अधिक उम्र के शिक्षार्थियों के लिए है। जब बातचीत से यह संकेत मिले कि वह किसी बच्चे या 18 वर्ष से कम उम्र के शिक्षार्थी के बारे में है (बताई गई उम्र, स्कूल की कक्षा, बच्चों का कोर्स, या किसी के बच्चे के लिए कोर्स), तो करियर एडवाइज़र बिना बाहरी AI के उत्तर देने के लिए बनाया गया है, और हमारा सर्वर किसी भी अनुरोध से पहले इसकी स्वतंत्र जाँच फिर से करता है। चूँकि यह लिखे गए पाठ पर निर्भर करता है, कृपया 18 से कम उम्र वालों के लिए AI व्याख्या बंद रखें।</p>
+            <p>सेवा को भरोसेमंद और उचित-उपयोग सीमा में रखने के लिए हम सीमित तकनीकी जानकारी संसाधित करते हैं: आपके ब्राउज़र टैब में रहने वाला एक यादृच्छिक सत्र पहचानकर्ता, आपके नेटवर्क पते और तारीख का एक-तरफ़ा हैश, और दैनिक अनुरोध गणना। ये अधिकतम 36 घंटे रखी जाती हैं। इनमें नाम, संपर्क विवरण या संदेश का पाठ नहीं होता, और हम इनका उपयोग आपकी पहचान के लिए नहीं करते। हमारे वेबसाइट एनालिटिक्स केवल यह दर्ज करते हैं कि करियर एडवाइज़र का उपयोग हुआ (बातचीत का पाठ नहीं); जहाँ आपने Microsoft Clarity की अनुमति दी हो, वहाँ बातचीत का पाठ सेशन रिकॉर्डिंग से छिपाया जाता है।</p>
+            <p>Microsoft Clarity (हीटमैप और सेशन रिप्ले) केवल तभी चलता है जब आप "Privacy choices" संकेत में "Allow Clarity" चुनें; आप फ़ुटर के "Privacy choices" लिंक से यह चुनाव कभी भी बदल या वापस ले सकते हैं। Google Analytics novaskills.in पर पेज-विज़िट मापता है; इसे Google के ब्राउज़र ऐड-ऑन से बंद किया जा सकता है। हमारे प्रीव्यू, टेस्ट या डेवलपमेंट वातावरण में कोई एनालिटिक्स लोड नहीं होता।</p>
+            <p>AI से बनी व्याख्या में गलतियाँ हो सकती हैं। प्रवेश का निर्णय लेने से पहले फ़ीस, पात्रता, बैच की उपलब्धता और प्रवेश शर्तें Nova Skills से पक्की करें। आप उसी नियंत्रण से AI व्याख्या कभी भी बंद कर सकते हैं, चैट विंडो से बातचीत साफ़ कर सकते हैं (इससे सहेजी गई पसंद और सहमति भी रीसेट हो जाती है), और बिना किसी बाहरी AI प्रसंस्करण के सामान्य करियर एडवाइज़र का उपयोग जारी रख सकते हैं।</p>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="section-7" class="legal-section">
+          <h2>7. How We Use Information</h2>
           <p>We use the collected information for legitimate educational, operational, and administrative purposes:</p>
           <ul>
             <li>Processing course enrolments, batch allocations, and academic certificates.</li>
@@ -404,22 +426,22 @@
           </ul>
         </section>
 
-        <!-- SECTION 7 -->
-        <section id="section-7" class="legal-section">
-          <h2>7. Data Sharing & Disclosure</h2>
+        <!-- SECTION 8 -->
+        <section id="section-8" class="legal-section">
+          <h2>8. Data Sharing & Disclosure</h2>
           <p>We restrict access to your personal data to authorized Nova Skills faculty, academic counsellors, and essential technical staff. We do not sell your personal data to third parties.</p>
           
           <h3>We May Share Your Data Under the Following Strict Conditions:</h3>
           <ul>
             <li><strong>Hiring Partners (Placement Assistance):</strong> With your explicit consent, your resume and profile are shared with recruiting partners for job placements.</li>
-            <li><strong>Service Providers:</strong> Cloud hosting platforms, Google Apps Script CRM infrastructure, and communication gateways operating under strict confidentiality agreements.</li>
+            <li><strong>Service Providers:</strong> Cloudflare (hosting, security and, when you turn AI explanations on, Workers AI processing as described in Section 6), Google (Analytics, Apps Script CRM infrastructure), Microsoft (Clarity, only with your consent), and communication gateways, each acting under their own published terms and confidentiality obligations.</li>
             <li><strong>Legal & Regulatory Authorities:</strong> If mandatory under Indian law, court order, or governmental regulation.</li>
           </ul>
         </section>
 
-        <!-- SECTION 8 -->
-        <section id="section-8" class="legal-section">
-          <h2>8. Data Security & Retention</h2>
+        <!-- SECTION 9 -->
+        <section id="section-9" class="legal-section">
+          <h2>9. Data Security & Retention</h2>
           <p>
             Nova Skills implements robust administrative, technical, and physical security measures—including HTTPS/TLS encryption, edge rate-limiting, and role-based access controls—to protect your personal information against unauthorized access, alteration, or disclosure.
           </p>
@@ -428,9 +450,9 @@
           </p>
         </section>
 
-        <!-- SECTION 9 -->
-        <section id="section-9" class="legal-section">
-          <h2>9. Your Privacy Rights</h2>
+        <!-- SECTION 10 -->
+        <section id="section-10" class="legal-section">
+          <h2>10. Your Privacy Rights</h2>
           <p>Subject to applicable data protection laws, you have the following rights regarding your personal information:</p>
           <ul>
             <li><strong>Right to Access:</strong> Request a copy of the personal information Nova Skills holds about you.</li>
@@ -440,33 +462,39 @@
           </ul>
         </section>
 
-        <!-- SECTION 10 -->
-        <section id="section-10" class="legal-section">
-          <h2>10. Children's Privacy</h2>
+        <!-- SECTION 11 -->
+        <section id="section-11" class="legal-section">
+          <h2>11. Children's Privacy</h2>
           <p>
             Nova Skills offers specialised STEM and coding programs for young learners under our <em>Kids Tech Academy</em>. For students under 18 years of age, enrolment forms and communications must be completed with parent or legal guardian authorization. We do not knowingly collect data from minors without parental consent.
           </p>
-        </section>
-
-        <!-- SECTION 11 -->
-        <section id="section-11" class="legal-section">
-          <h2>11. External Links Disclaimer</h2>
           <p>
-            Our website may contain links to external third-party websites, partner portals, or social media platforms. Nova Skills is not responsible for the privacy practices, content, or data protection policies of third-party websites. We encourage you to review the privacy policy of every website you visit.
+            AI explanations in the Career Advisor are intended for learners aged 18 or over and are designed to stay off for conversations about learners under 18 (see Section 6). The age checks depend on what is typed and cannot be perfect; parents and guardians should keep AI explanations off when a child uses the Career Advisor. Microsoft Clarity session recordings run only with consent and mask typed text; if you believe a child's personal information has reached us, contact us using Section 14 and we will remove it.
+          </p>
+          <p lang="hi">
+            करियर एडवाइज़र की AI व्याख्या 18 वर्ष या उससे अधिक उम्र के शिक्षार्थियों के लिए है और 18 से कम उम्र के शिक्षार्थियों से जुड़ी बातचीत में बंद रहने के लिए बनाई गई है (अनुभाग 6)। उम्र की जाँच लिखे गए पाठ पर निर्भर करती है और पूरी तरह निश्चित नहीं हो सकती; अभिभावक कृपया बच्चे द्वारा करियर एडवाइज़र के उपयोग के समय AI व्याख्या बंद रखें। यदि आपको लगे कि किसी बच्चे की निजी जानकारी हम तक पहुँची है, तो अनुभाग 14 के माध्यम से संपर्क करें; हम उसे हटा देंगे।
           </p>
         </section>
 
         <!-- SECTION 12 -->
         <section id="section-12" class="legal-section">
-          <h2>12. Policy Updates & Revisions</h2>
+          <h2>12. External Links Disclaimer</h2>
           <p>
-            Nova Skills reserves the right to modify or update this Privacy Policy periodically to reflect technological advancements, legal requirements, or operational changes. All revisions will be posted on this page with an updated "Effective Date". We encourage users to review this page periodically.
+            Our website may contain links to external third-party websites, partner portals, or social media platforms. Nova Skills is not responsible for the privacy practices, content, or data protection policies of third-party websites. We encourage you to review the privacy policy of every website you visit.
           </p>
         </section>
 
         <!-- SECTION 13 -->
         <section id="section-13" class="legal-section">
-          <h2>13. Contact Information & Grievance Redressal</h2>
+          <h2>13. Policy Updates & Revisions</h2>
+          <p>
+            Nova Skills reserves the right to modify or update this Privacy Policy periodically to reflect technological advancements, legal requirements, or operational changes. All revisions will be posted on this page with an updated "Effective Date". We encourage users to review this page periodically.
+          </p>
+        </section>
+
+        <!-- SECTION 14 -->
+        <section id="section-14" class="legal-section">
+          <h2>14. Contact Information & Grievance Redressal</h2>
           <p>If you have any questions, concerns, or requests regarding this Privacy Policy or data protection practices at Nova Skills, please contact our Data Protection Officer:</p>
           
           <div class="legal-contact-card">
@@ -489,7 +517,7 @@
 
   <!-- Scripts -->
   <script src="/js/data.min.js?v=7bfcb99d8b" defer></script>
-  <script src="/js/components.min.js?v=44d358c8fb" defer></script>
+  <script src="/js/components.min.js?v=bd1de7a1e5" defer></script>
   <script src="/js/main.min.js?v=98238b88a1" defer></script>
 
 </body>
