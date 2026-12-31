@@ -65,7 +65,7 @@ body.sticky-bar-active .ns-counsellor { bottom: calc(176px + env(safe-area-inset
 .ns-c-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .ns-c-table th, .ns-c-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--nsc-line); vertical-align: top; }
 .ns-c-table th { color: var(--nsc-muted); font-weight: 600; width: 34%; }
-.ns-c-table-wrap { overflow-x: auto; }
+.ns-c-table-wrap { overflow-x: auto; flex-shrink: 0; } /* 05J: overflow:auto gives this flex item min-height 0, so the log used to shrink it to 0 px once the conversation overflowed */
 .ns-c-cluster { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ns-c-cluster button { appearance: none; font: inherit; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--nsc-line); background: #fff; cursor: pointer; min-height: 44px; }
 .ns-c-cluster button:hover { border-color: var(--nsc-teal); }

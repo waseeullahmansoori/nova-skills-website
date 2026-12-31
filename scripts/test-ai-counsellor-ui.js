@@ -325,6 +325,16 @@ async function run() {
     await cdp.nav(`${BASE}/courses.html`);
     assert(await cdp.waitFor('!!window.NovaAnalyticsEnv', 5000) && (await cdp.eval('document.querySelectorAll("script[data-ns-analytics]").length')) === 0, 'Next page on localhost: still no analytics tag');
 
+    console.log('[O] Comparison table stays visible once the conversation overflows the panel (NEW-P05J-30)');
+    await cdp.nav(`${BASE}/index.html`); await cdp.eval('sessionStorage.clear()'); await loadLauncher(cdp); await openPanel(cdp);
+    await cdp.type('I want to learn graphic design on my laptop, budget 12000, for freelancing');
+    assert(await cdp.waitFor('document.querySelectorAll("#ns-c-log .ns-c-card").length >= 1', 5000), 'Recommendations render before the comparison');
+    await cdp.type('compare these two');
+    assert(await cdp.waitFor('!!document.querySelector("#ns-c-log .ns-c-table-wrap table")', 5000), 'A local comparison table renders');
+    const tableGeom = JSON.parse(await cdp.eval('(function(){var l=document.getElementById("ns-c-log"),w=document.querySelector("#ns-c-log .ns-c-table-wrap");return JSON.stringify({overflow:l.scrollHeight>l.clientHeight,wrap:Math.round(w.getBoundingClientRect().height),table:Math.round(w.querySelector("table").getBoundingClientRect().height)});})()'));
+    assert(tableGeom.overflow, 'The conversation is longer than the panel (the condition that used to collapse the wrapper)');
+    assert(tableGeom.wrap >= tableGeom.table - 1 && tableGeom.wrap > 40, `Comparison wrapper keeps its full height (${tableGeom.wrap} px for a ${tableGeom.table} px table)`);
+
     console.log('[M] Network and console hygiene');
     assert(external.size === 0, external.size ? 'External requests observed: ' + [...external].join(', ') : 'No request left 127.0.0.1 during the whole run');
     const exceptions = cdp.console.filter(c => /counsellor|ai-counsellor|ns-c-/.test(c));
