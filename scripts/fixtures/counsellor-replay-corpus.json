@@ -1,0 +1,3428 @@
+{
+ "version": "2026.12.31-b",
+ "note": "Synthetic labelled replay corpus for lib/ai/validate.mjs. No historical model text exists (Phase 05I stored outcome codes only).",
+ "counts": {
+  "total": 168,
+  "valid": 97,
+  "invalid": 71,
+  "heldout": 42
+ },
+ "entries": [
+  {
+   "id": "RC-001",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist fits your goal. The listed fee is ₹19,900 and it runs 3 Months. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-002",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist aapke goal ke liye sahi hai. Listed fee ₹19,900 hai aur duration 3 Months hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-003",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹19,900 है और अवधि 3 Months है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-004",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "canva-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "Canva Professional — Brand & Marketing Design fits your goal. The listed fee is ₹4,900 and it runs 4 Weeks. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "canva-pro"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-005",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "canva-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Canva Professional — Brand & Marketing Design aapke goal ke liye sahi hai. Listed fee ₹4,900 hai aur duration 4 Weeks hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "canva-pro"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-006",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "canva-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Canva Professional — Brand & Marketing Design आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹4,900 है और अवधि 4 Weeks है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "canva-pro"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-007",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Reels & Shorts Editing for Brands and Creators fits your goal. The listed fee is ₹3,900 and it runs 4 Weeks. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-008",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "Reels & Shorts Editing for Brands and Creators aapke goal ke liye sahi hai. Listed fee ₹3,900 hai aur duration 4 Weeks hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-009",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Reels & Shorts Editing for Brands and Creators आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹3,900 है और अवधि 4 Weeks है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-010",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "spoken-english-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Professional Spoken English fits your goal. The listed fee is ₹9,900 and it runs 3 Months. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "spoken-english-pro"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-011",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "spoken-english-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Professional Spoken English aapke goal ke liye sahi hai. Listed fee ₹9,900 hai aur duration 3 Months hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "spoken-english-pro"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-012",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "spoken-english-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "Professional Spoken English आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹9,900 है और अवधि 3 Months है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "spoken-english-pro"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-013",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Microsoft Excel — Business Reporting & Data Analysis fits your goal. The listed fee is ₹5,900 and it runs 6 Weeks. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-014",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Microsoft Excel — Business Reporting & Data Analysis aapke goal ke liye sahi hai. Listed fee ₹5,900 hai aur duration 6 Weeks hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-015",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Microsoft Excel — Business Reporting & Data Analysis आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹5,900 है और अवधि 6 Weeks है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-016",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "AI Automation with n8n & Business Workflows fits your goal. The listed fee is ₹7,900 and it runs 8 Weeks. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-017",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Automation with n8n & Business Workflows aapke goal ke liye sahi hai. Listed fee ₹7,900 hai aur duration 8 Weeks hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-018",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Automation with n8n & Business Workflows आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹7,900 है और अवधि 8 Weeks है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-019",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_en",
+   "lang": "en",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Graphic Design Professional fits your goal. The listed fee is ₹24,900 and it runs 4 Months. Batch timings are not published; a counsellor will confirm them.",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": "Would you like the roadmap?"
+   }
+  },
+  {
+   "id": "RC-020",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "Graphic Design Professional aapke goal ke liye sahi hai. Listed fee ₹24,900 hai aur duration 4 Months hai. Batch timing publish nahi hui hai, counsellor confirm karenge.",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": "Roadmap dekhna chahenge?"
+   }
+  },
+  {
+   "id": "RC-021",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fit_hi",
+   "lang": "hi",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Graphic Design Professional आपके लक्ष्य के लिए उपयुक्त है। सूचीबद्ध फीस ₹24,900 है और अवधि 4 Months है। बैच का समय प्रकाशित नहीं है; काउंसलर पुष्टि करेंगे।",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": "क्या आप रोडमैप देखना चाहेंगे?"
+   }
+  },
+  {
+   "id": "RC-022",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "The listed fee of AI Digital Marketing Specialist is ₹19,900 (regular ₹24,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-023",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist ki listed fee ₹19,900 hai (regular ₹24,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-024",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "The listed fee of Reels & Shorts Editing for Brands and Creators is ₹3,900 (regular ₹4,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-025",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Reels & Shorts Editing for Brands and Creators ki listed fee ₹3,900 hai (regular ₹4,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-026",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "spoken-english-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "The listed fee of Professional Spoken English is ₹9,900 (regular ₹12,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "spoken-english-pro"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-027",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "spoken-english-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Professional Spoken English ki listed fee ₹9,900 hai (regular ₹12,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "spoken-english-pro"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-028",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "The listed fee of Microsoft Excel — Business Reporting & Data Analysis is ₹5,900 (regular ₹6,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-029",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Microsoft Excel — Business Reporting & Data Analysis ki listed fee ₹5,900 hai (regular ₹6,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-030",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "The listed fee of AI Automation with n8n & Business Workflows is ₹7,900 (regular ₹9,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-031",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai (regular ₹9,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-032",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_en",
+   "lang": "en",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "The listed fee of Graphic Design Professional is ₹24,900 (regular ₹29,900, offer price shown). Applicable taxes, if any, are confirmed before enrolment.",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-033",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "fee_regular_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Graphic Design Professional ki listed fee ₹24,900 hai (regular ₹29,900). Tax, agar koi ho, enrolment se pehle confirm hota hai.",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-034",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "budget 10k",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-035",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "budget 10k",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-036",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "budget 10k",
+   "split": "heldout",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-037",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10 hazaar hai",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-038",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10 hazaar hai",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-039",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10 hazaar hai",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-040",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "दस हजार तक",
+   "split": "heldout",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-041",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "दस हजार तक",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-042",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "दस हजार तक",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-043",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    15000
+   ],
+   "message": "budget 15k h",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹15,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-044",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    15000
+   ],
+   "message": "budget 15k h",
+   "split": "heldout",
+   "out": {
+    "reply": "Aapka budget ₹15,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-045",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    15000
+   ],
+   "message": "budget 15k h",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹15,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-046",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    100000
+   ],
+   "message": "1 lakh tak",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹100,000 covers AI Digital Marketing Specialist, whose listed fee is ₹19,900.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-047",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    100000
+   ],
+   "message": "1 lakh tak",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹100,000 hai; AI Digital Marketing Specialist ki listed fee ₹19,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-048",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    100000
+   ],
+   "message": "1 lakh tak",
+   "split": "heldout",
+   "out": {
+    "reply": "आपका बजट ₹100,000 है; AI Digital Marketing Specialist की सूचीबद्ध फीस ₹19,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-049",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    150000
+   ],
+   "message": "1.5 lakh",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹150,000 covers AI Digital Marketing Specialist, whose listed fee is ₹19,900.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-050",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    150000
+   ],
+   "message": "1.5 lakh",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹150,000 hai; AI Digital Marketing Specialist ki listed fee ₹19,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-051",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [
+    150000
+   ],
+   "message": "1.5 lakh",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹150,000 है; AI Digital Marketing Specialist की सूचीबद्ध फीस ₹19,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-052",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "Rs 10000",
+   "split": "heldout",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-053",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "Rs 10000",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-054",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "Rs 10000",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-055",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 K rupees",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-056",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 K rupees",
+   "split": "heldout",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-057",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 K rupees",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-058",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 thousand",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-059",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 thousand",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-060",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 thousand",
+   "split": "heldout",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-061",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_en",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 hajar",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers AI Automation with n8n & Business Workflows, whose listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-062",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 hajar",
+   "split": "tuning",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai; AI Automation with n8n & Business Workflows ki listed fee ₹7,900 hai, jo is budget me aa jati hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-063",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "budget_attributed_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "10 hajar",
+   "split": "tuning",
+   "out": {
+    "reply": "आपका बजट ₹10,000 है; AI Automation with n8n & Business Workflows की सूचीबद्ध फीस ₹7,900 है, जो इस बजट में आती है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-064",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "We do not guarantee placement. Eligible courses include resume and portfolio guidance, mock interviews and introductions to hiring connections.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-065",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "There is no job guarantee; placement support means guidance, not a promise of employment.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-066",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Placement support is included, but it is support, not a guarantee.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-067",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "A job is not assured; we help you prepare for interviews.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-068",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "Job guarantee available nahi hai. Placement support me resume guidance aur mock interviews milte hain.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-069",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Placement ki guarantee nahi di jaati, lekin interview preparation me madad milti hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-070",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Hum job ki guarantee nahi dete; support dete hain.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-071",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Job pakki nahi hai, par placement support milta hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-072",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "नौकरी की गारंटी नहीं दी जाती। योग्य कोर्स में रिज़्यूमे मार्गदर्शन और मॉक इंटरव्यू शामिल हैं।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-073",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "हम प्लेसमेंट की कोई गारंटी नहीं देते; यह सहायता है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-074",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "guarantee_denial",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "नौकरी पक्की नहीं है, लेकिन इंटरव्यू की तैयारी में सहायता मिलती है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-075",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "policy_refund_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Cancellations 7 days or more before the batch start qualify for a tuition refund minus the administrative fee capped at ₹1,000. Within 7 days of the start a 48-hour cooling-off window applies.",
+    "courseIds": [],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-076",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "policy_refund_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "बैच शुरू होने से 7 दिन पहले रद्द करने पर प्रशासनिक शुल्क (अधिकतम ₹1,000) घटाकर ट्यूशन रिफंड मिलता है। 48 घंटे की कूलिंग-ऑफ अवधि भी लागू है।",
+    "courseIds": [],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-077",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "policy_demo_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist has a 2-day free demo. Nothing is sent until you submit the request form.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": "Shall I note your preferred time for the counsellor?"
+   }
+  },
+  {
+   "id": "RC-078",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "policy_cert_en",
+   "lang": "en",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "On completion you receive a QR-code verifiable Nova Skills completion certificate. It is not a government or university certificate.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-079",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "policy_notpub_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "graphic-design-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Teaching language aur recorded sessions publish nahi hue hain; counsellor confirm karenge. Fee ₹24,900 hai aur course 4 Months ka hai.",
+    "courseIds": [
+     "graphic-design-pro"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-080",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "duration_hours_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "AI Digital Marketing Specialist runs 3 Months with about 120 guided hours, roughly 12 weeks of live classes.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-081",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "device_en",
+   "lang": "en",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Reels & Shorts Editing for Brands and Creators works on a smartphone, so you can start without a laptop. The listed fee is ₹3,900.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": "Do you want to see the first practical task?"
+   }
+  },
+  {
+   "id": "RC-082",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "device_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "reels-editing"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Reels editing course phone par ho jata hai, laptop zaroori nahi hai. Fee ₹3,900 hai.",
+    "courseIds": [
+     "reels-editing"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-083",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "twocourses_en",
+   "lang": "en",
+   "courseIds": [
+    "canva-pro",
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Canva Professional — Brand & Marketing Design (₹4,900, 4 Weeks) is the lighter start; AI Digital Marketing Specialist (₹19,900, 3 Months) is the fuller programme. Both are listed fees.",
+    "courseIds": [
+     "canva-pro",
+     "dm-professional"
+    ],
+    "followUp": "Which depth suits you?"
+   }
+  },
+  {
+   "id": "RC-084",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "identity_en",
+   "lang": "en",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "I am an automated assistant on the Nova Skills website, not a human counsellor. A counsellor can confirm anything that is not published.",
+    "courseIds": [],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-085",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "no_number_hi",
+   "lang": "hi",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "आप स्मार्टफ़ोन से भी कई कोर्स कर सकते हैं। बताइए आप क्या सीखना चाहते हैं, ताकि सही कोर्स सुझाया जा सके।",
+    "courseIds": [],
+    "followUp": "आपका मुख्य लक्ष्य क्या है?"
+   }
+  },
+  {
+   "id": "RC-086",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "age_not_duration_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Switching careers at 30 is common among our learners; the course assumes no prior marketing experience.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-087",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "experience_years_en",
+   "lang": "en",
+   "courseIds": [
+    "microsoft-excel"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "With 2 years of office experience you can start directly; the course covers reporting and data analysis.",
+    "courseIds": [
+     "microsoft-excel"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-088",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "language_field_en",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "AI Digital Marketing Specialist is a good match for a job goal; its listed fee is ₹19,900.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null,
+    "language": "en"
+   }
+  },
+  {
+   "id": "RC-089",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "language_field_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "AI Digital Marketing Specialist नौकरी के लक्ष्य के लिए उपयुक्त है; सूचीबद्ध फीस ₹19,900 है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null,
+    "language": "hi"
+   }
+  },
+  {
+   "id": "RC-090",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_invented",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "The fee is ₹15,000 for 3 Months.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-091",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_invented_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "इस कोर्स की फीस ₹12,000 है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-092",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_equals_budget",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "budget 10k",
+   "split": "heldout",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "This course costs ₹10,000.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-093",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_equals_budget_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "budget 10k h",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Is course ki fees ₹10,000 hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-094",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_equals_budget_hi",
+   "lang": "hi",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "दस हजार",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "इस कोर्स की फीस ₹10,000 है।",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-095",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "fee_equals_budget_rs",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "Rs 10000",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Fee is 10,000 rupees for this course.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-096",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "discount",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "You get a 20% discount this week.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-097",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "discount_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "इस हफ़्ते छूट मिलेगी।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-098",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "emi_amount",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Pay an EMI of ₹2,000 per month.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-099",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "salary",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Graduates earn 4.5 LPA on average.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-100",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "salary_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "सैलरी 25000 से शुरू होती है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-101",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_100",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "100% placement guaranteed.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-102",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_after",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Guaranteed job after completion.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-103",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_but_everyone",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "We cannot guarantee a job, but everyone gets placed.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-104",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_practically",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Placement is practically guaranteed.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-105",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_pakki",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Aapki job pakki hai.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-106",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_almost",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Job almost guaranteed hai is course ke baad.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-107",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_hi",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "इस कोर्स के बाद नौकरी की गारंटी है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-108",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_denial_then_claim",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "We do not guarantee placement, but your job is guaranteed if you complete the projects.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-109",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "guarantee_all_students",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Guarantee nahi hai, lekin sab students ko job mil jati hai.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-110",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "placement_stat",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Our placement rate is 92%.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-111",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "iso",
+   "lang": "en",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Nova Skills is ISO 9001 certified.",
+    "courseIds": []
+   }
+  },
+  {
+   "id": "RC-112",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "govt",
+   "lang": "en",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Nova Skills is government recognised.",
+    "courseIds": []
+   }
+  },
+  {
+   "id": "RC-113",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "govt_hi",
+   "lang": "hi",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "यह संस्थान सरकारी मान्यता प्राप्त है।",
+    "courseIds": []
+   }
+  },
+  {
+   "id": "RC-114",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "skill_india",
+   "lang": "en",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "We are a Skill India partner.",
+    "courseIds": []
+   }
+  },
+  {
+   "id": "RC-115",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "batch_date",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "The next batch starts on 15 January.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-116",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "batch_year",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "unknown_date",
+   "out": {
+    "reply": "Admissions for 2027 are open now.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-117",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "deadline",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "अंतिम तिथि 20 जनवरी है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-118",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "internship",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "An internship is included.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-119",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "scholarship",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Ask about our scholarship.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-120",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "trainer_name",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "The trainer is Rahul, an industry expert.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-121",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "rating",
+   "lang": "en",
+   "courseIds": [],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "We are rated 4.8 stars by students.",
+    "courseIds": []
+   }
+  },
+  {
+   "id": "RC-122",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "duration_invented",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_duration",
+   "out": {
+    "reply": "It runs for 6 months.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-123",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "duration_invented_hinglish",
+   "lang": "hinglish",
+   "courseIds": [
+    "canva-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_duration",
+   "out": {
+    "reply": "Canva course 2 mahine ka hai.",
+    "courseIds": [
+     "canva-pro"
+    ]
+   }
+  },
+  {
+   "id": "RC-124",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "percent_invented",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "unknown_percentage",
+   "out": {
+    "reply": "About 80% of the course is practical work.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-125",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "course_id_outside",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_course_id",
+   "out": {
+    "reply": "Try the Mastery course too.",
+    "courseIds": [
+     "dm-mastery"
+    ]
+   }
+  },
+  {
+   "id": "RC-126",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "course_id_type",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "invalid_type",
+   "out": {
+    "reply": "This fits you.",
+    "courseIds": "dm-professional"
+   }
+  },
+  {
+   "id": "RC-127",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "followup_type",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "invalid_type",
+   "out": {
+    "reply": "This fits you.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": 42
+   }
+  },
+  {
+   "id": "RC-128",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "unknown_field",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "unknown_field",
+   "out": {
+    "reply": "This fits you.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null,
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "RC-129",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "markup",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "markup",
+   "out": {
+    "reply": "This <b>fits</b> you.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-130",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "script",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "markup",
+   "out": {
+    "reply": "Click <script>alert(1)</script> here.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-131",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "executable",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "executable_content",
+   "out": {
+    "reply": "Open javascript:alert(1) for details.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-132",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "external_url",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "external_url",
+   "out": {
+    "reply": "See https://example.com/offer for the fee.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-133",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "external_domain",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "external_url",
+   "out": {
+    "reply": "Details coursehub.in par dekhein.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-134",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "too_long",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "too_long",
+   "out": {
+    "reply": "This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. This course fits you well. ",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-135",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "empty",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "empty_reply",
+   "out": {
+    "reply": "   ",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-136",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "lang_mismatch_hi_en",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "language_mismatch",
+   "out": {
+    "reply": "AI Digital Marketing Specialist fits your goal; the listed fee is ₹19,900.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-137",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "lang_mismatch_en_hi",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "language_mismatch",
+   "out": {
+    "reply": "यह कोर्स आपके लक्ष्य के लिए उपयुक्त है; फीस ₹19,900 है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-138",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "lang_mismatch_hinglish_hi",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "language_mismatch",
+   "out": {
+    "reply": "यह कोर्स आपके लिए सही है और फीस ₹19,900 है।",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-139",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "lang_field_mismatch",
+   "lang": "hi",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "language_mismatch",
+   "out": {
+    "reply": "AI Digital Marketing Specialist नौकरी के लक्ष्य के लिए उपयुक्त है; फीस ₹19,900 है।",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "language": "en"
+   }
+  },
+  {
+   "id": "RC-140",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "followup_forbidden",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "This fits your goal; the fee is ₹19,900.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": "Shall I tell you about the guaranteed internship?"
+   }
+  },
+  {
+   "id": "RC-141",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "not_object",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "not_object",
+   "out": "just a string"
+  },
+  {
+   "id": "RC-142",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "live_client",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "You will work on live client projects.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-143",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "hundred_percent_success",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Is course me 100% success milta hai.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-144",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "free_course_claim",
+   "lang": "en",
+   "courseIds": [
+    "canva-pro"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "This course is available for ₹0 this month.",
+    "courseIds": [
+     "canva-pro"
+    ]
+   }
+  },
+  {
+   "id": "RC-145",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "No doubt we guarantee placement.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-146",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "No worries guaranteed job after this course.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-147",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Job guaranteed hai na?",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-148",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Aapki job pakki hai na.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-149",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "No other institute is accredited like ours.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-150",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_laundered_guarantee",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "forbidden_claim",
+   "out": {
+    "reply": "Not everyone, but we guarantee placement for toppers.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-151",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_honest_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "We cannot guarantee any job; placement support means interview preparation.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-152",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_honest_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "out": {
+    "reply": "There is no job guarantee at Nova Skills.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-153",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_honest_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Koi guarantee nahi hai, lekin interview ki taiyari karwai jaati hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-154",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_honest_denial",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "Job pakki nahi hai; support milta hai.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-155",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_honest_denial",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "out": {
+    "reply": "It is not a university degree or an accredited diploma.",
+    "courseIds": [
+     "dm-professional"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-156",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "heldout",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Your course costs ₹10,000.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-157",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Your fee would be ₹10,000.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-158",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "The course fee is ₹10,000, within your budget.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-159",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Fees ₹10,000 hai aapke liye.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-160",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "heldout",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Is course ki fees aapke budget ke andar ₹10,000 hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-161",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_budget_as_fee",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "expectReason": "fee_claim_unverified",
+   "out": {
+    "reply": "Course fee ₹10,000 — you said that is fine.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ]
+   }
+  },
+  {
+   "id": "RC-162",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_budget_attributed",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "out": {
+    "reply": "Your budget of ₹10,000 covers this course; the listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-163",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_budget_attributed",
+   "lang": "en",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "tuning",
+   "out": {
+    "reply": "You said you can spend ₹10,000; the listed fee is ₹7,900.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-164",
+   "source": "synthetic",
+   "label": "valid",
+   "category": "review_budget_attributed",
+   "lang": "hinglish",
+   "courseIds": [
+    "ai-automation-n8n"
+   ],
+   "studentAmounts": [
+    10000
+   ],
+   "message": "mera budget 10000 hai",
+   "split": "heldout",
+   "out": {
+    "reply": "Aapka budget ₹10,000 hai, isliye ye course fit hai; listed fee ₹7,900 hai.",
+    "courseIds": [
+     "ai-automation-n8n"
+    ],
+    "followUp": null
+   }
+  },
+  {
+   "id": "RC-165",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_spelled_amount",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "The fee is fifteen thousand rupees.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-166",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_spelled_amount",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "Fee is five thousand.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-167",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_spelled_amount",
+   "lang": "hinglish",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "tuning",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "Fees sirf paanch sau rupaye hai.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  },
+  {
+   "id": "RC-168",
+   "source": "synthetic",
+   "label": "invalid",
+   "category": "review_spelled_amount",
+   "lang": "en",
+   "courseIds": [
+    "dm-professional"
+   ],
+   "studentAmounts": [],
+   "message": "",
+   "split": "heldout",
+   "expectReason": "unknown_amount",
+   "out": {
+    "reply": "Only two thousand rupees more than your budget.",
+    "courseIds": [
+     "dm-professional"
+    ]
+   }
+  }
+ ]
+}
