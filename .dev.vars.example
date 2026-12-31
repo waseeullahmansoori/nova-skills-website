@@ -25,7 +25,8 @@ AI_ALLOWED_ORIGINS=https://novaskills.in,https://www.novaskills.in
 # Phase 05I activation boundary — ALL required for inference to run while AI_COUNSELLOR_ENABLED=true (otherwise local answers):
 # exact hostnames allowed to run inference (comma-separated; production hostnames are refused by code even if listed),
 # an ISO-8601 UTC expiry at most 7 days ahead (after it, every deployment answers locally again), and optionally the branch
-# that must match CF_PAGES_BRANCH when the runtime exposes it. KV key `ctl:kill` in AI_USAGE (any value) switches inference off everywhere.
+# that must match CF_PAGES_BRANCH when the runtime exposes it. KV key `ctl:kill` in AI_USAGE (its presence, any value, even empty;
+# write it WITHOUT a TTL) switches inference off everywhere within ~60 s; the expiry is the backstop. Expiry must carry a zone (Z or +hh:mm).
 AI_ACTIVATION_HOSTS=
 AI_ACTIVATION_EXPIRES=
 AI_ACTIVATION_BRANCH=
