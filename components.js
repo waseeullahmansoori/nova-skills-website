@@ -1916,7 +1916,7 @@ function injectComponents() {
       if (document.getElementById('ns-counsellor-launcher-script')) return;
       const aiScript = document.createElement('script');
       aiScript.id = 'ns-counsellor-launcher-script';
-      aiScript.src = '/js/ai-counsellor-launcher.min.js?v=8a867ae811';
+      aiScript.src = '/js/ai-counsellor-launcher.min.js?v=c9675841b8';
       aiScript.defer = true;
       document.body.appendChild(aiScript);
       window.removeEventListener('scroll', loadCounsellorLauncher);
