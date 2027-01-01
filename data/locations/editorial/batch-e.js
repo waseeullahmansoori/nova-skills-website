@@ -72,7 +72,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills conduct physical workshops in Badambadi or CDA, Cuttack?',
-        answer: 'No. On-campus lectures take place solely in Siddharth Nagar, Uttar Pradesh. Cuttack participants join scheduled evening/weekend Live Online labs taught in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Cuttack participants join scheduled evening/weekend Live Online labs taught in English.'
       },
       {
         question: 'Can Shopify Store Design accommodate custom craft attributes like weight and purity?',
@@ -156,7 +156,7 @@ module.exports = {
     qna: [
       {
         question: 'Can BPUT / NIT students and shift trainees attend evening batches from Rourkela?',
-        answer: 'Yes. Flexible weekday evening and weekend online cohorts run in English with lecture archives. Nova Skills maintains its physical classroom exclusively in Siddharth Nagar, Uttar Pradesh.'
+        answer: 'Yes. Flexible weekday evening and weekend online cohorts run in English with lecture archives. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'Do I need macros/VBA to build cumulative Pareto sheets in Excel?',
@@ -238,7 +238,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline graphic classrooms in Berhampur / Brahmapur?',
-        answer: 'No. Nova Skills physical premises are located solely in Siddharth Nagar campus, UP. Berhampur creators work directly with faculty inside Live Online studio classrooms.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Berhampur creators work directly with faculty inside Live Online studio classrooms.'
       },
       {
         question: 'Can a handloom entrepreneur take Packaging Artwork before Graphic Design Professional?',
@@ -325,7 +325,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline classes near Burla or Ainthapali in Sambalpur?',
-        answer: 'No. Classroom training occurs strictly at Siddharth Nagar, Uttar Pradesh. All Sambalpur learners attend Live Interactive Online batches taught in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Sambalpur learners attend Live Interactive Online batches taught in English.'
       },
       {
         question: 'Can cooperative staff without web coding backgrounds learn E-Commerce Website Mastery?',
@@ -409,7 +409,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline classes near Sahadevkhunta or FM College in Balasore?',
-        answer: 'No. Nova Skills’ physical classroom campus is exclusively in Siddharth Nagar, Uttar Pradesh. Balasore learners attend Live Interactive Online batches taught in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Balasore learners attend Live Interactive Online batches taught in English.'
       },
       {
         question: 'Can B.Sc or M.Sc graduates learn Python Developer without prior CS degrees?',
@@ -496,7 +496,7 @@ module.exports = {
       },
       {
         question: 'Does Nova Skills run offline classes in Jeypore or Koraput?',
-        answer: 'No. Physical classes run solely out of Siddharth Nagar (UP). Koraput and Jeypore learners join two-way English Live Online cohorts from home.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar). Koraput and Jeypore learners join two-way English Live Online cohorts from home.'
       }
     ],
     pathway: {

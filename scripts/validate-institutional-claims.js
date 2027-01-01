@@ -31,6 +31,11 @@ const PUBLIC = facts.getPublicFacts();
 const FULL = facts.getFacts();
 const ALLOWLIST_PATH = path.join(__dirname, 'institutional-claims.allowlist.json');
 const FIXTURES_PATH = path.join(__dirname, 'fixtures', 'institutional-claims.fixtures.json');
+// Phase 06.6: four official campuses (data/institutional-facts.json delivery.campuses); schema addresses and physical-presence wording may name any of them
+const CAMPUS_LIST = () => (PUBLIC.delivery.campuses || []).concat([{ addressLocality: PUBLIC.delivery.classroom.city, postalCode: PUBLIC.delivery.classroom.postalCode }]);
+const CAMPUS_POSTCODES = { has: (v) => CAMPUS_LIST().some(c => String(c.postalCode) === String(v)) };
+const CAMPUS_LOCALITIES = { has: (v) => CAMPUS_LIST().some(c => c.addressLocality === v) };
+const CAMPUS_CITY_WORDS = { has: (v) => ['Ulwe', 'Vashi', 'Navi Mumbai', 'Lucknow', 'Siddharth Nagar'].includes(v) };
 const RUNTIME_SCRIPTS = ['components.js', 'js/counsellor-dialogue.js', 'js/ai-counsellor.js', 'js/ai-counsellor-launcher.js', 'course-detail.js', 'courses.js', 'academy-detail.js', 'js/career-advisor-ui.js', 'js/career-advisor-engine.js', 'main.js', 'js/locations-city.js'];
 
 const args = process.argv.slice(2);
@@ -141,7 +146,8 @@ rule('business_facts', (ctx, add) => {
   const telRe = /href="tel:([+\d\s-]+)"/gi; let m;
   while ((m = telRe.exec(ctx.html))) { const d = m[1].replace(/\D/g, ''); if (!d.endsWith(phoneDigits.slice(-10))) add('business_facts', `tel: link ${m[1]} differs from approved phone ${PUBLIC.contact.phone}`, m[0]); }
   const mailRe = /href="mailto:([^"?]+)/gi;
-  while ((m = mailRe.exec(ctx.html))) { if (m[1].toLowerCase() !== PUBLIC.contact.email.toLowerCase()) add('business_facts', `mailto ${m[1]} differs from approved e-mail`, m[0]); }
+  const approvedMails = (PUBLIC.contact.emails || [PUBLIC.contact.email]).map(e => e.toLowerCase());
+  while ((m = mailRe.exec(ctx.html))) { if (!approvedMails.includes(m[1].toLowerCase())) add('business_facts', `mailto ${m[1]} is not an approved e-mail address`, m[0]); }
   const udyamRe = /UDYAM-[A-Z]{2}-\d{2}-\d{7}/g;
   while ((m = udyamRe.exec(ctx.text))) { if (m[0] !== PUBLIC.msme.udyamRegistrationNumber) add('business_facts', `Udyam number ${m[0]} differs from the registered number`, m[0]); }
   for (const doc of ctx.jsonld) walk(doc, (n, p) => {
@@ -150,8 +156,8 @@ rule('business_facts', (ctx, add) => {
       if (n.name && ![PUBLIC.brand.name, PUBLIC.brand.alternateName, 'Nova Skills Faculty & Industry Mentors'].includes(n.name) && !/^Nova Skills\b/.test(n.name)) add('business_facts', `organisation name "${n.name}" at ${p}`, n.name);
       if (n.legalName && n.legalName !== PUBLIC.brand.legalName) add('business_facts', `legalName "${n.legalName}" at ${p} (registered: ${PUBLIC.brand.legalName})`, n.legalName);
       if (n.foundingDate && !PUBLIC.foundingDatePublishable) add('business_facts', `foundingDate "${n.foundingDate}" at ${p} is unconfirmed (remove until the owner confirms)`, String(n.foundingDate));
-      if (n.address && typeof n.address === 'object' && n.address.postalCode && String(n.address.postalCode) !== PUBLIC.delivery.classroom.postalCode) add('business_facts', `postal code ${n.address.postalCode} at ${p}`, JSON.stringify(n.address).slice(0, 100));
-      if (n.address && typeof n.address === 'object' && n.address.addressLocality && n.address.addressLocality !== PUBLIC.delivery.classroom.city) add('business_facts', `address locality "${n.address.addressLocality}" at ${p} (only campus: ${PUBLIC.delivery.classroom.city})`, JSON.stringify(n.address).slice(0, 100));
+      if (n.address && typeof n.address === 'object' && n.address.postalCode && !CAMPUS_POSTCODES.has(String(n.address.postalCode))) add('business_facts', `postal code ${n.address.postalCode} at ${p}`, JSON.stringify(n.address).slice(0, 100));
+      if (n.address && typeof n.address === 'object' && n.address.addressLocality && !CAMPUS_LOCALITIES.has(n.address.addressLocality)) add('business_facts', `address locality "${n.address.addressLocality}" at ${p} (only campus: ${PUBLIC.delivery.classroom.city})`, JSON.stringify(n.address).slice(0, 100));
       if (Array.isArray(n.sameAs) && PUBLIC.social.profiles.length) {
         for (const u of n.sameAs) if (!PUBLIC.social.profiles.includes(u) && !/maps\.app\.goo\.gl|share\.google|google\.com\/maps|business\.google/.test(u)) add('business_facts', `sameAs ${u} is not in the approved profile list`, u);
       }
@@ -161,7 +167,7 @@ rule('business_facts', (ctx, add) => {
 rule('physical_presence', (ctx, add) => {
   if (!/^branches\/[^/]+\/index\.html$/.test(ctx.rel) && !ctx.fixtureCity) return;
   const city = ctx.fixtureCity || (ctx.html.match(/data-city-name="([^"]+)"/) || [])[1];
-  if (!city || city === PUBLIC.delivery.classroom.city) return;
+  if (!city || CAMPUS_LOCALITIES.has(city) || CAMPUS_CITY_WORDS.has(city)) return; // campus cities may state a physical presence
   const c = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`\\b(?:campus|centre|center|classroom|classrooms|office|branch office|training center|training centre|institute)\\s+(?:in|at|near)\\s+${c}\\b|\\b${c}\\s+(?:campus|centre|center|branch office|office)\\b|\\bvisit us in ${c}\\b|\\blocal trainers? in ${c}\\b`, 'gi'); let m;
   while ((m = re.exec(ctx.text))) { if (isNegated(ctx.text, m.index) || isQuestion(ctx.text, m.index)) continue; add('physical_presence', `implies a physical presence in ${city}`, snippet(ctx.text, m.index, m[0].length)); }

@@ -8,6 +8,7 @@
    - Deterministic engine renders results; per-course detail JSON is fetched on demand only.
    - Optional AI explanations stay disabled unless window.NS_ADVISOR_CONFIG.aiExplanations === true (see 15_AI_INTEGRATION_STATUS).
    ============================================================================ */
+var NS_CAMPUS_TEXT = (typeof window !== 'undefined' && window.NS_CANONICAL_META && window.NS_CANONICAL_META.institution && window.NS_CANONICAL_META.institution.classroomCities) || 'Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar';
 (function () {
   'use strict';
   var STATE_KEY = 'ns_career_advisor_v1';
@@ -38,8 +39,8 @@
       q_experience: 'How much experience do you have in this area?', q_experience_h: 'Be honest. Beginner-friendly courses exist for every interest.',
       q_budget: 'What is your comfortable course budget?', q_budget_h: 'We compare the listed course fee with this amount. Final payable amounts are confirmed before enrolment.',
       q_device: 'Which device can you use for learning?', q_device_h: 'Some courses need a laptop or desktop. We will tell you exactly which.',
-      q_mode: 'How would you prefer to learn?', q_mode_h: 'Classroom training is available only at our Siddharth Nagar campus in Uttar Pradesh.',
-      q_campus: 'Can you attend classes at the Siddharth Nagar campus?', q_campus_h: 'Our only classroom location. Live online classes are available across India.',
+      q_mode: 'How would you prefer to learn?', q_mode_h: 'Classroom training is available at our campuses in ' + NS_CAMPUS_TEXT + '.',
+      q_campus: 'Can you attend classes at one of our campuses?', q_campus_h: 'Campuses in ' + NS_CAMPUS_TEXT + '. Live online classes are available across India.',
       q_coding: 'How do you feel about coding?', q_coding_h: 'Many courses need no coding at all. Tell us your comfort level.',
       q_time: 'How much time can you give each week?', q_time_h: 'An estimate is fine. We compare it with each course’s average guided hours.',
       q_depth: 'How deep do you want to go?', q_depth_h: 'A single tool, a short skill, a foundation, or a full job-ready programme.',
@@ -63,7 +64,7 @@
       e_complete_beginner: 'Complete beginner', e_complete_beginner_s: 'Starting from zero', e_basic_knowledge: 'Basic knowledge', e_basic_knowledge_s: 'I have tried a little', e_intermediate: 'Intermediate', e_intermediate_s: 'I can do simple work', e_experienced: 'Experienced', e_experienced_s: 'I work in this area', e_unsure: 'Not sure',
       bd_under_5k: 'Below ₹5,000', bd_5k_10k: '₹5,000 – ₹10,000', bd_10k_20k: '₹10,001 – ₹20,000', bd_20k_30k: '₹20,001 – ₹30,000', bd_30k_50k: '₹30,001 – ₹50,000', bd_above_50k: 'Above ₹50,000', bd_custom: 'Enter my maximum budget', bd_flexible: 'Flexible budget', bd_flexible_s: 'Show me the best fit first', bd_guidance: 'I need guidance', bd_guidance_s: 'Help me understand fees', bd_meaning: 'We treat your choice as the maximum total you want to spend on one course (listed fee). It is not a monthly instalment amount.',
       d_smartphone: 'Smartphone only', d_laptop: 'Laptop', d_desktop: 'Desktop computer', d_tablet: 'Tablet', d_shared_computer: 'Shared computer', d_shared_computer_s: 'Family, cyber café or college PC', d_planning_to_buy: 'Planning to purchase a device', d_not_sure: 'Not sure',
-      m_online: 'Live online', m_online_s: 'From anywhere in India', m_classroom: 'Classroom in Siddharth Nagar', m_classroom_s: 'Uttar Pradesh campus', m_either: 'Either', m_either_s: 'Show both',
+      m_online: 'Live online', m_online_s: 'From anywhere in India', m_classroom: 'Classroom at a campus', m_classroom_s: 'Navi Mumbai · Lucknow · Siddharth Nagar', m_either: 'Either', m_either_s: 'Show both',
       y_yes: 'Yes', y_no: 'No, not possible', y_unsure: 'Not sure yet',
       cd_avoid: 'I want to avoid coding', cd_open: 'A little coding is fine', cd_want: 'I want to learn coding',
       t_under_5: 'Under 5 hours', t_5_10: '5 – 10 hours', t_10_20: '10 – 20 hours', t_20_plus: 'More than 20 hours', t_unsure: 'Not sure',
@@ -788,6 +789,12 @@
     if (saved) { state = saved; state.wa = state.wa || { alt: false, mode: false, budget: false, q: '' }; state.compare = state.compare || []; }
     document.querySelectorAll('[data-ca-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-ca-lang')); track('career_advisor_language', { ui_lang: lang }); }); });
     var start = $('#ca-start'); if (start) start.addEventListener('click', function () { if (saved && Object.keys(saved.answers).length && saved.view !== 'landing') { /* fresh start requested explicitly */ } clearState(); track('career_advisor_start', {}); show('quiz'); renderQuestion(); });
+    // Direct start (homepage "Find My Course" → /assessment.html?start=1): open the first question straight away. The landing
+    // page stays available (the first question's "back to intro" link and a plain /assessment.html visit), and a visitor who
+    // already has answers saved keeps them (the resume flow below is offered instead of a silent reset).
+    var directStart = /[?&]start=1(?:&|$)/.test(window.location.search);
+    var directStarted = false;
+    if (directStart && start && !(saved && Object.keys(saved.answers || {}).length)) { clearState(); saved = null; directStarted = true; track('career_advisor_start', { entry: 'direct' }); }
     var resume = $('#ca-resume'); if (resume) resume.addEventListener('click', function () { var s = load(); if (!s) return; state = s; track('career_advisor_resume', { step: state.step }); if (state.view === 'results') { show('results'); renderResults(); } else { show('quiz'); renderQuestion(); } toast(t('toast_restored')); });
     // advisor_enquiry_success: observe the existing submit path (components.js) without changing it
     if (typeof window.submitNovaForm === 'function' && !window.submitNovaForm.__advisorWrapped) {
@@ -805,7 +812,8 @@
     $('#ca-results').addEventListener('change', onCompareChange);
     setLang(lang, true);
     track('career_advisor_view', {}, true);
-    if (saved && saved.view && saved.view !== 'landing') { state.view = saved.view; show(saved.view); render(); toast(t('toast_restored')); }
+    if (directStarted) { state.view = 'quiz'; show('quiz'); renderQuestion(); }
+    else if (saved && saved.view && saved.view !== 'landing') { state.view = saved.view; show(saved.view); render(); toast(t('toast_restored')); }
     else { state.view = 'landing'; show('landing'); renderLanding(); }
     window.NovaCareerAdvisor = { getState: function () { return JSON.parse(JSON.stringify(state)); }, getResult: function () { return lastResult; }, setLang: setLang, buildProfile: buildProfile, version: ENGINE.VERSION, aiEnabled: CFG.aiExplanations === true };
   }

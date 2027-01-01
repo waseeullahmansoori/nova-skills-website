@@ -211,7 +211,7 @@ const ACADEMIES_DATA = {
     h1: 'Digital Marketing Academy: Job-Ready Training & Certification',
     faqs: [
       { q: 'What is covered in the Digital Marketing Course?', a: 'The curriculum covers Search Engine Optimization (SEO), Generative Engine Optimization (GEO), Google Ads, Meta Ads Manager, GA4 Analytics, Content Marketing, and AI marketing workflows.' },
-      { q: 'Are classes available online for students outside Siddharth Nagar?', a: 'Yes! We offer live interactive online batches with dedicated doubt-clearing sessions and portfolio reviews for students across Pan-India.' },
+      { q: 'Are classes available online for students outside our campus cities?', a: 'Yes! We offer live interactive online batches with dedicated doubt-clearing sessions and portfolio reviews for students across Pan-India.' },
       { q: 'Do you provide placement assistance?', a: 'Yes, our career and professional programs include dedicated placement assistance, resume preparation, mock interviews, and industry hiring connections.' },
       { q: 'Will I receive a certificate?', a: 'Yes, upon completing your live projects and practical assessments, you will receive an official certification from Nova Skills Education Institute.' }
     ]
@@ -399,7 +399,7 @@ function generateAcademySectionsHTML(academy, academyCourses, seoData) {
 
   const faqs = (seoData && seoData.faqs && seoData.faqs.length > 0) ? seoData.faqs : [
     { q: `What courses are offered in ${academy.name}?`, a: `We offer ${totalCourses} practical, job-ready programs ranging from foundational certifications to 6-month career mastery tracks.` },
-    { q: "Are courses available in online and offline classroom modes?", a: "Yes, we offer both in-person classroom training at our Siddharth Nagar campus and live interactive online batches across India." },
+    { q: "Are courses available in online and offline classroom modes?", a: "Yes, we offer both in-person classroom training at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar and live interactive online batches across India." },
     { q: "Do you provide placement assistance?", a: "Yes, our career and professional programs include dedicated placement assistance, resume preparation, and mock interviews." },
     { q: "Will I receive an industry certificate upon completion?", a: "Yes, every graduate receives an official Nova Skills Certificate of Completion along with verified portfolio projects." }
   ];
@@ -723,7 +723,7 @@ ACADEMIES_LIST.forEach(acad => {
   // Build JSON-LD Suite
   const faqs = (seoConfig.faqs && seoConfig.faqs.length > 0) ? seoConfig.faqs : [
     { q: `What courses are offered in ${acad.name}?`, a: `We offer ${totalCourses} practical, job-ready programs ranging from foundational certifications to 6-month career mastery tracks.` },
-    { q: "Are courses available in online and offline classroom modes?", a: "Yes, we offer both in-person classroom training at our Siddharth Nagar campus and live interactive online batches across India." },
+    { q: "Are courses available in online and offline classroom modes?", a: "Yes, we offer both in-person classroom training at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar and live interactive online batches across India." },
     { q: "Do you provide placement assistance?", a: "Yes, our career and professional programs include dedicated placement assistance, resume preparation, and mock interviews." },
     { q: "Will I receive an industry certificate upon completion?", a: "Yes, every graduate receives an official Nova Skills Certificate of Completion along with verified portfolio projects." }
   ];
@@ -779,14 +779,7 @@ ACADEMIES_LIST.forEach(acad => {
           "name": "Nova Skills",
           "url": "https://novaskills.in/",
           "logo": "https://novaskills.in/public/images/seo/og-banner.png?v=2026",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Nova Skills Institute Campus",
-            "addressLocality": "Siddharth Nagar",
-            "addressRegion": "Uttar Pradesh",
-            "postalCode": "272153",
-            "addressCountry": "IN"
-          }
+          "address": { "@type": "PostalAddress", "streetAddress": "Plot No. 224, Sector 17, Ulwe", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "postalCode": "410206", "addressCountry": "IN" }
         },
         "educationalProgramMode": "Hybrid",
         "numberOfCredits": totalCourses
@@ -1755,7 +1748,7 @@ ${heroVisual && heroVisual.enabled ? `        <div class="academy-hero-grid">
             <div id="academy-icon-display" class="academy-icon-badge" style="font-size: 3rem; margin-bottom: 12px;">${acad.icon || '🎓'}</div>
             <h1 id="academy-name-display" class="academy-hero-title">${heroH1}</h1>
             <p id="academy-desc-display" class="academy-hero-desc">
-              <span class="badge-delivery" style="display:inline-block; background:rgba(117,215,102,0.15); color:#75d766; border:1px solid rgba(117,215,102,0.3); padding:4px 12px; border-radius:50px; font-size:0.85rem; font-weight:700; margin-bottom:12px;">📍 Classroom in Siddharth Nagar • 💻 Live Interactive Online (Pan-India)</span><br>
+              <span class="badge-delivery" style="display:inline-block; background:rgba(117,215,102,0.15); color:#75d766; border:1px solid rgba(117,215,102,0.3); padding:4px 12px; border-radius:50px; font-size:0.85rem; font-weight:700; margin-bottom:12px;">📍 Classroom: Navi Mumbai · Lucknow · Siddharth Nagar • 💻 Live Interactive Online (Pan-India)</span><br>
               ${acad.description}
             </p>
 
@@ -1814,7 +1807,7 @@ ${heroVisual && heroVisual.enabled ? `        <div class="academy-hero-grid">
         <div id="academy-icon-display" class="academy-icon-badge" style="font-size: 3rem; margin-bottom: 12px;">${acad.icon || '🎓'}</div>
         <h1 id="academy-name-display" class="academy-hero-title">${heroH1}</h1>
         <p id="academy-desc-display" class="academy-hero-desc">
-          <span class="badge-delivery" style="display:inline-block; background:rgba(117,215,102,0.15); color:#75d766; border:1px solid rgba(117,215,102,0.3); padding:4px 12px; border-radius:50px; font-size:0.85rem; font-weight:700; margin-bottom:12px;">📍 Classroom in Siddharth Nagar • 💻 Live Interactive Online (Pan-India)</span><br>
+          <span class="badge-delivery" style="display:inline-block; background:rgba(117,215,102,0.15); color:#75d766; border:1px solid rgba(117,215,102,0.3); padding:4px 12px; border-radius:50px; font-size:0.85rem; font-weight:700; margin-bottom:12px;">📍 Classroom: Navi Mumbai · Lucknow · Siddharth Nagar • 💻 Live Interactive Online (Pan-India)</span><br>
           ${acad.description}
         </p>
 

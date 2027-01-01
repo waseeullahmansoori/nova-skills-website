@@ -74,7 +74,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline studio batches near Gokulam or Saraswathipuram in Mysuru?',
-        answer: 'No. In-person classroom sessions happen exclusively at Nova Skills’ Siddharth Nagar, Uttar Pradesh campus. Mysuru learners attend live interactive online sessions in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Mysuru learners attend live interactive online sessions in English.'
       },
       {
         question: 'Can beginners book a 2-Day Free Demo across all three Mysuru video programs?',
@@ -155,7 +155,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run a classroom branch near Hampankatta or Bejai in Mangaluru?',
-        answer: 'No. Classroom attendance is restricted to Nova Skills Siddharth Nagar in UP. Dakshina Kannada and Mangaluru students attend instructor-led Live Online sessions conducted in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Dakshina Kannada and Mangaluru students attend instructor-led Live Online sessions conducted in English.'
       },
       {
         question: 'Are Mangaluru’s 3–6 week modules eligible for 2-day group demos?',
@@ -241,7 +241,7 @@ module.exports = {
       },
       {
         question: 'Does Nova Skills conduct physical classes at Vidyanagar or PB Road?',
-        answer: 'No. In-person classroom training operates strictly at our Siddharth Nagar, Uttar Pradesh campus. All Hubballi-Dharwad batches are Live Interactive Online in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Hubballi-Dharwad batches are Live Interactive Online in English.'
       }
     ],
     pathway: {
@@ -323,7 +323,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills conduct 3D workshops in Belagavi near Udyambag or Tilakwadi?',
-        answer: 'No. Face-to-face classroom batches are confined to Siddharth Nagar campus (UP). Participants from Belagavi join interactive English-medium Live Online design workshops.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar). Participants from Belagavi join interactive English-medium Live Online design workshops.'
       },
       {
         question: 'What GPU or laptop spec runs Blender 3D smoothly for beginners?',
@@ -411,7 +411,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline coaching centres in Davanagere?',
-        answer: 'No. Physical classrooms exist only at our Siddharth Nagar facility in Uttar Pradesh. Davanagere learners collaborate live via browser-based Zoom/Meet cohorts in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Davanagere learners collaborate live via browser-based Zoom/Meet cohorts in English.'
       },
       {
         question: 'Can a college student start Freelancing & Client Acquisition alongside classes?',
@@ -501,7 +501,7 @@ module.exports = {
       },
       {
         question: 'Does Nova Skills maintain a classroom centre on the Manipal/Udupi campus?',
-        answer: 'No. In-person classroom sessions operate exclusively at our Siddharth Nagar, Uttar Pradesh campus. Manipal students attend Live Interactive Online classes fitting evening university timetables.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Manipal students attend Live Interactive Online classes fitting evening university timetables.'
       }
     ],
     pathway: {

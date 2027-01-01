@@ -44,6 +44,9 @@ const runtimeInstitution = {
   msmePageUrl: institutionalFacts.msme.pageUrl,
   classroomCity: institutionalFacts.delivery.classroom.city,
   classroomState: institutionalFacts.delivery.classroom.state,
+  classroomCities: institutionalFacts.delivery.classroom.citiesSummary,
+  classroomCitiesShort: institutionalFacts.delivery.classroom.citiesShort,
+  campuses: institutionalFacts.delivery.campuses,
   classroomStatement: institutionalFacts.delivery.classroom.statement,
   onlineStatement: institutionalFacts.delivery.online.statement,
   courseSelectionClarification: institutionalFacts.courseSelection.clarification,
@@ -55,6 +58,21 @@ const runtimeInstitution = {
   perCourseEnrolmentCountsPublishable: institutionalFacts.perCourseEnrolmentCountsPublishable
 };
 const academyMetaList = (academiesJson.academies || []).map(a => ({ ...a }));
+
+// Phase 06.6: components.js renders the footer campus list and the campus selects at runtime before the data bundle is
+// guaranteed to be present, so the canonical campus list is written into it between markers (same pattern as the index header sync).
+(function syncComponentsCampuses() {
+  const compPath = path.join(__dirname, '..', 'components.js');
+  const src = fs.readFileSync(compPath, 'utf8');
+  const start = '/* NS:CAMPUSES:START (generated from data/institutional-facts.json by scripts/build-canonical-data.js — do not edit) */';
+  const end = '/* NS:CAMPUSES:END */';
+  const a = src.indexOf(start), b = src.indexOf(end);
+  if (a === -1 || b === -1) throw new Error('components.js is missing the NS:CAMPUSES markers');
+  const eol = /\r\n/.test(src) ? '\r\n' : '\n';
+  const body = eol + 'const NS_CAMPUSES = ' + JSON.stringify(institutionalFacts.delivery.campuses) + ';' + eol + 'const NS_CLASSROOM_CITIES = ' + JSON.stringify(institutionalFacts.delivery.classroom.citiesSummary) + ';' + eol + 'const NS_CLASSROOM_CITIES_SHORT = ' + JSON.stringify(institutionalFacts.delivery.classroom.citiesShort) + ';' + eol;
+  const next = src.slice(0, a + start.length) + body + src.slice(b);
+  if (next !== src) { fs.writeFileSync(compPath, next); console.log('   ↳ components.js NS_CAMPUSES block synced from institutional facts'); }
+})();
 
 const headerComment = `// ============================================================================
 // AUTO-GENERATED RUNTIME DATA BUNDLE (DO NOT EDIT MANUALLY)

@@ -623,7 +623,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
         </div>
 
         <div class="city-trust-box" role="note">
-          <strong>Physical Campus Notice:</strong> Nova Skills operates its official physical classroom campus and headquarters in Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
+          <strong>Physical Campus Notice:</strong> Nova Skills operates classroom campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
         </div>
       </div>
     </section>

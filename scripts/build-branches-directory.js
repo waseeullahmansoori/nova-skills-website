@@ -22,6 +22,7 @@ const {
   resolveCoursesForLocation,
   resolveCourseByMasterNumber
 } = require('../lib/locations');
+const CAMPUSES_PUBLIC = require('../lib/build/institutional-facts').getPublicFacts().delivery.campuses || [];
 
 const OUTPUT_PATH = path.resolve(__dirname, '..', 'branches', 'index.html');
 
@@ -110,7 +111,7 @@ function buildDirectoryHtml() {
                 <h3 class="loc-city-name">${escapeHtml(loc.city)}</h3>
                 <span class="loc-city-state">${escapeHtml(loc.state)}${loc.district && !loc.city.includes(loc.district) ? ' • ' + escapeHtml(loc.district) + ' Dist.' : ''}</span>
               </div>
-              <span class="loc-city-mode-badge" title="Live Interactive Online Training Only (Sole campus in Siddharth Nagar, UP)">💻 Live Online</span>
+              <span class="loc-city-mode-badge" title="Live Interactive Online Training (classroom campuses: Navi Mumbai, Lucknow, Siddharth Nagar)">💻 Live Online</span>
             </header>
             ${aliasHintHtml}
 
@@ -270,7 +271,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
 
             <div>
               <div class="loc-hero-trust-strip">
-                <span>📍 Physical Classroom Campus in Siddharth Nagar (UP)</span>
+                <span>📍 Classroom campuses in Navi Mumbai, Lucknow and Siddharth Nagar</span>
                 <span>•</span>
                 <span>💻 Live Interactive Online Classes (Pan-India)</span>
               </div>
@@ -597,7 +598,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
               Focused on modern business managers, operational leads, and analysts looking to automate repetitive tasks and optimize data reporting.
             </div>
             <ul class="loc-discovery-tags-list">
-              <li class="loc-discovery-tag-item">AI for Business Professional</li>
+              <li class="loc-discovery-tag-item">AI Automation for Business Professional</li>
               <li class="loc-discovery-tag-item">MIS &amp; Business Intelligence</li>
               <li class="loc-discovery-tag-item">Office Productivity Professional</li>
             </ul>
@@ -686,11 +687,14 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           
           <!-- Physical Classroom Campus -->
           <div class="loc-comparison-card highlight-campus">
-            <span class="loc-comparison-badge">🏛 Physical Classroom Campus</span>
-            <h3 class="loc-comparison-title">Siddharth Nagar Headquarters</h3>
+            <span class="loc-comparison-badge">🏛 Physical Classroom Campuses</span>
+            <h3 class="loc-comparison-title">Four campuses — head office in Ulwe, Navi Mumbai</h3>
             <p class="loc-comparison-desc">
-              Our official physical learning campus and administrative center is situated in Siddharth Nagar, Uttar Pradesh.
+              Classroom training runs at our own campuses; every other location in this directory is a live-online service area.
             </p>
+            <ul class="loc-campus-list" style="list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-size:0.9rem;">
+              ${CAMPUSES_PUBLIC.map(c => `<li><strong>${c.headOffice ? 'Head office &amp; classes' : 'Classes'} · ${c.shortName}</strong><br />${c.streetAddress}, ${c.addressLocality}, ${c.addressRegion} – ${c.postalCode}</li>`).join('')}
+            </ul>
             <ul class="loc-comparison-features">
               <li class="loc-comparison-feature-item">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>

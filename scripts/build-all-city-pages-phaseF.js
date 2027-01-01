@@ -8,7 +8,7 @@
  * - Enhances course cards with authentic Phase D/E project demonstration thumbnails where approved.
  * - Preserves production indexation status: <meta name="robots" content="index, follow" />
  * - Single source of truth: resolves all pricing, duration, and curricula from canonical data.js.
- * - Preserves strict physical vs. online disclosure: Siddharth Nagar is sole physical campus.
+ * - Preserves strict physical vs. online disclosure: classroom campuses come from data/institutional-facts.json (delivery.campuses).
  */
 
 'use strict';
@@ -617,7 +617,7 @@ function generateCityHtml(config) {
             <div class="city-hero-trust-badge">
               <span>💻 Live Interactive Online Classes for ${escapeHtml(loc.city)} Learners</span>
               <span>•</span>
-              <span>📍 Physical Campus: Siddharth Nagar (UP)</span>
+              <span>📍 Campuses: Navi Mumbai · Lucknow · Siddharth Nagar</span>
             </div>
           </div>
 
@@ -669,7 +669,7 @@ function generateCityHtml(config) {
             <div class="city-hero-trust-badge">
               <span>💻 Live Interactive Online Classes for ${escapeHtml(loc.city)} Learners</span>
               <span>•</span>
-              <span>📍 Physical Campus: Siddharth Nagar (UP)</span>
+              <span>📍 Campuses: Navi Mumbai · Lucknow · Siddharth Nagar</span>
             </div>
           </div>
         </div>
@@ -903,7 +903,7 @@ ${heroSectionHtml}
         </div>
 
         <div class="city-trust-box" role="note">
-          <strong>Physical Campus Notice:</strong> Nova Skills operates its official physical classroom campus and headquarters in Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
+          <strong>Physical Campus Notice:</strong> Nova Skills operates classroom campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
         </div>
       </div>
     </section>

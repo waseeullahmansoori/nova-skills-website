@@ -75,7 +75,7 @@ module.exports = {
     qna: [
       {
         question: 'Can I attend UI/UX Design or No-Code sessions from Kochi in English without commuting?',
-        answer: 'Yes. All three Kochi shortlist courses run 100% live online with English instruction, two-way screen sharing, and weekend doubt clearance. Our sole physical campus is in Siddharth Nagar, Uttar Pradesh.'
+        answer: 'Yes. All three Kochi shortlist courses run 100% live online with English instruction, two-way screen sharing, and weekend doubt clearance. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'What laptop spec is required for Figma and no-code projects in Kochi batches?',
@@ -166,7 +166,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run a classroom branch near Peelamedu or RS Puram in Coimbatore?',
-        answer: 'No. Nova Skills does not maintain a physical classroom centre or local office in Coimbatore. All Coimbatore learners attend live interactive online sessions conducted from our main Siddharth Nagar, Uttar Pradesh headquarters.'
+        answer: 'No. Nova Skills does not maintain a physical classroom centre or local office in Coimbatore. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'Can industrial marketing teams join without prior Adobe Illustrator experience?',
@@ -254,7 +254,7 @@ module.exports = {
     qna: [
       {
         question: 'Can Bengaluru professionals follow weekend or evening AI cohorts alongside a full-time job?',
-        answer: 'Yes. Live Interactive Online batches include weekday evening and weekend schedules in English plus recorded archives so you never lose continuity during sprint crunches. Classroom courses operate only in Siddharth Nagar, UP.'
+        answer: 'Yes. Live Interactive Online batches include weekday evening and weekend schedules in English plus recorded archives so you never lose continuity during sprint crunches. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'Do I need a paid OpenAI or cloud GPU subscription for Bengaluru online practicals?',
@@ -343,7 +343,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Visakhapatnam have a Nova Skills physical branch in MVP Colony or Dwaraka Nagar?',
-        answer: 'No. Nova Skills does not have a branch office or physical classroom centre in Visakhapatnam. All Visakhapatnam batches run Live Interactive Online; physical classroom training happens exclusively in Siddharth Nagar, Uttar Pradesh.'
+        answer: 'No. Nova Skills does not have a branch office or physical classroom centre in Visakhapatnam. All Visakhapatnam batches run Live Interactive Online; classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'Should a B.Com/B.Sc graduate start with SQL Basics or MIS & Business Intelligence?',
@@ -432,7 +432,7 @@ module.exports = {
     qna: [
       {
         question: 'Where do offline/classroom classes run if I live in Bhubaneswar?',
-        answer: 'All courses for Bhubaneswar learners run Live Interactive Online in English. Nova Skills conducts in-person classroom sessions exclusively at our campus in Siddharth Nagar, Uttar Pradesh—there is no campus centre in Bhubaneswar.'
+        answer: 'All courses for Bhubaneswar learners run Live Interactive Online in English. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar—there is no campus centre in Bhubaneswar.'
       },
       {
         question: 'Should I take React and REST APIs separately or choose AI-Assisted Full Stack Web Development?',

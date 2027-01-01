@@ -4,7 +4,7 @@
 
 let activeTab = 'institute';
 let settingsData = {
-  institute: { name: 'Nova Skills Institute', tagline: 'Empowering Tech Leaders', address: 'Nova Skills Institute, Siddharth Nagar', city: 'Siddharth Nagar', state: 'Uttar Pradesh', country: 'India', website: 'https://novaskills.in', supportEmail: 'novaskills.official@gmail.com', supportPhone: '+91 9695904440', whatsappNumber: '+91 9695904440' },
+  institute: { name: 'Nova Skills Institute', tagline: 'Empowering Tech Leaders', address: 'Nova Skills Campus, Plot No. 224, Sector 17, Ulwe, Maharashtra – 410206', city: 'Navi Mumbai', state: 'Uttar Pradesh', country: 'India', website: 'https://novaskills.in', supportEmail: 'novaskills.official@gmail.com', supportPhone: '+91 9695904440', whatsappNumber: '+91 9695904440' },
   branding: { logoUrl: 'https://novaskills.in/assets/logo.png', faviconUrl: 'https://novaskills.in/favicon.ico', primaryColor: '#0599a8', secondaryColor: '#011731' },
   social: { facebook: 'https://facebook.com/novaskills', instagram: 'https://instagram.com/novaskills', linkedin: 'https://linkedin.com/company/novaskills', youtube: 'https://youtube.com/@novaskills', twitter: 'https://x.com/novaskills' },
   ai: { systemPrompt: 'You are Nova Skills AI Advisor.', welcomeMessage: 'Hello! I am your Nova Skills AI Advisor.', aiEnabled: true },

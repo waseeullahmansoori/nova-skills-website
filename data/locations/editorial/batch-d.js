@@ -71,7 +71,7 @@ module.exports = {
       },
       {
         question: 'Is there an offline Nova Skills classroom on MG Road or Benz Circle?',
-        answer: 'No. Classroom sessions take place exclusively at Siddharth Nagar, Uttar Pradesh. Vijayawada learners join Live Interactive Online batches taught in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Vijayawada learners join Live Interactive Online batches taught in English.'
       }
     ],
     pathway: {
@@ -156,7 +156,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills offer a physical design branch near Lakshmipuram in Guntur?',
-        answer: 'No. In-person classroom training occurs exclusively in Siddharth Nagar, Uttar Pradesh. All Guntur learners join live online classes led in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Guntur learners join live online classes led in English.'
       },
       {
         question: 'Which free/accessible tooling is used during live online Packaging exercises?',
@@ -239,7 +239,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run physical classes near MR Palli or SVU in Tirupati?',
-        answer: 'No. Classroom training occurs strictly at Siddharth Nagar, Uttar Pradesh. All Tirupati sessions run live interactive online in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Tirupati sessions run live interactive online in English.'
       },
       {
         question: 'Should beginners start with Elementor Landing Pages before full UI/UX Design?',
@@ -321,8 +321,8 @@ module.exports = {
     },
     qna: [
       {
-        question: 'Can Kakinada learners join batches without traveling to Siddharth Nagar?',
-        answer: 'Yes. Classroom sessions run exclusively at Siddharth Nagar, Uttar Pradesh. Kakinada participants attend live interactive online cohorts taught in English.'
+        question: 'Can Kakinada learners join batches without traveling to a campus?',
+        answer: 'Yes. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Kakinada participants attend live interactive online cohorts taught in English.'
       },
       {
         question: 'Do we need enterprise Microsoft or Google paid plans to build exception trackers?',
@@ -404,7 +404,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run a classroom studio in Rajamahendravaram / Rajahmundry?',
-        answer: 'No. Physical classroom sessions are limited strictly to Siddharth Nagar (UP). Students across Rajamahendravaram and East Godavari log in to live English-taught mentor cohorts online.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar). Students across Rajamahendravaram and East Godavari log in to live English-taught mentor cohorts online.'
       },
       {
         question: 'Can field podcast/video exercises start using just a smartphone and wired clip-on mic?',
@@ -486,7 +486,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline Tally training classes in Nellore?',
-        answer: 'No. In-person classroom training is strictly at Siddharth Nagar, Uttar Pradesh. All Nellore sessions are conducted Live Interactive Online in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Nellore sessions are conducted Live Interactive Online in English.'
       },
       {
         question: 'Can a commerce student with basic English take Business Communication & Workplace Writing?',

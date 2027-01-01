@@ -75,7 +75,7 @@ module.exports = {
     qna: [
       {
         question: 'Can Thiruvananthapuram students join from home without travelling to a physical branch?',
-        answer: 'Yes. Sessions for Thiruvananthapuram run 100% live online in English. Nova Skills operates classroom facilities only in Siddharth Nagar, Uttar Pradesh—no physical campus exists in Kerala.'
+        answer: 'Yes. Sessions for Thiruvananthapuram run 100% live online in English. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar—no physical campus exists in Kerala.'
       },
       {
         question: 'Do I need paid cloud databases for SQL and API exercises?',
@@ -253,7 +253,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Thrissur have a Nova Skills offline studio or classroom?',
-        answer: 'No. Nova Skills’ sole in-person campus operates in Siddharth Nagar, Uttar Pradesh. All Thrissur learners join Live Interactive Online cohorts in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Thrissur learners join Live Interactive Online cohorts in English.'
       },
       {
         question: 'Can a jewellery showroom employee take Photoshop without prior design training?',
@@ -338,7 +338,7 @@ module.exports = {
       },
       {
         question: 'Is there a Nova Skills Malappuram classroom centre?',
-        answer: 'No. Nova Skills’ physical classroom campus is strictly in Siddharth Nagar, Uttar Pradesh. Malappuram students participate in Live Interactive Online classes taught in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Malappuram students participate in Live Interactive Online classes taught in English.'
       }
     ],
     pathway: {
@@ -422,7 +422,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Nova Skills run offline editing labs in Adyar or T. Nagar, Chennai?',
-        answer: 'No. Nova Skills’ physical campus operates exclusively in Siddharth Nagar, Uttar Pradesh. All Chennai students join live interactive online classes in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Chennai students join live interactive online classes in English.'
       },
       {
         question: 'What RAM and GPU configuration handles Premiere Pro, After Effects & DaVinci smoothly?',
@@ -510,7 +510,7 @@ module.exports = {
     qna: [
       {
         question: 'Is there a physical Nova Skills classroom in Anna Nagar, Madurai?',
-        answer: 'No. Walk-in classrooms operate strictly out of our Siddharth Nagar headquarters campus in Uttar Pradesh. Learners in Madurai connect through screen-shared Live Online critique cohorts.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. Learners in Madurai connect through screen-shared Live Online critique cohorts.'
       },
       {
         question: 'Can a handloom or apparel seller join Shopify Store Design without knowing coding?',
@@ -596,7 +596,7 @@ module.exports = {
       },
       {
         question: 'Does Nova Skills run a studio near Thillai Nagar or BHEL Township?',
-        answer: 'No. In-person classroom training operates solely at our Siddharth Nagar, Uttar Pradesh campus. All Tiruchirappalli sessions run Live Interactive Online in English.'
+        answer: 'No. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar. All Tiruchirappalli sessions run Live Interactive Online in English.'
       }
     ],
     pathway: {
@@ -676,7 +676,7 @@ module.exports = {
     qna: [
       {
         question: 'Does Salem have a local Nova Skills classroom near Five Roads or Fairlands?',
-        answer: 'No. Nova Skills does not run offline branches in Salem. Physical classrooms exist solely in Siddharth Nagar, UP; all Salem batches run Live Interactive Online in English.'
+        answer: 'No. Nova Skills does not run offline branches in Salem. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar; all Salem batches run Live Interactive Online in English.'
       },
       {
         question: 'Does TallyPrime practice require buying a full commercial Tally licence?',
@@ -758,7 +758,7 @@ module.exports = {
     qna: [
       {
         question: 'Can plant supervisors in Hosur attend weekend or late-evening batches?',
-        answer: 'Yes. Live Interactive Online batches run in weekday evening and weekend schedules in English with recorded replays. Physical campus training runs only in Siddharth Nagar, UP.'
+        answer: 'Yes. Live Interactive Online batches run in weekday evening and weekend schedules in English with recorded replays. Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar.'
       },
       {
         question: 'What prerequisite helps before starting n8n Business Workflows?',
@@ -841,7 +841,7 @@ module.exports = {
     qna: [
       {
         question: 'Can engineering students in Tirunelveli join live evening batches after college hours?',
-        answer: 'Yes. Flexible weekday evening and weekend online classes run in English with mentor reviews and archived recordings. Nova Skills has no physical branch in Tirunelveli (campus classes operate only in Siddharth Nagar, UP).'
+        answer: 'Yes. Flexible weekday evening and weekend online classes run in English with mentor reviews and archived recordings. Nova Skills has no physical branch in Tirunelveli (Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar).'
       },
       {
         question: 'Do I need any prior coding background to take HTML, CSS & Responsive Web Design?',

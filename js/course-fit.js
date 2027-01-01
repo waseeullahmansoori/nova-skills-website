@@ -9,6 +9,7 @@
    course's curriculum file. No promises, no invented numbers.
    UMD; served raw.
    ============================================================ */
+var NS_CAMPUS_TEXT = (typeof window !== 'undefined' && window.NS_CANONICAL_META && window.NS_CANONICAL_META.institution && window.NS_CANONICAL_META.institution.classroomCities) || 'Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar';
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.NovaCourseFit = factory();
@@ -37,10 +38,10 @@
   function modeSentence(course) {
     var m = modes(course);
     var online = m.indexOf('online-live') >= 0, classroom = m.indexOf('classroom') >= 0, hybrid = m.indexOf('hybrid') >= 0;
-    if (online && (classroom || hybrid)) return 'You can learn live online from anywhere in India or in the classroom at Siddharth Nagar.';
+    if (online && (classroom || hybrid)) return 'You can learn live online from anywhere in India or in the classroom at one of our campuses (' + NS_CAMPUS_TEXT + ').';
     if (online) return 'You can learn live online from anywhere in India.';
-    if (classroom) return 'Classes run in the classroom at Siddharth Nagar, Uttar Pradesh.';
-    if (hybrid) return 'Classes combine live online sessions with classroom practice at Siddharth Nagar.';
+    if (classroom) return 'Classes run in the classroom at our campuses in ' + NS_CAMPUS_TEXT + '.';
+    if (hybrid) return 'Classes combine live online sessions with classroom practice at one of our campuses (' + NS_CAMPUS_TEXT + ').';
     return '';
   }
 
@@ -103,7 +104,7 @@
       if (/mouse|keyboard/i.test(required)) prefer.push({ text: 'Your child is not yet comfortable using a mouse and keyboard \u2014 ask us about the easiest starting point.', kind: 'prerequisite' });
     } else if (required && /experience|proficien|knowledge of|familiar/i.test(required) && !/no (prior|advanced|previous)/i.test(required.split(';')[0])) prefer.push({ text: 'You do not yet have the stated prior knowledge: ' + required.split(';')[0].trim() + '.', kind: 'prerequisite' });
     var classroomOnly = modes(course).length === 1 && modes(course)[0] === 'classroom';
-    if (classroomOnly) prefer.push({ text: 'You cannot attend in person at Siddharth Nagar — this course is classroom only.', kind: 'mode' });
+    if (classroomOnly) prefer.push({ text: 'You cannot attend in person at one of our campuses (' + NS_CAMPUS_TEXT + ') — this course is classroom only.', kind: 'mode' });
     if (!course.placementSupport && !kids) prefer.push({ text: 'Placement assistance is essential for you — this course does not include it (several career programmes do).', kind: 'placement' });
     var notCovered = arr(curriculum.not_covered);
     if (notCovered.length) prefer.push({ text: 'You mainly want ' + lowerStart(notCovered[0]) + ' — that is outside this course\u2019s scope.', kind: 'scope' });

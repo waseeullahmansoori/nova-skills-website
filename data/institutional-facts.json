@@ -3,7 +3,8 @@
   "notes": [
     "Single approved source of public institutional facts consumed by generators, templates (data-fact markers), the runtime data bundle (NS_CANONICAL_META.institution) and scripts/validate-institutional-claims.js.",
     "Every claim carries publishable, sourceCategory and (where known) confirmedOn. A claim with publishable=false must never reach generated HTML; the build only exposes the public projection from lib/build/institutional-facts.js.",
-    "Private supporting evidence, registration documents, consent records and verification notes live outside this repository (NovaSkills-Audit-2027/PHASE_03B/_private). Do not add them here."
+    "Private supporting evidence, registration documents, consent records and verification notes live outside this repository (NovaSkills-Audit-2027/PHASE_03B/_private). Do not add them here.",
+    "2027-01-02 Phase 06.6 addendum: delivery.campuses lists the four official campuses (head office Ulwe, Navi Mumbai; offline classes in Siddharth Nagar, Vashi and Lucknow). Every template, schema block, form option and runtime label must derive from this list; campus-specific local SEO pages are Phase 07."
   ],
   "brand": {
     "name": "Nova Skills",
@@ -111,25 +112,116 @@
   "delivery": {
     "classroom": {
       "available": true,
-      "campusName": "Nova Skills Institute Campus",
+      "campusName": "Nova Skills Campus",
       "city": "Siddharth Nagar",
       "state": "Uttar Pradesh",
       "postalCode": "272153",
       "country": "IN",
-      "statement": "Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+      "statement": "Classroom training is available at our campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar.",
       "sourceCategory": "owner_confirmed",
-      "confirmedOn": "2026-12-29",
-      "publishable": true
+      "confirmedOn": "2027-01-02",
+      "publishable": true,
+      "campusCount": 4,
+      "headOfficeCampusId": "ulwe",
+      "citiesSummary": "Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar",
+      "citiesShort": "Navi Mumbai, Lucknow and Siddharth Nagar",
+      "note": "city/state/postalCode keep the original Siddharth Nagar campus (the one with the Google Business Profile and map link); campuses[] is the complete list; the head office is Ulwe, Navi Mumbai."
     },
     "online": {
       "available": true,
       "statement": "Live online training across India, subject to individual course availability.",
-      "cityStatement": "Attend live online classes from your city. Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.",
+      "cityStatement": "Attend live online classes from your city. Classroom training is available at our campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar.",
       "sourceCategory": "owner_confirmed",
       "confirmedOn": "2026-12-29",
       "publishable": true
     },
-    "otherPhysicalLocations": false
+    "otherPhysicalLocations": true,
+    "campuses": [
+      {
+        "id": "ulwe",
+        "headOffice": true,
+        "label": "Head Office & Offline Classes",
+        "name": "Nova Skills Campus — Ulwe, Navi Mumbai",
+        "shortName": "Ulwe, Navi Mumbai",
+        "cityLabel": "Navi Mumbai (Ulwe)",
+        "streetAddress": "Plot No. 224, Sector 17, Ulwe",
+        "addressLocality": "Navi Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "410206",
+        "addressCountry": "IN",
+        "displayAddress": "Nova Skills Campus, Plot No. 224, Sector 17, Ulwe, Maharashtra – 410206",
+        "mapUrl": null,
+        "registryLocationId": null,
+        "sourceCategory": "owner_confirmed",
+        "confirmedOn": "2027-01-02",
+        "publishable": true,
+        "verification": "Address supplied by the owner in the Phase 06.6 addendum brief (2027-01-02); not independently verified against a map listing or registration document."
+      },
+      {
+        "id": "siddharth-nagar",
+        "headOffice": false,
+        "label": "Offline Classes",
+        "name": "Nova Skills Campus — Siddharth Nagar",
+        "shortName": "Siddharth Nagar",
+        "cityLabel": "Siddharth Nagar",
+        "streetAddress": "Nova Skills Campus",
+        "addressLocality": "Siddharth Nagar",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "272153",
+        "addressCountry": "IN",
+        "displayAddress": "Nova Skills Campus, Siddharth Nagar, Uttar Pradesh – 272153",
+        "mapUrl": "https://maps.app.goo.gl/tgHGkJ2NXf1ckZwS8",
+        "geo": {
+          "latitude": "27.2713",
+          "longitude": "83.0722"
+        },
+        "registryLocationId": null,
+        "sourceCategory": "owner_confirmed",
+        "confirmedOn": "2027-01-02",
+        "publishable": true,
+        "verification": "Address supplied by the owner in the Phase 06.6 addendum brief (2027-01-02); not independently verified against a map listing or registration document."
+      },
+      {
+        "id": "vashi",
+        "headOffice": false,
+        "label": "Offline Classes",
+        "name": "Nova Skills Campus — Vashi, Navi Mumbai",
+        "shortName": "Vashi, Navi Mumbai",
+        "cityLabel": "Navi Mumbai (Vashi)",
+        "streetAddress": "Krushnakunj, Sector 28, Vashi",
+        "addressLocality": "Navi Mumbai",
+        "addressRegion": "Maharashtra",
+        "postalCode": "400703",
+        "addressCountry": "IN",
+        "displayAddress": "Nova Skills Campus, Krushnakunj, Sector 28, Vashi, Navi Mumbai, Maharashtra – 400703",
+        "mapUrl": null,
+        "registryLocationId": null,
+        "sourceCategory": "owner_confirmed",
+        "confirmedOn": "2027-01-02",
+        "publishable": true,
+        "verification": "Address supplied by the owner in the Phase 06.6 addendum brief (2027-01-02); not independently verified against a map listing or registration document."
+      },
+      {
+        "id": "lucknow",
+        "headOffice": false,
+        "label": "Offline Classes",
+        "name": "Nova Skills Campus — Lucknow",
+        "shortName": "Lucknow",
+        "cityLabel": "Lucknow",
+        "streetAddress": "Mall Road, Dubagga – IIM Bypass",
+        "addressLocality": "Lucknow",
+        "addressRegion": "Uttar Pradesh",
+        "postalCode": "226101",
+        "addressCountry": "IN",
+        "displayAddress": "Nova Skills Campus, Mall Road, Dubagga – IIM Bypass, Lucknow, Uttar Pradesh – 226101",
+        "mapUrl": null,
+        "registryLocationId": "loc-002",
+        "sourceCategory": "owner_confirmed",
+        "confirmedOn": "2027-01-02",
+        "publishable": true,
+        "verification": "Address supplied by the owner in the Phase 06.6 addendum brief (2027-01-02); not independently verified against a map listing or registration document."
+      }
+    ]
   },
   "contact": {
     "phone": "+91 9695904440",
@@ -151,7 +243,13 @@
     "googleMaps": "https://maps.app.goo.gl/tgHGkJ2NXf1ckZwS8",
     "googleBusinessProfile": "https://share.google/ltSK5FfbuJ7U0kegw",
     "sourceCategory": "existing_site_content",
-    "publishable": true
+    "publishable": true,
+    "emailOfficial": "hello@novaskills.in",
+    "emails": [
+      "hello@novaskills.in",
+      "novaskills.official@gmail.com"
+    ],
+    "emailNote": "hello@novaskills.in added 2027-01-02 on the owner's instruction (Phase 06.6 brief §06.4) as an additional public address; novaskills.official@gmail.com is retained. The domain's MX records point at Cloudflare Email Routing (observed 2027-01-02); the routing rule for hello@ and mailbox delivery were not verified by Nova Skills engineering and no test e-mail was sent."
   },
   "social": {
     "note": "Filled from the footer links that visitors can actually follow; JSON-LD sameAs must equal this list. Ownership of each profile is a pending business confirmation (item 22).",
@@ -221,7 +319,7 @@
       "{courseCount}+ Courses",
       "{academyCount} Academies",
       "Live Online Training",
-      "Classroom Training in Siddharth Nagar",
+      "Classroom Training at 4 Campuses",
       "MSME Registered Enterprise",
       "Project-Based Learning",
       "Career Guidance and Placement Assistance"

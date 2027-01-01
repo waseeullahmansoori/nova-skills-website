@@ -9,7 +9,7 @@
  * - Genuine editorial differentiation across all 10 P1 cities.
  * - Single source of truth: resolves all pricing, duration, and curricula from data.js.
  * - Full 13-section architecture satisfying E-E-A-T, AEO, GEO, and CRO standards.
- * - Strict Physical vs. Online disclosure: Siddharth Nagar is sole physical campus.
+ * - Strict Physical vs. Online disclosure: classroom campuses come from data/institutional-facts.json (delivery.campuses).
  */
 
 'use strict';
@@ -755,7 +755,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
           <div class="city-hero-trust-badge">
             <span>💻 Live Interactive Online Classes for ${escapeHtml(loc.city)} Learners</span>
             <span>•</span>
-            <span>📍 Physical Campus: Siddharth Nagar (UP)</span>
+            <span>📍 Campuses: Navi Mumbai · Lucknow · Siddharth Nagar</span>
           </div>
         </div>
       </div>
@@ -911,7 +911,7 @@ ${JSON.stringify(schemaJsonLd, null, 2)}
         </div>
 
         <div class="city-trust-box" role="note">
-          <strong>Physical Campus Notice:</strong> Nova Skills operates its official physical classroom campus and headquarters in Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
+          <strong>Physical Campus Notice:</strong> Nova Skills operates classroom campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar, Uttar Pradesh. The ${escapeHtml(loc.city)} location represents an authorized live online learning service area. There are no physical branch offices, walk-in centers, or local staff in ${escapeHtml(loc.city)}.
         </div>
       </div>
     </section>
