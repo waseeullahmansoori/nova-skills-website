@@ -352,7 +352,7 @@
   </script>
   <!-- HOME:LD-ACADEMIES:END -->
   <!-- Top Announcement Bar Instant Dismissal Guard (Zero CLS on warm visits) -->
-  <script id="ns-hash-reanchor">(function(){if(!location.hash)return;var t;try{t=document.querySelector(location.hash)}catch(e){return}if(!t)return;var moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){moved=true},{once:true,passive:true})});function re(){if(moved)return;var h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();h.style.scrollBehavior=''}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(re,80);setTimeout(re,1700)})})})();</script>
+  <script id="ns-hash-reanchor">(function(){if(!location.hash)return;var moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){moved=true},{once:true,passive:true})});function re(){if(moved)return;var t;try{t=document.querySelector(location.hash)}catch(e){return}if(!t)return;var h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();h.style.scrollBehavior=''}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(re,80);setTimeout(re,1700)})})})();</script>
   <script>document.documentElement.classList.remove('no-js');try{if(localStorage.getItem('ns_announcement_closed')==='true'){document.documentElement.classList.add('ns-announcement-hidden');}}catch(e){}</script>
 </head>
 <body>
