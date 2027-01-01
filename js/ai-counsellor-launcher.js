@@ -9,11 +9,11 @@
   var ASSETS = {
     css: '/css/ai-counsellor.css?v=75947ff18e',
     scripts: [
-      ['NS_ADVISOR_INDEX', '/js/advisor-index.js?v=859075a2a1'],
+      ['NS_ADVISOR_INDEX', '/js/advisor-index.js?v=909d30c610'],
       ['NovaAdvisorEngine', '/js/career-advisor-engine.js?v=ffa3a8254c'],
-      ['NS_COUNSELLOR_KB', '/js/counsellor-knowledge.js?v=a23d06325a'],
+      ['NS_COUNSELLOR_KB', '/js/counsellor-knowledge.js?v=44151722ce'],
       ['NovaCounsellorNLU', '/js/counsellor-nlu.min.js?v=75d56cd8fb'],
-      ['NovaCounsellorDialogue', '/js/counsellor-dialogue.min.js?v=1e7eba474c'],
+      ['NovaCounsellorDialogue', '/js/counsellor-dialogue.min.js?v=1a7ae065f6'],
       ['NovaCounsellorUI', '/js/ai-counsellor.min.js?v=9b8a4e99c3']
     ]
   };
@@ -79,7 +79,7 @@
     document.head.appendChild(style);
     var b = document.createElement('button'); b.type = 'button'; b.id = 'nova-ai-float-btn'; b.className = 'nova-ai-float-btn ns-counsellor-launcher'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'nova-ai-widget-container'); b.setAttribute('aria-label', 'Open the Nova Skills Career Advisor');
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg><span></span>';
-    b.querySelector('span').textContent = pageType(location.pathname) === 'course' ? 'Course help' : 'Career Advisor';
+    var launcherLabel = pageType(location.pathname) === 'course' ? 'Course help' : 'Career Advisor'; b.querySelector('span').textContent = launcherLabel; b.setAttribute('aria-label', launcherLabel + ': open the Nova Skills Career Advisor');
     b.addEventListener('click', function () { if (window.NovaCounsellorUI && window.NovaCounsellorUI.isOpen()) { window.NovaCounsellorUI.close(); b.setAttribute('aria-expanded', 'false'); return; } openWith('launcher'); });
     document.body.appendChild(b);
     /* Phase 06 (NS-017, brief §13): on the homepage the launcher stays parked while the hero is in view so it never covers

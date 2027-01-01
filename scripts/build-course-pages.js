@@ -64,14 +64,14 @@ function buildStaticProjectShowcaseHtml(courseId) {
 
   const renderCard = (proj, isFeatured) => `
       <div class="project-evidence-card${isFeatured ? ' project-card-featured' : ''}" id="card-${proj.id}">
-        <div class="project-img-wrap${proj.faceSafe ? ' face-safe' : ''}" onclick="openProjectLightbox('${proj.id}')" tabindex="0" role="button" aria-label="Inspect ${escapeHTML(proj.title)} Preview" onkeydown="if(event.key==='Enter'||event.key===' ')openProjectLightbox('${proj.id}')">
+        <div class="project-img-wrap${proj.faceSafe ? ' face-safe' : ''}" onclick="openProjectLightbox('${proj.id}')">
           <picture>
             <source media="(min-width: 1024px)" srcset="${proj.image.desktop}" type="image/webp" width="${proj.image.width}" height="${proj.image.height}" />
             <source media="(min-width: 641px)" srcset="${proj.image.card}" type="image/webp" width="${proj.image.width}" height="${proj.image.height}" />
             <img src="${proj.image.mobile}" alt="${escapeHTML(proj.image.alt)}" width="${proj.image.mobileWidth || proj.image.width}" height="${proj.image.mobileHeight || proj.image.height}" loading="lazy" decoding="async" />
           </picture>
           <span class="project-badge"><span class="project-badge-dot" aria-hidden="true"></span> ${escapeHTML(proj.badge)}</span>
-          <button type="button" class="project-inspect-btn" onclick="event.stopPropagation(); openProjectLightbox('${proj.id}')" aria-label="Inspect full preview for ${escapeHTML(proj.title)}">
+          <button type="button" class="project-inspect-btn" onclick="event.stopPropagation(); openProjectLightbox('${proj.id}')" aria-label="Inspect Preview: ${escapeHTML(proj.title)}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             Inspect Preview
           </button>
@@ -278,6 +278,9 @@ function getCourseMetaDescription(course, detailData = null) {
   return desc;
 }
 
+const CAMPUSES_PUBLIC = (FACTS.delivery && Array.isArray(FACTS.delivery.campuses)) ? FACTS.delivery.campuses : [];
+if (!CAMPUSES_PUBLIC.length) throw new Error('build-course-pages: no publishable campus in institutional facts');
+function buildCampusPostalAddress(c) { return { "@type": "PostalAddress", "streetAddress": c.streetAddress, "addressLocality": c.addressLocality, "addressRegion": c.addressRegion, "postalCode": c.postalCode, "addressCountry": c.addressCountry || "IN" }; }
 function buildCourseSchema(course, canonicalUrl, detailData) {
   const orgSchema = {
     "@type": "EducationalOrganization",
@@ -286,14 +289,13 @@ function buildCourseSchema(course, canonicalUrl, detailData) {
     "url": "https://novaskills.in/",
     "logo": "https://novaskills.in/public/images/seo/og-banner.png?v=2026",
     "sameAs": FACTS.social.profiles.slice(),
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Nova Skills Institute Campus",
-      "addressLocality": "Siddharth Nagar",
-      "addressRegion": "Uttar Pradesh",
-      "postalCode": "272153",
-      "addressCountry": "IN"
-    }
+    "address": buildCampusPostalAddress(CAMPUSES_PUBLIC.find(c => c.headOffice) || CAMPUSES_PUBLIC[0]),
+    "location": CAMPUSES_PUBLIC.map(c => {
+      const place = { "@type": "Place", "name": `Nova Skills Campus — ${c.shortName}`, "address": buildCampusPostalAddress(c) };
+      if (c.geo && c.geo.latitude) place.geo = { "@type": "GeoCoordinates", "latitude": c.geo.latitude, "longitude": c.geo.longitude };
+      if (c.mapUrl) place.hasMap = c.mapUrl;
+      return place;
+    })
   };
 
   const breadcrumbSchema = {
@@ -991,7 +993,7 @@ function generateStaticCourseHtml(courseId, templateHtml) {
     relatedCourses = [...relatedCourses, ...fallback].slice(0, 3);
   }
   let relatedHtml = relatedCourses.map(c => NovaCourseCard.render(c, {
-    headingTag: 'h4', loading: 'lazy', sourceCta: 'related_course_card',
+    headingTag: 'h3', loading: 'lazy', sourceCta: 'related_course_card',
     deps: { courseData: NovaCourseData, icons: { renderCourseIcon, renderAcademyTagHtml } }
   })).join('').trim();
 

@@ -327,7 +327,7 @@
 .module-lessons-count {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--teal-text); /* Phase 06.6 contrast */
   white-space: nowrap;
 }
 .module-chevron {
@@ -380,8 +380,8 @@
   margin-bottom: 6px;
 }
 .lesson-num-badge {
-  background: rgba(5, 153, 168, 0.15);
-  color: var(--teal);
+  background: rgba(5, 153, 168, 0.1);
+  color: #03606a; /* Phase 06.6 contrast: 11.5 px bold on the teal tint needs the darker teal (≈5.9:1) */
   font-size: 0.72rem;
   font-weight: 800;
   padding: 2px 7px;
@@ -449,7 +449,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.tier-core { background: rgba(5, 153, 168, 0.15); color: var(--teal); }
+.tier-core { background: rgba(5, 153, 168, 0.1); color: var(--teal-text, #047884); } /* Phase 06.6 contrast */
 .tier-supporting { background: rgba(1, 23, 49, 0.1); color: var(--navy); }
 .tier-emerging { background: rgba(117, 215, 102, 0.2); color: #0d731e; }
 
@@ -659,7 +659,7 @@
   padding-top: 12px;
   border-top: 1px dashed rgba(1, 23, 49, 0.1);
   font-size: 0.84rem;
-  color: var(--teal);
+  color: var(--teal-text, #047884); /* Phase 06.6 contrast */
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -1964,7 +1964,7 @@
 .project-category {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #0599a8;
+  color: #047884; /* Phase 06.6 contrast */
   letter-spacing: 0.07em;
   text-transform: uppercase;
   margin-bottom: 6px;
@@ -2029,7 +2029,7 @@
 .project-module-link {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0599a8;
+  color: #047884; /* Phase 06.6 contrast */
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -2380,7 +2380,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  background: #10b981;
+  background: #047857; /* Phase 06.6 contrast: white text AA */
   color: #ffffff;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -2569,7 +2569,7 @@
 .financing-badge {
   display: inline-block;
   background: rgba(59, 130, 246, 0.12);
-  color: #2563eb;
+  color: #1d4ed8; /* Phase 06.6 contrast */
   border: 1px solid rgba(59, 130, 246, 0.25);
   font-size: 0.75rem;
   font-weight: 700;
@@ -2663,7 +2663,7 @@
 .refund-badge {
   display: inline-block;
   background: rgba(5, 153, 168, 0.1);
-  color: #0599a8;
+  color: #047884; /* Phase 06.6 contrast */
   border: 1px solid rgba(5, 153, 168, 0.25);
   font-size: 0.725rem;
   font-weight: 700;

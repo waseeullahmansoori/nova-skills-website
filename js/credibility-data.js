@@ -256,7 +256,7 @@
           <div class="testimonial-quote">“</div>
           <p class="testimonial-text">"${escapeHTML(t.testimonial.quote)}"</p>
           <div class="testimonial-footer">
-            <div class="testimonial-avatar" style="background:${student.avatarGradient || 'var(--teal)'};">${student.initials || 'NS'}</div>
+            <div class="testimonial-avatar" style="background:${student.avatarGradient || 'var(--teal-text, #047884)'};"><span class="testimonial-initials">${student.initials || 'NS'}</span></div>
             <div>
               <div class="testimonial-name">${escapeHTML(student.displayName)}</div>
               <div class="testimonial-role">${escapeHTML(student.currentRole || 'Nova Skills Alumnus')}</div>
