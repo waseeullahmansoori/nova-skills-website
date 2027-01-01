@@ -96,11 +96,9 @@ assert(indexHtml.includes('try{if(localStorage.getItem(\'ns_announcement_closed\
 assert(indexHtml.includes('class="announcement-slide active" data-index="0" aria-hidden="false"'),
   'index.html Frame 0: Slide 1 has active class and aria-hidden="false"');
 
-assert(indexHtml.includes('class="announcement-slide" data-index="1" style="display:none;" aria-hidden="true"'),
-  'index.html Frame 0: Slide 2 has inline display:none and aria-hidden="true"');
-
-assert(indexHtml.includes('class="announcement-slide" data-index="5" style="display:none;" aria-hidden="true"'),
-  'index.html Frame 0: Slide 6 has inline display:none and aria-hidden="true"');
+// Phase 06: the bar carries exactly one static message — no second slide, no dots, no arrows, no rotation timer.
+assert((indexHtml.match(/class="announcement-slide/g) || []).length === 1, 'index.html Frame 0: exactly one announcement slide');
+assert(!indexHtml.includes('id="announcement-dots"') && !indexHtml.includes('id="announcement-prev"'), 'index.html Frame 0: no rotation controls in the SSR header');
 
 // -------------------------------------------------------------
 // 4. components.js Template & Logic Verification
@@ -108,8 +106,10 @@ assert(indexHtml.includes('class="announcement-slide" data-index="5" style="disp
 console.log('\n--- 4. components.js Template & Interaction Logic ---');
 const compJs = fs.readFileSync(path.join(BASE_DIR, 'components.js'), 'utf8');
 
-assert(compJs.includes('style="display:none;" aria-hidden="true"'),
-  'components.js buildAnnouncementBarHTML() explicitly hides inactive slides inline');
+assert(/const singleSlide = totalSlides < 2;/.test(compJs) && /if \(prefersReducedMotion \|\| singleSlide\) return;/.test(compJs),
+  'initAnnouncementBar() never starts the rotation timer for a single slide');
+assert(!/data-index="1"/.test(compJs.slice(compJs.indexOf('function buildAnnouncementBarHTML'), compJs.indexOf('function buildNavLinksHTML'))),
+  'components.js buildAnnouncementBarHTML() emits one slide only');
 
 assert(compJs.includes('nextSlideEl.style.display = \'flex\';'),
   'initAnnouncementBar() sets target slide to display:flex before transition');

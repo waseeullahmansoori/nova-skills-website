@@ -56,34 +56,37 @@ console.log('=== RUNNING SITEWIDE FREE DEMO CTA VERIFICATION SUITE ===\n');
 console.log('--- TEST GROUP 1: Homepage (index.html) ---');
 const homeHtml = fs.readFileSync('index.html', 'utf8');
 
-// 1.1 Announcement bar
+// Phase 06 (homepage redesign, 2027-01-01): the homepage's primary action is now the Course Finder ("Find My Course"), the
+// announcement bar carries one static message and the FAQ was rebuilt from verified facts. Homepage assertions below were
+// rewritten to that contract (PHASE_06/06_INFORMATION_ARCHITECTURE.md); assertions for every other page are unchanged.
+// 1.1 Announcement bar: single static message, action = Course Finder (no demo CTA in the bar)
 assert(
-  homeHtml.includes("openDemoModal({sourceCta:'announcement_bar'})"),
-  'Homepage Announcement bar Demo CTA has correct onclick and sourceCta'
+  /announcement-cta">Find My Course/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'announcement_bar'})"),
+  'Homepage Announcement bar action is the Course Finder'
 );
 
-// 1.2 Hero primary CTA
+// 1.2 Hero primary CTA: Course Finder, not the demo modal
 assert(
-  homeHtml.includes("id=\"hero-cta-primary\"") && homeHtml.includes("openDemoModal({sourceCta:'hero_primary'})"),
-  'Homepage Hero primary Demo CTA has correct onclick and sourceCta'
+  /id="hero-cta-primary"/.test(homeHtml) && /href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary"/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'hero_primary'})"),
+  'Homepage Hero primary CTA is "Find My Course" → /assessment.html'
 );
 
-// 1.3 Hero USP
+// 1.3 Hero: no USP demo item, demo chips live on the shared cards with the homepage sourceCta
 assert(
-  homeHtml.includes("openDemoModal({sourceCta:'hero_usp_demo'})"),
-  'Homepage Hero USP item 01 has correct onclick and sourceCta'
+  !homeHtml.includes("openDemoModal({sourceCta:'hero_usp_demo'})") && /course-demo-chip[\s\S]{0,400}?sourceCta:\s*'home_featured_card'/.test(homeHtml),
+  'Homepage demo CTAs are the shared card chips with sourceCta home_featured_card'
 );
 
-// 1.4 Learning Journey Step 02
+// 1.4 Admission steps mention the demo on eligible courses (no standalone demo button in the steps)
 assert(
-  homeHtml.includes("learning_journey_step02") && homeHtml.includes("Book Free Demo →"),
-  'Homepage Learning Journey Step 02 has actionable Book Free Demo link'
+  /<ol class="admission-steps">[\s\S]*?free demo on eligible courses[\s\S]*?<\/ol>/.test(homeHtml),
+  'Homepage admission steps describe the demo as available on eligible courses'
 );
 
-// 1.5 FAQ links
+// 1.5 FAQ demo answer is factual and distinguishes demo from admission
 assert(
-  homeHtml.includes("faq_booking_link") && homeHtml.includes("faq_general_demo"),
-  'Homepage FAQ questions link to openDemoModal'
+  homeHtml.includes('Is there a free demo class?') && homeHtml.includes('A demo request does not reserve a seat or confirm admission.'),
+  'Homepage FAQ answers the demo question from facts'
 );
 
 // 1.6 Footer link
@@ -92,11 +95,13 @@ assert(
   'Homepage Footer has actionable Book a Free Demo link'
 );
 
-// 1.7 Featured course cards (all 6 must have demo chip)
+// 1.7 Featured course cards: a demo chip on every demo-eligible featured course and on no other
+const homeCardIds = [...homeHtml.matchAll(/<article[^>]*class="course-card[^"]*home-course-card[^"]*"[^>]*data-course-id="([^"]+)"/g)].map(m => m[1]);
+const eligibleFeatured = homeCardIds.filter(id => { const c = NS_COURSES.find(x => x.id === id); return c && isCourseDemoEligible(c); });
 const homeCardMatches = homeHtml.match(/course-demo-chip/g) || [];
 assert(
-  homeCardMatches.length >= 6,
-  `Homepage has at least 6 demo chips on featured cards (found: ${homeCardMatches.length})`
+  homeCardIds.length === 6 && homeCardMatches.length === eligibleFeatured.length,
+  `Homepage shows 6 featured cards and a demo chip on each demo-eligible one (eligible: ${eligibleFeatured.length}, chips: ${homeCardMatches.length})`
 );
 
 // TEST GROUP 2: ALL 12 ACADEMY PAGES
@@ -196,7 +201,7 @@ assert(
 // TEST GROUP 5: STRICT FORM SEPARATION
 console.log('\n--- TEST GROUP 5: Strict Form Separation ---');
 assert(
-  homeHtml.includes("openConsultationPopup()") && !homeHtml.includes("openConsultationPopup('free_demo')"),
+  (homeHtml.includes("openConsultationPopup()") || /openCounsellingModal\(\{sourceCta:'[a-z_]+'\}\)/.test(homeHtml)) && !homeHtml.includes("openConsultationPopup('free_demo')") && !/openCounsellingModal\([^)]*free_demo/.test(homeHtml),
   'Consultation form strictly separated from Free Demo'
 );
 assert(

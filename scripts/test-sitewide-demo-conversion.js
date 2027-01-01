@@ -21,37 +21,38 @@ function assert(condition, message) {
 
 console.log('=== PHASE 18: AUTOMATED COMPONENT & SYSTEM TEST SUITE ===\n');
 
-// 1. Homepage demo CTA opens shared booking form
-console.log('Test 1: Homepage demo CTA opens shared booking form');
+// Phase 06 (homepage redesign, 2027-01-01): the homepage's primary action is now the Course Finder ("Find My Course"), the
+// announcement bar carries one static message and the FAQ was rebuilt from verified facts. Homepage assertions below were
+// rewritten to that contract (PHASE_06/06_INFORMATION_ARCHITECTURE.md); assertions for every other page are unchanged.
+// 1. Homepage primary CTA is the Course Finder; demo booking stays reachable through the shared course cards
+console.log('Test 1: Homepage primary CTA is the Course Finder; demo CTAs live on eligible course cards');
 const indexHtml = fs.readFileSync('index.html', 'utf8');
 const heroCtaMatch = indexHtml.match(/<a[^>]+id="hero-cta-primary"[^>]*>([\s\S]*?)<\/a>/i);
 assert(heroCtaMatch !== null, 'Hero primary CTA exists in index.html');
 if (heroCtaMatch) {
-  assert(heroCtaMatch[1].includes('Book Your 2-Day Free Demo'), 'Hero primary CTA text is "Book Your 2-Day Free Demo"');
-  assert(heroCtaMatch[0].includes('openDemoModal'), 'Hero primary CTA calls openDemoModal()');
+  assert(/Find My Course/.test(heroCtaMatch[1]), 'Hero primary CTA text is "Find My Course"');
+  assert(/href="\/assessment\.html"/.test(heroCtaMatch[0]) && !heroCtaMatch[0].includes('openDemoModal'), 'Hero primary CTA links to the Course Finder (no demo modal in the hero)');
 }
+assert(/course-demo-chip[\s\S]{0,400}?openDemoModal\(\{[^}]*sourceCta:\s*'home_featured_card'/.test(indexHtml), 'Homepage course cards open the shared demo booking form with sourceCta home_featured_card');
 
 // 2. Existing counselling access remains functional
 console.log('\nTest 2: Existing counselling access remains functional');
 const counsellingSection = indexHtml.includes('id="counselling"');
 const counsellingForm = indexHtml.includes('id="counselling-form"');
-const consultPopupCall = indexHtml.includes('openConsultationPopup');
+const consultPopupCall = indexHtml.includes('openConsultationPopup') || /openCounsellingModal\(\{sourceCta:'hero_guidance'\}\)/.test(indexHtml); // Phase 06: hero guidance link opens the same modal by its canonical name
 assert(counsellingSection, 'Counselling section exists on homepage');
 assert(counsellingForm, 'Counselling form exists on homepage');
-assert(consultPopupCall, 'openConsultationPopup callers exist on homepage');
+assert(consultPopupCall, 'Counselling modal callers exist on homepage (openConsultationPopup / openCounsellingModal)');
 
-// 3. Homepage hero statistics strip unchanged
-console.log('\nTest 3: Homepage hero statistics / USP strip unchanged');
-const heroStatsMatch = indexHtml.match(/<div class="hero-stats hero-usp-strip"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<!-- Hero Visual -->/i);
-assert(heroStatsMatch !== null, 'Hero USP strip exists');
-if (heroStatsMatch) {
-  const content = heroStatsMatch[0];
-  assert(content.includes('02 DAYS'), 'Hero USP col 1 contains 02 DAYS');
-  assert(content.includes('FREE DEMO CLASSES'), 'Hero USP col 1 contains FREE DEMO CLASSES');
-  assert(content.includes('Career-Focused'), 'Hero USP col 2 contains Career-Focused');
-  assert(content.includes('Practical Training'), 'Hero USP col 2 contains Practical Training');
-  assert(content.includes('1:1'), 'Hero USP col 3 contains 1:1');
-  assert(content.includes('LIVE ONLINE CLASSES'), 'Hero USP col 3 contains LIVE ONLINE CLASSES');
+// 3. Homepage hero fact line (replaces the retired USP strip) reads from the facts file and course data
+console.log('\nTest 3: Homepage hero fact line is fact-driven');
+const heroFacts = indexHtml.match(/<ul class="hero-facts" id="stats"[\s\S]*?<\/ul>/);
+assert(heroFacts !== null, 'Hero fact list exists');
+if (heroFacts) {
+  const content = heroFacts[0];
+  assert(content.includes('class="canonical-courses-exact"') && content.includes('class="canonical-academies-count"') && content.includes('class="canonical-starting-price"'), 'Hero fact line uses canonical catalogue spans');
+  assert(content.includes('data-fact="students.trained.label"'), 'Hero fact line takes the student count from the facts file');
+  assert(!/02 DAYS|FREE DEMO CLASSES|1:1/.test(content), 'Hero fact line carries no demo-first USP copy');
 }
 
 // 4. Course-detail demo CTA uses correct primary course ID
@@ -138,18 +139,20 @@ demoGaMatches.forEach(call => {
   assert(!hasUserPii, `No PII dispatched in event: ${call.slice(0, 45).replace(/\s+/g, ' ')}...`);
 });
 
-// 14. Announcement bar works
-console.log('\nTest 14: Announcement bar contains 6 slides with demo');
-assert(indexHtml.includes('data-index="5"'), 'index.html has slide data-index="5"');
-assert(indexHtml.includes('2 Days Free Demo Classes'), 'Announcement slide contains 2 Days Free Demo Classes');
-assert(compCode.includes('data-index="5"'), 'components.js header contains slide data-index="5"');
+// 14. Announcement bar: one static message whose action is the Course Finder
+console.log('\nTest 14: Announcement bar carries one static message');
+assert((indexHtml.match(/class="announcement-slide/g) || []).length === 1, 'index.html has exactly one announcement slide');
+assert(/announcement-cta">Find My Course/.test(indexHtml), 'Announcement action is "Find My Course"');
+assert(!/data-index="1"/.test(compCode.slice(compCode.indexOf('function buildAnnouncementBarHTML'), compCode.indexOf('function buildNavLinksHTML'))), 'components.js header emits a single slide');
 
 // 15. FAQs are accurate
 console.log('\nTest 15: FAQs are accurate');
-assert(indexHtml.includes('Does Nova Skills offer free demo classes?'), 'FAQ 1 present in index.html');
-assert(indexHtml.includes('How do I book a free demo?'), 'FAQ 2 present in index.html');
-assert(indexHtml.includes('Are 1:1 online classes available?'), 'FAQ 3 present in index.html');
-assert(indexHtml.includes('Is the demo booking the same as admission?'), 'FAQ 4 present in index.html');
+assert(indexHtml.includes('Is there a free demo class?'), 'FAQ: free demo question present in index.html');
+{ const CD = require('../js/course-data.js'); const pub = CD.getPublishedCourses(); const expectedDemo = pub.filter(c => CD.isCourseDemoEligible(c)).length; const expectedPlacement = pub.filter(c => c.placementSupport).length;
+  assert(new RegExp(`canonical-demo-count">${expectedDemo}</span> of <span class="canonical-courses-exact">${pub.length}<`).test(indexHtml), `FAQ: demo answer states the eligible-course count from course data (${expectedDemo} of ${pub.length})`);
+  assert(new RegExp(`canonical-placement-count">${expectedPlacement}</span>`).test(indexHtml), `Placement count on the homepage matches course data (${expectedPlacement})`); }
+assert(indexHtml.includes('A demo request does not reserve a seat or confirm admission.'), 'FAQ: demo is distinguished from admission');
+assert(indexHtml.includes('Are classes online or in a classroom, and where?'), 'FAQ: delivery-mode question present in index.html');
 
 // 16. Footer & contact links work
 console.log('\nTest 16: Footer & contact links work');

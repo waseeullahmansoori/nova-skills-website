@@ -230,22 +230,17 @@ NS_COURSES.forEach(course => {
 
 // 4. IMAGE OPTIMISATION & CORE WEB VITALS VALIDATION
 console.log('\n--- 4. Image Optimisation & Core Web Vitals Validation ---');
-const heroAvif = path.join(__dirname, '..', 'public', 'images', 'hero', 'hero-student.avif');
-const heroWebp = path.join(__dirname, '..', 'public', 'images', 'hero', 'hero-student.webp');
-const hero400Avif = path.join(__dirname, '..', 'public', 'images', 'hero', 'hero-student-400.avif');
-const hero800Avif = path.join(__dirname, '..', 'public', 'images', 'hero', 'hero-student-800.avif');
-const hero1200Avif = path.join(__dirname, '..', 'public', 'images', 'hero', 'hero-student-1200.avif');
-
-assert(fs.existsSync(heroAvif), 'Hero AVIF primary image exists');
-assert(fs.existsSync(heroWebp), 'Hero WebP fallback image exists');
-assert(fs.existsSync(hero400Avif) && fs.existsSync(hero800Avif) && fs.existsSync(hero1200Avif), 'Hero responsive AVIF srcset variants exist (400w, 800w, 1200w)');
-
-assert(indexHtml.includes('href="/public/images/hero/hero-student-800.avif"') || indexHtml.includes('href="public/images/hero/hero-student-800.avif"'), 'index.html preloads LCP Hero Image');
-assert(indexHtml.includes('<picture class="hero-character-picture">'), 'index.html uses <picture> element for hero image');
-assert(indexHtml.includes('type="image/avif"'), 'index.html specifies AVIF source');
-assert(indexHtml.includes('type="image/webp"'), 'index.html specifies WebP source');
-// Intent is CLS prevention: the hero <img> must declare explicit intrinsic dimensions (values are a design decision — 30124f4 moved to 440×520)
-assert(/<img[^>]*class="hero-character-img"[^>]*\bwidth="\d+"\s+height="\d+"/.test(indexHtml) || /<img[^>]*\bwidth="\d+"\s+height="\d+"[^>]*class="hero-character-img"/.test(indexHtml), 'hero image specifies explicit width and height attributes (CLS prevention)');
+// Phase 06: the homepage hero is text-first (LCP = H1). The stock-style portrait, its AVIF/WebP variants and the image preload were
+// removed (brief §07C: generated or stock people are never presented as students). The contract is therefore the absence of that
+// image path and the presence of the hero's primary action, not an image element.
+assert(!/hero-student/.test(indexHtml), 'index.html no longer references the retired hero-student image set');
+assert(!/<link rel="preload" as="image"/.test(indexHtml), 'index.html does not preload a hero image (text LCP)');
+assert(/<section class="hero home-hero" id="hero"/.test(indexHtml), 'index.html hero section is the Phase 06 home-hero');
+assert(/<a href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary">/.test(indexHtml), 'hero primary CTA links to the Course Finder');
+assert(/<h1 class="hero-title" id="hero-title">[^<]+<\/h1>/.test(indexHtml), 'hero H1 is plain text (no nested spans; text LCP candidate)');
+// Every remaining homepage image still declares intrinsic dimensions (CLS prevention)
+const homeImgs = indexHtml.match(/<img\b[^>]*>/g) || [];
+assert(homeImgs.length > 0 && homeImgs.every(t => /\bwidth="\d+"/.test(t) && /\bheight="\d+"/.test(t)), `all ${homeImgs.length} homepage <img> elements declare width and height`);
 
 // 5. LAZY LOADING & PERFORMANCE VALIDATION
 console.log('\n--- 5. Lazy Loading & Core Web Vitals Optimization Validation ---');
@@ -256,7 +251,7 @@ assert(mainJsContent.includes('function initVideoFacades()'), 'main.js implement
 assert(mainJsContent.includes('function initDeferredBackgrounds()'), 'main.js implements IntersectionObserver for deferred CSS background images');
 assert(contactHtmlContent.includes('loading="lazy"'), 'contact/index.html applies loading="lazy" to Google Maps iframe');
 assert(contactHtmlContent.includes('referrerpolicy="no-referrer-when-downgrade"'), 'contact/index.html applies referrerpolicy to iframe');
-assert(indexHtml.includes('fetchpriority="high"'), 'index.html applies fetchpriority="high" to primary LCP Hero image');
+assert(!indexHtml.includes('fetchpriority="high"'), 'index.html has no fetchpriority="high" image (the LCP element is the hero heading)');
 
 // 6. FONT OPTIMISATION & SELF-HOSTING VALIDATION
 console.log('\n--- 6. Font Optimisation & Self-Hosting Validation ---');

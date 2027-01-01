@@ -22,51 +22,35 @@ function assert(condition, message) {
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 
+// Phase 06 (homepage redesign, 2027-01-01): the demo-first hero, USP strip, stats counters and six-slide announcement bar were
+// replaced by a goal-first hero whose primary action is the Course Finder. The assertions below were rewritten to the Phase 06
+// contract (PHASE_06/06_INFORMATION_ARCHITECTURE.md, 07_HERO_COPY_AND_CTA.md); nothing was loosened on pages other than index.html.
 // 1. Check HTML Content Rules
-console.log('--- 1. Testing Approved Final Content in Hero Strip ---');
+console.log('--- 1. Testing Approved Final Content in the Phase 06 Hero ---');
 
 // Check Column 1
-assert(
-  html.includes('02 DAYS') &&
-  html.includes('FREE DEMO CLASSES') &&
-  html.includes('Experience Before You Enroll'),
-  'Column 1 contains exact approved text: 02 DAYS | FREE DEMO CLASSES | Experience Before You Enroll'
-);
-
-// Check Column 2
-assert(
-  html.includes('Career-Focused') &&
-  html.includes('Practical Training'),
-  'Column 2 contains exact approved text: Career-Focused | Practical Training'
-);
-
-// Check Column 3
-assert(
-  html.includes('1:1') &&
-  html.includes('LIVE ONLINE CLASSES') &&
-  html.includes('Personalized Learning'),
-  'Column 3 contains exact approved text: 1:1 | LIVE ONLINE CLASSES | Personalized Learning'
-);
-
-// Check that old counters are removed from this specific hero strip
-const heroStatsMatch = html.match(/<div class="hero-stats[^>]*>[\s\S]*?<\/div>\s*<\/div>\s*<!-- Hero Visual -->/i);
-assert(heroStatsMatch, 'Hero stats container found in index.html');
-
-if (heroStatsMatch) {
-  const stripChunk = heroStatsMatch[0];
-  assert(!stripChunk.includes('5,000+'), 'Old 5,000+ Students counter removed from hero strip');
-  assert(!stripChunk.includes('canonical-academies-count') && !stripChunk.includes('>12<'), 'Old 12 Academies counter removed from hero strip');
-  assert(!stripChunk.includes('fas fa-') && !stripChunk.includes('fa-solid'), 'Hero strip contains zero raw Font Awesome tokens');
-}
+const heroMatch = html.match(/<section class="hero home-hero" id="hero"[\s\S]*?<\/section>/);
+assert(heroMatch, 'Phase 06 hero section found in index.html');
+const hero = heroMatch ? heroMatch[0] : '';
+assert(hero.includes('<h1 class="hero-title" id="hero-title">Learn the skills that match your career goal.</h1>'), 'Hero H1 carries the approved Phase 06 headline');
+assert(/<a href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary">\s*Find My Course/.test(hero), 'Hero primary CTA is "Find My Course" → Course Finder');
+assert(/<a href="\/courses\.html" class="btn btn-outline btn-lg" id="hero-cta-secondary">Explore Courses<\/a>/.test(hero), 'Hero secondary CTA is "Explore Courses" → catalogue');
+assert(/id="hero-cta-guidance"[^>]*openCounsellingModal\(\{sourceCta:'hero_guidance'\}\)/.test(hero) && /href="\/contact\/" id="hero-cta-guidance"/.test(hero), 'Hero human-guidance link opens the counselling modal and falls back to /contact/');
+assert((hero.match(/class="btn /g) || []).length === 2, 'Hero has exactly two buttons (one primary, one secondary)');
+assert(!/openDemoModal|Book Your 2-Day|FREE DEMO CLASSES|1:1|Personalized Learning/.test(hero), 'Hero carries no demo-first copy or USP strip');
+assert(!/<img|<picture/.test(hero), 'Hero has no image (text LCP; no stock or generated portrait)');
+assert(!/fas fa-|fa-solid/.test(hero), 'Hero contains zero raw Font Awesome tokens');
+assert((hero.match(/class="hero-goal-row"/g) || []).length === 4, 'Hero goal panel lists four goal rows');
+assert(/class="hero-goal-row" href="\/courses\.html\?goal=[a-z_,]+#all-courses"/.test(hero), 'Hero goal rows link to catalogue goal facets');
+assert(!/5,000\+|4,?517|98\+|4\.3|96%/.test(hero), 'Hero carries none of the superseded counters');
 
 // 2. Check Other Legitimate Website Sections Retain Counts
 console.log('\n--- 2. Testing Non-Regression of Other Legit Sections ---');
 // Expectations derive from the approved institutional record (data/institutional-facts.json), never from a literal.
 const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
 const trained = FACTS.students.trained;
-assert(new RegExp(`<span class="canonical-students-trained"[^>]*>${trained.display.replace('+', '\\+')}</span>\\s*Students Trained`).test(html), `Announcement bar carries the approved ${trained.display} Students Trained count`);
-const studentsCard = html.match(/<div class="stat-card"[^>]*data-count="(\d+)"[^>]*>[\s\S]{0,900}?Students Trained/);
-assert(studentsCard && Number(studentsCard[1]) === trained.value, `Stats section counter settles on the approved figure (${trained.value})`);
+assert(new RegExp(`<li data-fact="students.trained.label">${trained.label.replace('+', '\\+')}</li>`).test(html), `Hero fact line carries the approved "${trained.label}" from the facts file`);
+assert(!/data-count="/.test(html), 'No animated counters remain on the homepage (brief §11)');
 assert(!/\b5,000\+|\b5000\+/.test(html), 'No superseded 5,000+ student figure remains anywhere on the homepage');
 assert(!/data-stat="rating"|Average Rating/.test(html), 'No unsupported aggregate rating card on the homepage');
 
@@ -88,8 +72,9 @@ assert(css.includes('max-width: 360px'), 'styles.css contains ultra-mobile break
 
 // 5. Check Critical CSS in index.html
 console.log('\n--- 5. Testing Critical Inline CSS in index.html ---');
-assert(html.includes('.hero-stats.hero-usp-strip'), 'index.html critical CSS defines .hero-stats.hero-usp-strip');
-assert(html.includes('.hero-usp-col-2{grid-column:1 / -1'), 'index.html critical CSS contains mobile grid spanning for Column 2');
+assert(html.includes('.hero.home-hero{background:var(--navy)'), 'index.html critical CSS defines the Phase 06 .home-hero rules');
+assert(html.includes('.home-hero .hero-ctas{flex-direction:column') , 'index.html critical CSS stacks the hero CTAs on small screens');
+assert(!html.includes('.hero-stats.hero-usp-strip'), 'index.html critical CSS no longer carries the retired USP strip rules');
 
 // 6. Check Screenshot Evidence
 console.log('\n--- 6. Testing Screenshot Evidence Presence ---');
