@@ -52,7 +52,7 @@
   <!-- Non-Render-Blocking Production Stylesheet -->
   <link rel="preload" href="/css/styles.min.css?v=f2f6d86844" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="/css/styles.min.css?v=f2f6d86844" /></noscript>
-  <link rel="stylesheet" href="/css/career-advisor.css?v=43a2dbc4a7" />
+  <link rel="stylesheet" href="/css/career-advisor.css?v=47075c86d8" />
   <!-- Career Advisor: suppress the timed counselling overlay for this session so it cannot interrupt the assessment (explicit CTAs still open dialogs). Must run before components.min.js. -->
   <script>try{sessionStorage.setItem('ns_popup_shown_session','true');}catch(e){}</script>
 </head>
@@ -99,7 +99,7 @@
     <section class="ca-quiz" id="ca-view-quiz" hidden aria-labelledby="ca-quiz-title">
       <div class="ca-wrap">
         <div class="ca-toolbar">
-          <div class="ca-toolbar-title"><img src="/branding%20content/icon%202.svg" alt="" width="28" height="28" /> <span id="ca-quiz-title" data-i18n="quiz_title">Career Advisor questions</span></div>
+          <div class="ca-toolbar-title"><img src="/branding%20content/icon%202.svg" alt="" width="28" height="28" /> <h1 id="ca-quiz-title" class="ca-view-h1" data-i18n="quiz_title">Career Advisor questions</h1></div>
           <div class="ca-lang" role="group" aria-label="Language">
             <button type="button" data-ca-lang="en" aria-pressed="true" lang="en">English</button>
             <button type="button" data-ca-lang="hi" aria-pressed="false" lang="hi">हिंदी</button>
@@ -166,7 +166,7 @@
 
   <!-- JavaScript Modules (the chat widget is not loaded here: the advisor is the page's single dialog surface) -->
   <script src="/js/data.min.js?v=15ea9d7f43" defer></script>
-  <script src="/js/components.min.js?v=c827eea778" defer></script>
+  <script src="/js/components.min.js?v=46a691e0c8" defer></script>
   <script src="/js/advisor-index.js?v=909d30c610" defer></script>
   <script src="/js/career-advisor-engine.js?v=ffa3a8254c" defer></script>
   <script src="/js/career-advisor-ui.js?v=cb3cd89df0" defer></script>

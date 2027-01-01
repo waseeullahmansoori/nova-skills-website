@@ -1358,7 +1358,7 @@ function buildAnnouncementBarHTML() {
       <!-- Slides Stage (one slide) -->
       <div class="announcement-stage" id="announcement-stage">
         <div class="announcement-slide active" data-index="0" aria-hidden="false">
-          <span class="announcement-text"><strong>Admissions Open</strong> <span class="announcement-sep" aria-hidden="true">•</span> <span class="announcement-detail">Live online across India · Campuses in Navi Mumbai, Lucknow &amp; Siddharth Nagar.</span></span>
+          <span class="announcement-text"><strong>Admissions Open</strong> <span class="announcement-sep" aria-hidden="true">•</span> <span class="announcement-detail">Live online across India · Campuses in Navi Mumbai, Lucknow and Siddharth Nagar.</span></span>
           <a href="/assessment.html?start=1" class="announcement-cta">Find Your Course →</a>
         </div>
       </div>

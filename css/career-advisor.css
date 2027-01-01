@@ -24,8 +24,8 @@
 /* buttons */
 .ca-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--radius-md);font-weight:700;font-size:1rem;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;line-height:1.2}
 .ca-btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.ca-btn-primary{background:var(--teal);color:#fff;box-shadow:var(--shadow-teal)}
-.ca-btn-primary:hover{background:var(--teal-light);transform:translateY(-1px)}
+.ca-btn-primary{background:var(--teal-text,#047884);color:#fff;box-shadow:var(--shadow-teal)}/* Phase 06.6 contrast: white on #047884 = 5.3:1 */
+.ca-btn-primary:hover{background:#03606a;transform:translateY(-1px)}
 .ca-btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .ca-btn-ghost:hover{background:rgba(255,255,255,.1)}
 .ca-btn-outline{background:#fff;color:var(--navy);border-color:#cbd5e1}
@@ -223,3 +223,4 @@ body.ca-in-advisor .whatsapp-float,body.ca-in-advisor #nova-ai-float-btn,body.ca
   .ca-results{padding-bottom:120px}
 }
 @media (max-width:400px){.ca-actions .ca-btn{width:100%}.ca-wrap{padding:0 16px}}
+.ca-view-h1{font:inherit;margin:0;display:inline;color:inherit}

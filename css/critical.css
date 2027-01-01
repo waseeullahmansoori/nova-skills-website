@@ -809,8 +809,9 @@ html.ns-announcement-hidden #announcement-bar {
 .home-hero .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(5, 153, 168, 0.2), transparent 70%); top: -140px; right: 40px; }
 .home-hero .orb-2 { width: 420px; height: 420px; background: radial-gradient(circle, rgba(117, 215, 102, 0.12), transparent 70%); bottom: -120px; left: 120px; }
 .home-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.hero-eyebrow { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 8px 16px; border-radius: var(--radius-full); background: rgba(5, 153, 168, 0.16); border: 1px solid rgba(5, 153, 168, 0.4); font-family: var(--font-secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.4; text-transform: uppercase; color: #fff; margin: 0 0 22px; }
-.hero-eyebrow .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; flex: none; }
+.hero-eyebrow { display: inline-flex; align-items: flex-start; flex-wrap: nowrap; gap: 8px 10px; padding: 8px 16px; border-radius: var(--radius-full); background: rgba(5, 153, 168, 0.16); border: 1px solid rgba(5, 153, 168, 0.4); font-family: var(--font-secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.4; text-transform: uppercase; color: #fff; margin: 0 0 22px; }
+.hero-eyebrow .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; flex: none; margin-top: 0.32em; }
+.hero-eyebrow > span:last-child { min-width: 0; }
 .home-hero .hero-title { font-size: clamp(2.125rem, 4.8vw, 3.75rem); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; color: #fff; margin: 0 0 18px; max-width: 14ch; }
 .hero-title-accent { white-space: nowrap; color: var(--green); background: var(--grad-teal-green); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-lead { font-family: var(--font-secondary); font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.65; color: rgba(255, 255, 255, 0.84); max-width: 52ch; margin: 0 0 26px; }
