@@ -660,7 +660,7 @@ export const KNOWLEDGE_BASE = {
     },
     {
       "id": "ai-for-business-pro",
-      "name": "AI for Business Professional",
+      "name": "AI Automation for Business Professional",
       "academy": "AI Academy",
       "programLevel": "Professional Program",
       "duration": "4 Months",

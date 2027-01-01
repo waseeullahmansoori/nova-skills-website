@@ -4,7 +4,7 @@
 // Rebuild via: node scripts/build-canonical-data.js
 // ============================================================================
 
-const NS_CANONICAL_META = {"version":"2.0.0","schemaVersion":"1.0.0","totalCourses":109,"approvedStartingPrice":2900,"institution":{"name":"Nova Skills","website":"https://novaskills.in/","studentsTrained":"500+","studentsTrainedLabel":"500+ Students Trained","msmeLabel":"MSME Registered Enterprise","msmePageUrl":"/msme-registration/","classroomCity":"Siddharth Nagar","classroomState":"Uttar Pradesh","classroomStatement":"Classroom training is available at our Siddharth Nagar campus in Uttar Pradesh.","onlineStatement":"Live online training across India, subject to individual course availability.","courseSelectionClarification":"You do not need to enrol in all four courses.","careerSupportLabel":"Career Guidance and Placement Assistance","phone":"+91 9695904440","email":"novaskills.official@gmail.com","aggregateRatingPublishable":false,"perCourseRatingPublishable":false,"perCourseEnrolmentCountsPublishable":false}};
+const NS_CANONICAL_META = {"version":"2.0.0","schemaVersion":"1.0.0","totalCourses":109,"approvedStartingPrice":2900,"institution":{"name":"Nova Skills","website":"https://novaskills.in/","studentsTrained":"500+","studentsTrainedLabel":"500+ Students Trained","msmeLabel":"MSME Registered Enterprise","msmePageUrl":"/msme-registration/","classroomCity":"Siddharth Nagar","classroomState":"Uttar Pradesh","classroomCities":"Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar","classroomCitiesShort":"Navi Mumbai, Lucknow and Siddharth Nagar","campuses":[{"id":"ulwe","headOffice":true,"label":"Head Office & Offline Classes","name":"Nova Skills Campus — Ulwe, Navi Mumbai","shortName":"Ulwe, Navi Mumbai","cityLabel":"Navi Mumbai (Ulwe)","streetAddress":"Plot No. 224, Sector 17, Ulwe","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","postalCode":"410206","addressCountry":"IN","displayAddress":"Nova Skills Campus, Plot No. 224, Sector 17, Ulwe, Maharashtra – 410206","mapUrl":null,"geo":null,"registryLocationId":null},{"id":"siddharth-nagar","headOffice":false,"label":"Offline Classes","name":"Nova Skills Campus — Siddharth Nagar","shortName":"Siddharth Nagar","cityLabel":"Siddharth Nagar","streetAddress":"Nova Skills Campus","addressLocality":"Siddharth Nagar","addressRegion":"Uttar Pradesh","postalCode":"272153","addressCountry":"IN","displayAddress":"Nova Skills Campus, Siddharth Nagar, Uttar Pradesh – 272153","mapUrl":"https://maps.app.goo.gl/tgHGkJ2NXf1ckZwS8","geo":{"latitude":"27.2713","longitude":"83.0722"},"registryLocationId":null},{"id":"vashi","headOffice":false,"label":"Offline Classes","name":"Nova Skills Campus — Vashi, Navi Mumbai","shortName":"Vashi, Navi Mumbai","cityLabel":"Navi Mumbai (Vashi)","streetAddress":"Krushnakunj, Sector 28, Vashi","addressLocality":"Navi Mumbai","addressRegion":"Maharashtra","postalCode":"400703","addressCountry":"IN","displayAddress":"Nova Skills Campus, Krushnakunj, Sector 28, Vashi, Navi Mumbai, Maharashtra – 400703","mapUrl":null,"geo":null,"registryLocationId":null},{"id":"lucknow","headOffice":false,"label":"Offline Classes","name":"Nova Skills Campus — Lucknow","shortName":"Lucknow","cityLabel":"Lucknow","streetAddress":"Mall Road, Dubagga – IIM Bypass","addressLocality":"Lucknow","addressRegion":"Uttar Pradesh","postalCode":"226101","addressCountry":"IN","displayAddress":"Nova Skills Campus, Mall Road, Dubagga – IIM Bypass, Lucknow, Uttar Pradesh – 226101","mapUrl":null,"geo":null,"registryLocationId":"loc-002"}],"classroomStatement":"Classroom training is available at our campuses in Navi Mumbai (Ulwe head office and Vashi), Lucknow and Siddharth Nagar.","onlineStatement":"Live online training across India, subject to individual course availability.","courseSelectionClarification":"You do not need to enrol in all four courses.","careerSupportLabel":"Career Guidance and Placement Assistance","phone":"+91 9695904440","email":"novaskills.official@gmail.com","aggregateRatingPublishable":false,"perCourseRatingPublishable":false,"perCourseEnrolmentCountsPublishable":false}};
 
 const NS_COURSES = [
   {
@@ -4226,9 +4226,9 @@ const NS_COURSES = [
     "courseRole": "Career/Monetization",
     "icon": "🤖",
     "color": "linear-gradient(135deg, #0599a8, #2563EB)",
-    "name": "AI for Business Professional",
-    "title": "AI for Business Professional",
-    "shortTitle": "AI for Business Professional",
+    "name": "AI Automation for Business Professional",
+    "title": "AI Automation for Business Professional",
+    "shortTitle": "AI Automation for Business Professional",
     "shortDesc": "Learn to identify business AI opportunities, automate workflows, integrate CRM and operational tools, build controlled AI assistants, analyze business data and measure automation ROI.",
     "fullDesc": "Learn to identify business AI opportunities, automate workflows, integrate CRM and operational tools, build controlled AI assistants, analyze business data and measure automation ROI.",
     "positioning": "Strategic business AI implementation: process mapping, n8n workflow automation, CRM integration, AI document processing, and verifiable ROI.",
@@ -4413,7 +4413,7 @@ const NS_COURSES = [
         "desktop": "/public/assets/nova-images/desktop/unit-01/IMG-060.webp",
         "mobile": "/public/assets/nova-images/mobile/unit-01/IMG-060.webp",
         "mimeType": "image/webp",
-        "alt": "AI for Business Professional — practical workstation and applied training visual",
+        "alt": "AI Automation for Business Professional — practical workstation and applied training visual",
         "width": 800,
         "height": 600,
         "mobileWidth": 600,
@@ -4503,8 +4503,8 @@ const NS_COURSES = [
       }
     ],
     "seo": {
-      "title": "AI for Business Professional Course | 4 Months, ₹29,900 | Nova Skills",
-      "description": "Learn AI for Business Professional at Nova Skills. 4 Months (160 hrs) practical training with projects, tools, and placement-oriented portfolio guidance.",
+      "title": "AI Automation for Business Professional Course | 4 Months, ₹29,900 | Nova Skills",
+      "description": "Learn AI Automation for Business Professional at Nova Skills. 4 Months (160 hrs) practical training with projects, tools, and placement-oriented portfolio guidance.",
       "canonicalUrl": "https://novaskills.in/course-detail.html?id=ai-for-business-pro",
       "ogImage": "https://novaskills.in/public/images/seo/og-banner.png?v=2026"
     },
