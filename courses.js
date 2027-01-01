@@ -97,7 +97,7 @@ const FILTER_GROUPS = [
 ];
 const GROUP_BY_KEY = {};
 FILTER_GROUPS.forEach(g => { GROUP_BY_KEY[g.key] = g; });
-const MODE_LABELS = { 'online-live': 'Live online (across India)', classroom: 'Classroom (Siddharth Nagar)', hybrid: 'Hybrid (online + classroom)' };
+const MODE_LABELS = { 'online-live': 'Live online (across India)', classroom: 'Classroom (Navi Mumbai · Lucknow · Siddharth Nagar)', hybrid: 'Hybrid (online + classroom)' };
 const DEVICE_LABELS = { smartphone: 'Smartphone is enough (verified)', basic_computer: 'Any working laptop or desktop', standard_computer: 'Laptop or desktop with 8 GB RAM', performance_computer: 'Higher-performance computer', workstation: 'Workstation-class computer', unknown: 'Device needs not yet verified' };
 const EXPERIENCE_LABELS = { complete_beginner: 'Complete beginner', basic_knowledge: 'Some basics needed', intermediate: 'Intermediate', experienced: 'Experienced' };
 const CODING_LABELS = { none: 'No coding', optional: 'Coding optional', light: 'Some light coding or formulas', core: 'Coding is the core skill' };
@@ -656,7 +656,7 @@ function filterAndSortCourses(overrideState) {
 
   let sortKey = normaliseSortKey(s.sort);
   if (searchRes && !searchRes.empty) {
-    if (sortKey === 'featured' && !overrideState) sortKey = 'relevance';
+    if ((sortKey === 'featured' || (sortKey === 'recommended' && !_userPickedSort)) && !overrideState) sortKey = 'relevance'; /* Phase 06.6: a typed search ranks by relevance unless the visitor chose a sort themselves (the Career Advisor ranking still drives the default order without a query) */
     if (searchRes.sortHint && !_userPickedSort && (sortKey === 'relevance' || sortKey === 'featured')) sortKey = searchRes.sortHint;
     if (sortKey === 'relevance') {
       const rank = {}; searchRes.results.forEach((r, i) => { rank[r.id] = i; });

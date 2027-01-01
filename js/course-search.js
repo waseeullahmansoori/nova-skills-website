@@ -178,6 +178,7 @@
        only add to the score, so "job" never returns every course that merely lists a graduate audience. */
     function entryScore(en, p) {
       var e = en.e, c = p.c, sc = 0, why = [], qualifies = !!e.exclusive;
+      if (e.courseIds && e.courseIds.indexOf(c.id) >= 0) { sc += 15; qualifies = true; why.push({ k: 'title', v: 'Former course name' }); } // Phase 06.6: a renamed course keeps its old name as a search alias
       var k, hits;
       if (e.interests && e.interests.length) {
         hits = e.interests.filter(function (x) { return (c.int || []).indexOf(x) >= 0; });
