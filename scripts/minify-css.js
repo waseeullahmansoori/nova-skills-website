@@ -33,6 +33,17 @@ if (fs.existsSync(criticalCssPath)) {
   const minifiedCrit = minify(critCss);
   fs.writeFileSync(criticalMinPath, minifiedCrit, 'utf8');
   console.log('✅ Successfully minified css/critical.css -> css/critical.min.css');
+  // 2b. Keep the inline copy on index.html in step with css/critical.min.css (the homepage inlines the critical CSS in <head>).
+  const indexPath = path.join(baseDir, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    const indexHtml = fs.readFileSync(indexPath, 'utf8');
+    const re = /(<style id="critical-css">)[\s\S]*?(<\/style>)/;
+    if (re.test(indexHtml)) {
+      const next = indexHtml.replace(re, (all, open, close) => open + minifiedCrit + close);
+      if (next !== indexHtml) { fs.writeFileSync(indexPath, next, 'utf8'); console.log('✅ Synced the inline critical CSS block in index.html'); }
+      else console.log('ℹ️  Inline critical CSS block in index.html already current');
+    }
+  }
 }
 
 // 3. Minify styles.css -> styles.min.css
