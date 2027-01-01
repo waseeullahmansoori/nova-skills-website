@@ -352,7 +352,7 @@
   </script>
   <!-- HOME:LD-ACADEMIES:END -->
   <!-- Top Announcement Bar Instant Dismissal Guard (Zero CLS on warm visits) -->
-  <script id="ns-hash-reanchor">(function(){if(!location.hash)return;var moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){moved=true},{once:true,passive:true})});function re(){if(moved)return;var t;try{t=document.querySelector(location.hash)}catch(e){return}if(!t)return;var h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();h.style.scrollBehavior=''}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(re,80);setTimeout(re,1700)})})})();</script>
+  <script id="ns-hash-reanchor">(function(){if(!location.hash)return;var moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){moved=true},{once:true,passive:true})});function re(){if(moved)return;var t;try{t=document.querySelector(location.hash)}catch(e){return}if(!t)return;var h=document.documentElement;h.style.scrollBehavior='auto';t.scrollIntoView();h.style.scrollBehavior=''}addEventListener('load',function(){var f=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();f.then(function(){setTimeout(re,80);setTimeout(re,1700)});if('ResizeObserver' in window){var ro=new ResizeObserver(function(){re()});ro.observe(document.body);setTimeout(function(){ro.disconnect()},6000)}})})();</script>
   <script>document.documentElement.classList.remove('no-js');try{if(localStorage.getItem('ns_announcement_closed')==='true'){document.documentElement.classList.add('ns-announcement-hidden');}}catch(e){}</script>
 </head>
 <body>
@@ -1237,7 +1237,7 @@
           <p class="section-subtitle">Feedback shared by Nova Skills students with their permission. Names, courses and cities are as recorded in the student feedback register; ratings are the student's own and are not averaged.</p>
         </div>
 
-        <div class="testimonials-grid">
+        <div class="testimonials-grid" data-no-slider="true">
           <div class="testimonial-card testimonial-featured" id="testimonial-1">
             <div class="testimonial-quote">"</div>
             <p class="testimonial-text">Nova Skills completely transformed my career. I was a fresher with no marketing knowledge — with practical project training and dedicated career guidance, I landed a great role at a digital agency. The hands-on learning and placement assistance made all the difference.</p>
@@ -1639,7 +1639,7 @@
   <!-- JavaScript -->
   <script src="/js/data.min.js?v=7bfcb99d8b" defer></script>
   <script src="/js/credibility-data.min.js?v=3c1acf8171" defer></script>
-  <script src="/js/components.min.js?v=e7af401679" defer></script>
+  <script src="/js/components.min.js?v=ebccc21652" defer></script>
   <script type="text/x-lazy" data-lazy="shortlist" src="/js/course-search-index.js?v=e1f2b82f12"></script>
   <script type="text/x-lazy" data-lazy="shortlist" src="/js/course-shortlist.js?v=4563b74202"></script>
   <script>(function(){var ready=false,loading=null;function load(){if(loading)return loading;loading=new Promise(function(done){var tags=document.querySelectorAll('script[type="text/x-lazy"][data-lazy="shortlist"]');var p=Promise.resolve();tags.forEach(function(t){p=p.then(function(){return new Promise(function(res){var s=document.createElement('script');s.src=t.getAttribute('src');s.onload=res;s.onerror=res;document.head.appendChild(s);});});});p.then(function(){setTimeout(function(){ready=true;done();},60);});});return loading;}

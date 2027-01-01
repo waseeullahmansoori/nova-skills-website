@@ -5356,7 +5356,8 @@ function createMobileSlider(trackEl) {
 
 function initAllMobileSliders() {
   if (window.innerWidth <= 768) {
-    const tracks = document.querySelectorAll('.mentors-grid, .testimonials-grid');
+    // A grid can opt out with data-no-slider (the homepage does: brief rule 'no autoplay' and no late layout shift).
+    const tracks = document.querySelectorAll('.mentors-grid, .testimonials-grid:not([data-no-slider])');
     if ('IntersectionObserver' in window) {
       const sliderObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
