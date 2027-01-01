@@ -192,6 +192,18 @@ const NovaContact = (typeof window !== 'undefined' && window.NovaContact) || (fu
       waBtn.setAttribute('data-academy-id', ctx.academyId || '');
       waBtn.setAttribute('data-city', ctx.city || '');
       waBtn.setAttribute('data-source-component', 'floating_whatsapp_btn');
+      /* Phase 06: on the homepage at phone widths the float stays parked while the hero is in view so it never covers the
+         hero buttons; it appears as soon as the visitor scrolls past the hero. Other pages are unchanged. */
+      if (/^\/(index\.html)?$/.test(window.location.pathname) && 'IntersectionObserver' in window && window.matchMedia) {
+        const hero = document.getElementById('hero');
+        const phone = window.matchMedia('(max-width: 640px)');
+        if (hero) {
+          let heroInView = true;
+          const apply = () => waBtn.classList.toggle('is-parked', heroInView && phone.matches);
+          try { new IntersectionObserver(entries => { heroInView = entries.some(en => en.isIntersecting); apply(); }, { threshold: 0.12 }).observe(hero); apply(); } catch (e) { waBtn.classList.remove('is-parked'); }
+          if (phone.addEventListener) phone.addEventListener('change', apply);
+        }
+      }
     }
 
     const footerWa = document.getElementById('footer-whatsapp-link');
@@ -1347,65 +1359,18 @@ function getCurrentPage() {
    GLOBAL HEADER SECTION A: ANNOUNCEMENT BAR
 ───────────────────────────────────────────── */
 function buildAnnouncementBarHTML() {
-  return `<!-- Smart Rotating Announcement Bar -->
+  // Phase 06: one static message (no rotation, no dots, no arrows). Copy must contain "Admissions Open" with no month or year
+  // (validate-seo-implementation.js) and index.html's SSR snapshot is synced from this function by build_min_js.js.
+  return `<!-- Announcement Bar (single static message) -->
   <div class="announcement-bar" id="announcement-bar">
     <div class="container announcement-container">
 
-      <!-- Previous Control Button -->
-      <button class="announcement-nav-btn prev-btn" id="announcement-prev" aria-label="Previous announcement">‹</button>
-
-      <!-- Rotating Slides Stage -->
+      <!-- Slides Stage (one slide) -->
       <div class="announcement-stage" id="announcement-stage">
-
-        <!-- Slide 1 -->
         <div class="announcement-slide active" data-index="0" aria-hidden="false">
-          <span class="announcement-text">🎓 <strong>Admissions Open for Upcoming Batches</strong> • Industry-ready practical training, live online and in the classroom.</span>
-          <a href="#counselling" onclick="openConsultationPopup(); return false;" class="announcement-cta">Apply Now →</a>
+          <span class="announcement-text"><strong>Admissions Open</strong> • Live online across India and classroom in Siddharth Nagar. Not sure which course? Start with your goal.</span>
+          <a href="/assessment.html" class="announcement-cta">Find My Course →</a>
         </div>
-
-        <!-- Slide 2 -->
-        <div class="announcement-slide" data-index="1" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">💻 <strong>Live Online & Classroom Training</strong> • Choose how you learn. Same curriculum. Same expert trainers.</span>
-          <a href="/courses.html" class="announcement-cta">Explore Learning Modes →</a>
-        </div>
-
-        <!-- Slide 3 -->
-        <div class="announcement-slide" data-index="2" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">🚀 <strong>Free Career Counselling</strong> • Speak directly with our academic experts and receive personalised guidance.</span>
-          <a href="#counselling" onclick="openConsultationPopup(); return false;" class="announcement-cta">Book Free Counselling →</a>
-        </div>
-
-        <!-- Slide 4 -->
-        <div class="announcement-slide" data-index="3" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">🏆 <strong><span class="canonical-courses-count">109+</span> Courses • <span class="canonical-students-trained">500+</span> Students Trained</strong> • Build practical skills that employers actually hire for.</span>
-          <a href="/courses.html" class="announcement-cta">Explore Courses →</a>
-        </div>
-
-        <!-- Slide 5 -->
-        <div class="announcement-slide" data-index="4" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">🧭 <strong>Try Our Free Career Advisor</strong> • Find the right course for your goals, budget and device</span>
-          <a href="/assessment.html" class="announcement-cta">Start Assessment →</a>
-        </div>
-
-        <!-- Slide 6 (Free Demo Offer) -->
-        <div class="announcement-slide" data-index="5" style="display:none;" aria-hidden="true">
-          <span class="announcement-text">✨ <strong>2 Days Free Demo Classes</strong> • Experience the Learning Before You Enroll.</span>
-          <a href="#demo" onclick="if(typeof openDemoModal==='function'){openDemoModal({sourceCta:'announcement_bar'});} return false;" class="announcement-cta">Book Free Demo →</a>
-        </div>
-
-      </div>
-
-      <!-- Next Control Button -->
-      <button class="announcement-nav-btn next-btn" id="announcement-next" aria-label="Next announcement">›</button>
-
-      <!-- Progress Dots Indicator -->
-      <div class="announcement-dots" id="announcement-dots">
-        <span class="dot active" data-slide="0"></span>
-        <span class="dot" data-slide="1"></span>
-        <span class="dot" data-slide="2"></span>
-        <span class="dot" data-slide="3"></span>
-        <span class="dot" data-slide="4"></span>
-        <span class="dot" data-slide="5"></span>
       </div>
 
       <!-- Close Button -->
@@ -1916,7 +1881,7 @@ function injectComponents() {
       if (document.getElementById('ns-counsellor-launcher-script')) return;
       const aiScript = document.createElement('script');
       aiScript.id = 'ns-counsellor-launcher-script';
-      aiScript.src = '/js/ai-counsellor-launcher.min.js?v=06b6dc2b1d';
+      aiScript.src = '/js/ai-counsellor-launcher.min.js?v=d7cc4cce8d';
       aiScript.defer = true;
       document.body.appendChild(aiScript);
       window.removeEventListener('scroll', loadCounsellorLauncher);
@@ -2120,6 +2085,8 @@ function initAnnouncementBar() {
   const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
   const totalSlides = slides.length;
   if (totalSlides === 0) return;
+  const singleSlide = totalSlides < 2;
+  if (singleSlide) { [prevBtn, nextBtn, dotsContainer].forEach(el => { if (el) el.hidden = true; }); }
 
   const prefersReducedMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -2132,6 +2099,7 @@ function initAnnouncementBar() {
   const ROTATE_INTERVAL = 6000; // 6 seconds
 
   function showSlide(index) {
+    if (singleSlide) return; // one static message: swipes and clicks never rotate it away (Reviewer A RA-03)
     if (index === currentIndex && slides[index].classList.contains('active')) return;
 
     const prevSlideEl = slides[currentIndex];
@@ -2174,7 +2142,7 @@ function initAnnouncementBar() {
   }
 
   function startTimer() {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || singleSlide) return;
     stopTimer();
     timer = setInterval(nextSlide, ROTATE_INTERVAL);
   }
@@ -2526,7 +2494,8 @@ function initConsultationPopup() {
   // Auto-show automatically after 20 seconds of engagement (once per session)
   let sessionShown = null;
   try { sessionShown = sessionStorage.getItem('ns_popup_shown_session'); } catch (e) { sessionShown = 'true'; } // storage blocked: never auto-open on every load
-  if (!sessionShown) {
+  const onHomepage = /^\/(index\.html)?$/.test(window.location.pathname); // Phase 06: the homepage has no timed popup (NS-005)
+  if (!sessionShown && !onHomepage) {
     setTimeout(() => {
       // Mark as shown for the current session so it pops up only once per session
       try { sessionStorage.setItem('ns_popup_shown_session', 'true'); } catch (e) { /* storage blocked */ }
@@ -4005,7 +3974,7 @@ function injectDemoModalHTML() {
                   <option value="Live Online">Online Live (Interactive Online Classes • Nationwide)</option>
                   <option value="Classroom">Classroom Training (In-Person Centre • Siddharth Nagar Campus)</option>
                 </select>
-                <div class="form-help-text" id="demo-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across 69 learning locations across 19 states &amp; UTs.</div>
+                <div class="form-help-text" id="demo-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live online classes are available across India, subject to individual course availability.</div>
                 <span class="field-error" id="demo-mode-error" role="alert"></span>
               </div>
 
@@ -4726,7 +4695,7 @@ function injectCounsellingModalHTML() {
       <div class="demo-modal-content">
         <!-- Header -->
         <div class="demo-modal-header">
-          <span class="demo-modal-badge">1-ON-1 GUIDANCE • 100% FREE</span>
+          <span class="demo-modal-badge">1-ON-1 CAREER GUIDANCE</span>
           <h2 id="counselling-modal-title" class="demo-modal-title">
             Book a Free <span class="gradient-text">Career Counselling Session</span>
           </h2>
@@ -4789,7 +4758,7 @@ function injectCounsellingModalHTML() {
                   <option value="Live Online">Online Live (Interactive Online Classes • Nationwide)</option>
                   <option value="Classroom">Classroom Training (In-Person Centre • Siddharth Nagar Campus)</option>
                 </select>
-                <div class="form-help-text" id="counselling-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live Online is accessible across 69 learning locations across 19 states &amp; UTs.</div>
+                <div class="form-help-text" id="counselling-mode-help">🏢 In-person classroom training is available exclusively at our Siddharth Nagar campus. Live online classes are available across India, subject to individual course availability.</div>
                 <span class="field-error" id="counselling-mode-error" role="alert"></span>
               </div>
 

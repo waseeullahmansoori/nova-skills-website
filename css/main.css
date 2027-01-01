@@ -1488,23 +1488,7 @@ html.ns-announcement-hidden #announcement-bar {
    Skips layout & rendering of offscreen sections on initial load,
    eliminating long-task layout times on mobile & low-end CPUs.
    ============================================================ */
-.stats-section,
-.ai-advisor-section,
-.academies-section,
-.courses-section,
-.why-section,
-.journey-section,
-.projects-section,
-.partners-section,
-.placement-process-section,
-.testimonials-section,
-.mentors-section,
-.certifications-section,
-.faq-section,
-.final-cta-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
-}
+/* Phase 06: content-visibility removed from the homepage sections (deep links landed in the wrong place while placeholder heights were replaced). */
 
 /* ===== ACADEMIES SECTION ===== */
 .academies-section {
@@ -9969,3 +9953,167 @@ body.has-compare-tray #nova-ai-float-btn, body.has-compare-tray .nova-ai-float-b
   body.print-syllabus .syllabus-print-meta { display: block !important; margin: 12px 0 20px; padding: 12px; border: 1px solid #000; font-size: 12pt; }
 }
 .syllabus-print-meta { display: none; }
+
+/* ============================================================
+   HOMEPAGE V2 (Phase 06) — nine-section homepage.
+   Uses the canonical tokens only. Hero rules live in css/critical.css and are inlined on index.html.
+   ============================================================ */
+.anchor-shim { display: block; position: relative; top: -84px; height: 0; width: 0; overflow: hidden; }
+.section-header.section-header-left { text-align: left; margin-bottom: 36px; }
+.section-header.section-header-left .section-subtitle { margin: 0; max-width: 64ch; }
+.home-goals, .home-academies, .home-courses, .home-projects, .home-trust, .home-experiences, .home-faq, .home-cta { padding: clamp(56px, 8vw, 96px) 0; }
+.home-goals { background: var(--bg-white); }
+.home-academies { background: var(--bg-secondary); }
+.home-courses { background: var(--bg-white); }
+.home-projects { background: var(--bg-secondary); }
+.home-trust { background: var(--bg-white); }
+.home-experiences { background: var(--bg-secondary); }
+.home-faq { background: var(--bg-white); }
+.home-cta { background: var(--bg-secondary); }
+
+/* 02 goals */
+.goal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.goal-card { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 20px 20px 18px; background: var(--bg-white); border: 1px solid rgba(1, 23, 49, 0.1); border-radius: var(--radius-lg); color: var(--text-primary); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast); }
+.goal-card:hover, .goal-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--teal); }
+.goal-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.goal-card-title { font-size: 1.0625rem; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+.goal-card-text { font-family: var(--font-secondary); font-size: 0.875rem; line-height: 1.55; color: var(--text-secondary); flex: 1; }
+.goal-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-secondary); font-size: 0.8125rem; font-weight: 600; color: var(--teal-text); }
+.goal-card-arrow { color: var(--navy); font-size: 1rem; }
+.goal-help { margin: 22px 0 0; font-family: var(--font-secondary); font-size: 0.9375rem; color: var(--text-secondary); }
+.goal-help a { color: var(--teal-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 03 academies: the whole card is one link */
+.home-academies-grid { gap: 16px; }
+.home-academy-card { display: flex; flex-direction: column; gap: 10px; padding: 22px 20px 20px; color: var(--text-primary); text-decoration: none; }
+.home-academy-card .academy-name { font-size: 1.0625rem; font-weight: 700; color: var(--navy); margin: 0; }
+.home-academy-card .academy-desc { font-family: var(--font-secondary); font-size: 0.875rem; line-height: 1.55; color: var(--text-secondary); margin: 0; flex: 1; }
+.home-academy-icon { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-md); background: rgba(5, 153, 168, 0.1); font-size: 1.25rem; margin: 0; }
+.home-academy-card .academy-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.home-academy-card .academy-link { margin-top: 2px; background: none; color: var(--teal-text); padding: 0; justify-content: flex-start; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
+.home-academy-card:hover .academy-link, .home-academy-card:focus-visible .academy-link { background: none; color: var(--navy); transform: none; box-shadow: none; }
+/* contrast on grey sections (Reviewer A RA-05): secondary text instead of muted */
+.home-academies .section-subtitle, .home-projects .section-subtitle, .home-experiences .section-subtitle, .home-cta .section-subtitle, .experience-note, .project-course { color: var(--text-secondary); }
+/* JavaScript disabled: every FAQ answer is readable (Reviewer A RA-07) */
+html.no-js .faq-answer[hidden] { display: block !important; } /* !important: the UA [hidden] rule wins otherwise */
+html.no-js .faq-icon { display: none; }
+.home-academy-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* 04 courses by need */
+.home-courses .courses-grid { margin-bottom: 32px; }
+.home-course-card { position: relative; }
+.home-group-label { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 5px 10px; border-radius: var(--radius-full); background: var(--navy); color: #fff; font-family: var(--font-secondary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; }
+.home-courses-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 0; }
+.fee-tiers { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(1, 23, 49, 0.1); }
+.fee-tiers-title { font-size: 1.5rem; color: var(--navy); margin: 0 0 8px; }
+.fee-tiers-intro { font-family: var(--font-secondary); color: var(--text-secondary); max-width: 72ch; margin: 0 0 20px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid rgba(1, 23, 49, 0.1); border-radius: var(--radius-md); }
+.fee-tier-table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: var(--font-secondary); font-size: 0.9375rem; }
+.fee-tier-table th, .fee-tier-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(1, 23, 49, 0.08); }
+.fee-tier-table thead th { background: var(--bg-secondary); color: var(--navy); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.fee-tier-table tbody th { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.fee-tier-table tbody tr:last-child th, .fee-tier-table tbody tr:last-child td { border-bottom: 0; }
+.fee-tier-table td { color: var(--text-secondary); }
+
+/* 05 sample projects */
+.home-project-card { position: relative; }
+.sample-label { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 4px 10px; border-radius: var(--radius-full); background: var(--navy); color: #fff; font-family: var(--font-secondary); font-size: 0.75rem; font-weight: 700; }
+.project-course { font-family: var(--font-secondary); font-size: 0.8125rem; color: var(--text-muted); margin: 8px 0 0; }
+.project-course a { color: var(--teal-text); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.home-project-card .btn-sm { margin-top: 12px; }
+
+/* 06 trust */
+.trust-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-bottom: 28px; }
+.trust-fact { padding: 22px 20px; background: var(--bg-secondary); border-radius: var(--radius-lg); border: 1px solid rgba(1, 23, 49, 0.06); display: flex; flex-direction: column; gap: 10px; }
+.trust-fact h3 { font-size: 1.0625rem; color: var(--navy); margin: 0; }
+.trust-fact p { font-family: var(--font-secondary); font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); margin: 0; flex: 1; }
+.trust-fact a { display: inline-block; padding: 4px 0; font-family: var(--font-secondary); font-size: 0.875rem; font-weight: 600; color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+.home-msme { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: start; padding: 24px; background: var(--bg-white); border: 1px solid rgba(1, 23, 49, 0.1); border-radius: var(--radius-lg); }
+.home-msme-thumb img { width: 160px; height: auto; border-radius: var(--radius-sm); border: 1px solid rgba(1, 23, 49, 0.12); }
+.home-msme-body h3 { font-size: 1.125rem; color: var(--navy); margin: 0 0 6px; }
+.home-msme-number { font-family: var(--font-secondary); font-size: 0.9375rem; color: var(--text-primary); margin: 0 0 8px; }
+.home-msme-disclaimer { font-family: var(--font-secondary); font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary); margin: 0 0 10px; }
+.home-founder { font-family: var(--font-secondary); font-size: 0.9rem; color: var(--text-secondary); margin: 0 0 10px; }
+.home-founder a { color: var(--teal-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.home-msme-link { font-family: var(--font-secondary); font-size: 0.875rem; font-weight: 600; color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 07 experiences */
+.experience-note { margin: 24px 0 0; font-family: var(--font-secondary); font-size: 0.875rem; color: var(--text-muted); }
+
+/* 08 faq */
+.home-faq .faq-grid { max-width: 860px; margin: 0; }
+.faq-heading { margin: 0; font-size: inherit; font-weight: inherit; }
+.faq-heading .faq-question { width: 100%; }
+
+/* 09 final cta */
+.home-cta-card { background: var(--navy); box-shadow: var(--shadow-lg); padding: clamp(32px, 5vw, 64px); }
+.home-cta-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.home-cta-content { max-width: none; margin: 0; text-align: left; min-width: 0; }
+.home-cta-content .cta-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.home-cta .counselling-form { padding: clamp(18px, 3vw, 36px); }
+.home-cta .form-group input, .home-cta .form-group select { min-width: 0; width: 100%; box-sizing: border-box; }
+.home-cta .form-row { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.home-cta-content .cta-subtitle { max-width: 60ch; }
+.home-cta .counselling-form { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.home-cta .form-note { font-family: var(--font-secondary); font-size: 0.8125rem; color: rgba(255, 255, 255, 0.72); margin: 14px 0 0; }
+.home-cta .form-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.home-cta-aside { color: rgba(255, 255, 255, 0.85); }
+.home-cta-aside-title { font-size: 1.0625rem; color: #fff; margin: 0 0 12px; }
+.home-cta-aside-title + .cta-contact { margin-bottom: 28px; }
+.cta-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cta-contact a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; padding: 0 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-family: var(--font-secondary); font-size: 0.9375rem; font-weight: 600; text-decoration: none; width: 100%; }
+.cta-contact a:hover, .cta-contact a:focus-visible { background: rgba(5, 153, 168, 0.25); border-color: rgba(5, 153, 168, 0.6); }
+.admission-steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-family: var(--font-secondary); font-size: 0.9375rem; line-height: 1.55; }
+.admission-steps strong { color: #fff; }
+.home-cta a:focus-visible, .home-cta button:focus-visible, .home-cta input:focus-visible, .home-cta select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Career Advisor launcher: parked while the hero is in view on the homepage */
+#nova-ai-float-btn.is-parked, .whatsapp-float.is-parked { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; }
+
+/* Footer fixes found by the Phase 06 homepage audit (the footer is shared by every page):
+   1. the legal link row did not wrap, pushing the body 171 px wider than a 320 px viewport;
+   2. the campus <address> inherited the dark body colour on the navy footer (contrast ≈ 1.1:1);
+   3. at phone widths the fixed WhatsApp / advisor buttons covered the last footer links. */
+.footer-legal { flex-wrap: wrap; row-gap: 8px; }
+.footer .contact-item address, .footer .contact-item address a { color: rgba(255, 255, 255, 0.82); }
+.home-msme-thumb { display: block; width: 160px; max-width: 100%; }
+.hero-goal-all { padding: 10px 0; }
+@media (max-width: 640px) { .footer { padding-bottom: 104px; } }
+
+@media (max-width: 1024px) {
+  .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-cta-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .goal-grid { grid-template-columns: 1fr; gap: 12px; }
+  .goal-card { min-height: 0; }
+  .trust-facts { grid-template-columns: 1fr; }
+  .home-msme { grid-template-columns: 1fr; }
+  .home-msme-thumb img { width: 140px; }
+  .home-courses-cta .btn { width: 100%; }
+  .home-cta-card { padding: 24px 18px; }
+  .home-cta .form-row { grid-template-columns: minmax(0, 1fr); }
+  .fee-tiers { margin-top: 36px; padding-top: 28px; }
+  /* fee tiers as stacked cards on phones (Reviewer B RB-02) */
+  .table-wrap { border: 0; overflow: visible; }
+  .fee-tier-table { min-width: 0; display: block; }
+  .fee-tier-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fee-tier-table tbody, .fee-tier-table tr { display: block; }
+  .fee-tier-table tr { padding: 14px 16px; margin-bottom: 12px; border: 1px solid rgba(1, 23, 49, 0.1); border-radius: var(--radius-md); background: var(--bg-white); }
+  .fee-tier-table th[scope="row"] { display: block; padding: 0 0 8px; border: 0; white-space: normal; font-size: 1.0625rem; }
+  .fee-tier-table td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; }
+  .fee-tier-table td[data-label="What it is for"] { display: block; padding-top: 8px; }
+  .fee-tier-table td::before { content: attr(data-label); font-weight: 600; color: var(--navy); flex: 0 0 auto; }
+  .fee-tier-table td[data-label="What it is for"]::before { display: block; margin-bottom: 2px; }
+  /* compact academy tiles on phones: name, counts and link; the description is on the academy page (Reviewer B RB-15) */
+  .home-academies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-academy-card { padding: 14px 12px; }
+  .home-academy-card .academy-desc { display: none; }
+  .home-academy-card .academy-name { font-size: 0.95rem; }
+  .home-academy-card .academy-meta { gap: 4px; }
+  .home-academy-card .meta-badge { font-size: 0.72rem; padding: 3px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goal-card, .home-academy-card, #nova-ai-float-btn.is-parked { transition: none; }
+}
