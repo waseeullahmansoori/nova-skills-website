@@ -11,6 +11,8 @@ function initInteractiveModules() {
   initCourseFilter();
   initFAQ();
   initFormSubmission();
+  initProgressiveDisclosure();
+  initHomeStickyBar();
   initMarquee();
   initVideoFacades();
   initDeferredBackgrounds();
@@ -171,13 +173,76 @@ function initFAQ() {
 }
 
 // ===== COUNSELLING FORM SUBMISSION =====
+// ===== PROGRESSIVE DISCLOSURE (phones) =====
+// A button with data-disclose="#grid" collapses that grid's *-more items on phones (CSS: html:not(.no-js) .is-collapsed > .x-more).
+// Everything stays in the HTML; without JavaScript the button stays hidden and every item is visible. Expanding moves focus to
+// the first revealed item so keyboard and screen-reader users land on the new content. Deep links into a collapsed item
+// (e.g. /#goal-creator) expand the grid first so the fragment target is visible.
+function initProgressiveDisclosure() {
+  const buttons = Array.from(document.querySelectorAll('.disclose-btn[data-disclose]'));
+  if (!buttons.length) return;
+  const mq = window.matchMedia('(max-width: 640px)');
+  const moreSelector = '.goal-card-more, .featured-more, .academy-more, .project-more, .testimonial-more, .faq-more';
+  const setState = (btn, target, expanded) => {
+    target.classList.toggle('is-collapsed', !expanded);
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.textContent = expanded ? (btn.dataset.discloseLabelClose || 'Show fewer') : (btn.dataset.discloseLabelOpen || 'Show more');
+  };
+  const applyViewport = () => {
+    buttons.forEach((btn) => {
+      const target = document.querySelector(btn.dataset.disclose);
+      if (!target) return;
+      if (mq.matches) {
+        btn.hidden = false;
+        if (!btn.dataset.discloseReady) { btn.dataset.discloseReady = 'true'; setState(btn, target, false); }
+      } else {
+        btn.hidden = true; target.classList.remove('is-collapsed');
+        delete btn.dataset.discloseReady;
+      }
+    });
+  };
+  buttons.forEach((btn) => {
+    const target = document.querySelector(btn.dataset.disclose);
+    if (!target) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') !== 'true';
+      setState(btn, target, expanded);
+      if (expanded) {
+        const first = target.querySelector(moreSelector);
+        if (first) {
+          const focusable = first.matches('a, button, [tabindex]') ? first : first.querySelector('a, button, summary, [tabindex]');
+          if (focusable) { focusable.focus({ preventScroll: true }); }
+          first.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      } else {
+        btn.focus();
+      }
+    });
+  });
+  // a fragment that points inside a collapsed grid expands it
+  const revealHash = () => {
+    if (!location.hash || !mq.matches) return;
+    let el = null; try { el = document.querySelector(location.hash); } catch (e) { return; }
+    if (!el) return;
+    buttons.forEach((btn) => { const target = document.querySelector(btn.dataset.disclose); if (target && target.classList.contains('is-collapsed') && target.contains(el)) setState(btn, target, true); });
+  };
+  applyViewport(); revealHash();
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', applyViewport); else if (typeof mq.addListener === 'function') mq.addListener(applyViewport);
+  window.addEventListener('hashchange', revealHash);
+}
+
 function initFormSubmission() {
   const form = document.getElementById('counselling-form');
   if (!form) return;
 
+  // Phase 06.6: the campus select only matters for classroom learners
+  const campusGroup = document.getElementById('home-campus-group');
+  form.querySelectorAll('input[name="learning_mode"]').forEach((r) => r.addEventListener('change', () => { if (campusGroup) campusGroup.hidden = r.value !== 'Classroom' || !r.checked; }));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    ['full-name', 'phone', 'email'].forEach(clearFormError);
     const submitBtn = form.querySelector('#counselling-submit');
     const nameEl = document.getElementById('full-name');
     const phoneEl = document.getElementById('phone');
@@ -208,6 +273,10 @@ function initFormSubmission() {
       return;
     }
 
+    const noteEl = document.getElementById('message');
+
+    const note = noteEl ? noteEl.value.trim().slice(0, 600) : '';
+
     const rawCourse = courseEl ? (courseEl.options[courseEl.selectedIndex]?.text || courseEl.value) : '';
     const course = (!rawCourse || rawCourse.includes('Not Sure'))
       ? '[CAREER COUNSELLING] Not Sure — Help Me Choose'
@@ -226,9 +295,11 @@ function initFormSubmission() {
           phone: vPhone.value,
           email: vEmail.value,
           course: course,
+          learning_mode: (form.querySelector('input[name="learning_mode"]:checked') || {}).value || 'Live Online',
+          campus: (function () { const m = (form.querySelector('input[name="learning_mode"]:checked') || {}).value; const s = document.getElementById('home-campus'); return (m === 'Classroom' && s && s.value) ? s.value : ''; })(),
           formType: 'career_counselling',
           lead_type: 'free_consultation',
-          message: `LEAD TYPE: free_consultation | Course Interest: ${rawCourse} | Source: Homepage inline counselling section`
+          message: `LEAD TYPE: free_consultation | Course Interest: ${rawCourse}${(function () { const m = (form.querySelector('input[name="learning_mode"]:checked') || {}).value || 'Live Online'; const s = document.getElementById('home-campus'); const o = s && s.options[s.selectedIndex]; return ' | Learning Mode: ' + m + (m === 'Classroom' && o && s.value ? ' | Campus: ' + o.text : ''); })()} | Source: Homepage inline counselling section${note ? ' | Note: ' + note : ''}`
         }
       });
     }
@@ -238,13 +309,59 @@ function initFormSubmission() {
 function showFormError(fieldId, message) {
   const field = document.getElementById(fieldId);
   if (!field) return;
-
+  const errorId = fieldId + '-error';
+  let note = document.getElementById(errorId);
+  if (!note) {
+    note = document.createElement('p');
+    note.id = errorId;
+    note.className = 'field-error';
+    note.setAttribute('role', 'alert');
+    const group = field.closest('.form-group') || field.parentNode;
+    group.appendChild(note);
+  }
+  note.textContent = message || 'Please check this field.';
+  note.hidden = false;
+  const extras = field.closest('details');
+  if (extras && !extras.open) extras.open = true;
+  field.setAttribute('aria-invalid', 'true');
+  const described = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+  if (!described.includes(errorId)) field.setAttribute('aria-describedby', described.concat(errorId).join(' '));
+  field.classList.add('has-error');
   field.style.borderColor = 'rgba(239, 68, 68, 0.7)';
   field.focus();
+  field.addEventListener('input', () => clearFormError(fieldId), { once: true });
+}
 
-  field.addEventListener('input', () => {
-    field.style.borderColor = '';
-  }, { once: true });
+function clearFormError(fieldId) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+  const note = document.getElementById(fieldId + '-error');
+  if (note) { note.textContent = ''; note.hidden = true; }
+  field.removeAttribute('aria-invalid');
+  field.classList.remove('has-error');
+  field.style.borderColor = '';
+}
+
+// ===== PHONE QUICK-CONTACT BAR (homepage) =====
+// Shown on screens ≤ 640 px once the hero has scrolled out of view, hidden again while the counselling form section or the
+// footer is on screen (no overlap with the form's own submit button or the footer links). Never opens anything by itself.
+function initHomeStickyBar() {
+  const bar = document.getElementById('home-sticky-bar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const mq = window.matchMedia('(max-width: 640px)');
+  const hero = document.getElementById('hero');
+  const blockers = ['counselling', 'footer'].map((id) => document.getElementById(id)).filter(Boolean);
+  let heroVisible = true;
+  const blockerVisible = new Set();
+  const apply = () => {
+    const show = mq.matches && !heroVisible && blockerVisible.size === 0;
+    bar.classList.toggle('is-visible', show);
+    document.body.classList.toggle('home-sticky-active', show);
+  };
+  if (hero) new IntersectionObserver((entries) => { entries.forEach((en) => { heroVisible = en.isIntersecting; }); apply(); }, { threshold: 0.05 }).observe(hero); else heroVisible = false;
+  blockers.forEach((el) => new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) blockerVisible.add(el); else blockerVisible.delete(el); }); apply(); }, { threshold: 0.05 }).observe(el));
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', apply); else if (typeof mq.addListener === 'function') mq.addListener(apply);
+  apply();
 }
 
 // ===== MARQUEE PAUSE ON HOVER =====

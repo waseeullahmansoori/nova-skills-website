@@ -2,7 +2,6 @@
 
 /**
  * Homepage generator (Phase 06). Fills the data-driven regions of index.html from canonical sources only:
- *   - hero goal panel            <!-- HOME:GOAL-PANEL:START --> … <!-- HOME:GOAL-PANEL:END -->
  *   - goal pathway cards         <!-- HOME:GOALS:START --> … <!-- HOME:GOALS:END -->
  *   - academy grid               <!-- HOME:ACADEMIES:START --> … <!-- HOME:ACADEMIES:END -->
  *   - recommended course cards   <div class="courses-grid" id="courses-grid"> … <!-- View All CTA -->
@@ -27,6 +26,10 @@ global.window = global.window || {};
 require('../js/course-search-index.js');
 const SEARCH = global.window.NS_SEARCH_INDEX;
 const FACTS = require('../lib/build/institutional-facts').getPublicFacts();
+const FULL_FACTS = require('../lib/build/institutional-facts').getFacts();
+const PUBLIC_CAMPUSES = require('../lib/build/institutional-facts').getPublicFacts().delivery.campuses || [];
+function buildCampusOptions() { return PUBLIC_CAMPUSES.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.shortName)}${c.headOffice ? ' (head office)' : ''} — ${escHtml(c.postalCode)}</option>`).join('\n'); }
+function buildFooterCampuses() { return '<ul class="footer-campus-list">' + PUBLIC_CAMPUSES.map(c => `<li><strong>${c.headOffice ? 'Head office &amp; classes' : 'Classes'} · ${escHtml(c.shortName)}</strong><br />${escHtml(c.streetAddress)}, ${escHtml(c.addressLocality)}, ${escHtml(c.addressRegion)} – ${escHtml(c.postalCode)}${c.mapUrl ? ` <a href="${escHtml(c.mapUrl)}" target="_blank" rel="noopener noreferrer">Map ↗</a>` : ''}</li>`).join('') + '</ul>'; } // build-time only: read to decide whether a gated credential may render
 const factAt = key => key.split('.').reduce((o, k) => (o && o[k] !== undefined ? o[k] : undefined), FACTS);
 const ldScript = obj => `  <script type="application/ld+json">\n  ${JSON.stringify(obj, null, 2).replace(/</g, '\\u003c').replace(/\n/g, '\n  ')}\n  </script>`;
 const IDX_COURSES = Array.isArray(SEARCH.courses) ? SEARCH.courses : Object.values(SEARCH.courses);
@@ -57,37 +60,39 @@ const GOAL_CARDS = [
   { id: 'child', kids: true, title: 'A course for my child', text: 'Kids Tech Academy — age suitability is shown on each course page.', href: '/academies/kids-tech/' }
 ];
 
-function buildGoalCards() {
-  return GOAL_CARDS.map(g => {
-    let count, from, href, meta;
-    if (g.kids) {
-      const kids = IDX_COURSES.filter(c => c.a === 'kids');
-      count = kids.length; from = Math.min(...kids.map(c => c.fee)); href = g.href;
-      meta = `${count} courses · ages listed per course`;
-    } else {
-      const m = g.filter ? IDX_COURSES.filter(g.filter) : IDX_COURSES.filter(c => hasGoal(c, g.goals) && !c.kids);
-      count = m.length; from = Math.min(...m.map(c => c.fee));
-      href = `/courses.html?goal=${g.goals.join(',')}${g.extraParam || ''}#all-courses`;
-      meta = `${count} courses · from ${inr(from)}`;
-    }
-    return `          <a class="goal-card" id="goal-${g.id}" href="${escHtml(href)}" data-goal-card="${g.id}">
-            <span class="goal-card-title">${escHtml(g.title)}</span>
-            <span class="goal-card-text">${escHtml(g.text)}</span>
-            <span class="goal-card-meta">${escHtml(meta)}<span class="goal-card-arrow" aria-hidden="true">→</span></span>
-          </a>`;
-  }).join('\n');
+// Owner-selected flagship courses (brief §06.3, in this order). Used as the "best fit" of a pathway when one of them serves that goal.
+const FLAGSHIP_IDS = ['generative-ai-video-production-professional', 'dm-professional', 'ai-for-business-pro', 'ai-jewellery-design-cad-pro', 'archviz-mastery', 'ai-assisted-full-stack-web-development', 'youtube-mastery'];
+const RELATED_PATHWAY = { 'start-career': 'job-ready', 'job-ready': 'upgrade', freelancing: 'creator', business: 'ai', ai: 'business', creator: 'freelancing', upgrade: 'start-career', child: 'upgrade' };
+const courseHref = c => `/course-detail.html?id=${encodeURIComponent(c.id)}`;
+function pathwayPicks(g) {
+  const pool = g.kids ? IDX_COURSES.filter(c => c.a === 'kids') : (g.filter ? IDX_COURSES.filter(g.filter) : IDX_COURSES.filter(c => hasGoal(c, g.goals) && !c.kids));
+  const primary = g.kids ? pool : pool.filter(c => g.goals.some(x => (c.g1 || []).includes(x)));
+  const byFee = arr => [...arr].sort((a, b) => a.fee - b.fee || a.n.localeCompare(b.n));
+  // best fit: the first flagship (in owner order) that serves the goal as a primary goal, else any flagship in the pool,
+  // else the median-fee professional/career programme among primary matches (the Phase 06 rule)
+  let best = FLAGSHIP_IDS.map(id => primary.find(c => c.id === id)).find(Boolean) || FLAGSHIP_IDS.map(id => pool.find(c => c.id === id)).find(Boolean);
+  if (!best) { const prog = byFee((primary.length ? primary : pool).filter(c => /Professional|Career/.test(c.pl))); best = prog[Math.floor(prog.length / 2)] || byFee(primary.length ? primary : pool)[0]; }
+  const affordable = byFee(pool.filter(c => c.id !== best.id))[0] || null;
+  return { pool, best, affordable };
 }
-
-const PANEL_GOALS = [
-  { goals: ['get_job'], label: GOAL_LABELS.get_job.en },
-  { goals: ['start_freelancing'], label: GOAL_LABELS.start_freelancing.en },
-  { goals: ['grow_business', 'start_business'], label: 'Grow or start a business' },
-  { goals: ['learn_ai_automation'], label: GOAL_LABELS.learn_ai_automation.en }
-];
-function buildGoalPanel() {
-  return PANEL_GOALS.map(p => {
-    const s = goalStats(p.goals);
-    return `            <li><a class="hero-goal-row" href="${escHtml(catalogueGoalUrl(p.goals))}"><span class="hero-goal-label">${escHtml(p.label)}</span><span class="hero-goal-meta">${s.count} courses · from ${inr(s.from)}</span><span class="hero-goal-arrow" aria-hidden="true">→</span></a></li>`;
+function buildGoalCards() {
+  return GOAL_CARDS.map((g, i) => {
+    const { pool, best, affordable } = pathwayPicks(g);
+    const count = pool.length;
+    const allHref = g.kids ? g.href : `/courses.html?goal=${g.goals.join(',')}${g.extraParam || ''}#all-courses`;
+    const allLabel = g.kids ? `Explore all ${count} Kids Tech courses` : `Explore all ${count} matching courses`;
+    const rel = GOAL_CARDS.find(x => x.id === RELATED_PATHWAY[g.id]);
+    const pick = (label, c) => c ? `            <div class="goal-pick"><dt>${label}</dt><dd><a href="${escHtml(courseHref(c))}">${escHtml(c.n)}</a><span class="goal-pick-fee">${escHtml(inr(c.fee))}${g.kids ? '' : ''}</span></dd></div>` : '';
+    return `          <article class="goal-card${i >= 4 ? ' goal-card-more' : ''}" id="goal-${g.id}" data-goal-card="${g.id}">
+            <h3 class="goal-card-title">${escHtml(g.title)}</h3>
+            <p class="goal-card-text">${escHtml(g.text)}</p>
+            <dl class="goal-picks">
+${pick('Best fit', best)}
+${pick(g.kids ? 'Also consider' : 'Affordable alternative', affordable)}
+            </dl>
+            <p class="goal-card-related">Another pathway: <a href="#goal-${rel.id}">${escHtml(rel.title)}</a></p>
+            <a class="goal-card-meta goal-card-all" href="${escHtml(allHref)}">${escHtml(allLabel)}<span class="goal-card-arrow" aria-hidden="true">→</span></a>
+          </article>`;
   }).join('\n');
 }
 
@@ -108,12 +113,12 @@ const ACADEMY_INTRO = {
   office: 'Work faster with Excel, Word, PowerPoint, Google Workspace, Notion and Tally.'
 };
 function buildAcademyCards() {
-  return CourseData.getAllAcademies().map(a => {
+  return CourseData.getAllAcademies().map((a, i) => {
     const count = CourseData.getAcademyCourseCount(a.id);
     const from = CourseData.getAcademyStartingPrice(a.id);
     const intro = ACADEMY_INTRO[a.id] || a.description || '';
-    return `          <a class="academy-card home-academy-card" id="academy-${escHtml(a.id)}" href="${escHtml(a.routePath)}">
-            <span class="academy-icon home-academy-icon" aria-hidden="true">${NovaIcons.getAcademyIcon(a.id)}</span>
+    return `          <a class="academy-card home-academy-card${i >= 6 ? ' academy-more' : ''}" id="academy-${escHtml(a.id)}" href="${escHtml(a.routePath)}">
+            <span class="academy-icon home-academy-icon" aria-hidden="true">${NovaIcons.renderAcademyIcon(a.id, 22)}</span>
             <span class="academy-name">${escHtml(a.name)}</span>
             <span class="academy-desc">${escHtml(intro)}</span>
             <span class="academy-meta">
@@ -153,49 +158,63 @@ function monthsOf(c) { const m = String(c.duration || '').match(/(\d+)\s*month/i
 function buildTierLine() {
   const all = CourseData.getPublishedCourses();
   const part = (level, label) => { const fees = all.filter(c => c.programLevel === level).map(c => c.price); return `${label} ${inr(Math.min(...fees))}–${inr(Math.max(...fees))}`; };
-  return `            <li class="hero-fact-tiers">Fees: ${part('Certification Course', 'certification courses')} · ${part('Professional Program', 'professional programmes')} · ${part('Career Program', 'career programmes')}</li>`;
+  return `          <p class="fee-tier-line">Fees: ${part('Certification Course', 'certification courses')} · ${part('Professional Program', 'professional programmes')} · ${part('Career Program', 'career programmes')}</p>`;
 }
 
-/* ---------------------------------------------------- recommended courses */
-// Six need-based groups (brief §16). Each group takes the median-fee course of its candidates (ties broken by name) so the
-// selection is representative of the group rather than its costliest or cheapest member.
-function median(list) { const s = list.slice().sort((a, b) => a.price - b.price || a.name.localeCompare(b.name)); return s[Math.floor((s.length - 1) / 2)]; }
-const idx = (id) => IDX_COURSES.find(c => c.id === id) || {};
-const COURSE_GROUPS = [
-  { key: 'beginner', label: 'Beginner-friendly', pick: median, filter: c => idx(c.id).bs === 'complete_beginner' && idx(c.id).cr === 'none' && c.programLevel === 'Professional Program' && c.academyId !== 'kids' },
-  { key: 'short', label: 'Short course', pick: median, filter: c => c.durationWeeks > 0 && c.durationWeeks <= 6 && c.academyId !== 'kids' && CourseData.isCourseDemoEligible(c) },
-  { key: 'budget', label: 'Within a small budget', pick: median, filter: c => c.price <= 5000 && c.academyId !== 'kids' && c.academyId !== 'career' },
-  { key: 'career', label: 'Career programme', pick: median, filter: c => c.programLevel === 'Career Program' },
-  { key: 'ai', label: 'AI skills', pick: median, filter: c => c.academyId === 'ai' && c.programLevel !== 'Career Program' },
-  { key: 'creative', label: 'Creative', pick: median, filter: c => ['design', 'video', '3d'].includes(c.academyId) && c.programLevel === 'Professional Program' }
+/* ------------------------------------------------------ featured courses */
+// Exactly the seven owner-selected flagship courses, in the owner's order (brief §06.3). Names, fees, durations, levels and
+// modes come from the canonical course data; the one-line outcome is an editorial summary of that course's published
+// learning outcomes (data/courses.json → learningOutcomes) and the short level label is a faithful shortening of course.level.
+const FLAGSHIPS = [
+  { id: 'generative-ai-video-production-professional', outcome: 'Turn a brief into scripts, shot plans and AI-generated video with Firefly, Veo, Kling and Runway.', level: 'Professional' },
+  { id: 'dm-professional', outcome: 'Run SEO, Google Ads and Meta Ads campaigns and report the results in Google Analytics 4.', level: 'Beginner+' },
+  { id: 'ai-for-business-pro', outcome: 'Find the repetitive work in a business and automate it with n8n, a CRM and AI tools.', level: 'Professional' },
+  { id: 'ai-jewellery-design-cad-pro', outcome: 'Design jewellery and produce dimensioned 3D CAD models in Rhino and MatrixGold.', level: 'Beginner to Professional' },
+  { id: 'archviz-mastery', outcome: 'Model interiors and exteriors in 3ds Max and render them with V-Ray and Twinmotion.', level: 'Career Mastery' },
+  { id: 'ai-assisted-full-stack-web-development', outcome: 'Build and deploy production web applications with Next.js, React, TypeScript and PostgreSQL.', level: 'Intermediate to Professional' },
+  { id: 'youtube-mastery', outcome: 'Research a niche, position a channel and grow it with YouTube Studio and Analytics.', level: 'Professional' }
 ];
-function selectGroupCourses() {
-  const all = CourseData.getPublishedCourses();
-  const taken = new Set(); const out = [];
-  for (const g of COURSE_GROUPS) {
-    const candidates = all.filter(c => !taken.has(c.id) && g.filter(c));
-    if (!candidates.length) throw new Error(`Homepage course group "${g.key}" has no candidates`);
-    const c = g.pick(candidates); taken.add(c.id); out.push({ group: g, course: c });
-  }
-  return out;
+function selectFlagships() {
+  return FLAGSHIPS.map((f, i) => {
+    const course = CourseData.getCourseById(f.id);
+    if (!course || course.status !== 'published') throw new Error(`Flagship course "${f.id}" is missing or not published`);
+    return { spec: f, course, rank: i + 1 };
+  });
 }
-function renderGroupCard({ group, course }) {
-  return `          <!-- ${escHtml(course.name)} (${course.id}) — ${escHtml(group.label)} -->\n` + NovaCourseCard.render(course, {
-    tag: 'article', id: `home-course-${group.key}`, extraClass: 'home-course-card', hotTag: null,
-    levelBadge: course.level, loading: 'lazy', sourceCta: 'home_featured_card',
-    dataAttrs: { 'home-group': group.key, 'home-group-label': group.label },
+function renderFlagshipCard({ spec, course, rank }) {
+  return `          <!-- ${String(rank).padStart(2, '0')} ${escHtml(course.name)} (${course.id}) -->\n` + NovaCourseCard.render(course, {
+    tag: 'article', variant: 'compact', id: `featured-${course.id}`, extraClass: 'home-course-card home-featured-card' + (rank > 3 ? ' featured-more' : ''), hotTag: null,
+    levelBadge: spec.level, outcome: spec.outcome, rank, loading: 'lazy', sourceCta: 'home_featured_card',
+    dataAttrs: { 'featured-rank': String(rank) },
     deps: { courseData: CourseData, icons: NovaIcons }
-  }).trim().replace('<article class="course-card', `<article aria-label="${escHtml(group.label)}: ${escHtml(course.name)}" class="course-card`)
-    .replace('<div class="course-thumbnail', `<span class="home-group-label">${escHtml(group.label)}</span>\n      <div class="course-thumbnail`);
+  }).trim();
 }
 
-/* ------------------------------------------------------------- fee tiers */
-// Prose is built from the same computed range as the duration cell so the two cannot disagree (Reviewer A RA-04 / B RB-03).
 const TIER_WORDING = {
   'Certification Course': d => `Single-skill courses of ${d}. Good for adding one tool or skill.`,
   'Professional Program': d => `Programmes of ${d} with course projects. The usual route into a new role.`,
   'Career Program': d => `Programmes of ${d} covering a whole job role end to end.`
 };
+/* ------------------------------------------------------- Skill India gate */
+// The Skill India credential renders ONLY when the facts oracle says the public claim is allowed AND a verified certificate
+// asset is on file. Until then the slot stays empty (an HTML comment); no placeholder, no wording, no badge.
+function buildSkillIndia() {
+  const si = (FULL_FACTS && FULL_FACTS.skillIndia) || {};
+  const ok = si.publishable === true && si.publicClaimAllowed === true && typeof si.approvedWording === 'string' && si.approvedWording.trim() && si.certificateThumbnail && si.pageUrl;
+  if (!ok) return `<!-- Skill India credential withheld: facts.skillIndia.publicClaimAllowed=${si.publicClaimAllowed === true} (verification status: ${escHtml(si.verificationStatus || 'unknown')}) -->`;
+  return `<div class="home-msme home-credential" id="skill-india">
+          <a class="home-msme-thumb" href="${escHtml(si.pageUrl)}" aria-label="View the Skill India registration certificate">
+            <img src="${escHtml(si.certificateThumbnail)}" alt="Thumbnail of the Skill India registration certificate" width="160" height="113" loading="lazy" decoding="async" />
+          </a>
+          <div class="home-msme-body">
+            <h3>${escHtml(si.approvedWording)}</h3>
+            ${si.registrationIdentifier ? `<p class="home-msme-number">Registration: ${escHtml(si.registrationIdentifier)}</p>` : ''}
+            ${si.disclaimer ? `<p class="home-msme-disclaimer">${escHtml(si.disclaimer)}</p>` : ''}
+            <a class="home-msme-link" href="${escHtml(si.pageUrl)}">View Skill India Registration</a>
+          </div>
+        </div>`;
+}
+
 function buildFeeTiers() {
   const all = CourseData.getPublishedCourses();
   const order = ['Certification Course', 'Professional Program', 'Career Program'];
@@ -228,16 +247,18 @@ function updateHomepage() {
   const academyCount = CourseData.getTotalAcademiesCount();
   const startingPrice = CourseData.getCanonicalStartingPrice();
 
-  html = replaceBetween(html, '<!-- HOME:GOAL-PANEL:START -->', '<!-- HOME:GOAL-PANEL:END -->', buildGoalPanel(), '            ');
   html = replaceBetween(html, '<!-- HOME:GOALS:START -->', '<!-- HOME:GOALS:END -->', buildGoalCards(), '          ');
   html = replaceBetween(html, '<!-- HOME:ACADEMIES:START -->', '<!-- HOME:ACADEMIES:END -->', buildAcademyCards(), '          ');
   html = replaceBetween(html, '<!-- HOME:FEE-TIERS:START -->', '<!-- HOME:FEE-TIERS:END -->', buildFeeTiers(), '            ');
   html = replaceBetween(html, '<!-- HOME:LD-ACADEMIES:START -->', '<!-- HOME:LD-ACADEMIES:END -->', buildAcademyItemList(), '  ');
+  html = replaceBetween(html, '<!-- HOME:CAMPUS-OPTIONS:START -->', '<!-- HOME:CAMPUS-OPTIONS:END -->', buildCampusOptions(), '                      ');
+  html = replaceBetween(html, '<!-- HOME:CAMPUSES:START -->', '<!-- HOME:CAMPUSES:END -->', buildFooterCampuses(), '');
   html = replaceBetween(html, '<!-- HOME:TIER-LINE:START -->', '<!-- HOME:TIER-LINE:END -->', buildTierLine(), '            ');
+  html = replaceBetween(html, '<!-- HOME:SKILL-INDIA:START -->', '<!-- HOME:SKILL-INDIA:END -->', buildSkillIndia(), '        ');
   html = replaceBetween(html, '<!-- HOME:ACADEMY-OPTIONS:START -->', '<!-- HOME:ACADEMY-OPTIONS:END -->', buildAcademyOptions(), '                      ');
 
-  const cardsHtml = selectGroupCourses().map(renderGroupCard).join('\n\n');
-  const gridRegex = /(<div class="courses-grid" id="courses-grid">)[\s\S]*?(?=<\/div>\s*\r?\n\s*<!-- View All CTA -->)/;
+  const cardsHtml = selectFlagships().map(renderFlagshipCard).join('\n\n');
+  const gridRegex = /(<div class="courses-grid[^"]*" id="courses-grid">)[\s\S]*?(?=<\/div>\s*\r?\n\s*<!-- View All CTA -->)/;
   if (!gridRegex.test(html)) throw new Error('Could not locate #courses-grid inside index.html');
   html = html.replace(gridRegex, (m, open) => `${open}\n\n${cardsHtml}\n        `);
 
@@ -253,7 +274,7 @@ function updateHomepage() {
   html = replaceBetween(html, '<!-- HOME:LD-FAQ:START -->', '<!-- HOME:LD-FAQ:END -->', buildFaqLd(html), '  ');
 
   fs.writeFileSync(INDEX_PATH, html, 'utf8');
-  console.log(`✅ Updated index.html (${totalCount} courses, ${academyCount} academies, 8 goal cards, 6 need-based course cards, fee tiers, academy ItemList)`);
+  console.log(`✅ Updated index.html (${totalCount} courses, ${academyCount} academies, 8 goal cards, 7 flagship course cards, fee tiers, academy ItemList)`);
 }
 
 updateHomepage();

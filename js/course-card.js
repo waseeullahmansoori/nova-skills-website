@@ -19,7 +19,7 @@
   else root.NovaCourseCard = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  var VERSION = '2026.12.30-c1';
+  var VERSION = '2026.12.30-c1+compact';
 
   function escapeHTML(str) {
     if (str === null || str === undefined) return '';
@@ -138,8 +138,52 @@
    *   opts.thumbHeight  inline height for the thumbnail (related-course cards)
    *   opts.deps         { courseData, icons } (Node builders pass them; the browser uses globals)
    */
+  /* Compact variant (homepage featured courses, Phase 06.6): artwork, name, one outcome, duration, level, mode, verified fee,
+     View Course, plus the shared Save / Compare tools. opts.outcome (text), opts.rank (1-based order label), opts.levelBadge. */
+  function demoChipHtml(course, deps, sourceCta) {
+    if (!demoEligible(course, deps)) return '';
+    var safeId = escapeAttrJs(course.id), safeName = escapeAttrJs(course.name), safeAcademy = escapeAttrJs(course.academy);
+    return '\n          <div class="course-demo-indicator">\n            <button type="button" class="course-demo-chip" onclick="if(typeof NovaAnalytics!==\'undefined\'&&NovaAnalytics.trackCourseSelect){NovaAnalytics.trackCourseSelect(\'' + safeId + '\',\'' + escapeAttrJs(sourceCta) + '\');}if(typeof openDemoModal===\'function\'){openDemoModal({courseId:\'' + safeId + '\', courseName:\'' + safeName + '\', academyName:\'' + safeAcademy + '\', sourceCta:\'' + escapeAttrJs(sourceCta) + '\'});}">\n              ' + ICON.calendar + '\n              <span class="demo-chip-text">2-Day Free Demo Available</span>\n            </button>\n          </div>';
+  }
+
+  function renderCompact(course, opts) {
+    var deps = opts.deps || { courseData: g().NovaCourseData, icons: g().NovaIcons };
+    var url = courseUrl(course, deps);
+    var progLevel = course.programLevel || 'Certification Course';
+    var media = mediaHtml(course, deps, opts);
+    var hTag = opts.headingTag || 'h3';
+    var dataAttrs = '';
+    Object.keys(opts.dataAttrs || {}).forEach(function (k) { dataAttrs += ' data-' + k + '="' + escapeHTML(opts.dataAttrs[k]) + '"'; });
+    var tag = opts.tag || 'article';
+    var rank = opts.rank ? String(opts.rank).padStart(2, '0') : '';
+    return '\n    <' + tag + ' class="course-card course-card-compact' + (opts.extraClass ? ' ' + opts.extraClass : '') + '" data-category="' + escapeHTML(course.academyId) + '" data-course-id="' + escapeHTML(course.id) + '"' + (opts.id ? ' id="' + escapeHTML(opts.id) + '"' : '') + dataAttrs + '>' +
+      (rank ? '\n      <span class="featured-rank" aria-hidden="true">' + rank + '</span>' : '') +
+      '\n      <div class="course-thumbnail' + media.cls + '">' +
+      '\n        <div class="course-thumb-bg' + media.cls + '" style="background:' + escapeHTML(opts.thumbBg || course.color || 'linear-gradient(135deg, #0599a8, #011731)') + '">\n          ' + media.inner + '\n        </div>' +
+      '\n        <div class="course-duration-badge">' + ICON.clock + ' ' + escapeHTML(course.duration || 'Flexible') + '</div>\n      </div>' +
+      '\n      <div class="course-body">' +
+      '\n        <div class="course-meta-header">\n          <div class="course-academy-tag">' + academyTagHtml(course, deps) + '</div>\n          <span class="course-track-pill ' + trackClass(progLevel) + '">' + escapeHTML(progLevel) + '</span>\n        </div>' +
+      '\n        <' + hTag + ' class="course-title"><a href="' + escapeHTML(url) + '">' + escapeHTML(course.name) + '</a></' + hTag + '>' +
+      (opts.outcome ? '\n        <p class="course-outcome">' + escapeHTML(opts.outcome) + '</p>' : '') +
+      '\n        <ul class="course-facts" aria-label="Duration, level and learning mode">' +
+      '\n          <li class="course-fact">' + ICON.clock + '<span>' + escapeHTML(course.duration || 'Flexible') + '</span></li>' +
+      '\n          <li class="course-fact">' + ICON.level + '<span>' + escapeHTML(opts.levelBadge || course.level || 'All levels') + '</span></li>' +
+      '\n          <li class="course-fact">' + ICON.mode + '<span>' + escapeHTML(modeLabel(course)) + '</span></li>\n        </ul>' +
+      '\n        <div class="course-footer course-footer-stack">' + demoChipHtml(course, deps, opts.sourceCta || 'course_card_demo') +
+      '\n          ' + pricingHtml(course) +
+      '\n          <div class="course-card-actions">' +
+      '\n            <a href="' + escapeHTML(url) + '" class="btn btn-primary btn-sm">View Course →</a>' +
+      '\n          </div>' +
+      '\n          <div class="course-card-tools" data-course-tools hidden>' +
+      '\n            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Save course: ' + escapeHTML(course.name) + '">' + ICON.heart + '<span class="course-tool-label">Save course</span></button>' +
+      '\n            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Compare: ' + escapeHTML(course.name) + '">' + ICON.compare + '<span class="course-tool-label">Compare</span></button>' +
+      '\n          </div>' +
+      '\n        </div>\n      </div>\n    </' + tag + '>';
+  }
+
   function render(course, opts) {
     opts = opts || {};
+    if (opts.variant === 'compact') return renderCompact(course, opts);
     var deps = opts.deps || { courseData: g().NovaCourseData, icons: g().NovaIcons };
     var url = courseUrl(course, deps);
     var progLevel = course.programLevel || 'Certification Course';
@@ -183,8 +227,8 @@
       '\n            <button type="button" class="btn btn-outline btn-sm" onclick="openEnrollmentModal(\'' + safeName + '\', \'' + safeAcademy + '\', \'' + safeDuration + '\', \'' + safePrice + '\', \'' + safeId + '\')">Enroll Now →</button>' +
       '\n          </div>' +
       '\n          <div class="course-card-tools" data-course-tools hidden>' +
-      '\n            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Save ' + escapeHTML(course.name) + ' to my shortlist">' + ICON.heart + '<span class="course-tool-label">Save</span></button>' +
-      '\n            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Add ' + escapeHTML(course.name) + ' to comparison">' + ICON.compare + '<span class="course-tool-label">Compare</span></button>' +
+      '\n            <button type="button" class="course-tool-btn course-save-btn" data-shortlist-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Save course: ' + escapeHTML(course.name) + '">' + ICON.heart + '<span class="course-tool-label">Save</span></button>' +
+      '\n            <button type="button" class="course-tool-btn course-compare-btn" data-compare-toggle="' + escapeHTML(course.id) + '" aria-pressed="false" aria-label="Compare: ' + escapeHTML(course.name) + '">' + ICON.compare + '<span class="course-tool-label">Compare</span></button>' +
       '\n          </div>' +
       '\n        </div>\n      </div>\n    </' + tag + '>';
   }
