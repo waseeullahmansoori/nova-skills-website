@@ -220,7 +220,7 @@ const metaMap = {
   'UI/UX Design Professional': '₹34,900',
   'AI Solutions Engineering & Agentic AI Mastery': '₹64,900',
   'AI Productivity Professional': '₹14,900',
-  'AI for Business Professional': '₹29,900',
+  'AI Automation for Business Professional': '₹29,900',
   'AI Digital Marketing Professional': '₹19,900',
   'AI Digital Marketing Specialist': '₹19,900',
   'AI Mastery Program': '₹64,900',

@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const CHROME_PORT = 9270;
@@ -11,7 +12,7 @@ let chromeProcess = null;
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(__dirname, '..', 'tmp-chrome-live-demo-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-live-demo-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,

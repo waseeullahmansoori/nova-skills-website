@@ -61,13 +61,13 @@ const homeHtml = fs.readFileSync('index.html', 'utf8');
 // rewritten to that contract (PHASE_06/06_INFORMATION_ARCHITECTURE.md); assertions for every other page are unchanged.
 // 1.1 Announcement bar: single static message, action = Course Finder (no demo CTA in the bar)
 assert(
-  /announcement-cta">Find My Course/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'announcement_bar'})"),
+  /announcement-cta">Find (?:My|Your) Course/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'announcement_bar'})"),
   'Homepage Announcement bar action is the Course Finder'
 );
 
 // 1.2 Hero primary CTA: Course Finder, not the demo modal
 assert(
-  /id="hero-cta-primary"/.test(homeHtml) && /href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary"/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'hero_primary'})"),
+  /id="hero-cta-primary"/.test(homeHtml) && /href="\/assessment\.html\?start=1" class="btn btn-primary btn-lg" id="hero-cta-primary"/.test(homeHtml) && !homeHtml.includes("openDemoModal({sourceCta:'hero_primary'})"),
   'Homepage Hero primary CTA is "Find My Course" → /assessment.html'
 );
 
@@ -100,8 +100,8 @@ const homeCardIds = [...homeHtml.matchAll(/<article[^>]*class="course-card[^"]*h
 const eligibleFeatured = homeCardIds.filter(id => { const c = NS_COURSES.find(x => x.id === id); return c && isCourseDemoEligible(c); });
 const homeCardMatches = homeHtml.match(/course-demo-chip/g) || [];
 assert(
-  homeCardIds.length === 6 && homeCardMatches.length === eligibleFeatured.length,
-  `Homepage shows 6 featured cards and a demo chip on each demo-eligible one (eligible: ${eligibleFeatured.length}, chips: ${homeCardMatches.length})`
+  homeCardIds.length === 7 && homeCardMatches.length === eligibleFeatured.length,
+  `Homepage shows 7 flagship cards and a demo chip on each demo-eligible one (eligible: ${eligibleFeatured.length}, chips: ${homeCardMatches.length})`
 );
 
 // TEST GROUP 2: ALL 12 ACADEMY PAGES
@@ -205,8 +205,8 @@ assert(
   'Consultation form strictly separated from Free Demo'
 );
 assert(
-  homeHtml.includes("openEnrollmentModal(") && !homeHtml.includes("openEnrollmentModal('free_demo')"),
-  'Enrollment form strictly separated from Free Demo'
+  !homeHtml.includes("openEnrollmentModal('free_demo')") && !/openEnrollmentModal\([^)]*free_demo/.test(homeHtml),
+  'Enrollment form strictly separated from Free Demo (homepage flagship cards link to the course page; any enrolment trigger never carries free_demo)'
 );
 const compJs = fs.readFileSync('components.js', 'utf8');
 assert(

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const http = require('http');
 const { spawn } = require('child_process');
 const assert = require('assert');
@@ -201,7 +202,7 @@ async function runBrowserTests() {
 
   const chromePath = findChromePath();
   const cdpPort = 9225;
-  const tmpUserDataDir = path.join(ROOT_DIR, `tmp-chrome-p5-${Date.now()}`);
+  const tmpUserDataDir = path.join(os.tmpdir(), `nova-tmp-chrome-p5-${Date.now()}`);
 
   const chromeProc = spawn(chromePath, [
     `--remote-debugging-port=${cdpPort}`,

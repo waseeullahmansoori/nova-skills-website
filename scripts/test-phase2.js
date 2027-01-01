@@ -14,6 +14,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const PORT = 8098;
@@ -38,6 +39,7 @@ const { RENDERED_COURSES, ALL_VALID_COURSE_IDS, COURSE_ALIASES, COURSE_NOT_FOUND
 
 let server = null;
 let chromeProcess = null;
+let profileDir = null;
 let testCount = 0;
 let passedCount = 0;
 let failedCount = 0;
@@ -131,13 +133,14 @@ function startServer() {
 // 2. Launch Chrome
 function launchChrome() {
   return new Promise((resolve, reject) => {
+    profileDir = path.join(os.tmpdir(), 'nova-tmp-chrome-p2-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
       '--disable-gpu',
       '--no-first-run',
       '--no-default-browser-check',
-      '--user-data-dir=' + path.join(ROOT_DIR, 'tmp-chrome-p2-' + Date.now())
+      '--user-data-dir=' + profileDir
     ];
 
     chromeProcess = spawn(CHROME_PATH, args);
@@ -445,10 +448,12 @@ async function runTestSuite() {
   if (server) server.close();
 
   // Clean up any temp chrome profile folders
-  const tempFolders = fs.readdirSync(ROOT_DIR).filter(f => f.startsWith('tmp-chrome-p2-'));
-  tempFolders.forEach(f => {
-    try { fs.rmSync(path.join(ROOT_DIR, f), { recursive: true, force: true }); } catch (e) {}
-  });
+  if (profileDir) {
+    try { fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) {}
+  }
+  for (const f of fs.readdirSync(os.tmpdir()).filter(f => f.startsWith('nova-tmp-chrome-p2-'))) {
+    try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) {}
+  }
 
   console.log(`\n========================================`);
   console.log(`PHASE 2 TEST RESULTS: ${passedCount}/${testCount} Passed (${failedCount} Failed)`);

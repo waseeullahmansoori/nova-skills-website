@@ -1,5 +1,6 @@
 const http = require('http');
 const path = require('path');
+const os = require('os');
 const fs = require('fs');
 const { spawn } = require('child_process');
 
@@ -28,7 +29,7 @@ function assert(condition, message) {
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-qa-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-qa-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
@@ -180,12 +181,12 @@ async function runTests() {
     const homeDesktop = await cdp.evaluate(`(() => {
       const links = Array.from(document.querySelectorAll('#nav-links > li > a'));
       const texts = links.map(a => a.innerText.trim());
-      const locIdx = texts.findIndex(t => t === 'Learning Locations');
+      const locIdx = texts.findIndex(t => t === 'Online Learning by City');
       const coursesIdx = texts.findIndex(t => t.startsWith('Courses'));
       const aiIdx = texts.findIndex(t => t.includes('Career Advisor'));
       const locEl = links[locIdx];
       const rect = locEl ? locEl.getBoundingClientRect() : null;
-      const footerLink = Array.from(document.querySelectorAll('.footer-links a')).find(a => a.innerText.trim() === 'Learning Locations');
+      const footerLink = Array.from(document.querySelectorAll('.footer-links a')).find(a => a.innerText.trim() === 'Online Learning by City');
       return {
         locIdx,
         coursesIdx,
@@ -198,11 +199,11 @@ async function runTests() {
       };
     })()`);
 
-    assert(homeDesktop.locIdx === homeDesktop.coursesIdx + 1, 'Learning Locations is directly after Courses in desktop nav');
-    assert(homeDesktop.locIdx === homeDesktop.aiIdx - 1, 'Learning Locations is directly before AI Career Advisor in desktop nav');
-    assert(homeDesktop.href === '/branches/', 'Learning Locations desktop nav href is /branches/');
-    assert(homeDesktop.height <= 44, 'Learning Locations desktop nav link does not wrap vertically (' + homeDesktop.height + 'px)');
-    assert(homeDesktop.footerExists && homeDesktop.footerHref === '/branches/', 'Footer contains Learning Locations link to /branches/');
+    assert(homeDesktop.locIdx === homeDesktop.coursesIdx + 1, 'Online Learning by City is directly after Courses in desktop nav');
+    assert(homeDesktop.locIdx === homeDesktop.aiIdx - 1, 'Online Learning by City is directly before AI Career Advisor in desktop nav');
+    assert(homeDesktop.href === '/branches/', 'Online Learning by City desktop nav href is /branches/');
+    assert(homeDesktop.height <= 44, 'Online Learning by City desktop nav link does not wrap vertically (' + homeDesktop.height + 'px)');
+    assert(homeDesktop.footerExists && homeDesktop.footerHref === '/branches/', 'Footer contains Online Learning by City link to /branches/');
     assert(!homeDesktop.overflow, 'No horizontal overflow on homepage desktop 1440px');
     await cdp.screenshot('qa_home_header_1440px.png');
 
@@ -236,7 +237,7 @@ async function runTests() {
     await new Promise(r => setTimeout(r, 400));
     const mobileDrawer = await cdp.evaluate(`(() => {
       const nav = document.getElementById('nav-links');
-      const locEl = Array.from(nav.querySelectorAll('a')).find(a => a.innerText.trim() === 'Learning Locations');
+      const locEl = Array.from(nav.querySelectorAll('a')).find(a => a.innerText.trim() === 'Online Learning by City');
       const rect = locEl ? locEl.getBoundingClientRect() : null;
       return {
         isOpen: nav.classList.contains('open'),
@@ -247,7 +248,7 @@ async function runTests() {
       };
     })()`);
     assert(mobileDrawer.isOpen, 'Mobile drawer opens on hamburger click');
-    assert(mobileDrawer.locExists, 'Learning Locations present inside mobile drawer');
+    assert(mobileDrawer.locExists, 'Online Learning by City present inside mobile drawer');
     assert(mobileDrawer.height >= 40, 'Touch target height adequate (' + mobileDrawer.height + 'px)');
     assert(!mobileDrawer.overflow, 'No horizontal overflow on 390px mobile drawer');
     await cdp.screenshot('qa_mobile_drawer_390px.png');
@@ -269,9 +270,9 @@ async function runTests() {
     await cdp.setViewport(1440, 900);
     await cdp.navigate('http://127.0.0.1:8097/branches/');
     const dirChecks = await cdp.evaluate(`(() => {
-      const locNav = Array.from(document.querySelectorAll('#nav-links > li > a')).find(a => a.textContent.trim() === 'Learning Locations');
+      const locNav = Array.from(document.querySelectorAll('#nav-links > li > a')).find(a => a.textContent.trim() === 'Online Learning by City');
       const bodyText = document.body.innerText;
-      const footerLoc = Array.from(document.querySelectorAll('.footer-links a')).find(a => a.textContent.trim() === 'Learning Locations');
+      const footerLoc = Array.from(document.querySelectorAll('.footer-links a')).find(a => a.textContent.trim() === 'Online Learning by City');
       return {
         hasActiveClass: locNav ? locNav.classList.contains('active') : false,
         hasAriaCurrent: locNav ? locNav.getAttribute('aria-current') === 'page' : false,
@@ -280,10 +281,10 @@ async function runTests() {
         overflow: document.documentElement.scrollWidth > window.innerWidth
       };
     })()`);
-    assert(dirChecks.hasActiveClass, 'Learning Locations nav item has .active class on /branches/');
-    assert(dirChecks.hasAriaCurrent, 'Learning Locations nav item has aria-current="page" on /branches/');
+    assert(dirChecks.hasActiveClass, 'Online Learning by City nav item has .active class on /branches/');
+    assert(dirChecks.hasAriaCurrent, 'Online Learning by City nav item has aria-current="page" on /branches/');
     assert(!dirChecks.has0LiveProjects, 'Directory page does not contain "0 Live Projects"');
-    assert(dirChecks.footerHasLoc, 'Directory page footer contains Learning Locations');
+    assert(dirChecks.footerHasLoc, 'Directory page footer contains Online Learning by City');
     assert(!dirChecks.overflow, 'No horizontal overflow on Directory 1440px');
     await cdp.evaluate('document.querySelector(".loc-pathway-card") && document.querySelector(".loc-pathway-card").scrollIntoView({block: "center"})');
     await new Promise(r => setTimeout(r, 400));
@@ -298,7 +299,7 @@ async function runTests() {
     await cdp.setViewport(1440, 900);
     await cdp.navigate('http://127.0.0.1:8097/branches/indore/');
     const indoreChecks = await cdp.evaluate(`(() => {
-      const locNav = Array.from(document.querySelectorAll('#nav-links > li > a')).find(a => a.innerText.trim() === 'Learning Locations');
+      const locNav = Array.from(document.querySelectorAll('#nav-links > li > a')).find(a => a.innerText.trim() === 'Online Learning by City');
       const bodyText = document.body.innerText;
       const ths = Array.from(document.querySelectorAll('.city-comparison-table th')).map(th => th.innerText.trim());
       const firstRowTds = Array.from(document.querySelectorAll('.city-comparison-table tbody tr:first-child td')).length;
@@ -311,7 +312,7 @@ async function runTests() {
         overflow: document.documentElement.scrollWidth > window.innerWidth
       };
     })()`);
-    assert(indoreChecks.hasActiveClass, 'Learning Locations nav item has .active class on city page');
+    assert(indoreChecks.hasActiveClass, 'Online Learning by City nav item has .active class on city page');
     assert(!indoreChecks.has0Projects, 'City page body text has 0 occurrences of "0 Projects"');
     assert(!indoreChecks.hasLiveProjects, 'City page body text has 0 occurrences of "Live Projects"');
     assert(indoreChecks.ths.length === 5 && !indoreChecks.ths.includes('Live Projects'), 'Comparison table has 5 columns without Live Projects');

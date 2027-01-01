@@ -86,7 +86,7 @@ async function runPhaseFAudit() {
   assert(dirHtml.includes('city-search-input'), 'Directory city search input intact');
   assert(dirHtml.includes('state-filter-select'), 'Directory state filter select intact');
   assert(dirHtml.includes('<meta name="robots" content="index, follow" />'), 'Directory robots directive is index, follow');
-  assert(dirHtml.includes('Siddharth Nagar Headquarters'), 'Directory Siddharth Nagar sole physical campus disclosure intact');
+  assert(dirHtml.includes('head office in Ulwe, Navi Mumbai'), 'Directory four-campus disclosure (head office Ulwe) intact');
 
   // --- 4. 36-City Coverage & Layout Audit ---
   console.log('\n--- 4. 36-City Coverage & Architecture Audit ---');

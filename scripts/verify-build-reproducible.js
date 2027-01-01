@@ -19,6 +19,10 @@ const { execFileSync, execSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const failOnDrift = process.argv.includes('--fail-on-drift');
+// Optional pause between the two builds (ms). On Windows the real-time file scanner can still hold a file the
+// first build has just written, and the second build then fails to open it with UNKNOWN/EBUSY; a short settle
+// removes that race without changing what is compared. Default 0 (no pause).  e.g. REPRO_SETTLE_MS=8000
+const settleMs = Math.max(0, Number(process.env.REPRO_SETTLE_MS || 0) || 0);
 
 function listFiles() {
   const out = execFileSync('git', ['ls-files', '-z', '-co', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
@@ -56,6 +60,7 @@ function runBuild(label) {
 const s0 = snapshot();
 runBuild('Build 1');
 const s1 = snapshot();
+if (settleMs) { console.log(`  settling ${settleMs} ms before build 2 (REPRO_SETTLE_MS)`); Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, settleMs); }
 runBuild('Build 2');
 const s2 = snapshot();
 

@@ -32,39 +32,39 @@ test('components.js getCurrentPage() detects /branches as locations', () => {
   assert(componentsJs.includes("if (path.includes('/branches')) return 'locations';"), 'Route detection for /branches missing');
 });
 
-test('components.js header nav contains Learning Locations link to /branches/', () => {
-  assert(componentsJs.includes('<li><a href="/branches/" class="${activeClass(\'locations\')}"'), 'Learning Locations link missing in components.js header');
+test('components.js header nav contains Online Learning by City link to /branches/', () => {
+  assert(componentsJs.includes('<li><a href="/branches/" class="${activeClass(\'locations\')}"'), 'Online Learning by City link missing in components.js header');
   // Verify order: after Courses (mega menu) and before AI Career Advisor
   const coursesIdx = componentsJs.indexOf('<!-- 2. COURSES (MEGA MENU) -->');
   const locIdx = componentsJs.indexOf('<!-- 2b. LEARNING LOCATIONS -->');
   const aiIdx = componentsJs.indexOf('<!-- 3. ✨ AI CAREER ADVISOR -->');
   assert(coursesIdx !== -1 && locIdx !== -1 && aiIdx !== -1, 'All nav items must exist');
-  assert(coursesIdx < locIdx && locIdx < aiIdx, 'Learning Locations must be immediately after Courses and before AI Career Advisor');
+  assert(coursesIdx < locIdx && locIdx < aiIdx, 'Online Learning by City must be immediately after Courses and before AI Career Advisor');
 });
 
-test('components.js footer contains Learning Locations under Quick Links', () => {
+test('components.js footer contains Online Learning by City under Quick Links', () => {
   const quickLinksIdx = componentsJs.indexOf('<h3 class="footer-heading">Quick Links</h3>');
-  const locFooterIdx = componentsJs.indexOf('<li><a href="/branches/">Learning Locations</a></li>', quickLinksIdx);
-  assert(locFooterIdx !== -1, 'Learning Locations link missing in components.js footer');
+  const locFooterIdx = componentsJs.indexOf('<li><a href="/branches/">Online Learning by City</a></li>', quickLinksIdx);
+  assert(locFooterIdx !== -1, 'Online Learning by City link missing in components.js footer');
 });
 
-test('index.html header nav contains Learning Locations link to /branches/', () => {
-  assert(indexHtml.includes('<li><a href="/branches/" class="nav-link">Learning Locations</a></li>'), 'Learning Locations link missing in index.html header');
+test('index.html header nav contains Online Learning by City link to /branches/', () => {
+  assert(indexHtml.includes('<li><a href="/branches/" class="nav-link">Online Learning by City</a></li>'), 'Online Learning by City link missing in index.html header');
   const coursesIdx = indexHtml.indexOf('<!-- 2. COURSES (MEGA MENU) -->');
   const locIdx = indexHtml.indexOf('<!-- 2b. LEARNING LOCATIONS -->');
   const aiIdx = indexHtml.indexOf('<!-- 3. ✨ AI CAREER ADVISOR -->');
-  assert(coursesIdx < locIdx && locIdx < aiIdx, 'In index.html, Learning Locations must be after Courses and before AI Career Advisor');
+  assert(coursesIdx < locIdx && locIdx < aiIdx, 'In index.html, Online Learning by City must be after Courses and before AI Career Advisor');
 });
 
-test('index.html footer contains Learning Locations under Quick Links', () => {
+test('index.html footer contains Online Learning by City under Quick Links', () => {
   const quickLinksIdx = indexHtml.indexOf('<h3 class="footer-heading">Quick Links</h3>');
-  const locFooterIdx = indexHtml.indexOf('<li><a href="/branches/">Learning Locations</a></li>', quickLinksIdx);
-  assert(locFooterIdx !== -1, 'Learning Locations link missing in index.html footer');
+  const locFooterIdx = indexHtml.indexOf('<li><a href="/branches/">Online Learning by City</a></li>', quickLinksIdx);
+  assert(locFooterIdx !== -1, 'Online Learning by City link missing in index.html footer');
 });
 
-test('js/components.min.js includes Learning Locations', () => {
+test('js/components.min.js includes Online Learning by City', () => {
   assert(componentsMinJs.includes('/branches/'), 'js/components.min.js missing /branches/');
-  assert(componentsMinJs.includes('Learning Locations'), 'js/components.min.js missing Learning Locations');
+  assert(componentsMinJs.includes('Online Learning by City'), 'js/components.min.js missing Online Learning by City');
 });
 
 // SUITE 2: TASK 02 - Removal of "Live Projects" Statistic Across All 36 City Pages
@@ -72,12 +72,15 @@ console.log('\n[SUITE 2] Task 02: 36 City Pages Statistic Removal & Layout Verif
 
 const { getAllLocations } = require('../lib/locations');
 const registry = getAllLocations();
-assert(registry.length === 36, 'Expected 36 locations in registry');
+assert(registry.length >= 36, 'Expected at least the 36 original city locations in the registry (registry has grown to ' + registry.length + ' since Task 02)');
 
 let total0ProjectsAcross36 = 0;
 let totalLiveProjectsAcross36 = 0;
 
-for (const loc of registry) {
+// Task 02 covered the 36 original city pages (loc-001…loc-036, 5-column comparison table); the 33 Phase 03 pages use the newer 4-column template
+const olderCityPages = registry.filter(l => Number(String(l.id).replace('loc-', '')) <= 36);
+assert.strictEqual(olderCityPages.length, 36, 'Expected the 36 original city locations');
+for (const loc of olderCityPages) {
   const cityPath = path.join('branches', loc.slug, 'index.html');
   test(`City page [${loc.city}] (${loc.slug}) exists and is valid`, () => {
     assert(fs.existsSync(cityPath), `File does not exist: ${cityPath}`);

@@ -5,6 +5,7 @@
 
 const http = require('http');
 const path = require('path');
+const os = require('os');
 const fs = require('fs');
 const { spawn } = require('child_process');
 
@@ -32,7 +33,7 @@ function assert(condition, message) {
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-live-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-live-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,

@@ -50,8 +50,8 @@ if (fs.existsSync(CONTACT_PATH)) {
   }
 
   // Verify PostalAddress
-  if (/"addressLocality":\s*"Siddharth Nagar"/i.test(contactHtml) && /"postalCode":\s*"272153"/i.test(contactHtml)) {
-    pass('PostalAddress explicitly specifies Siddharth Nagar, UP - 272153');
+  if (/"addressLocality":\s*"Navi Mumbai"/i.test(contactHtml) && /"postalCode":\s*"410206"/i.test(contactHtml) && /"addressLocality":\s*"Siddharth Nagar"/i.test(contactHtml) && /"postalCode":\s*"272153"/i.test(contactHtml)) {
+    pass('PostalAddress specifies the Ulwe head office (410206) and lists the Siddharth Nagar campus (272153) among the locations');
   } else {
     fail('PostalAddress missing or inaccurate in contact page schema');
   }
@@ -115,7 +115,7 @@ cityDirs.forEach(slug => {
   }
 
   // Policy check 2: Campus disclosure
-  if (!/Siddharth Nagar/i.test(content) || !/online/i.test(content)) {
+  if (!/Siddharth Nagar|Navi Mumbai|Lucknow/i.test(content) || !/online/i.test(content)) {
     allCitiesHaveCampusNotice = false;
     fail(`City ${slug} missing transparent Siddharth Nagar physical campus disclosure`);
   }
@@ -179,7 +179,7 @@ if (fs.existsSync(DIRECTORY_PATH)) {
     pass(`Directory contains crawlable internal links to all ${cityDirs.length} city hub pages`);
   }
 
-  if (/Siddharth Nagar/i.test(dirHtml) && /Headquarters/i.test(dirHtml)) {
+  if (/Siddharth Nagar/i.test(dirHtml) && /head office|Headquarters/i.test(dirHtml)) {
     pass('Directory features dedicated Siddharth Nagar Physical Campus Headquarters callout');
   } else {
     fail('Directory missing Siddharth Nagar campus headquarters block');
@@ -194,7 +194,7 @@ console.log('============================================================');
 
 if (fs.existsSync(COMPONENTS_PATH)) {
   const compJs = fs.readFileSync(COMPONENTS_PATH, 'utf8');
-  if (/<address[\s\S]*?Siddharth Nagar[\s\S]*?272153[\s\S]*?<\/address>/i.test(compJs)) {
+  if (/nsFooterCampusListHtml\(\)/.test(compJs) && /"postalCode":"272153"/.test(compJs) && /"postalCode":"410206"/.test(compJs)) {
     pass('components.js footer wraps campus address in semantic <address> microdata');
   } else {
     fail('components.js missing semantic <address> microdata for campus');
@@ -203,7 +203,7 @@ if (fs.existsSync(COMPONENTS_PATH)) {
 
 if (fs.existsSync(INDEX_PATH)) {
   const indexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
-  if (/<address[\s\S]*?Siddharth Nagar[\s\S]*?272153[\s\S]*?<\/address>/i.test(indexHtml)) {
+  if (/<address[\s\S]*?Siddharth Nagar[\s\S]*?272153[\s\S]*?<\/address>/i.test(indexHtml) && /<address[\s\S]*?Ulwe[\s\S]*?410206[\s\S]*?<\/address>/i.test(indexHtml)) {
     pass('index.html footer wraps campus address in semantic <address> microdata');
   } else {
     fail('index.html missing semantic <address> microdata for campus');

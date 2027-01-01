@@ -3,6 +3,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const PORT = 8097;
@@ -152,7 +153,7 @@ async function main() {
   await new Promise(r => setTimeout(r, 1000));
 
   console.log('2. Launching headless Chrome CDP...');
-  const tempProfile = path.join(ROOT_DIR, 'tmp-chrome-audit-' + Date.now());
+  const tempProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-audit-' + Date.now());
   const chromeProcess = spawn(CHROME_PATH, [
     '--headless=new',
     `--remote-debugging-port=${CHROME_PORT}`,

@@ -16,6 +16,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const vm = require('vm');
 const http = require('http');
 const { spawn } = require('child_process');
@@ -30,6 +31,7 @@ const dataJs = fs.readFileSync(path.join(ROOT_DIR, 'data.js'), 'utf8');
 vm.runInThisContext(dataJs);
 
 let chromeProcess = null;
+let profileDir = null;
 let testCount = 0;
 let passedCount = 0;
 let failedCount = 0;
@@ -72,13 +74,14 @@ function escapeHTML(str) {
 // Chrome CDP setup
 function launchChrome() {
   return new Promise((resolve, reject) => {
+    profileDir = path.join(os.tmpdir(), 'nova-tmp-chrome-cf-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
       '--disable-gpu',
       '--no-first-run',
       '--no-default-browser-check',
-      '--user-data-dir=' + path.join(ROOT_DIR, 'tmp-chrome-cf-' + Date.now())
+      '--user-data-dir=' + profileDir
     ];
 
     chromeProcess = spawn(CHROME_PATH, args);
@@ -175,7 +178,7 @@ function delay(ms) {
   return new Promise(r => setTimeout(r, ms));
 }
 
-async function runCloudflareVerification() {
+async function runScenarios() {
   console.log('=== STARTING CLOUDFLARE PAGES PREVIEW LIVE EDGE VERIFICATION ===');
   console.log(`Target Preview Host: ${PREVIEW_BASE_URL}\n`);
 
@@ -493,14 +496,24 @@ async function runCloudflareVerification() {
     await cdp.close();
   }
 
-  // Teardown Chrome
-  console.log('\nCleaning up Chrome instance...');
-  if (chromeProcess) chromeProcess.kill();
+}
 
-  const tempFolders = fs.readdirSync(ROOT_DIR).filter(f => f.startsWith('tmp-chrome-cf-'));
-  tempFolders.forEach(f => {
-    try { fs.rmSync(path.join(ROOT_DIR, f), { recursive: true, force: true }); } catch (e) {}
-  });
+async function runCloudflareVerification() {
+  try {
+    await runScenarios();
+  } finally {
+    // Teardown Chrome
+    console.log('\nCleaning up Chrome instance...');
+    if (chromeProcess && !chromeProcess.killed) chromeProcess.kill();
+    if (profileDir) {
+      try {
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+      } catch (e) {}
+    }
+    for (const f of fs.readdirSync(os.tmpdir()).filter(f => f.startsWith('nova-tmp-chrome-cf-'))) {
+      try { fs.rmSync(path.join(os.tmpdir(), f), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch (e) {}
+    }
+  }
 
   console.log(`\n================================================================`);
   console.log(`CLOUDFLARE EDGE PREVIEW RESULTS: ${passedCount}/${testCount} Passed (${failedCount} Failed)`);

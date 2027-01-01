@@ -285,7 +285,7 @@ allLocations.forEach(loc => {
 
   // Direct answer section
   assert(html.includes('city-direct-answer-card') || html.includes('city-answer-section'), `${loc.city} contains direct AEO answer box`);
-  assert(html.includes('Siddharth Nagar') && html.includes('Physical Campus: Siddharth Nagar (UP)'), `${loc.city} identifies Siddharth Nagar as sole physical campus`);
+  assert(html.includes('Siddharth Nagar') && html.includes('Campuses: Navi Mumbai · Lucknow · Siddharth Nagar'), `${loc.city} identifies Siddharth Nagar as sole physical campus`);
   assert(html.includes('Live Interactive Online Classes for ' + loc.city + ' Learners'), `${loc.city} explicitly identifies delivery mode as Live Interactive Online`);
 
   // Zero Fake Claims

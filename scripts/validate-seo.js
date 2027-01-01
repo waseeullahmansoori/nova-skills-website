@@ -230,14 +230,15 @@ NS_COURSES.forEach(course => {
 
 // 4. IMAGE OPTIMISATION & CORE WEB VITALS VALIDATION
 console.log('\n--- 4. Image Optimisation & Core Web Vitals Validation ---');
-// Phase 06: the homepage hero is text-first (LCP = H1). The stock-style portrait, its AVIF/WebP variants and the image preload were
-// removed (brief §07C: generated or stock people are never presented as students). The contract is therefore the absence of that
-// image path and the presence of the hero's primary action, not an image element.
-assert(!/hero-student/.test(indexHtml), 'index.html no longer references the retired hero-student image set');
-assert(!/<link rel="preload" as="image"/.test(indexHtml), 'index.html does not preload a hero image (text LCP)');
-assert(/<section class="hero home-hero" id="hero"/.test(indexHtml), 'index.html hero section is the Phase 06 home-hero');
-assert(/<a href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary">/.test(indexHtml), 'hero primary CTA links to the Course Finder');
-assert(/<h1 class="hero-title" id="hero-title">[^<]+<\/h1>/.test(indexHtml), 'hero H1 is plain text (no nested spans; text LCP candidate)');
+// Phase 06.6: the original hero composition is back (brief: restore the production visual appeal). The learner photograph is
+// illustrative stock-style imagery, so it is decorative (alt="") and never described as a student; it is preloaded for
+// tablet/desktop only (media query on the preload) and the H1 keeps the brand gradient accent on its key phrase.
+assert(/<img src="\/public\/images\/hero\/hero-student-800\.jpg" alt="" class="hero-character-img" width="440" height="520" loading="eager" fetchpriority="high"/.test(indexHtml), 'index.html hero photograph is decorative (alt=""), sized and eager');
+assert(!/alt="[^"]*[Ss]tudent[^"]*"[^>]*hero-character-img/.test(indexHtml), 'hero photograph is never labelled as a student');
+assert(/<link rel="preload" as="image" media="\(min-width: 641px\)" href="\/public\/images\/hero\/hero-student-800\.avif"/.test(indexHtml), 'index.html preloads the hero AVIF for viewports above 640 px only');
+assert(/<section class="hero home-hero" id="hero"/.test(indexHtml), 'index.html hero section is the home-hero');
+assert(/<a href="\/assessment\.html\?start=1" class="btn btn-primary btn-lg" id="hero-cta-primary">/.test(indexHtml), 'hero primary CTA opens the Course Finder at its first question');
+assert(/<h1 class="hero-title" id="hero-title">Your Career Starts With <span class="hero-title-accent">the Right Skill\.<\/span><\/h1>/.test(indexHtml), 'hero H1 carries the approved headline with the brand accent span only');
 // Every remaining homepage image still declares intrinsic dimensions (CLS prevention)
 const homeImgs = indexHtml.match(/<img\b[^>]*>/g) || [];
 assert(homeImgs.length > 0 && homeImgs.every(t => /\bwidth="\d+"/.test(t) && /\bheight="\d+"/.test(t)), `all ${homeImgs.length} homepage <img> elements declare width and height`);

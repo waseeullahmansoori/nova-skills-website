@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const PORT = 8097;
@@ -11,6 +12,7 @@ const ARTIFACT_DIR = 'C:\\Users\\wasee\\.gemini\\antigravity\\brain\\62f07cac-57
 
 let serverProcess = null;
 let chromeProcess = null;
+let profileDir = null;
 
 function startServer() {
   return new Promise((resolve) => {
@@ -22,7 +24,7 @@ function startServer() {
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-enquiry-suite-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-enquiry-suite-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
@@ -32,6 +34,7 @@ function launchChrome() {
       `--user-data-dir=${tmpProfile}`
     ];
 
+    profileDir = tmpProfile;
     chromeProcess = spawn(CHROME_PATH, args);
 
     let attempts = 0;
@@ -143,7 +146,6 @@ class CDPClient {
 async function runTests() {
   console.log('=== STARTING ADMISSION ENQUIRY MODAL STATE & BUG FIX TEST SUITE ===\n');
 
-  let tmpProfile = null;
   let passed = 0;
   let failed = 0;
 
@@ -159,7 +161,7 @@ async function runTests() {
 
   try {
     await startServer();
-    tmpProfile = await launchChrome();
+    await launchChrome();
     const wsUrl = await getDebuggerUrl();
     const cdp = new CDPClient(wsUrl);
     await cdp.connect();
@@ -502,11 +504,11 @@ async function runTests() {
     assert(staleProtectionState.formDisplay !== 'none', 'Form container is visible');
 
   } finally {
-    if (chromeProcess) chromeProcess.kill();
+    if (chromeProcess && !chromeProcess.killed) chromeProcess.kill();
     if (serverProcess) serverProcess.kill();
-    if (tmpProfile) {
+    if (profileDir) {
       try {
-        fs.rmSync(tmpProfile, { recursive: true, force: true });
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
       } catch (e) {}
     }
   }

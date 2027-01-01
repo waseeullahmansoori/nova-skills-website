@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const http = require('http');
 const { spawn } = require('child_process');
 
@@ -178,6 +179,7 @@ class CDPClient {
 
 let serverProcess = null;
 let chromeProcess = null;
+let profileDir = null;
 
 async function startServer() {
   return new Promise(resolve => {
@@ -209,7 +211,8 @@ async function startServer() {
 }
 
 async function launchChrome() {
-  const tmpProfile = path.join(ROOT_DIR, `tmp-chrome-card-badge-${Date.now()}`);
+  const tmpProfile = path.join(os.tmpdir(), `nova-tmp-chrome-card-badge-${Date.now()}`);
+  profileDir = tmpProfile;
   fs.mkdirSync(tmpProfile, { recursive: true });
 
   chromeProcess = spawn(CHROME_PATH, [
@@ -223,7 +226,6 @@ async function launchChrome() {
   ]);
 
   await new Promise(r => setTimeout(r, 1500));
-  return tmpProfile;
 }
 
 async function getNewPageCDP() {
@@ -272,10 +274,10 @@ async function captureElementScreenshot(cdp, selector, outputPath) {
   }
 }
 
-async function runBrowserTests() {
+async function runScenarios() {
   console.log('\n--- SECTION 2: Live Browser CDP Responsive Verification ---');
   await startServer();
-  const tmpProfile = await launchChrome();
+  await launchChrome();
   const cdp = await getNewPageCDP();
 
   async function navigateTo(url) {
@@ -401,10 +403,19 @@ async function runBrowserTests() {
 
   cdp.close();
   serverProcess.close();
-  chromeProcess.kill();
+}
+
+async function runBrowserTests() {
   try {
-    fs.rmSync(tmpProfile, { recursive: true, force: true });
-  } catch (e) {}
+    await runScenarios();
+  } finally {
+    if (chromeProcess && !chromeProcess.killed) chromeProcess.kill();
+    if (profileDir) {
+      try {
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+      } catch (e) {}
+    }
+  }
 
   console.log('\n===============================================================');
   console.log(`RESULTS: ${passedCount} passed, ${failedCount} failed out of ${testCount} tests`);

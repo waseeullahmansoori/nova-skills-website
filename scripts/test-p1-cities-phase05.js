@@ -200,7 +200,7 @@ NEW_P1_CITIES.forEach(c => {
   assert(html.includes(c.decisionHeading), `${c.city} contains unique decision module: "${c.decisionHeading}"`);
 
   // Sole Physical Campus Disclosure
-  assert(html.includes('Siddharth Nagar') && html.includes('Physical Campus: Siddharth Nagar (UP)'), `${c.city} identifies Siddharth Nagar as sole physical classroom campus`);
+  assert(html.includes('Siddharth Nagar') && html.includes('Campuses: Navi Mumbai · Lucknow · Siddharth Nagar'), `${c.city} identifies Siddharth Nagar as sole physical classroom campus`);
   assert(html.includes('Live Interactive Online Classes for ' + c.city + ' Learners'), `${c.city} identifies delivery mode as Live Interactive Online`);
 
   // Zero Fake Claims

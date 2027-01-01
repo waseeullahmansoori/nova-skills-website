@@ -32,16 +32,17 @@ console.log('--- 1. Testing Approved Final Content in the Phase 06 Hero ---');
 const heroMatch = html.match(/<section class="hero home-hero" id="hero"[\s\S]*?<\/section>/);
 assert(heroMatch, 'Phase 06 hero section found in index.html');
 const hero = heroMatch ? heroMatch[0] : '';
-assert(hero.includes('<h1 class="hero-title" id="hero-title">Learn the skills that match your career goal.</h1>'), 'Hero H1 carries the approved Phase 06 headline');
-assert(/<a href="\/assessment\.html" class="btn btn-primary btn-lg" id="hero-cta-primary">\s*Find My Course/.test(hero), 'Hero primary CTA is "Find My Course" → Course Finder');
+assert(hero.includes('<h1 class="hero-title" id="hero-title">Your Career Starts With <span class="hero-title-accent">the Right Skill.</span></h1>'), 'Hero H1 carries the approved Phase 06.6 headline');
+assert(/<a href="\/assessment\.html\?start=1" class="btn btn-primary btn-lg" id="hero-cta-primary">\s*Find My Course/.test(hero), 'Hero primary CTA is "Find My Course" → Course Finder');
 assert(/<a href="\/courses\.html" class="btn btn-outline btn-lg" id="hero-cta-secondary">Explore Courses<\/a>/.test(hero), 'Hero secondary CTA is "Explore Courses" → catalogue');
 assert(/id="hero-cta-guidance"[^>]*openCounsellingModal\(\{sourceCta:'hero_guidance'\}\)/.test(hero) && /href="\/contact\/" id="hero-cta-guidance"/.test(hero), 'Hero human-guidance link opens the counselling modal and falls back to /contact/');
 assert((hero.match(/class="btn /g) || []).length === 2, 'Hero has exactly two buttons (one primary, one secondary)');
 assert(!/openDemoModal|Book Your 2-Day|FREE DEMO CLASSES|1:1|Personalized Learning/.test(hero), 'Hero carries no demo-first copy or USP strip');
-assert(!/<img|<picture/.test(hero), 'Hero has no image (text LCP; no stock or generated portrait)');
+assert(/<img[^>]*alt=""[^>]*class="hero-character-img"/.test(hero) && !/alt="[^"]*student[^"]*"/i.test(hero), 'Hero image is decorative (alt="") and never captioned as a student');
+assert(/<source media="\(max-width: 640px\)" srcset="data:image\/gif/.test(hero), 'Hero image is skipped on phones (1-px source ≤ 640 px; text LCP on mobile)');
 assert(!/fas fa-|fa-solid/.test(hero), 'Hero contains zero raw Font Awesome tokens');
-assert((hero.match(/class="hero-goal-row"/g) || []).length === 4, 'Hero goal panel lists four goal rows');
-assert(/class="hero-goal-row" href="\/courses\.html\?goal=[a-z_,]+#all-courses"/.test(hero), 'Hero goal rows link to catalogue goal facets');
+assert(!/hero-goal-row/.test(hero), 'Hero carries no goal panel (goal discovery lives in the discovery section)');
+assert((html.match(/<article class="goal-card/g) || []).length === 8 && /id="goals-title">Not Sure Which Course Is Right for You\?</.test(html), 'Discovery section has eight goal pathways under "Not Sure Which Course Is Right for You?"');
 assert(!/5,000\+|4,?517|98\+|4\.3|96%/.test(hero), 'Hero carries none of the superseded counters');
 
 // 2. Check Other Legitimate Website Sections Retain Counts
@@ -72,7 +73,7 @@ assert(css.includes('max-width: 360px'), 'styles.css contains ultra-mobile break
 
 // 5. Check Critical CSS in index.html
 console.log('\n--- 5. Testing Critical Inline CSS in index.html ---');
-assert(html.includes('.hero.home-hero{background:var(--navy)'), 'index.html critical CSS defines the Phase 06 .home-hero rules');
+assert(html.includes('.hero.home-hero{background:var(--grad-hero)'), 'index.html critical CSS defines the Phase 06.6 .home-hero rules (brand gradient restored)');
 assert(html.includes('.home-hero .hero-ctas{flex-direction:column') , 'index.html critical CSS stacks the hero CTAs on small screens');
 assert(!html.includes('.hero-stats.hero-usp-strip'), 'index.html critical CSS no longer carries the retired USP strip rules');
 

@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const http = require('http');
 const { spawn } = require('child_process');
 
@@ -24,7 +25,7 @@ function assert(condition, message) {
   }
 }
 
-const EXPECTED_BADGE_TEXT = '📍 Classroom in Siddharth Nagar • 💻 Live Interactive Online (Pan-India)';
+const EXPECTED_BADGE_TEXT = '📍 Classroom: Navi Mumbai · Lucknow · Siddharth Nagar • 💻 Live Interactive Online (Pan-India)';
 const FORBIDDEN_REGEX = /Pan[- ]India\s+(&|&amp;|and)\s+Mumbai/i;
 
 const ACADEMIES = [
@@ -147,7 +148,7 @@ async function runBrowserTests() {
   await new Promise(r => server.listen(PORT, r));
 
   const CHROME_PORT = 9230;
-  const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-pan-india-' + Date.now());
+  const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-pan-india-' + Date.now());
   const chromeProcess = spawn(CHROME_PATH, [
     '--headless=new',
     `--remote-debugging-port=${CHROME_PORT}`,

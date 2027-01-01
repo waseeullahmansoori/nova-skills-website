@@ -130,10 +130,10 @@ async function run() {
       { name: 'blog_list', url: 'http://127.0.0.1:8097/blog.html', active: 'About' },
       { name: 'blog_post_ai', url: 'http://127.0.0.1:8097/blog/ai-skills-future-careers-2027-2030/', active: 'About', snap: 'after_header_blog_post_ai_1440px.png' },
       { name: 'blog_post_n8n', url: 'http://127.0.0.1:8097/blog/n8n-ai-automation-beginners/', active: 'About', snap: 'after_header_blog_post_n8n_1440px.png' },
-      { name: 'branches_dir', url: 'http://127.0.0.1:8097/branches/', active: 'Learning Locations' },
-      { name: 'city_indore_p1', url: 'http://127.0.0.1:8097/branches/indore/', active: 'Learning Locations', snap: 'after_header_city_indore_1440px.png' },
-      { name: 'city_vadodara_p2', url: 'http://127.0.0.1:8097/branches/vadodara/', active: 'Learning Locations' },
-      { name: 'city_basti_p3', url: 'http://127.0.0.1:8097/branches/basti/', active: 'Learning Locations' },
+      { name: 'branches_dir', url: 'http://127.0.0.1:8097/branches/', active: 'Online Learning by City' },
+      { name: 'city_indore_p1', url: 'http://127.0.0.1:8097/branches/indore/', active: 'Online Learning by City', snap: 'after_header_city_indore_1440px.png' },
+      { name: 'city_vadodara_p2', url: 'http://127.0.0.1:8097/branches/vadodara/', active: 'Online Learning by City' },
+      { name: 'city_basti_p3', url: 'http://127.0.0.1:8097/branches/basti/', active: 'Online Learning by City' },
       { name: 'privacy_policy', url: 'http://127.0.0.1:8097/privacy-policy/', active: '' },
       { name: '404_page', url: 'http://127.0.0.1:8097/404.html', active: '' }
     ];
@@ -171,7 +171,7 @@ async function run() {
 
       assert(stats.annCount === 1 && stats.hdrCount === 1, `[${r.name}] Single global announcement + header container (zero duplicates)`);
       assert(stats.slide0 && stats.slide0.includes('Admissions Open for Upcoming Batches'), `[${r.name}] Announcement Slide 0 matches Homepage copy`);
-      assert(JSON.stringify(stats.topTexts) === JSON.stringify(['Home', 'Courses', 'Learning Locations', 'Career Advisor', 'Placements', 'About', 'Contact']), `[${r.name}] Exact 7-item top-nav hierarchy`);
+      assert(JSON.stringify(stats.topTexts) === JSON.stringify(['Home', 'Courses', 'Online Learning by City', 'Career Advisor', 'Placements', 'About', 'Contact']), `[${r.name}] Exact 7-item top-nav hierarchy`);
       assert(stats.megaCount === 8, `[${r.name}] Courses mega-menu includes all 8 Homepage items`);
       const expActive = r.active ? [r.active] : [];
       assert(JSON.stringify(stats.activeTexts) === JSON.stringify(expActive), `[${r.name}] Active state === [${expActive.join(',')}] (got [${stats.activeTexts.join(',')}])`);

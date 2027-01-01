@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const http = require('http');
 const { spawn } = require('child_process');
 
@@ -184,6 +185,7 @@ assert(
 console.log('\n--- SECTION 2: Browser CDP Computed Measurements across Viewports ---');
 
 let chromeProcess = null;
+let profileDir = null;
 let serverProcess = null;
 
 function startServer() {
@@ -196,7 +198,7 @@ function startServer() {
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-1to1-test-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-1to1-test-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
@@ -206,6 +208,7 @@ function launchChrome() {
       `--user-data-dir=${tmpProfile}`
     ];
 
+    profileDir = tmpProfile;
     chromeProcess = spawn(CHROME_PATH, args);
 
     let attempts = 0;
@@ -317,10 +320,9 @@ class CDPClient {
 }
 
 async function runBrowserTests() {
-  let tmpProfileDir = null;
   try {
     await startServer();
-    tmpProfileDir = await launchChrome();
+    await launchChrome();
 
     const targetsRes = await new Promise((resolve, reject) => {
       http.get(`http://127.0.0.1:${CHROME_PORT}/json`, (res) => {
@@ -517,14 +519,12 @@ async function runBrowserTests() {
     console.log('  📸 Screenshot: after_1to1_contact_trust_card_mobile_390px.png');
 
   } finally {
-    if (chromeProcess) chromeProcess.kill();
+    if (chromeProcess && !chromeProcess.killed) chromeProcess.kill();
     if (serverProcess) serverProcess.kill();
-    if (tmpProfileDir && fs.existsSync(tmpProfileDir)) {
+    if (profileDir) {
       try {
-        fs.rmSync(tmpProfileDir, { recursive: true, force: true });
-      } catch (e) {
-        // ignore
-      }
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+      } catch (e) {}
     }
   }
 }

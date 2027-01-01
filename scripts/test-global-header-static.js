@@ -79,12 +79,13 @@ const canonicalHeader = normaliseMarkup(buildFn());
 
 const idxHtml = fs.readFileSync('index.html', 'utf8');
 const sIdx = idxHtml.indexOf('<div id="ns-header">') + '<div id="ns-header">'.length;
-const eIdx = idxHtml.indexOf('</div>\r\n\r\n  <main>') !== -1 ? idxHtml.indexOf('</div>\r\n\r\n  <main>') : idxHtml.indexOf('</div>\n\n  <main>');
+const mainOpen = idxHtml.search(/<main\b/); // the <main> may carry attributes (id="main-content")
+const eIdx = idxHtml.lastIndexOf('</div>', mainOpen);
 const idxHeaderInner = normaliseMarkup(idxHtml.substring(sIdx, eIdx));
 
 check(idxHeaderInner === canonicalHeader, 'index.html #ns-header SSR HTML matches components.js buildHeaderHTML("home") 100% character-for-character');
-check(canonicalHeader.includes('Admissions Open for Upcoming Batches'), 'Announcement Slide 0 preserves exact Homepage copy');
-check(canonicalHeader.includes('href="/branches/"'), 'Header includes Learning Locations (/branches/)');
+check(/<strong>Admissions Open<\/strong>/.test(canonicalHeader), 'Announcement slide carries the static "Admissions Open" message');
+check(canonicalHeader.includes('href="/branches/"'), 'Header includes the Online Learning by City link (/branches/)');
 check(canonicalHeader.includes('mobile-drawer-action-group'), 'Header includes mobile drawer action buttons');
 
 // Check special routes remain intentionally isolated without marketing header

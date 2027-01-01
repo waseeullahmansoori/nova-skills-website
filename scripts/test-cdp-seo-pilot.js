@@ -9,6 +9,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const PORT = 8099;
@@ -30,6 +31,7 @@ const MIME_TYPES = {
 
 let server = null;
 let chromeProcess = null;
+let profileDir = null;
 let testCount = 0;
 let passedCount = 0;
 let failedCount = 0;
@@ -82,13 +84,14 @@ function startServer() {
 // 2. Launch Chrome
 function launchChrome() {
   return new Promise((resolve, reject) => {
+    profileDir = path.join(os.tmpdir(), 'nova-tmp-chrome-profile-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,
       '--disable-gpu',
       '--no-first-run',
       '--no-default-browser-check',
-      '--user-data-dir=' + path.join(ROOT_DIR, 'tmp-chrome-profile-' + Date.now())
+      '--user-data-dir=' + profileDir
     ];
 
     chromeProcess = spawn(CHROME_PATH, args);
@@ -195,7 +198,7 @@ async function delay(ms) {
 }
 
 // 4. Run Tests
-async function runTests() {
+async function runScenarios() {
   console.log('=== STARTING CHROME CDP BROWSER AUTOMATION SUITE ===\n');
 
   await startServer();
@@ -474,9 +477,22 @@ async function runTests() {
     await cdp.close();
   }
 
+}
+
+async function runTests() {
+  try {
+    await runScenarios();
+  } finally {
+    if (chromeProcess && !chromeProcess.killed) chromeProcess.kill();
+    if (profileDir) {
+      try {
+        fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+      } catch (e) {}
+    }
+  }
+
   // Teardown
   console.log('\nClosing Chrome and stopping local server...');
-  if (chromeProcess) chromeProcess.kill();
   if (server) server.close();
 
   console.log(`\n========================================`);

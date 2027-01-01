@@ -315,8 +315,8 @@ assert(fs.existsSync(middlewarePath), 'functions/_middleware.js exists');
 
 const middlewareContent = fs.readFileSync(middlewarePath, 'utf8');
 assert(
-  middlewareContent.includes("Response.redirect('https://novaskills.in/courses', 301)"),
-  'Middleware redirects missing course ID to /courses with 301'
+  middlewareContent.includes("Response.redirect(base + '/courses', 301)"),
+  'Middleware redirects missing course ID to /courses with 301 (relative to the request origin, so Preview deployments stay on Preview)'
 );
 assert(
   middlewareContent.includes("redirectUrl.searchParams.set('id', id)"),

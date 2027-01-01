@@ -90,7 +90,7 @@ console.log('[SUITE C & E] Core Course Pathways Integrity:');
 assert(html.includes('AI Digital Marketing Specialist'), 'Core 1 (AI Digital Marketing Specialist) present');
 assert(html.includes('Graphic Design Professional'), 'Core 2 (Graphic Design Professional) present');
 assert(html.includes('Professional Video Editing'), 'Core 3 (Professional Video Editing) present');
-assert(html.includes('AI for Business Professional'), 'Core 4 (AI for Business Professional) present');
+assert(html.includes('AI Automation for Business Professional'), 'Core 4 (AI Automation for Business Professional) present');
 
 assert(html.includes('₹19,900'), 'Launch pricing ₹19,900 for Digital Marketing present');
 assert(html.includes('₹24,900'), 'Launch pricing ₹24,900 for Graphic Design / Video Editing present');

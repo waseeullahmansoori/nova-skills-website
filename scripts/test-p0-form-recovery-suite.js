@@ -2,6 +2,7 @@ require("dns").setDefaultResultOrder("ipv4first");
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { spawn } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -67,7 +68,7 @@ function startCustomServer() {
 
 function launchChrome() {
   return new Promise((resolve, reject) => {
-    const tmpProfile = path.join(ROOT_DIR, 'tmp-chrome-p0-' + Date.now());
+    const tmpProfile = path.join(os.tmpdir(), 'nova-tmp-chrome-p0-' + Date.now());
     const args = [
       '--headless=new',
       `--remote-debugging-port=${CHROME_PORT}`,

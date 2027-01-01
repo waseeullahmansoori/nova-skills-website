@@ -226,7 +226,9 @@ function extractLinks(html) {
     let s;
     while ((s = SRCSET_RE.exec(attrs)) !== null) {
       const val = s[1] !== undefined ? s[1] : s[2];
+      if (/^\s*data:/i.test(val)) continue; // inline data URI source (the hero picture's 1-px phone source) is not a link
       val.split(',').map(c => c.trim().split(/\s+/)[0]).filter(Boolean)
+        .filter(u => !/^data:/i.test(u)) // inline data URIs (e.g. the 1-px phone source of the hero picture) are not links
         .forEach(u => links.push({ url: decodeEntities(u), attr: 'srcset' }));
     }
   }

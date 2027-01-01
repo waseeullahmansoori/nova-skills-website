@@ -44,7 +44,10 @@ assert(/Book a Free\s*<span class="gradient-text">Career Counselling Session<\/s
 assert(componentsJs.includes('Speak with our academic counsellors'), 'Form B modal contains supporting text');
 assert(componentsJs.includes('Book My Free Counselling Session'), 'Form B modal CTA is "Book My Free Counselling Session"');
 assert(componentsJs.includes('Not Sure — Help Me Choose a Course'), 'Form B includes "Not Sure — Help Me Choose a Course"');
-assert(componentsJs.includes('In-person classroom training is available exclusively at our Siddharth Nagar campus'), 'Form modal explicitly clarifies Siddharth Nagar campus vs nationwide Live Online');
+assert(componentsJs.includes("campus: (typeof data.campus === 'string' ? data.campus : '')"), 'submitNovaForm payload carries the campus field (NEW-P066-25)');
+assert(componentsJs.includes('campus: demoCampusId,') && componentsJs.includes('campus: counsellingCampusId,') && !/campus: \(function[^\n]*formType ===/.test(componentsJs), 'Demo and counselling modals read their own campus select without referencing an undeclared formType (NEW-P066-25)');
+assert(componentsJs.includes("document.getElementById('group-demo-campus'); var s = document.getElementById('demo-campus-select'); if (g) g.hidden = true;") && componentsJs.includes("document.getElementById('group-counselling-campus'); var s = document.getElementById('counselling-campus-select'); if (g) g.hidden = true;"), 'Modal reset hides the campus group and resets the select');
+assert(componentsJs.includes('Classroom training is available at our campuses in Navi Mumbai (Ulwe and Vashi), Lucknow and Siddharth Nagar'), 'Form modal explicitly clarifies the four campuses vs nationwide Live Online');
 
 // 2. Unit Testing NovaFormValidator in Mock DOM
 console.log('\n--- 2. Verifying NovaFormValidator Utilities ---');
@@ -157,8 +160,8 @@ assert(typeof sandbox.window.openFreeDemoModal === 'function', 'openFreeDemoModa
 console.log('\n--- 4. Verifying Entry Points Across All Pages ---');
 
 const indexHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-assert(indexHtml.includes('not-sure') && indexHtml.includes('🎯 Not Sure — Help Me Choose a Course'), 'Homepage counselling form contains "Not Sure" option');
-assert(indexHtml.includes('Book My Free Counselling Session'), 'Homepage counselling form CTA updated');
+assert(indexHtml.includes('value="not-sure"') && indexHtml.includes('Not sure yet — help me choose'), 'Homepage counselling form contains the "Not sure yet — help me choose" option (Phase 06.6 approved copy)');
+assert(indexHtml.includes('Request Career Guidance'), 'Homepage counselling form CTA is "Request Career Guidance" (Phase 06.6 approved copy)');
 
 const contactHtml = fs.readFileSync(path.join(__dirname, '..', 'contact', 'index.html'), 'utf8');
 assert(contactHtml.includes('🎯 Not Sure — Help Me Choose a Course'), 'Contact page contains "Not Sure" option');
